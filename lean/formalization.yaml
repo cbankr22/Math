@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Catalog of formalized results in cbankr22/Math. Paths are relative to lean/.
+version: "v0.4"
+
+project:
+  name: "cbankr22/Math"
+  description: "Self-contained Lean 4 formalizations accompanying LLM-assisted mathematical research preprints."
+  authors: ["Colin"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Unconditional Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7)), Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry"
+    authors: ["Colin"]
+    id: ../preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026/paper.pdf
+    type: article
+
+formalizations:
+  - id: https://github.com/leanprover/lean4
+    relationship: builds-on
+
+status:
+  scope: "Complete end-to-end formalization of Theorems 1, 2, and 3 (Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7))) under a single transparent ATG Cover X spectral height axiom (atg_coverX_height_bound), plus zero-axiom proofs of all low-exponent descents, non-rationality, rational Cover X certificates, Abel 2-adic lower bounds, sharpness witnesses, and all 12 bounded small-exponent eliminations."
+  main_results:
+    # Result 001.1: Unconditional FLT over Q(i) for all n >= 3
+    - declaration: GaussianFLT.flt_gaussian_all_ge3
+      file: GaussianFLT/Main.lean
+    - declaration: GaussianFLT.flt_gaussian_field_all_ge3
+      file: GaussianFLT/Main.lean
+
+    # Result 001.2: Sharp unconditional FLT over Q(sqrt(-2)) for all n >= 4
+    - declaration: GaussianFLT.flt_sqrt_neg2_all_ge4
+      file: GaussianFLT/Main.lean
+    - declaration: GaussianFLT.flt_sqrt_neg2_field_all_ge4
+      file: GaussianFLT/Main.lean
+    - declaration: GaussianFLT.SqrtNeg2.sharpness_cube_solution
+      file: GaussianFLT/Basic.lean
+
+    # Result 001.3: Sharp unconditional FLT over Q(sqrt(-7)) for all n >= 5
+    - declaration: GaussianFLT.flt_heegner7_all_ge5
+      file: GaussianFLT/Main.lean
+    - declaration: GaussianFLT.flt_heegner7_field_all_ge5
+      file: GaussianFLT/Main.lean
+    - declaration: GaussianFLT.Heegner7.sharpness_fourth_solution
+      file: GaussianFLT/Basic.lean
+
+    # Result 001.4: Gaussian Beal Cover X bound & sharpness counterexamples
+    - declaration: GaussianFLT.CoverX.H_zi_bounds_cert
+      file: GaussianFLT/CoverX.lean
+    - declaration: GaussianFLT.GaussInt.sharpness_counterexample_334
+      file: GaussianFLT/Basic.lean
+    - declaration: GaussianFLT.SqrtNeg2.sharpness_beal_447
+      file: GaussianFLT/Basic.lean
+
+    # Result 001.5: Uniform Cover X irrationality & height bound certificates
+    - declaration: GaussianFLT.CoverX.coverX_mark_nonrational_imag_quad
+      file: GaussianFLT/CoverX.lean
+    - declaration: GaussianFLT.CoverX.H_unif_bounds_cert
+      file: GaussianFLT/CoverX.lean
+
+    # Standalone zero-axiom classical & new descents
+    - declaration: GaussianFLT.flt_three_gaussian
+      file: GaussianFLT/DescentThree.lean
+    - declaration: GaussianFLT.curve_X3_add_432_no_rat
+      file: GaussianFLT/DescentThree.lean
+    - declaration: GaussianFLT.GaussInt.flt_four_gaussian
+      file: GaussianFLT/DescentFour.lean
+    - declaration: GaussianFLT.flt_sqrt_neg2_four
+      file: GaussianFLT/Main.lean
+
+automation:
+  methods:
+    - method: agent
+
+review:
+  status: unchecked
+
+acknowledgements: >-
+  Built on Lean 4.34.1 and Lake. The Cover X spectral height boundary cites
+  OpenAI's Arithmetic Tensor Geometry framework (OAI.NumberTheory.Beal.Spectral.inequality).

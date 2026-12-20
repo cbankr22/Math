@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this Lean 4 formalization, paper, or verification code, please cite it as below."
-title: "Unconditional Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7)), Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry"
+message: "If you use manuscripts, Lean 4 formalizations, or verification code from this collection, please cite it as below."
+title: "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
 type: software
 authors:
   - given-names: "Colin"
@@ -11,18 +11,18 @@ license: "Apache-2.0"
 repository-code: "https://github.com/cbankr22/Math"
 url: "https://github.com/cbankr22/Math"
 keywords:
+  - "mathematics"
   - "Fermat's Last Theorem"
   - "imaginary quadratic fields"
-  - "Gaussian integers"
   - "Beal's conjecture"
   - "Arithmetic Tensor Geometry"
   - "Lean 4"
   - "formal verification"
 abstract: >-
-  Extension of the Cover X spectral height machinery of Arithmetic Tensor Geometry
-  to arbitrary imaginary quadratic fields K = Q(sqrt(-d)), yielding unconditional
-  Fermat's Last Theorem over Q(i) (all n >= 3), Q(sqrt(-2)) (all n >= 4, sharp),
-  and Q(sqrt(-7)) (all n >= 5, sharp), Gaussian Beal's conjecture for i, j, k >= 6,
-  and uniform tower-free height bounds across all imaginary quadratic fields,
-  accompanied by a self-contained zero-Mathlib Lean 4.34.1 formalization of all
-  three Fermat theorems under a single transparent ATG Cover X axiom boundary.
+  Open-source collection of LLM-assisted mathematical research preprints,
+  self-contained Lean 4 formalizations, and independent computational
+  verification suites. Family 001 extends OpenAI's Arithmetic Tensor Geometry
+  Cover X spectral height framework to arbitrary imaginary quadratic fields,
+  establishing Fermat's Last Theorem over Q(i) (n >= 3), Q(sqrt(-2)) (n >= 4),
+  and Q(sqrt(-7)) (n >= 5), Gaussian Beal's conjecture for i, j, k >= 6, and
+  uniform tower-free height bounds across all imaginary quadratic fields.

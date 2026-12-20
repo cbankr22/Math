@@ -27,7 +27,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, sys
           root = pathlib.Path("lean")
-          files = list((root / "GaussianFLT").glob("*.lean")) + [root / "GaussianFLT.lean", root / "AuditAxioms.lean"]
+          files = sorted((root / "GaussianFLT").glob("*.lean")) + [root / "GaussianFLT.lean", root / "AuditAxioms.lean"]
           forbidden = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b")
           axiom_decl = re.compile(r"^\s*axiom\s+(\S+)", re.MULTILINE)
           axioms = []
@@ -72,12 +72,10 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean AuditAxioms.lean | tee /tmp/axioms.txt
-          # Verify no sorryAx or Lean.ofReduceBool (native_decide) appears anywhere
           if grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt; then
             echo "ERROR: Unsound axiom detected in #print axioms output!"
             exit 1
           fi
-          # Verify zero-axiom theorems depend strictly on Lean's standard axioms
           for thm in \
             GaussianFLT.flt_three_gaussian \
             GaussianFLT.GaussInt.flt_four_gaussian \
@@ -102,9 +100,12 @@ jobs:
           done
 
   python-verify:
-    name: Independent Python Rational & Exhaustive Verification
+    name: Independent Python Verification Suite (Family 001)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
