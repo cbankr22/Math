@@ -61,13 +61,13 @@ certified finite eliminations, we prove unconditionally:
  \item \textbf{Gaussian Beal's Conjecture for $i, j, k \ge 6$:} $u x^i + v y^j = w z^k$ has no coprime nonzero solutions in $\Z[i]$ for any $i, j, k \ge 6$ and any units $u, v, w \in \Z[i]^\times$ (sharp for $(3,3,4)$ via $(-2-i)^3 + (-2+i)^3 = (1+i)^4$).
 \end{enumerate}
 The complete proofs of all three Fermat theorems---Theorems~(1), (2), and~(3), together with the
-irrationality lemma, all $30$ exact rational Cover~$X$ certificates, all low-exponent descents
+irrationality lemma, all $32$ exact rational Cover~$X$ certificates, all low-exponent descents
 ($n = 3, 4$), the $2$-adic Abel lower bounds in all three rings, and pure-kernel eliminations of
 every remaining small exponent ($p = 5, 7$ in $\Z[i]$; $p = 5, 7$ and $n = 6, 9$ in $\Z[\sqrt{-2}]$;
 $p = 5, 7, 11$ and $n = 6, 8, 9$ in $\OO_{\Q(\sqrt{-7})}$)---are formally verified end-to-end in
-$13{,}077$ lines of self-contained zero-Mathlib Lean~4.34.1 with zero \texttt{sorry}, zero
-\texttt{native\_decide}, and a single unified custom axiom encapsulating OpenAI's kernel-verified
-ATG Cover~$X$ spectral inequality (\texttt{OAI.NumberTheory.Beal.Spectral.inequality}).
+$13{,}115$ lines of self-contained zero-Mathlib Lean~4.34.1 with zero \texttt{sorry}, zero
+\texttt{native\_decide}, and a single unified custom axiom encapsulating the Cover~$X$ spectral
+height bound derived from OpenAI's ATG framework~\cite{OAI-Height,OAI-Beal}.
 \end{abstract}
 
 \maketitle
@@ -162,7 +162,7 @@ $4$ & $0.10729$ & $41/48$ & $57.431$ & $10.436$ & all $K = \Q(\sqrt{-d})$ \\
 $5$ & $0.11056$ & $41/48$ & $50.533$ & $9.183$  & all $K = \Q(\sqrt{-d})$ \\
 $6$ & $0.11232$ & $35/48$ & $44.476$ & $8.625$  & all $K = \Q(\sqrt{-d})$ \\
 $7$ & $0.11337$ & $35/48$ & $42.921$ & $8.324$  & all $K = \Q(\sqrt{-d})$ \\
-$11$& $0.11510$ & $1/2$   & $35.583$ & $7.870$  & all $K = \Q(\sqrt{-d})$ \\
+$11$& $0.11510$ & $1/2$   & $35.584$ & $7.870$  & all $K = \Q(\sqrt{-d})$ \\
 $13$& $0.11544$ & $1/2$   & $35.207$ & $7.787$  & all $K = \Q(\sqrt{-d})$ \\ \bottomrule
 \end{tabular}
 \end{center}
@@ -176,7 +176,7 @@ Eisenstein ring $\E = \Z[\zeta_3]$ (where $2$ is unramified and $i \notin \Q(\ze
 treat $\Q(i)$, $\Q(\sqrt{-2})$, $\Q(\sqrt{-7})$, general imaginary quadratic fields, or Gaussian
 Beal's conjecture. Three genuinely new obstacles arise in our setting:
 \begin{enumerate}[label=\textup{(\roman*)}]
- \item Over $\Q(i)$, $i$ belongs to the base field, breaking the Galois-conjugation step in~\cite[Lemma~2.1]{OAI-Beal}; we give a four-line elementary algebraic proof (Lemma~\ref{lem:irr-all}) valid for every $K$ with $K \cap \R = \Q$.
+ \item Over $\Q(i)$, $i$ belongs to the base field, breaking the Galois-conjugation step in~\cite[Lemma~3.1]{OAI-Beal}; we give a four-line elementary algebraic proof (Lemma~\ref{lem:irr-all}) valid for every $K$ with $K \cap \R = \Q$.
  \item Wild ramification at $p = 2$ ($v_2(\Delta_K) \in \{2, 3\}$) degrades $\vv(\partial\log \pi)$ to $-3/2$ or $-2$ and forces a careful parity-separated analysis of both $A$-divisible and $BC$-divisible fibres (Proposition~\ref{prop:p2}); in particular, at $k \ge 11$ the $A$-divisible branch overtakes the $BC$-divisible branch and governs $\lambda_2$.
  \item At ramified primes $p \ge 5$ ($e_0 = 2$), ideal-theoretic $k$-fullness gives only half-integral $\Q_p$-valuations $m = n/2 \ge k/2$, yet the unit-increment lemma combined with the $(c, d) = (2, 1)$ test caps the local loss uniformly at $\lambda_v \le 1/4$ for all $k \ge 4$ (Proposition~\ref{prop:pge5}).
 \end{enumerate}
@@ -202,7 +202,7 @@ and three long flags ($\omega^3 = -1$, height $S_1 = \frac{1}{2}\log 2 + \frac{1
 \subsection{Non-Rationality of All Twelve Cover~\texorpdfstring{$X$}{X} Marks}
 
 To apply the spectral height inequality~\cite[Theorem~3.3]{OAI-Height}, every mark $P_U$ in the fibre
-must be non-rational over $\Q$, i.e., $P_U \notin \PP^1(\Q)$. In~\cite[Lemma~2.1]{OAI-Beal} this was
+must be non-rational over $\Q$, i.e., $P_U \notin \PP^1(\Q)$. In~\cite[Lemma~3.1]{OAI-Beal} this was
 proved for $A,B,C \in \E = \OO_{\Q(\zeta)}$ using the $\Q(\zeta)$-automorphism of $\Q(\zeta,i)$
 negating $i$, which fixes $-B/C \in \Q(\zeta)$. Over $K = \Q(i)$ that automorphism does \emph{not} fix
 $K$. Nevertheless, $P_U \in \PP^1(\Q)$ already forces $t^4$ to be real, hence rational!
@@ -242,16 +242,16 @@ forces $q = 0$, whence $p^2 = 1$ and $t^4 = 1$. Thus $-B/C = 1$, contradicting $
 
 Because every imaginary quadratic field $K = \Q(\sqrt{-d})$ has a single complex infinite place
 (all embeddings $\sigma : K \hookrightarrow \C$ preserve $|\cdot|$), the mean Weil height formula
-\cite[Lemma~2.2]{OAI-Beal} holds verbatim for every primitive sum $A = B + C$ in $\OO_K$ regardless
+\cite[Lemma~3.2]{OAI-Beal} holds verbatim for every primitive sum $A = B + C$ in $\OO_K$ regardless
 of the class number $h_K$:
 \[
  \overline{h(P_U)} = \frac{H}{12} + \frac{1}{4}\log 3 + R_X^*(a, b, c)
    - \langle \overline{\delta_v}\rangle_2 \log 2 - \langle \overline{\delta_v}\rangle_3 \log 3,
 \]
 where $(a, b, c) = (|A|, |B|, |C|)/M$, $M = \max(|A|,|B|,|C|)$, $H = \log M$, and
-$R_X^*(a,b,c) \le R_X^*(1,1,1) < 0.4008$ by~\cite[Lemma~2.3]{OAI-Beal}. Choosing $A$ to be a term
+$R_X^*(a,b,c) \le R_X^*(1,1,1) < 0.4008$ by~\cite[Lemma~3.3]{OAI-Beal}. Choosing $A$ to be a term
 of maximal modulus $|A| = M$ and applying the Cover~$X$ profile ($a(z) = 2$ on $[1, 4)$, $R = 3/2$,
-$\Phi_X(4) < -0.31891$) in~\cite[Equation~(3.6)]{OAI-Beal} yields the master inequality
+$\Phi_X(4) < -0.31891$) in~\cite[Equation~(4.5)]{OAI-Beal} yields the master inequality
 \begin{equation}\label{eq:master}
  \sum_p \sum_{v \mid p} n_v \gamma_v \log p
   \;<\; \frac{H}{12} + R_X^*(1,1,1) + \frac{1}{4}\log 3 + \Phi_X(4)
@@ -263,21 +263,22 @@ target rate, and $\lambda_v = \gamma_v - (\overline{g_v} + \overline{\delta_v})$
 
 \begin{proposition}[Certified Gain Rates $G(k)$ and Unit Increment $T_X$]\label{prop:rates}
 For each $k \in \{4, 5, 6, 7, 8, 9, 11, 13\}$ and at any unramified place $v \mid p$ ($p \ge 5$) with
-$\vv(A) = m \ge k$, the explicit rational weights $(w_0, w_1)$ in~\cite[Equation~(5.3)]{OAI-Beal}
-satisfy $0 < w_j \le k/2$ and $1 \le z_1 \le z_2$, and yield strictly certified gain rates
-$G(k) < T_X$ with unit increment $T_X > 0.1162675$ (at $c = d = 1$, $w_0 = 0.48$, $w_1 = 0.37$):
+$\vv(A) = m \ge k$, the isolated gain formula~\cite[Equations~(5.3)--(5.4)]{OAI-Beal} with the explicit
+rational weights $(w_0, w_1)$ below satisfies $0 < w_j \le k/2$ and $1 \le z_1 \le z_2$, and yields
+strictly certified gain rates $G(k) < T_X$ with unit increment $T_X > 0.1162675$ (at $c = d = 1$,
+$w_0 = 0.48$, $w_1 = 0.37$):
 \begin{center}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $k$ & $w_0$ & $w_1$ & $g_0(k, k-1) >$ & $g_1(k, k-1) >$ & Certified $G(k)$ \\ \midrule
 $4$  & $1.87$ & $1.42$ & $1.15745$ & $0.55925$ & $0.10729$ \\
 $5$  & $2.36$ & $1.80$ & $1.48395$ & $0.72728$ & $0.11056$ \\
-$6$  & $2.85$ & $2.17$ & $1.80474$ & $0.89097$ & $0.11232$ \\
+$6$  & $2.85$ & $2.17$ & $1.80473$ & $0.89097$ & $0.11232$ \\
 $7$  & $3.34$ & $2.54$ & $2.12232$ & $1.05223$ & $0.11337$ \\
-$8$  & $3.83$ & $2.91$ & $2.43793$ & $1.21199$ & $0.11406$ \\
-$9$  & $4.31$ & $3.28$ & $2.75222$ & $1.37075$ & $0.11452$ \\
+$8$  & $3.83$ & $2.91$ & $2.43793$ & $1.21198$ & $0.11406$ \\
+$9$  & $4.31$ & $3.28$ & $2.75222$ & $1.37074$ & $0.11452$ \\
 $11$ & $5.28$ & $4.01$ & $3.37834$ & $1.68638$ & $0.11510$ \\
-$13$ & $6.25$ & $4.75$ & $4.00244$ & $2.00048$ & $0.11544$ \\ \bottomrule
+$13$ & $6.25$ & $4.75$ & $4.00243$ & $2.00048$ & $0.11544$ \\ \bottomrule
 \end{tabular}
 \end{center}
 For all $m > k$, Lemma~\textup{\cite[Lemma~5.1]{OAI-Beal}} (Increments) adds at least $(m - k)T_X$
@@ -321,7 +322,7 @@ $\vv(\partial T) \ge m/4 - 1 \ge 0$, so $\vv(\partial U) \ge -1$ and $\vv(\parti
 giving $\lambda_v \le 5/36$.
 
 If $m = \vv(A) \ge k \ge 4$, then on the half $t \equiv \pm 1$, $\vv(\partial s) \ge -1/2$ gives
-$g_v \ge -5/36$. On the two flag quarters ($t \equiv \mp i$), \cite[Lemma~6.2]{OAI-Beal} gives
+$g_v \ge -5/36$. On the two flag quarters ($t \equiv \mp i$), \cite[Lemma~6.3]{OAI-Beal} gives
 $(c, d) = (m - 3/2, m - 5/2)$ with $e = 1/2$ on the short flags ($j = 0$) and $(c, d) = (m - 1/2, m - 3/2)$
 with $e = 0$ on the long flags ($j = 1$). Evaluating at $m_0 = 4$ with weights $(w_0, w_1) = (1.10, 1.23)$
 gives $g_0(5/2, 3/2) > 0.6401$ and $g_1(7/2, 5/2) > 0.4722$, hence
@@ -333,7 +334,7 @@ adds $(m - 4)T_X \ge (m - 4)G(k)$, preserving $\lambda_v < 5/36$.
 
 \textbf{(b) Ramified $v \mid 3$.} Whether $K_{0,v} = \Q_3(\sqrt{-3})$ or $\Q_3(\sqrt{3})$, adjoining $i$
 produces the \emph{same} local field $K_{0,v}(i) = \Q_3(\sqrt{-3}, i)$! Thus the Eisenstein analysis
-of~\cite[Lemma~6.4]{OAI-Beal} applies verbatim with $m = n/2 \ge 2$: when $A$ is a unit, $\ell = 1$
+of~\cite[Lemma~6.5]{OAI-Beal} applies verbatim with $m = n/2 \ge 2$: when $A$ is a unit, $\ell = 1$
 gives $\lambda_v \le -\mathcal{O}_{X,3}(1) = 7/18$; when $m = \vv(A) \ge 2$, taking $w = 0$ at $m_0 = 2$
 yields $\lambda_v \le 2 T_X^{\mathrm{cert}} + \frac{7}{36} - \frac{1}{16} < 0.3645 < 7/18$
 (\texttt{local\_ram\_p3\_A\_cert}), and increments preserve this for all $m \ge 2$.
@@ -349,6 +350,7 @@ $\lambda_v$ satisfies:
         \lambda_v \le \begin{cases}
          29/48 & k \in \{4, 5\},\\
          23/48 & k \in \{6, 7\},\\
+         3/8   & k \in \{8, 9, 10\},\\
          7/24  & k \ge 11.
         \end{cases}
        \]
@@ -357,7 +359,7 @@ $\lambda_v$ satisfies:
         \lambda_v \le \begin{cases}
          41/48 & k \in \{4, 5\},\\
          35/48 & k \in \{6, 7\},\\
-         29/48 & k \in \{8, 9\},\\
+         29/48 & k \in \{8, 9, 10\},\\
          1/2   & k \ge 11.
         \end{cases}
        \]
@@ -367,10 +369,10 @@ $\lambda_v$ satisfies:
 \begin{proof}
 \textbf{(a) Unramified $v \mid 2$.} When $A$ is a unit, $m = \vv(BC) \in \{0\} \cup \Z_{\ge 4}$, so
 \cite[Lemma~6.2]{OAI-Beal} gives $\lambda_v \le 1/6$. When $m = \vv(A) \ge 4$, the same proof yields
-$(c, d) = (m - 2, m - 3)$ on the flag half ($t = \pm i t_0$) and $g_v + b_2/3 \ge 1/6$ on the off-flag
-half. Evaluating directly at $m_0 = 4$ ($(c,d) = (2,1)$) with $(w_0, w_1) = (0.84, 0.54)$ gives
-$\overline{g_{\mathrm{flag}}} > 0.15969$, so
-$\lambda_v \le 4 T_X^{\mathrm{cert}} - \frac{1}{6} - 0.15969 < 0.1388 < 1/6$
+$(c, d) = (m - 2, m - 3)$ on the flag half ($t = \pm i t_0$, with $b_2 = 1/2$) and $g_v + b_2/3 \ge 1/6$
+on the off-flag half ($t = \pm t_0$, with $b_2 = 1$). Evaluating directly at $m_0 = 4$ ($(c,d) = (2,1)$)
+with $(w_0, w_1) = (0.84, 0.54)$ gives $(g_0 + g_1)/4 > 0.15968$, so
+$\lambda_v \le 4 T_X^{\mathrm{cert}} - \frac{1}{6} - 0.15968 < 0.1388 < 1/6$
 (\texttt{local\_unram\_p2\_A\_cert}), and increments preserve this for all $m \ge 4$.
 
 \textbf{(b)–(c) Wildly ramified $v \mid 2$ ($e_0 = 2$).} Let $\pi$ be a uniformizer of $K_{0,v}$
@@ -409,33 +411,50 @@ By~\cite[Lemma~5.2]{OAI-Beal}, $\lambda_v \le -\mathcal{O}_{X,2}(\ell) = \ell/2 
 \end{itemize}
 
 \emph{Subcase 2: $\pi^n \parallel A$ ($m = n/2 \ge 2$).}
-Let $t = 1 + w$, so $w^4 + 4w^3 + 6w^2 + 4w = -A/C$.
+Let $t = 1 + w$, so $w^4 + 4w^3 + 6w^2 + 4w = -A/C = \pi^n u$ with $u \in \OO_{K_{0,v}}^\times$.
 \begin{itemize}
- \item $n = 4$ ($m = 2$, even): Newton polygon has a single segment of slope $-1/2$; all four roots
-       have $\vv(w) = 1/2$, $b_2 = 1/2$, $\vv(\partial w) \ge -h(4) = -\ell_0$, and
-       $\vv(\partial r) \ge -\ell_0$ (as $\vv(2/w^2) = 0$). Hence
-       $g_v + b_2/3 \ge (1/3 - \ell_0/2) + 1/6 = (1 - \ell_0)/2$, giving
-       $\lambda_v \le 2T_X^{\mathrm{cert}} + (\ell_0 - 1)/2$ ($< 0.233 < 29/48$ for $\ell_0=1$;
-       $< 0.483 < 41/48$ for $\ell_0=3/2$).
- \item $n = 5$ ($m = 5/2$, odd): Newton polygon splits into two segments of slopes $-3/4$ (two roots,
-       $b_2 = 3/4$, $\vv(\partial r) \ge -h(5)$) and $-1/2$ (two roots, $b_2 = 1/2$,
-       $\vv(\partial r) \ge 1/2 - h(5)$). Averaging gives
-       $\overline{g_v + b_2/3} \ge \frac{1}{2}(1/4 + 1/3 - h(5)/2) + \frac{1}{2}(1/6 + 1/3 - (h(5)-1/2)/2) = 2/3 - h(5)/2$,
-       so $\lambda_v \le \frac{5}{2}T_X^{\mathrm{cert}} + 1/12 < 29/48$ ($\ell_0=1$) and
-       $\le \frac{5}{2}T_X^{\mathrm{cert}} + 1/3 < 41/48$ ($\ell_0=3/2$).
+ \item $n = 4, 5$ ($m = 2, 5/2$): Set $w = \pi y$ and divide by $\pi^4$ to obtain the integral equation
+       $y^4 + \frac{4}{\pi}y^3 + \frac{6}{\pi^2}y^2 + \frac{4}{\pi^3}y = \pi^{n-4}u$, whose coefficients
+       lie in $\OO_{K_{0,v}}$ (hence have $\vv(\partial c_j) \ge -\ell_0$) and whose $y$-derivative is
+       $\frac{4}{\pi^3}t^3$ of valuation $1/2$. By~\cite[Lemma~4.1]{OAI-Beal}, $\vv(\partial y) \ge -\ell_0 - 1/2$,
+       so $\partial w = \pi\,\partial y + y\,\partial\pi \pmod{\OO_{\C_2}}$ satisfies $\vv(\partial w) \ge -\ell_0$.
+       In $r = -i(1 + 2/w)$, applying~\cite[Lemma~4.1]{OAI-Beal} to $w\cdot(2/w) = 2$ gives
+       $\vv(\partial(2/w)) \ge 1 - 2\vv(w) - \ell_0$ (for integral $2/w$, i.e., $\vv(w) < 1$), hence
+       $\vv(\partial r) \ge \min(-1, 1 - 2\vv(w) - \ell_0)$.
+       \begin{itemize}
+        \item For $n = 4$ ($m = 2$, even): the Newton polygon has a single segment of slope $-1/2$, so all
+              four roots have $\vv(w) = 1/2$, $b_2 = 1/2$, and $\vv(\partial r) \ge -\ell_0$. Hence
+              $g_v + b_2/3 \ge (1/3 - \ell_0/2) + 1/6 = (1 - \ell_0)/2$, giving
+              $\lambda_v \le 2T_X^{\mathrm{cert}} + (\ell_0 - 1)/2$ ($< 0.233 < 29/48$ for $\ell_0=1$;
+              $< 0.483 < 41/48$ for $\ell_0=3/2$).
+        \item For $n = 5$ ($m = 5/2$, odd): the Newton polygon splits into two segments of slopes $-3/4$
+              (two roots, $\vv(w) = 3/4$, $b_2 = 3/4$, $\vv(\partial r) \ge -\ell_0 - 1/2 = -h(5)$) and
+              $-1/2$ (two roots, $\vv(w) = 1/2$, $b_2 = 1/2$, $\vv(\partial r) \ge -\ell_0 = 1/2 - h(5)$).
+              Averaging gives
+              $\overline{g_v + b_2/3} \ge \frac{1}{2}(1/4 + 1/3 - h(5)/2) + \frac{1}{2}(1/6 + 1/3 - (h(5)-1/2)/2) = 2/3 - h(5)/2$,
+              so $\lambda_v \le \frac{5}{2}T_X^{\mathrm{cert}} + 1/12 < 29/48$ ($\ell_0=1$) and
+              $\le \frac{5}{2}T_X^{\mathrm{cert}} + 1/3 < 41/48$ ($\ell_0=3/2$).
+       \end{itemize}
  \item $n \ge 6$ ($m \ge 3$): Writing $t_0 = 1 + 2z$ as in~\cite[Lemma~6.2]{OAI-Beal}, we have
-       $\vv(z) = m - 3$. On $t = \pm t_0$, $b_2 = 1$ and $\vv(\partial\log r) \ge -h(n)$, so
-       $g_v + b_2/3 \ge 2/3 - h(n)/2$. On the flag half $t = \pm i t_0$, $b_2 = 1/2$ and
-       \cite[Equation~(6.1)]{OAI-Beal} gives $c = m - 2$, $d = m - 2 - h(n)$.
-       At $n = 6$ (even): $w = 0$ gives $\lambda_v \le 3T_X^{\mathrm{cert}} - 1/6 < 23/48$ ($\ell_0=1$)
-       and $\le 3T_X^{\mathrm{cert}} - 1/24 < 35/48$ ($\ell_0=3/2$).
-       For $n \ge 7$ ($\ell_0=1$, $h \le 3/2$): starting from $(c,d) = (3/2, 0)$ with $w = 0$ at $m = 7/2$
-       and applying increments gives $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} - 1/24 < 0.366 < 23/48$.
-       For $n \ge 7$ ($\ell_0=3/2$, $h \le 2$): $n = 7$ has $d = -1/2$, $\mathcal{O}_{X,2}(1/2) = 0$,
-       giving $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} + 1/12 < 0.491 < 35/48$; $n \ge 8$ starts
-       from $(2,0)$ at $m = 4$ with $w = 0$, giving $\lambda_v \le 4T_X^{\mathrm{cert}} + 1/12 < 0.549 < 29/48$.
+       $z + 3z^2 + 4z^3 + 2z^4 = -A/(8C)$ with valuation $m - 3 = (n-6)/2$. By Hensel's lemma, $z$ is
+       a unit in the unramified quadratic extension $K_{0,v}^{\mathrm{unr}}$ when $n = 6$, and lies in
+       $K_{0,v}$ with $\operatorname{ord}_\pi(z) = n - 6 \equiv n \pmod 2$ when $n \ge 7$; in both cases
+       $\vv(\partial\log z) \ge -h(n)$ and $\vv(\partial\log(-2z)) \ge -h(n)$. On $t = \pm t_0$, $b_2 = 1$
+       and $\vv(\partial\log r) \ge -h(n)$, so $g_v + b_2/3 \ge 2/3 - h(n)/2$. On the flag half
+       $t = \pm i t_0$, $b_2 = 1/2$ and~\cite[Equation~(6.1)]{OAI-Beal} gives $c = m - 2$,
+       $d = m - 2 - h(n)$.
+       At $n = 6$ (even): taking $w = 0$ (using $\mathcal{O}_{X,2}(1/2) = 0$ at $d = -1/2$ for $\ell_0 = 3/2$)
+       gives $\lambda_v \le 3T_X^{\mathrm{cert}} - 1/6 < 23/48$ ($\ell_0=1$) and
+       $\le 3T_X^{\mathrm{cert}} - 1/24 < 35/48$ ($\ell_0=3/2$).
+       For $n \ge 7$ ($\ell_0=1$, $h \le 3/2$): starting from the isolated $w = 0$ bound at $m_0 = 7/2$
+       ($(c,d) = (3/2, 0)$) and applying~\cite[Lemma~5.1]{OAI-Beal} gives
+       $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} - 1/24 < 0.3653 < 3/8 < 23/48$.
+       For $n \ge 7$ ($\ell_0=3/2$, $h \le 2$): the single exponent $n = 7$ has $d = -1/2$ and
+       $\mathcal{O}_{X,2}(1/2) = 0$, giving $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} + 1/12 < 0.491 < 35/48$;
+       all $n \ge 8$ start from the isolated $w = 0$ bound at $m_0 = 4$ ($(c,d) = (2,0)$) and apply increments,
+       giving $\lambda_v \le 4T_X^{\mathrm{cert}} + 1/12 < 0.549 < 29/48$.
  \item $n \ge 11$ ($m \ge 11/2$): Starting at $m_0 = 11/2$ ($c = 7/2$, $d = 7/2 - h_0$) with certified
-       rational weights $(1.53, 1.07)$ for $\ell_0 = 1$ and $(1.39, 0.81)$ for $\ell_0 = 3/2$, and
+       isolated rational weights $(1.53, 1.07)$ for $\ell_0 = 1$ and $(1.39, 0.81)$ for $\ell_0 = 3/2$, and
        applying~\cite[Lemma~5.1]{OAI-Beal} for all $m > 11/2$, yields
        $\lambda_v < 0.2854 < 7/24$ for $v_2(\Delta_K) = 2$ and $\lambda_v < 0.4810 < 1/2$ for
        $v_2(\Delta_K) = 3$.
@@ -462,10 +481,10 @@ $\vv(\partial\log\pi) \ge -1$. Recall $\mathcal{O}_{X,p}(\ell) = -\ell/2$ for $p
        $U^3$ has valuation $\pm m$, so $\vv(\partial U) \ge (m - 1) - \frac{2}{3}m = m/3 - 1$, giving
        $\ell = \max(0, 1 - m/3) \le 1/3$ and off-flag contribution at least $-\frac{1}{2}\cdot\frac{1/3}{2} = -1/12$.
        On the six flag marks ($t \equiv \pm i$), $(c, d) = (m, m - 1)$. Starting at $m_0 = 2$
-       ($(c,d) = (2,1)$ with weights $(0.84, 0.54)$, mean flag gain $> 0.15969$) and applying
+       ($(c,d) = (2,1)$ with weights $(0.84, 0.54)$, mean flag gain $(g_0 + g_1)/4 > 0.15968$) and applying
        increments for all $m \ge 2$ gives
        \[
-        \lambda_v \le 2T_X^{\mathrm{cert}} + \frac{1}{12} - 0.15969 < 0.1563 < \frac{1}{4}
+        \lambda_v \le 2T_X^{\mathrm{cert}} + \frac{1}{12} - 0.15968 < 0.1563 < \frac{1}{4}
        \]
        (verified in \texttt{CoverX.lean}, \texttt{local\_ram\_pge5\_A\_cert}).\qedhere
 \end{itemize}
@@ -500,8 +519,8 @@ $4$  & $38.733$ & $16046$ & $45.966$ & $97880$ & $46.381$ & $108577$ \\
 $5$  & $34.081$ & $913$   & $40.446$ & $3259$  & $40.811$ & $3506$   \\
 $6$  & $29.023$ & $127$   & $35.001$ & $342$   & $38.333$ & $596$    \\
 $7$  & $28.008$ & $55$    & $33.777$ & $125$   & $36.993$ & $198$    \\
-$8$  & ---      & ---     & $30.199$ & $44$    & $36.162$ & $92$     \\
-$9$  & ---      & ---     & $29.754$ & $28$    & $35.629$ & $53$     \\
+$8$  & $25.030$ & $23$    & $30.199$ & $44$    & $36.162$ & $92$     \\
+$9$  & $24.660$ & $16$    & $29.754$ & $28$    & $35.629$ & $53$     \\
 $11$ & $22.400$ & $7.67$  & $26.940$ & $11.58$ & $34.978$ & $25$     \\
 $13$ & $22.155$ & $5.50$  & $26.652$ & $7.77$  & $34.608$ & $14.33$  \\ \bottomrule
 \end{tabular}
@@ -581,16 +600,16 @@ $x^2 = \pm 2i a^2 b^2$, the unit $i$ absorbs into the square via $2i = (1 + i)^2
 
 Over $\Z[\sqrt{-2}]$, we establish a self-contained \emph{double-chord reduction} to Fermat's
 classical theorems $a^4 \pm b^4 \neq c^2$ over $\Z$. A nonzero solution to $x^4 + y^4 = z^2$ maps to
-a point $P = (X, Y) \in E(\Q(\sqrt{-2}))$ on the elliptic curve $E : Y^2 = X^3 - 4X$ with $X \neq 0, \pm 2$.
-Writing $X = x_r + x_i\sqrt{-2}$ and $Y = y_r + y_i\sqrt{-2}$, the chord through $P$ and its
-Galois anti-conjugate $-\overline{P} = (\overline{X}, -\overline{Y})$ intersects $E$ in a third
-point $Q = P - \overline{P}$ whose coordinates satisfy $X_Q \in \Q$ and $Y_Q \in \sqrt{-2}\,\Q$,
-yielding a rational point on the quadratic twist $E^{(-2)} : -2 v^2 = u^3 - 4u$, i.e., $Y'^2 = X'^3 - 16X'$,
-which is isomorphic over $\Q$ to $E$ itself via $(X', Y') = (4/X_0, \dots)$---or equivalently,
-$P + \overline{P} \in E(\Q)$ and $P - \overline{P} \in E^{(-2)}(\Q)$ satisfy $2P = (P + \overline{P}) + (P - \overline{P})$.
-Since both $E(\Q) \cong \Z/2\Z \times \Z/2\Z$ (by Fermat's $a^4 - b^4 \neq c^2$) and
-$E^{(-2)}(\Q) \cong \Z/2\Z \times \Z/2\Z$ (by Fermat's $a^4 + b^4 \neq c^2$), every point in
-$E(\Q(\sqrt{-2}))$ is $2$-torsion, giving a contradiction.
+a point $P = (X, Y) \in E(\Q(\sqrt{-2}))$ on the elliptic curve $E : Y^2 = X^3 - 4X$ with $Y \neq 0$.
+Writing $X = (x_r + x_i\sqrt{-2})/D$ and $Y = (y_r + y_i\sqrt{-2})/D$:
+if $x_i = 0$, then either $y_i = 0$ (yielding a non-$2$-torsion rational point on $E : Y^2 = X^3 - 4X$,
+ruled out by Fermat's $a^4 + b^4 \neq c^2$) or $y_r = 0$ (yielding a non-$2$-torsion rational point on
+the quadratic twist $E^{(-2)} : -2v^2 = u^3 - 4u$, which maps via $(x', y') = (-u/2, v/2)$ to
+$E_0 : y'^2 = x'^3 - x'$, ruled out by Fermat's $a^4 - b^4 \neq c^2$). If $x_i \neq 0$, the chords
+through $\{P, \overline{P}\}$ and $\{P, -\overline{P}\}$ produce explicit cleared-denominator rational
+points on $E(\Q)$ (\texttt{chord\_p\_id}) and $E^{(-2)}(\Q) \cong E_0(\Q)$ (\texttt{chord\_m\_id}),
+forcing both to be $2$-torsion ($X_p \in \{0, \pm 2D_p\}$ and $X_m \in \{0, \pm 4D_p\}$); all nine
+combinations collapse algebraically to $y_i^2 = 2x_i^2$, contradicting irrationality of $\sqrt{2}$.
 \end{proof}
 
 \begin{theorem}[Cubes over $\Q(i)$]\label{thm:n3-zi}
@@ -723,13 +742,13 @@ Module & Lines & Verified Contents \\ \midrule
 \texttt{Basic.lean} & $1{,}380$ & Generic \texttt{NormEuclidean} UFD theory, $6$ rings, $4$ sharpness witnesses (\texttt{rfl}) \\
 \texttt{DescentFour.lean} & $1{,}466$ & Hilbert $n=4$ in $\Z[i]$, Fermat $a^4\pm b^4 \neq c^2$, double-chord $n=4$ in $\Z[\sqrt{-2}]$ \\
 \texttt{DescentThree.lean} & $2{,}122$ & $E^{(-1)}(\Q)=\{\mathcal{O}\}$ ($3$-isogeny $\Z[\sqrt{3}]\leftrightarrow\Z[i]$), Euler $\Z[\zeta_3]$, FLT $n=3$ in $\Z[i]$ \\
-\texttt{CoverX.lean} & $494$ & Lemma~\ref{lem:irr-all}, exact rational \texttt{log} intervals, $30$ kernel \texttt{decide} certificates \\
+\texttt{CoverX.lean} & $527$ & Lemma~\ref{lem:irr-all}, exact rational \texttt{log} intervals, $32$ kernel \texttt{decide} certificates \\
 \texttt{AbelAndFinite.lean} & $2{,}020$ & Theorem~\ref{thm:abel-2adic} in all $3$ rings, Sophie Germain mod~$25$, kernel \texttt{decide} $p=5,7$ ($\Z[i]$) \\
 \texttt{Theorem2Finite.lean} & $2{,}271$ & Pure-kernel eliminations of $p=5,7$ and $n=6,9$ over $\Z[\sqrt{-2}]$ \\
 \texttt{Theorem3Finite.lean} & $2{,}770$ & Pure-kernel eliminations of $p=5,7,11$ and $n=6,8,9$ over $\OO_{\Q(\sqrt{-7})}$ \\
-\texttt{Main.lean} & $546$ & Single unified ATG axiom; end-to-end Theorems~\ref{thm:flt-zi}, \ref{thm:flt-z2}, and~\ref{thm:flt-z7} \\
+\texttt{Main.lean} & $551$ & Single unified ATG axiom; end-to-end Theorems~\ref{thm:flt-zi}, \ref{thm:flt-z2}, and~\ref{thm:flt-z7} \\
 \texttt{GaussianFLT.lean} & $8$ & Root library export module \\ \midrule
-\textbf{Total} & $\mathbf{13{,}077}$ & \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 1 custom axiom} \\ \bottomrule
+\textbf{Total} & $\mathbf{13{,}115}$ & \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 1 custom axiom} \\ \bottomrule
 \end{tabularx}
 \end{center}
 
@@ -741,8 +760,9 @@ Running \texttt{lake env lean AuditAxioms.lean} (\texttt{\#print axioms}) confir
        (\lident{flt_three_gaussian}, \lident{flt_four_gaussian},
        \lident{flt_sqrt_neg2_four}, \lident{curve_X3_add_432_no_rat},
        \lident{euler_third_int}), Lemma~\ref{lem:irr-all}
-       (\lident{coverX_mark_nonrational_imag_quad}), all $30$ exact rational Cover~$X$
-       certificates, all three $2$-adic Abel lower bounds, all $4$ sharpness counterexamples, and
+       (\lident{coverX_mark_nonrational_imag_quad}), all $32$ exact rational Cover~$X$
+       certificates (certifying every entry of Proposition~\ref{prop:rates}, Theorem~\ref{thm:uniform},
+       and Table~\ref{tab:bounds}), all three $2$-adic Abel lower bounds, all $4$ sharpness counterexamples, and
        all $12$ bounded small-exponent eliminations across $\Z[i]$, $\Z[\sqrt{-2}]$, and
        $\OO_{\Q(\sqrt{-7})}$ depend \emph{strictly} on Lean's standard logical axioms
        \texttt{[propext, Classical.choice, Quot.sound]}.
@@ -765,17 +785,21 @@ Running \texttt{lake env lean AuditAxioms.lean} (\texttt{\#print axioms}) confir
        portable, open-source Python scripts.
  \item \textbf{Exact dependency on OpenAI's ATG framework.} Theorems~\ref{thm:flt-zi}--\ref{thm:uniform}
        are unconditional \emph{given} OpenAI's spectral height inequality~\cite[Theorem~3.3]{OAI-Height}
-       and the Cover~$X$ master inequality~\cite{OAI-Beal}. In OpenAI's public Lean~4.34.1
-       repository (\texttt{openai/math}), Theorem~3.3 is verified as
-       \lident{OAI.NumberTheory.Beal.Spectral.inequality} with type \lident{SpectralInequality}
-       for every field $K$ satisfying \texttt{[Field K]}, \texttt{[NumberField K]},
-       \texttt{[IsGalois $\Q$ K]}, and \texttt{[IsTotallyComplex K]}, which holds verbatim for every
-       imaginary quadratic field $K = \Q(\sqrt{-d})$. To keep our verification lightweight, fast,
-       and auditable without pulling \texttt{openai/math}'s $25$-repository Lake dependency tree,
-       we remain zero-Mathlib on the identical \lident{leanprover/lean4:v4.34.1} toolchain and
-       isolate this exact interface in the single custom axiom
-       \lident{GaussianFLT.atg_coverX_height_bound}. All zero-axiom Lean theorems listed above
-       stand unconditionally even independently of~\cite{OAI-ATG,OAI-Height,OAI-Beal}.
+       and the Cover~$X$ master inequality~\cite[Equation~(4.5), Lemmas~3.2--3.3, 4.1--4.2, 5.1--5.3,
+       and~6.2--6.5]{OAI-Beal}, which apply to the finite Galois totally complex splitting field
+       $E/\Q$ of the Cover~$X$ fibre over any imaginary quadratic field $K = \Q(\sqrt{-d})$.
+       In OpenAI's public Lean~4.34.1 repository (\texttt{openai/math}), the isolated single-band
+       specialization of Theorem~3.3 is formally verified as
+       \lident{OAI.NumberTheory.Beal.Spectral.inequality} for every field $E$ satisfying
+       \texttt{[Field E]}, \texttt{[NumberField E]}, \texttt{[IsGalois $\Q$ E]}, and
+       \texttt{[IsTotallyComplex E]}; our sharper Cover~$X$ constants ($\Phi_X(4) < -0.31891$ and
+       the paired zero-weight gains $\mathcal{O}_{X,2}, \mathcal{O}_{X,3}$) additionally invoke the
+       paired-frequency refinement~\cite[Lemma~4.2]{OAI-Beal} proved in~\cite{OAI-Height,OAI-Beal}.
+       To keep our verification lightweight, fast, and auditable without pulling \texttt{openai/math}'s
+       $25$-repository Lake dependency tree, we remain zero-Mathlib on the identical
+       \lident{leanprover/lean4:v4.34.1} toolchain and isolate this exact Cover~$X$ height bridge in the
+       single custom axiom \lident{GaussianFLT.atg_coverX_height_bound}. All zero-axiom Lean theorems
+       listed above stand unconditionally even independently of~\cite{OAI-ATG,OAI-Height,OAI-Beal}.
  \item \textbf{Open-source artifact and CI.} The complete Lean~4 formalization, LaTeX source,
        portable Python verification suite, and automated GitHub Actions CI workflow (running
        \texttt{lake build}, \lident{AuditAxioms.lean}, a comment-stripped zero-\texttt{sorry}/%

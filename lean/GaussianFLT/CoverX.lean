@@ -360,7 +360,7 @@ theorem local_ram_p2_v2_A_cert :
     Q.ofInt 2 * TX_cert_val < Q.frac 29 48 ∧
     Q.frac 5 2 * TX_cert_val + Q.frac 1 12 < Q.frac 29 48 ∧
     Q.ofInt 3 * TX_cert_val - Q.frac 1 6 < Q.frac 23 48 ∧
-    Q.frac 7 2 * TX_cert_val - Q.frac 1 24 < Q.frac 23 48 ∧
+    Q.frac 7 2 * TX_cert_val - Q.frac 1 24 < Q.frac 3 8 ∧
     validWeightX (Q.frac 7 2) 2 (Q.frac 153 100) ∧
     validWeightX (Q.frac 7 2) 2 (Q.frac 107 100) ∧
     Q.frac 11 2 * TX_cert_val + Q.frac 1 24 - Q.frac 1 12 -
@@ -370,14 +370,15 @@ theorem local_ram_p2_v2_A_cert :
 
 /-- Ramified `p = 2` with `v_2(Delta) = 3` (e.g. `Z[sqrt(-2)]`), `A` divisible:
     - `n = 4, 5`: `< 41/48`
-    - `n = 6, 7` and `n ≥ 8` (from `w = 0` at `m = 4`): `< 35/48`
+    - `n = 6, 7`: `< 35/48`
+    - `n ≥ 8` (from `w = 0` at `m = 4`): `< 29/48`
     - `n ≥ 11` (from `(c, d) = (7/2, 3/2)`, weights `(1.39, 0.81)` at `m = 11/2`): `< 1/2`. -/
 theorem local_ram_p2_v3_A_cert :
     Q.ofInt 2 * TX_cert_val + Q.frac 1 4 < Q.frac 41 48 ∧
     Q.frac 5 2 * TX_cert_val + Q.frac 1 3 < Q.frac 41 48 ∧
     Q.ofInt 3 * TX_cert_val - Q.frac 1 24 < Q.frac 35 48 ∧
     Q.frac 7 2 * TX_cert_val + Q.frac 1 12 < Q.frac 35 48 ∧
-    Q.ofInt 4 * TX_cert_val + Q.frac 1 12 < Q.frac 35 48 ∧
+    Q.ofInt 4 * TX_cert_val + Q.frac 1 12 < Q.frac 29 48 ∧
     validWeightX (Q.frac 7 2) (Q.frac 3 2) (Q.frac 139 100) ∧
     validWeightX (Q.frac 7 2) (Q.frac 3 2) (Q.frac 81 100) ∧
     Q.frac 11 2 * TX_cert_val + Q.frac 1 6 - Q.frac 1 12 -
@@ -396,12 +397,15 @@ def H_bound (k : Nat) (lam2 lam3 ram_hi : Q) : Q :=
   let den := G_cert k - Q.frac 1 12
   num / den
 
--- Local loss schedules (exact, audited values for `k = 4, 5, 6, 7, 8, 9, 11, 13`):
+-- Local loss schedules (exact, audited values for `k = 4, 5, 6, 7, 8, 9, 10, 11, 13`):
 def lam2_zi : Nat → Q
   | 4  => Q.frac 29 48
   | 5  => Q.frac 29 48
   | 6  => Q.frac 23 48
   | 7  => Q.frac 23 48
+  | 8  => Q.frac 3 8
+  | 9  => Q.frac 3 8
+  | 10 => Q.frac 3 8
   | _  => Q.frac 7 24   -- valid for ALL k ≥ 11 (max of lam_A < 7/24 and lam_BC ≤ 11/48)!
 
 def lam2_z2 : Nat → Q
@@ -411,6 +415,7 @@ def lam2_z2 : Nat → Q
   | 7  => Q.frac 35 48
   | 8  => Q.frac 29 48
   | 9  => Q.frac 29 48
+  | 10 => Q.frac 29 48
   | _  => Q.frac 1 2    -- valid for ALL k ≥ 11 (max of lam_A < 1/2 and lam_BC ≤ 23/48)!
 
 def H_zi (k : Nat) : Q := H_bound k (lam2_zi k) (Q.frac 5 36) 0
@@ -419,13 +424,35 @@ def H_z7 (k : Nat) : Q := H_bound k (Q.frac 1 6) (Q.frac 5 36) (Q.frac 1 4 * L7_
 def H_unif_const (k : Nat) : Q := H_bound k (lam2_z2 k) (Q.frac 7 18) 0
 def H_unif_slope (k : Nat) : Q := Q.frac 1 4 / (G_cert k - Q.frac 1 12)
 
+-- 0. Certified Prop 2.1 table lower bounds `g_0(k, k-1)` and `g_1(k, k-1)`:
+theorem prop_rates_table_cert :
+    Q.frac 115745 100000 < gvX_lo 4 3 (weightsX 4).1 S0_hi 5 ∧
+    Q.frac 55925 100000  < gvX_lo 4 3 (weightsX 4).2 S1_hi 5 ∧
+    Q.frac 148395 100000 < gvX_lo 5 4 (weightsX 5).1 S0_hi 5 ∧
+    Q.frac 72728 100000  < gvX_lo 5 4 (weightsX 5).2 S1_hi 5 ∧
+    Q.frac 180473 100000 < gvX_lo 6 5 (weightsX 6).1 S0_hi 5 ∧
+    Q.frac 89097 100000  < gvX_lo 6 5 (weightsX 6).2 S1_hi 5 ∧
+    Q.frac 212232 100000 < gvX_lo 7 6 (weightsX 7).1 S0_hi 5 ∧
+    Q.frac 105223 100000 < gvX_lo 7 6 (weightsX 7).2 S1_hi 5 ∧
+    Q.frac 243793 100000 < gvX_lo 8 7 (weightsX 8).1 S0_hi 5 ∧
+    Q.frac 121198 100000 < gvX_lo 8 7 (weightsX 8).2 S1_hi 5 ∧
+    Q.frac 275222 100000 < gvX_lo 9 8 (weightsX 9).1 S0_hi 5 ∧
+    Q.frac 137074 100000 < gvX_lo 9 8 (weightsX 9).2 S1_hi 5 ∧
+    Q.frac 337834 100000 < gvX_lo 11 10 (weightsX 11).1 S0_hi 5 ∧
+    Q.frac 168638 100000 < gvX_lo 11 10 (weightsX 11).2 S1_hi 5 ∧
+    Q.frac 400243 100000 < gvX_lo 13 12 (weightsX 13).1 S0_hi 5 ∧
+    Q.frac 200048 100000 < gvX_lo 13 12 (weightsX 13).2 S1_hi 5 := by decide
+
 -- 1. Z[i] certified bounds & exact cutoffs (ALL proved by pure kernel `decide`!):
 theorem H_zi_bounds_cert :
     H_zi 4  < Q.frac 38733 1000 ∧
     H_zi 5  < Q.frac 34081 1000 ∧
     H_zi 6  < Q.frac 29023 1000 ∧
     H_zi 7  < Q.frac 28008 1000 ∧
-    H_zi 11 < Q.frac 22400 1000 := by decide
+    H_zi 8  < Q.frac 25030 1000 ∧
+    H_zi 9  < Q.frac 24660 1000 ∧
+    H_zi 11 < Q.frac 22400 1000 ∧
+    H_zi 13 < Q.frac 22155 1000 := by decide
 
 theorem zi_integer_cutoffs_cert :
     H_zi 5 < Q.ofInt 5 * logLo (Q.ofInt 913) 4 ∧
@@ -445,8 +472,10 @@ theorem H_z2_bounds_cert :
     H_z2 5  < Q.frac 40446 1000 ∧
     H_z2 6  < Q.frac 35001 1000 ∧
     H_z2 7  < Q.frac 33777 1000 ∧
+    H_z2 8  < Q.frac 30199 1000 ∧
     H_z2 9  < Q.frac 29754 1000 ∧
-    H_z2 11 < Q.frac 26940 1000 := by decide
+    H_z2 11 < Q.frac 26940 1000 ∧
+    H_z2 13 < Q.frac 26652 1000 := by decide
 
 theorem z2_integer_cutoffs_cert :
     H_z2 5 < Q.ofInt 5 * logLo (Q.ofInt 3259) 4 ∧
@@ -462,6 +491,7 @@ theorem z2_pge11_beats_abel :
 
 -- 3. Q(sqrt(-7)) certified bounds & exact cutoffs:
 theorem H_z7_bounds_cert :
+    H_z7 4  < Q.frac 46381 1000 ∧
     H_z7 5  < Q.frac 40811 1000 ∧
     H_z7 6  < Q.frac 38333 1000 ∧
     H_z7 7  < Q.frac 36993 1000 ∧
@@ -484,11 +514,14 @@ theorem z7_integer_cutoffs_cert :
 theorem z7_pge13_beats_abel :
     Q.ofInt 2 * H_z7 13 < Q.ofInt 143 * L2_lo := by decide
 
--- 4. Uniform Imaginary Quadratic Bound across ALL `K = Q(sqrt(-d))`:
+-- 4. Uniform Imaginary Quadratic Bound across ALL `K = Q(sqrt(-d))` (every row of Theorem 1.5!):
 theorem H_unif_bounds_cert :
-    H_unif_const 4 < Q.frac 57431 1000 ∧ H_unif_slope 4 < Q.frac 10436 1000 ∧
-    H_unif_const 5 < Q.frac 50533 1000 ∧ H_unif_slope 5 < Q.frac 9183  1000 ∧
-    H_unif_const 7 < Q.frac 42921 1000 ∧ H_unif_slope 7 < Q.frac 8324  1000 := by decide
+    H_unif_const 4  < Q.frac 57431 1000 ∧ H_unif_slope 4  < Q.frac 10436 1000 ∧
+    H_unif_const 5  < Q.frac 50533 1000 ∧ H_unif_slope 5  < Q.frac 9183  1000 ∧
+    H_unif_const 6  < Q.frac 44476 1000 ∧ H_unif_slope 6  < Q.frac 8625  1000 ∧
+    H_unif_const 7  < Q.frac 42921 1000 ∧ H_unif_slope 7  < Q.frac 8324  1000 ∧
+    H_unif_const 11 < Q.frac 35584 1000 ∧ H_unif_slope 11 < Q.frac 7870  1000 ∧
+    H_unif_const 13 < Q.frac 35207 1000 ∧ H_unif_slope 13 < Q.frac 7787  1000 := by decide
 
 end CoverX
 end GaussianFLT

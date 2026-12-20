@@ -45,9 +45,13 @@ import GaussianFLT
 
 -- Cover X non-rationality & certified rational bounds:
 #print axioms GaussianFLT.CoverX.coverX_mark_nonrational_imag_quad
+#print axioms GaussianFLT.CoverX.prop_rates_table_cert
 #print axioms GaussianFLT.CoverX.zi_pge11_beats_abel
 #print axioms GaussianFLT.CoverX.z2_pge11_beats_abel
 #print axioms GaussianFLT.CoverX.z7_pge13_beats_abel
+#print axioms GaussianFLT.CoverX.H_zi_bounds_cert
+#print axioms GaussianFLT.CoverX.H_z2_bounds_cert
+#print axioms GaussianFLT.CoverX.H_z7_bounds_cert
 #print axioms GaussianFLT.CoverX.H_unif_bounds_cert
 
 -- Pure-kernel `decide` verification checks & `rfl` sharpness witnesses:

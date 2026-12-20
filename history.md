@@ -4,6 +4,12 @@ This log records new result families, manuscripts, formalization upgrades, and a
 
 ## December 20, 2026
 
+**Family 001 Adversarial Audit Completed (Bulletproofing Pass)**
+
+- Audited Family 001 line-by-line against OpenAI's published `Beal` and `Height` LaTeX sources (`build/main.tex`) and Lean 4.34.1 modules (`openai/math`): verified all height normalizations ($[K:\mathbb{Q}]=2$, $n_v$, $R_X^*$, $\Phi_X$), local derivative bounds at wildly ramified $p = 2$ and ramified $p = 3$ and $p \ge 5$, and zero novelty overlap with `openai/math`.
+- Corrected 7 exact lemma/equation numbers referencing `OAI-Beal`, distinguished OpenAI's preprint paired-frequency Theorem 3.3 (`thm:W-stability` + Lemma 4.2 `lem:Fpair`) from the Lean-verified isolated-band core (`OAI.NumberTheory.Beal.Spectral.inequality`), fixed three 5th-decimal rounding typos in prose/tables, filled in $k \in \{8, 9, 10\}$ in Proposition 2.3 (tightening $v_2(\Delta_K)=2$ to $\lambda_v \le 3/8$), added the explicit $w = \pi y$ scaling proof for $n = 4, 5$ and Hensel parity justification for $n \ge 6$, and aligned the Theorem 4.1 double-chord outline with `DescentFour.lean`.
+- Expanded `CoverX.lean` (`527` lines, `32` pure-kernel `decide` certificates; total `13,115` lines) so every numerical entry of Proposition 2.1, Theorem 1.5, and Table 1 is machine-checked by Lean's kernel.
+
 **Repository Reorganized into Multi-Family Collection Layout**
 
 - Adopted an [`openai/math`](https://github.com/openai/math)-style multi-paper catalog structure (`preprints/`, `CONTENTS.md`, `history.md`, `lean/formalization.yaml`, `lean/README.md`) to house future LLM-assisted mathematical results cleanly alongside Family 001.

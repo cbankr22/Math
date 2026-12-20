@@ -39,7 +39,7 @@ python3 scripts/verify_gaussian_beal.py
 python3 scripts/verify_gaussian_beal_6.py
 ```
 
-For the Lean 4.34.1 formalization (`13,077` lines, zero Mathlib, zero `sorry`, zero `native_decide`), see [`lean/README.md`](../../lean/README.md) and [`lean/formalization.yaml`](../../lean/formalization.yaml).
+For the Lean 4.34.1 formalization (`13,115` lines, zero Mathlib, zero `sorry`, zero `native_decide`), see [`lean/README.md`](../../lean/README.md) and [`lean/formalization.yaml`](../../lean/formalization.yaml).
 
 ## Citation
 

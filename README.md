@@ -34,12 +34,12 @@ Extends OpenAI's December 2026 Cover *X* Arithmetic Tensor Geometry (ATG) spectr
 | **001.2** | **Fermat's Last Theorem over $\mathbb{Q}(\sqrt{-2})$** for all $n \ge 4$ | Sharp at $n=3$: $(1+\sqrt{-2})^3+(-1+\sqrt{-2})^3=(-\sqrt{-2})^3$ | **Lean 4 end-to-end** (`flt_sqrt_neg2_all_ge4`) |
 | **001.3** | **Fermat's Last Theorem over $\mathbb{Q}(\sqrt{-7})$** for all $n \ge 5$ | Sharp at $n=4$: $\bigl(\frac{1+\sqrt{-7}}{2}\bigr)^4+\bigl(\frac{1-\sqrt{-7}}{2}\bigr)^4=1^4$ | **Lean 4 end-to-end** (`flt_heegner7_all_ge5`) |
 | **001.4** | **Gaussian Beal's Conjecture over $\mathbb{Z}[i]$** for all $i,j,k \ge 6$ | Sharp at $(3,3,4)$: $(-2-i)^3+(-2+i)^3=(1+i)^4$ | Lean 4 Cover *X* bound + Python (70.2M pairs) |
-| **001.5** | **Uniform Tower-Free Height Bounds** for $k$-full sums over all $\mathbb{Q}(\sqrt{-d})$ ($h_K \ge 1$) | — | Paper proof + Lean 4 zero-axiom `lem:irr` & 30 certificates |
+| **001.5** | **Uniform Tower-Free Height Bounds** for $k$-full sums over all $\mathbb{Q}(\sqrt{-d})$ ($h_K \ge 1$) | — | Paper proof + Lean 4 zero-axiom `lem:irr` & 32 certificates |
 
 **Axiom transparency (Family 001):**
-- **Toolchain:** `leanprover/lean4:v4.34.1` (zero Mathlib, `13,077` lines, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`).
-- **Single custom axiom:** `GaussianFLT.atg_coverX_height_bound`, encapsulating OpenAI's Lean 4.34.1 theorem `OAI.NumberTheory.Beal.Spectral.inequality` instantiated with our Cover *X* local-loss bounds (see [paper Section 7.2](preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026/paper.pdf) for full dependency discussion).
-- **100% zero-axiom standalone Lean proofs:** All low-exponent descents ($n=3, 4$), Cover *X* mark non-rationality for all $K \cap \mathbb{R} = \mathbb{Q}$, all 30 Cover *X* rational certificates, all three $2$-adic Abel lower bounds, all 4 sharpness witnesses (`rfl`), and all 12 bounded small-exponent eliminations depend strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Toolchain:** `leanprover/lean4:v4.34.1` (zero Mathlib, `13,115` lines, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`).
+- **Single custom axiom:** `GaussianFLT.atg_coverX_height_bound`, encapsulating the Cover *X* spectral height bound from OpenAI's ATG preprints (`Height` Theorem 3.3 + `Beal` eq. (4.5) and paired-frequency Lemma 4.2, whose isolated single-band core is formalized in `openai/math` as `OAI.NumberTheory.Beal.Spectral.inequality`; see [paper Section 7.2](preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026/paper.pdf) for full dependency discussion).
+- **100% zero-axiom standalone Lean proofs:** All low-exponent descents ($n=3, 4$), Cover *X* mark non-rationality for all $K \cap \mathbb{R} = \mathbb{Q}$, all 32 Cover *X* rational certificates (covering every table entry in the paper), all three $2$-adic Abel lower bounds, all 4 sharpness witnesses (`rfl`), and all 12 bounded small-exponent eliminations depend strictly on `[propext, Classical.choice, Quot.sound]`.
 
 ---
 

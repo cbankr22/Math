@@ -53,18 +53,22 @@ open CoverX
   The **ONLY** non-Lean-kernel mathematical input across the entire repository is
   OpenAI's Arithmetic Tensor Geometry (ATG) Cover X spectral height inequality:
 
-  - **Exact OpenAI Lean 4.34.1 theorem (`openai/math`, same `leanprover/lean4:v4.34.1` toolchain):**
-    `OAI.NumberTheory.Beal.Spectral.inequality : SpectralInequality`, where
-    ```lean
-    def SpectralInequality : Prop :=
-      ∀ {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
-        (s : Input K), s.Bound
-    ```
-    (from *Absolute spectral height inequalities on the projective line*, Theorem 3.3, Dec 14, 2026)
-    combined with the Cover X master height bound (*Beal's conjecture and primes of order three*,
-    eq. `eq:master`, Lemmas `lem:F3height`, `lem:F4inc`, `lem:F4off`, Dec 14, 2026).
-  - Every imaginary quadratic field `K = Q(sqrt(-d))` (`d > 0`) is quadratic (hence Galois over `Q`)
-    and totally complex, so `SpectralInequality` applies verbatim to all three rings
+  - **Exact OpenAI preprint theorems (Dec 14, 2026):**
+    *Absolute spectral height inequalities on the projective line*, Theorem 3.3 (`thm:W-stability`),
+    together with the Cover X master height inequality of *Beal's conjecture and primes of order three*
+    (Equation (4.5) `eq:master`, Mean Height Lemma 3.2 `lem:F3height`, Monotonicity Lemma 3.3 `lem:F3mono`,
+    First-Order Coefficients Lemma 4.1 `lem:Fcoefficient`, Two-Frequency Pairing Lemma 4.2 `lem:Fpair`,
+    Increments Lemma 5.1 `lem:F4inc`, Zero-Weight Lemma 5.2 `lem:F4off`, Primes > 3 Lemma 5.3 `lem:F4good`,
+    and `p = 2, 3` Lemmas 6.2, 6.3, 6.5).
+  - **Relation to OpenAI's Lean 4.34.1 codebase (`openai/math`, same `leanprover/lean4:v4.34.1` toolchain):**
+    The isolated single-band specialization of Theorem 3.3 is formally verified in `openai/math` as
+    `OAI.NumberTheory.Beal.Spectral.inequality : SpectralInequality` for every finite Galois totally
+    complex number field `E` (`[IsGalois ℚ E] [IsTotallyComplex E]`). Our paper's sharper constants
+    (`Phi_X < -0.31891` and paired `O_{X,2}`, `O_{X,3}`) additionally use the multi-frequency pairing
+    Lemma 4.2 (`lem:Fpair`) from the published preprint `Beal` / `Height` Theorem 3.3.
+  - For every imaginary quadratic field `K = Q(sqrt(-d))` (`d > 0`), the Galois closure `E/Q` of
+    the Cover X fibre over `K(zeta_3, i)` is finite Galois and totally complex, and all embeddings
+    `E ↪ C` induce the same modulus on `K`, so Lemma 3.2 and Equation (4.5) apply verbatim to
     `Z[i]`, `Z[sqrt(-2)]`, and `O_{Q(sqrt(-7))}`.
   - Combined with our kernel-verified non-rationality theorem (`CoverX.coverX_mark_nonrational_imag_quad`)
     and kernel-verified rational local-loss & height certificates (`CoverX.H_zi`, `H_z2`, `H_z7`),
@@ -112,8 +116,9 @@ def ImagQuadField.validK : ImagQuadField → Nat → Prop
   | .z7, k => k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 11 ∨ k = 13
 
 /-- **Single Unified ATG Cover X Height Bound Axiom** across `Z[i]`, `Z[sqrt(-2)]`, and `O_{Q(sqrt(-7))}`:
-    encapsulates OpenAI's `OAI.NumberTheory.Beal.Spectral.inequality` instantiated with our
-    kernel-verified `CoverX` non-rationality and local-loss certificates. -/
+    encapsulates OpenAI's Cover X spectral height inequality (`Height` Theorem 3.3 `thm:W-stability`
+    and `Beal` eq. (4.5) `eq:master` with Lemmas 3.2–3.3, 4.1–4.2, 5.1–5.3, 6.2–6.5), instantiated
+    with our kernel-verified `CoverX` non-rationality and local-loss certificates. -/
 axiom atg_coverX_height_bound :
   ∀ (F : ImagQuadField) {k p : Nat}, F.validK k → p ≥ k →
   ∀ {x y z : F.Ring}, x ≠ 0 → y ≠ 0 → z ≠ 0 →

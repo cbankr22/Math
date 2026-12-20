@@ -76,4 +76,6 @@ review:
 
 acknowledgements: >-
   Built on Lean 4.34.1 and Lake. The Cover X spectral height boundary cites
-  OpenAI's Arithmetic Tensor Geometry framework (OAI.NumberTheory.Beal.Spectral.inequality).
+  OpenAI's Arithmetic Tensor Geometry preprints (Height Theorem 3.3 and Beal
+  Equation (4.5) / Lemma 4.2, whose isolated single-band core is verified in
+  openai/math as OAI.NumberTheory.Beal.Spectral.inequality).
