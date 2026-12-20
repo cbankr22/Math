@@ -1,6 +1,6 @@
 # [Unconditional Fermat's Last Theorem over $\mathbb{Q}(i)$, $\mathbb{Q}(\sqrt{-2})$, and $\mathbb{Q}(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry](paper.pdf)
 
-Colin Acker (`@cbankr22`, AI-assisted with Antigravity / Gemini)  
+Colin Acker ([`0009-0004-7750-305X`](https://orcid.org/0009-0004-7750-305X), `@cbankr22`, AI-assisted with Antigravity / Gemini)  
 December 20, 2026 · **DOI:** [`10.5281/zenodo.25465758`](https://doi.org/10.5281/zenodo.25465758)  
 **Family:** [001 — Arithmetic Tensor Geometry over Imaginary Quadratic Fields](../../CONTENTS.md#family-001) (Number Theory)
 

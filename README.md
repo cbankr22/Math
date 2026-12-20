@@ -73,7 +73,7 @@ All Lean builds, axiom audits, comment-stripped static checks (`sorry`/`native_d
 
 ## How the results are produced
 
-Manuscripts, proofs, Lean 4 formalizations, and verification scripts in this repository are developed by Colin Acker (`@cbankr22`) in collaboration with AI research assistants (e.g., Antigravity / Gemini). Every preprint includes an explicit AI-assistance, dependency, and reproducibility disclosure.
+Manuscripts, proofs, Lean 4 formalizations, and verification scripts in this repository are developed by Colin Acker ([ORCID `0009-0004-7750-305X`](https://orcid.org/0009-0004-7750-305X), `@cbankr22`) in collaboration with AI research assistants (e.g., Antigravity / Gemini). Every preprint includes an explicit AI-assistance, dependency, and reproducibility disclosure.
 
 ## Licensing & Citation
 
