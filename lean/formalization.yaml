@@ -5,12 +5,12 @@ version: "v0.4"
 project:
   name: "cbankr22/Math"
   description: "Self-contained Lean 4 formalizations accompanying LLM-assisted mathematical research preprints."
-  authors: ["Colin"]
+  authors: ["Colin Acker"]
   license: "Apache-2.0"
 
 sources:
   - title: "Unconditional Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7)), Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry"
-    authors: ["Colin"]
+    authors: ["Colin Acker"]
     id: ../preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026/paper.pdf
     type: article
 

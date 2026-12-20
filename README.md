@@ -1,6 +1,7 @@
 # Math
 
 [![CI — Lean 4 Verification, Axiom Audit, and Python Checks](https://github.com/cbankr22/Math/actions/workflows/ci.yml/badge.svg)](https://github.com/cbankr22/Math/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/github/1504711912.svg)](https://doi.org/10.5281/zenodo.25465758)
 [![Lean 4.34.1](https://img.shields.io/badge/Lean-4.34.1-blue)](lean/lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/Code%20License-Apache--2.0-green)](LICENSE)
 [![Manuscripts: CC-BY-4.0](https://img.shields.io/badge/Papers%20License-CC--BY--4.0-lightgrey)](LICENSE)
@@ -72,7 +73,7 @@ All Lean builds, axiom audits, comment-stripped static checks (`sorry`/`native_d
 
 ## How the results are produced
 
-Manuscripts, proofs, Lean 4 formalizations, and verification scripts in this repository are developed by Colin (`@cbankr22`) in collaboration with AI research assistants (e.g., Antigravity / Gemini). Every preprint includes an explicit AI-assistance, dependency, and reproducibility disclosure.
+Manuscripts, proofs, Lean 4 formalizations, and verification scripts in this repository are developed by Colin Acker (`@cbankr22`) in collaboration with AI research assistants (e.g., Antigravity / Gemini). Every preprint includes an explicit AI-assistance, dependency, and reproducibility disclosure.
 
 ## Licensing & Citation
 

@@ -3,10 +3,12 @@ message: "If you use manuscripts, Lean 4 formalizations, or verification code fr
 title: "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
 type: software
 authors:
-  - given-names: "Colin"
+  - family-names: "Acker"
+    given-names: "Colin"
     alias: "cbankr22"
+doi: "10.5281/zenodo.25465758"
 date-released: "2026-12-20"
-version: "1.0.0"
+version: "1.0.1"
 license: "Apache-2.0"
 repository-code: "https://github.com/cbankr22/Math"
 url: "https://github.com/cbankr22/Math"
