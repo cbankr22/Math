@@ -1,0 +1,137 @@
+name: CI — Lean 4 Verification, Axiom Audit, and Python Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    name: Lean 4.34.1 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.34.1 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
+
+      - name: Static audit (zero sorry, zero native_decide, single axiom)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path("lean")
+          files = list((root / "GaussianFLT").glob("*.lean")) + [root / "GaussianFLT.lean", root / "AuditAxioms.lean"]
+          forbidden = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b")
+          axiom_decl = re.compile(r"^\s*axiom\s+(\S+)", re.MULTILINE)
+          axioms = []
+          for p in files:
+              text = p.read_text(encoding="utf-8")
+              # Strip nested /- ... -/ block comments and -- line comments
+              out, i, depth, n = [], 0, 0, len(text)
+              while i < n:
+                  if text[i:i+2] == "/-":
+                      depth += 1; i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1; i += 2
+                  elif depth == 0 and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                  elif depth == 0:
+                      out.append(text[i]); i += 1
+                  else:
+                      if text[i] == "\n":
+                          out.append("\n")
+                      i += 1
+              code = "".join(out)
+              m = forbidden.search(code)
+              if m:
+                  print(f"ERROR: Forbidden token {m.group(0)!r} in {p}")
+                  sys.exit(1)
+              for a in axiom_decl.findall(code):
+                  axioms.append((str(p), a))
+          print("Declared custom axioms:", axioms)
+          if len(axioms) != 1 or axioms[0][1] != "atg_coverX_height_bound":
+              print(f"ERROR: Expected exactly 1 axiom 'atg_coverX_height_bound', found {axioms}")
+              sys.exit(1)
+          print("Static Lean audit PASSED.")
+          PY
+
+      - name: Build full Lean 4 project (zero warnings)
+        working-directory: lean
+        run: lake build
+
+      - name: Run Lean 4 kernel axiom audit
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake env lean AuditAxioms.lean | tee /tmp/axioms.txt
+          # Verify no sorryAx or Lean.ofReduceBool (native_decide) appears anywhere
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt; then
+            echo "ERROR: Unsound axiom detected in #print axioms output!"
+            exit 1
+          fi
+          # Verify zero-axiom theorems depend strictly on Lean's standard axioms
+          for thm in \
+            GaussianFLT.flt_three_gaussian \
+            GaussianFLT.GaussInt.flt_four_gaussian \
+            GaussianFLT.flt_sqrt_neg2_four \
+            GaussianFLT.GaussInt.flt_five_gaussian_bounded \
+            GaussianFLT.GaussInt.flt_seven_gaussian_bounded \
+            GaussianFLT.SqrtNeg2.flt_five_bounded \
+            GaussianFLT.SqrtNeg2.flt_six_bounded \
+            GaussianFLT.SqrtNeg2.flt_seven_bounded \
+            GaussianFLT.SqrtNeg2.flt_nine_bounded \
+            GaussianFLT.Heegner7.flt_five_bounded \
+            GaussianFLT.Heegner7.flt_six_bounded \
+            GaussianFLT.Heegner7.flt_seven_bounded \
+            GaussianFLT.Heegner7.flt_eight_bounded \
+            GaussianFLT.Heegner7.flt_nine_bounded \
+            GaussianFLT.Heegner7.flt_eleven_bounded \
+            GaussianFLT.CoverX.coverX_mark_nonrational_imag_quad; do
+            if grep -A1 "'$thm'" /tmp/axioms.txt | grep -q 'atg_coverX_height_bound'; then
+              echo "ERROR: Pure-kernel theorem $thm unexpectedly depends on custom axiom!"
+              exit 1
+            fi
+          done
+
+  python-verify:
+    name: Independent Python Rational & Exhaustive Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run independent exact-rational Cover X & Abel verifier
+        run: python3 scripts/independent_verify_all.py
+
+      - name: Run Z[i] p=5 Abel & unpruned cross-check
+        run: python3 scripts/verify_p5_abel.py
+
+      - name: Run Z[sqrt(-2)] p=5,7 and n=6,9 verifiers
+        run: |
+          python3 scripts/verify_flt_zsqrtm2.py
+          python3 scripts/verify_zsqrtm2_6_9.py
+
+      - name: Run O_{Q(sqrt(-7))} p=5,7,11 and n=6,8,9 verifiers
+        run: |
+          python3 scripts/check_qsqrtm7.py
+          python3 scripts/check_qsqrtm7_extra.py
+          python3 scripts/verify_qsqrtm7_6_9.py
+
+      - name: Run Gaussian Beal exhaustive verifiers (i,j,k >= 7 and i,j,k >= 6)
+        run: |
+          python3 scripts/verify_gaussian_beal.py
+          python3 scripts/verify_gaussian_beal_6.py

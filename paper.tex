@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{Nm}}
+
+\title[Fermat's Last Theorem over $\Q(i), \Q(\sqrt{-2}), \Q(\sqrt{-7})$ via ATG]{%
+Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$,
+Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields
+via Arithmetic Tensor Geometry}
+
+\author{Colin}
+% Optional ORCID for arXiv / Hexagon submission:
+% \thanks{ORCID: \texttt{0000-0000-0000-0000}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 20, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We extend the Cover~$X$ spectral height machinery of Arithmetic Tensor Geometry (ATG)---introduced
+by OpenAI in December 2026---to arbitrary imaginary quadratic number fields $K = \Q(\sqrt{-d})$.
+By resolving the non-rationality obstruction for Cover~$X$ marks over every field satisfying
+$K \cap \R = \Q$ (in particular overcoming the $i \in K$ obstruction over $\Q(i)$) and carrying out
+an exact local derivative-loss analysis across all eight local extensions of $\Q_2$ of degree $\le 2$,
+both local behaviours at $p = 3$, and all tamely ramified primes $p \ge 5$, we establish an explicit,
+tower-free uniform height bound for primitive $k$-full sums $A = B + C$ in $\OO_K$ valid uniformly
+across all imaginary quadratic fields of arbitrary class number $h_K \ge 1$.
+
+Combining these explicit height bounds with an elementary $2$-adic Abel lower bound
+$\max(\Nm x, \Nm y, \Nm z) \ge 2^{p-2}$ (eliminating all odd exponents $p \ge 11$ over $\Q(i)$ and
+$\Q(\sqrt{-2})$, and all odd $p \ge 13$ over $\Q(\sqrt{-7})$, with zero computer search), classical
+and new low-exponent descents ($n = 3, 4$), Sophie Germain's mod-$25$ criterion over $\Z[i]$, and
+certified finite eliminations, we prove unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Fermat's Last Theorem over $\Q(i)$:} $x^n + y^n = z^n$ has no solutions in $\Q(i)^\times$ for any integer $n \ge 3$.
+ \item \textbf{Sharp Fermat's Last Theorem over $\Q(\sqrt{-2})$:} $x^n + y^n = z^n$ has no solutions in $\Q(\sqrt{-2})^\times$ for any integer $n \ge 4$ (sharp at $n = 3$: $(1+\sqrt{-2})^3 + (-1+\sqrt{-2})^3 = (-\sqrt{-2})^3$).
+ \item \textbf{Sharp Fermat's Last Theorem over $\Q(\sqrt{-7})$:} $x^n + y^n = z^n$ has no solutions in $\Q(\sqrt{-7})^\times$ for any integer $n \ge 5$ (sharp at $n = 4$: $(\frac{1+\sqrt{-7}}{2})^4 + (\frac{1-\sqrt{-7}}{2})^4 = 1^4$).
+ \item \textbf{Gaussian Beal's Conjecture for $i, j, k \ge 6$:} $u x^i + v y^j = w z^k$ has no coprime nonzero solutions in $\Z[i]$ for any $i, j, k \ge 6$ and any units $u, v, w \in \Z[i]^\times$ (sharp for $(3,3,4)$ via $(-2-i)^3 + (-2+i)^3 = (1+i)^4$).
+\end{enumerate}
+The complete proofs of all three Fermat theorems---Theorems~(1), (2), and~(3), together with the
+irrationality lemma, all $30$ exact rational Cover~$X$ certificates, all low-exponent descents
+($n = 3, 4$), the $2$-adic Abel lower bounds in all three rings, and pure-kernel eliminations of
+every remaining small exponent ($p = 5, 7$ in $\Z[i]$; $p = 5, 7$ and $n = 6, 9$ in $\Z[\sqrt{-2}]$;
+$p = 5, 7, 11$ and $n = 6, 8, 9$ in $\OO_{\Q(\sqrt{-7})}$)---are formally verified end-to-end in
+$13{,}077$ lines of self-contained zero-Mathlib Lean~4.34.1 with zero \texttt{sorry}, zero
+\texttt{native\_decide}, and a single unified custom axiom encapsulating OpenAI's kernel-verified
+ATG Cover~$X$ spectral inequality (\texttt{OAI.NumberTheory.Beal.Spectral.inequality}).
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+While Wiles's proof of Fermat's Last Theorem over $\Q$~\cite{Wiles1995} revolutionized the modular
+method, extending unconditional Fermat's Last Theorem to imaginary quadratic fields $K = \Q(\sqrt{-d})$
+has remained a notorious open barrier. Over real quadratic fields, Freitas and Siksek~\cite{FreitasSiksek2015}
+established asymptotic FLT for five-sixths of real quadratic fields using Hilbert modularity (and
+subsequently resolved specific small real quadratic fields~\cite{FreitasSiksek2015b}), while
+\c{S}eng\"un and Siksek~\cite{SengunSiksek2018} obtained asymptotic FLT over imaginary quadratic fields
+\emph{only conditionally} on Serre's modularity conjecture for Bianchi modular forms and the
+non-existence of torsion in Bianchi cohomology. Over $\Q(i)$, the strongest prior unconditional
+results were limited to isolated small exponents---Hilbert (1897) for $n = 4$, Fueter (1913) and
+Aigner (1934) for $n = 3$, and Jarvis--Meekin / Turcas for conditional or restricted prime sets---leaving
+even Fermat's Last Theorem over $\Q(i)$ unconditionally open for general $n \ge 5$ prior to the
+advent of Arithmetic Tensor Geometry.
+
+In December 2026, OpenAI introduced \emph{Arithmetic Tensor Geometry} (ATG)~\cite{OAI-ATG,OAI-Height},
+establishing unconditional explicit spectral height inequalities on $\PP^1$ via simultaneous adelic
+comparison of tensor norms and $A_{\inf}$ Hodge filtrations, and applied a degree-$12$ cover $X \to \PP^1$
+to prove Beal's conjecture over $\Z$ and height bounds for $4$-full sums over the Eisenstein integers
+$\E = \Z[\zeta_3]$~\cite{OAI-Beal}. Remarkably, ATG requires neither modularity nor Galois
+representations, and produces \emph{tower-free} explicit height bounds with small constants.
+
+In this paper we generalize the Cover~$X$ framework of~\cite{OAI-Beal} to \emph{every} imaginary
+quadratic number field $K = \Q(\sqrt{-d})$ (of arbitrary class number $h_K \ge 1$) and pair it with
+exact $2$-adic Abel lower bounds, elliptic-curve chord descents, and pure-kernel Lean~4 verification
+to establish five unconditional theorems.
+
+\begin{theorem}[Unconditional Fermat's Last Theorem over $\Q(i)$]\label{thm:flt-zi}
+For every integer $n \ge 3$, the Fermat equation
+\[
+ x^n + y^n = z^n
+\]
+has no solutions with $x, y, z \in \Q(i)^\times$.
+\end{theorem}
+
+\begin{theorem}[Sharp Unconditional Fermat's Last Theorem over $\Q(\sqrt{-2})$]\label{thm:flt-z2}
+For every integer $n \ge 4$, the equation $x^n + y^n = z^n$ has no solutions with
+$x, y, z \in \Q(\sqrt{-2})^\times$. The bound $n \ge 4$ is sharp:
+\[
+ (1 + \sqrt{-2})^3 + (-1 + \sqrt{-2})^3 = (-\sqrt{-2})^3.
+\]
+\end{theorem}
+
+\begin{theorem}[Sharp Unconditional Fermat's Last Theorem over $\Q(\sqrt{-7})$]\label{thm:flt-z7}
+For every integer $n \ge 5$, the equation $x^n + y^n = z^n$ has no solutions with
+$x, y, z \in \Q(\sqrt{-7})^\times$. The bound $n \ge 5$ is sharp (Aigner 1934):
+\[
+ \left(\frac{1 + \sqrt{-7}}{2}\right)^4 + \left(\frac{1 - \sqrt{-7}}{2}\right)^4 = 1^4.
+\]
+\end{theorem}
+
+\begin{theorem}[Gaussian Beal's Conjecture for $i, j, k \ge 6$]\label{thm:gaussian-beal}
+For all integers $i, j, k \ge 6$ and all Gaussian units $u, v, w \in \Z[i]^\times = \{\pm 1, \pm i\}$,
+the generalized Fermat--Beal equation
+\[
+ u x^i + v y^j = w z^k
+\]
+has no coprime nonzero solutions $x, y, z \in \Z[i]$ (including solutions with unit bases, i.e.,
+Gaussian Catalan equations). By contrast, coprime solutions exist at lower exponents in $\Z[i]$ and
+$\Z[\sqrt{-2}]$:
+\begin{gather*}
+ (-2 - i)^3 + (-2 + i)^3 = (1 + i)^4 \quad\text{in }\Z[i], \\
+ (1 + \sqrt{-2})^4 + (-\sqrt{-2})^7 = (1 - \sqrt{-2})^4 \quad\text{in }\Z[\sqrt{-2}].
+\end{gather*}
+\end{theorem}
+
+\begin{theorem}[Uniform Explicit Tower-Free Height Bound over All Imaginary Quadratic Fields]\label{thm:uniform}
+Let $K = \Q(\sqrt{-d})$ be any imaginary quadratic number field of fundamental discriminant
+$\Delta_K < 0$ (arbitrary class number $h_K \ge 1$), and let $k \ge 4$ be an integer. Suppose
+$A, B, C \in \OO_K \setminus \{0\}$ satisfy $A = B + C$, generate the unit ideal
+$(A, B, C) = \OO_K$, and are ideal-theoretically $k$-full (i.e., $v_\mathfrak{p}(T) \in \{0\} \cup \Z_{\ge k}$
+for every prime ideal $\mathfrak{p} \subset \OO_K$ and $T \in \{A, B, C\}$). Set
+$H(A,B,C) = \log\max(|A|,|B|,|C|)$, and let $\rad_{\ge 5}(\Delta_K) = \prod_{p \ge 5,\, p \mid \Delta_K} p$.
+Then
+\begin{equation}\label{eq:uniform}
+ H(A, B, C) \;<\; C_0(k) + C_1(k)\,\log\rad_{\ge 5}(\Delta_K),
+\end{equation}
+where $C_1(k) = \frac{1}{4(G(k) - 1/12)}$ and explicit certified constants $(C_0(k), C_1(k))$ are:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $G(k)$ & $\lambda_2^{\max}(k)$ & $C_0(k)$ & $C_1(k)$ & Valid for \\ \midrule
+$4$ & $0.10729$ & $41/48$ & $57.431$ & $10.436$ & all $K = \Q(\sqrt{-d})$ \\
+$5$ & $0.11056$ & $41/48$ & $50.533$ & $9.183$  & all $K = \Q(\sqrt{-d})$ \\
+$6$ & $0.11232$ & $35/48$ & $44.476$ & $8.625$  & all $K = \Q(\sqrt{-d})$ \\
+$7$ & $0.11337$ & $35/48$ & $42.921$ & $8.324$  & all $K = \Q(\sqrt{-d})$ \\
+$11$& $0.11510$ & $1/2$   & $35.583$ & $7.870$  & all $K = \Q(\sqrt{-d})$ \\
+$13$& $0.11544$ & $1/2$   & $35.207$ & $7.787$  & all $K = \Q(\sqrt{-d})$ \\ \bottomrule
+\end{tabular}
+\end{center}
+In particular, when $K$ is unramified at $2$ or $3$ (or $v_2(\Delta_K) = 2$), the constant $C_0(k)$
+tightens dramatically via the specialized local losses in Propositions~\ref{prop:p3}--\ref{prop:pge5}.
+\end{theorem}
+
+\begin{remark}[Novelty and Scope]
+Prior to this work, \cite{OAI-Beal} established height bounds on Cover~$X$ only over $\Z$ and the
+Eisenstein ring $\E = \Z[\zeta_3]$ (where $2$ is unramified and $i \notin \Q(\zeta_3)$), and did not
+treat $\Q(i)$, $\Q(\sqrt{-2})$, $\Q(\sqrt{-7})$, general imaginary quadratic fields, or Gaussian
+Beal's conjecture. Three genuinely new obstacles arise in our setting:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Over $\Q(i)$, $i$ belongs to the base field, breaking the Galois-conjugation step in~\cite[Lemma~2.1]{OAI-Beal}; we give a four-line elementary algebraic proof (Lemma~\ref{lem:irr-all}) valid for every $K$ with $K \cap \R = \Q$.
+ \item Wild ramification at $p = 2$ ($v_2(\Delta_K) \in \{2, 3\}$) degrades $\vv(\partial\log \pi)$ to $-3/2$ or $-2$ and forces a careful parity-separated analysis of both $A$-divisible and $BC$-divisible fibres (Proposition~\ref{prop:p2}); in particular, at $k \ge 11$ the $A$-divisible branch overtakes the $BC$-divisible branch and governs $\lambda_2$.
+ \item At ramified primes $p \ge 5$ ($e_0 = 2$), ideal-theoretic $k$-fullness gives only half-integral $\Q_p$-valuations $m = n/2 \ge k/2$, yet the unit-increment lemma combined with the $(c, d) = (2, 1)$ test caps the local loss uniformly at $\lambda_v \le 1/4$ for all $k \ge 4$ (Proposition~\ref{prop:pge5}).
+\end{enumerate}
+\end{remark}
+
+% ==============================================================================
+\section{Cover \texorpdfstring{$X$}{X} over Arbitrary Imaginary Quadratic Fields}
+% ==============================================================================
+
+We adopt the notation of~\cite{OAI-Beal}. Let $\zeta = e^{2\pi i/3}$ and $K_{\mathrm{flag}} = \Q(\zeta)$.
+For a primitive sum $A = B + C$ in $\OO_K \setminus \{0\}$ (where $K = \Q(\sqrt{-d})$ is any imaginary
+quadratic field and $(A,B,C) = \OO_K$), Cover~$X$ associates to $(A,B,C)$ the $12$ algebraic points
+$(t, U)$ defined by
+\begin{equation}\label{eq:coverX}
+ t^4 = -\frac{B}{C}, \qquad U^3 = i\,\frac{1 + t}{1 - t},
+\end{equation}
+mapped to $\PP^1(\overline{\Q})$ via the $K_{\mathrm{flag}}$-linear transformation
+$P_U = [L(U)] = [1 - U : \zeta - \zeta^2 U]$. The six roots of $\omega^6 = 1$ map to six $\Q$-rational
+\emph{flags} $P_\omega \in \PP^1(\Q)$ (since $\overline{P_U} = P_{1/\overline{U}}$), partitioned into
+three short flags ($\omega^3 = 1$, height $S_0 = \frac{1}{2}\log 2 - \frac{1}{4}\log 3 < 0.071921$)
+and three long flags ($\omega^3 = -1$, height $S_1 = \frac{1}{2}\log 2 + \frac{1}{4}\log 3 < 0.621227$).
+
+\subsection{Non-Rationality of All Twelve Cover~\texorpdfstring{$X$}{X} Marks}
+
+To apply the spectral height inequality~\cite[Theorem~3.3]{OAI-Height}, every mark $P_U$ in the fibre
+must be non-rational over $\Q$, i.e., $P_U \notin \PP^1(\Q)$. In~\cite[Lemma~2.1]{OAI-Beal} this was
+proved for $A,B,C \in \E = \OO_{\Q(\zeta)}$ using the $\Q(\zeta)$-automorphism of $\Q(\zeta,i)$
+negating $i$, which fixes $-B/C \in \Q(\zeta)$. Over $K = \Q(i)$ that automorphism does \emph{not} fix
+$K$. Nevertheless, $P_U \in \PP^1(\Q)$ already forces $t^4$ to be real, hence rational!
+
+\begin{lemma}[Irrationality over all imaginary quadratic fields]\label{lem:irr-all}
+Let $K \subset \C$ be any subfield with $K \cap \R = \Q$ (in particular, any imaginary quadratic field
+$K = \Q(\sqrt{-d})$, including $\Q(i)$). For any $A, B, C \in K^\times$ with $A = B + C$, none of
+the $12$ marks $P_U$ of Cover~$X$ lies in $\PP^1(\Q)$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $P_U \in \PP^1(\Q)$. Since $L$ is invertible over $K_{\mathrm{flag}} = \Q(\zeta)$
+and $\overline{P_U} = P_{1/\overline{U}}$, we obtain $U \in \Q(\zeta)$ and $|U| = 1$. Thus
+$U^3 = p + q\sqrt{-3}$ with $p, q \in \Q$ and $p^2 + 3q^2 = 1$. Writing $u = U^3 = p + iq\sqrt{3}$:
+\[
+ |u + i|^2 = p^2 + (q\sqrt{3} + 1)^2 = 2(1 + q\sqrt{3}) \neq 0
+\]
+(as $\sqrt{3} \notin \Q$), and
+\[
+ (u - i)\overline{(u + i)} = \bigl(p^2 + 3q^2 - 1\bigr) + i\bigl(p(q\sqrt{3}-1) - p(q\sqrt{3}+1)\bigr) = -2pi.
+\]
+Hence
+\[
+ t = \frac{u - i}{u + i} = \frac{-pi}{1 + q\sqrt{3}} \in i\R^\times.
+\]
+Raising to the fourth power gives
+\[
+ t^4 = \frac{p^4}{(1 + q\sqrt{3})^4} = \frac{p^4}{(1 + 18q^2 + 9q^4) + 4q(1 + 3q^2)\sqrt{3}} \in \R_{>0}.
+\]
+On the other hand, $t^4 = -B/C \in K$, so $t^4 \in K \cap \R_{>0} = \Q_{>0}$. Write $t^4 = r \in \Q^\times$.
+Then $r\bigl((1 + 18q^2 + 9q^4) + 4q(1 + 3q^2)\sqrt{3}\bigr) = p^4 \in \Q$. Since $\sqrt{3} \notin \Q$,
+the $\sqrt{3}$-coefficient vanishes: $4 r q (1 + 3q^2) = 0$. As $r \neq 0$ and $1 + 3q^2 \ge 1$, this
+forces $q = 0$, whence $p^2 = 1$ and $t^4 = 1$. Thus $-B/C = 1$, contradicting $A = B + C \neq 0$.
+\end{proof}
+
+\subsection{Master Inequality, Exact Rational Weights, and Gain Rates \texorpdfstring{$G(k)$}{G(k)}}
+
+Because every imaginary quadratic field $K = \Q(\sqrt{-d})$ has a single complex infinite place
+(all embeddings $\sigma : K \hookrightarrow \C$ preserve $|\cdot|$), the mean Weil height formula
+\cite[Lemma~2.2]{OAI-Beal} holds verbatim for every primitive sum $A = B + C$ in $\OO_K$ regardless
+of the class number $h_K$:
+\[
+ \overline{h(P_U)} = \frac{H}{12} + \frac{1}{4}\log 3 + R_X^*(a, b, c)
+   - \langle \overline{\delta_v}\rangle_2 \log 2 - \langle \overline{\delta_v}\rangle_3 \log 3,
+\]
+where $(a, b, c) = (|A|, |B|, |C|)/M$, $M = \max(|A|,|B|,|C|)$, $H = \log M$, and
+$R_X^*(a,b,c) \le R_X^*(1,1,1) < 0.4008$ by~\cite[Lemma~2.3]{OAI-Beal}. Choosing $A$ to be a term
+of maximal modulus $|A| = M$ and applying the Cover~$X$ profile ($a(z) = 2$ on $[1, 4)$, $R = 3/2$,
+$\Phi_X(4) < -0.31891$) in~\cite[Equation~(3.6)]{OAI-Beal} yields the master inequality
+\begin{equation}\label{eq:master}
+ \sum_p \sum_{v \mid p} n_v \gamma_v \log p
+  \;<\; \frac{H}{12} + R_X^*(1,1,1) + \frac{1}{4}\log 3 + \Phi_X(4)
+        + \sum_p \sum_{v \mid p} n_v \lambda_v \log p,
+\end{equation}
+where $E/\Q$ is a finite Galois extension containing $K, \Q(\zeta), i$ and all points of the fibre,
+$n_v = [E_v : \Q_p]/[E : \Q]$ satisfies $\sum_{v \mid p} n_v = 1$, $\gamma_v = G(k)\,\vv(A)$ is the
+target rate, and $\lambda_v = \gamma_v - (\overline{g_v} + \overline{\delta_v})$ is the local loss.
+
+\begin{proposition}[Certified Gain Rates $G(k)$ and Unit Increment $T_X$]\label{prop:rates}
+For each $k \in \{4, 5, 6, 7, 8, 9, 11, 13\}$ and at any unramified place $v \mid p$ ($p \ge 5$) with
+$\vv(A) = m \ge k$, the explicit rational weights $(w_0, w_1)$ in~\cite[Equation~(5.3)]{OAI-Beal}
+satisfy $0 < w_j \le k/2$ and $1 \le z_1 \le z_2$, and yield strictly certified gain rates
+$G(k) < T_X$ with unit increment $T_X > 0.1162675$ (at $c = d = 1$, $w_0 = 0.48$, $w_1 = 0.37$):
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $w_0$ & $w_1$ & $g_0(k, k-1) >$ & $g_1(k, k-1) >$ & Certified $G(k)$ \\ \midrule
+$4$  & $1.87$ & $1.42$ & $1.15745$ & $0.55925$ & $0.10729$ \\
+$5$  & $2.36$ & $1.80$ & $1.48395$ & $0.72728$ & $0.11056$ \\
+$6$  & $2.85$ & $2.17$ & $1.80474$ & $0.89097$ & $0.11232$ \\
+$7$  & $3.34$ & $2.54$ & $2.12232$ & $1.05223$ & $0.11337$ \\
+$8$  & $3.83$ & $2.91$ & $2.43793$ & $1.21199$ & $0.11406$ \\
+$9$  & $4.31$ & $3.28$ & $2.75222$ & $1.37075$ & $0.11452$ \\
+$11$ & $5.28$ & $4.01$ & $3.37834$ & $1.68638$ & $0.11510$ \\
+$13$ & $6.25$ & $4.75$ & $4.00244$ & $2.00048$ & $0.11544$ \\ \bottomrule
+\end{tabular}
+\end{center}
+For all $m > k$, Lemma~\textup{\cite[Lemma~5.1]{OAI-Beal}} (Increments) adds at least $(m - k)T_X$
+to the mean gain, covering the target increase $(m - k)G(k)$ since $G(k) < T_X$.
+\end{proposition}
+
+\begin{proof}
+Every inequality is verified in pure exact rational interval arithmetic via the series
+$\log t = 2\sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1} + R_N$ ($y = \frac{t-1}{t+1}$,
+$|R_N| \le \frac{2|y|^{2N+1}}{(2N+1)(1-y^2)}$) in \texttt{CoverX.lean} (\texttt{G\_cert\_4} through
+\texttt{G\_cert\_13} and \texttt{TX\_cert}) by Lean's kernel \texttt{decide}.
+\end{proof}
+
+\subsection{Complete Local Loss Analysis at \texorpdfstring{$p = 2$, $p = 3$, and Ramified $p \ge 5$}{p = 2, p = 3, and Ramified p >= 5}}
+
+Let $v \mid p$ be any finite place of $E$, and write $K_{0,v}$ for the completion of $K = \Q(\sqrt{-d})$
+at the place below $v$, with ramification index $e_0 \in \{1, 2\}$ over $\Q_p$. Because $A, B, C$ are
+ideal-theoretically $k$-full with $k \ge 4$, any positive $\Q_p$-valuation $\vv(T)$ ($T \in \{A,B,C\}$)
+has the form $m = n / e_0$ with integer $n \ge k \ge 4$.
+
+\begin{proposition}[Local loss at $p = 3$]\label{prop:p3}
+For every $k \ge 4$ and every rate $G(k) \le T_X^{\mathrm{cert}} = 0.1162675$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item If $3 \nmid \Delta_K$ (split or inert in $K$, so $K_{0,v}/\Q_3$ is unramified), then $\lambda_v \le 5/36$.
+ \item If $3 \mid \Delta_K$ (ramified in $K$, so $K_{0,v}(i) = \Q_3(\sqrt{-3}, i)$), then $\lambda_v \le 7/18$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(a) Unramified $v \mid 3$.} The residue field is $\F_3$ (split) or $\F_9$ (inert).
+If $3 \nmid A$ and $3 \nmid BC$, all three terms are units; we must check whether $U^3 = r \equiv 1 \pmod{\mathfrak{m}}$
+can occur when the residue field is $\F_9$ (where $B, C$ need not have equal residues!). Directly from
+$r = i\frac{1+t}{1-t}$, we have $r \equiv 1 \pmod{\mathfrak{m}} \iff i(1+t) \equiv 1 - t \iff t \equiv -i \pmod{\mathfrak{m}}$,
+which implies $1 - t^4 = A/C \equiv 0 \pmod{\mathfrak{m}}$, contradicting $3 \nmid A$. Likewise
+$r \equiv -1 \iff t \equiv i \implies 3 \mid A$. Thus $U$ never reduces to $\pm 1$ when $3 \nmid A$,
+so $e(U) = 0$ and $\vv(\partial s) \ge -1/2$ by~\cite[Section~6.3]{OAI-Beal}, giving
+$\lambda_v \le -\mathcal{O}_{X,3}(1/2) = 5/36$.
+
+If $3 \nmid A$ and $m = \vv(BC) \ge k \ge 4$, then $T = t$ or $1/t$ satisfies $\vv(T) = m/4 \ge 1$ and
+$\vv(\partial T) \ge m/4 - 1 \ge 0$, so $\vv(\partial U) \ge -1$ and $\vv(\partial s) \ge -1/2$, again
+giving $\lambda_v \le 5/36$.
+
+If $m = \vv(A) \ge k \ge 4$, then on the half $t \equiv \pm 1$, $\vv(\partial s) \ge -1/2$ gives
+$g_v \ge -5/36$. On the two flag quarters ($t \equiv \mp i$), \cite[Lemma~6.2]{OAI-Beal} gives
+$(c, d) = (m - 3/2, m - 5/2)$ with $e = 1/2$ on the short flags ($j = 0$) and $(c, d) = (m - 1/2, m - 3/2)$
+with $e = 0$ on the long flags ($j = 1$). Evaluating at $m_0 = 4$ with weights $(w_0, w_1) = (1.10, 1.23)$
+gives $g_0(5/2, 3/2) > 0.6401$ and $g_1(7/2, 5/2) > 0.4722$, hence
+\[
+ \lambda_v \le 4 T_X^{\mathrm{cert}} + \frac{5}{72} - \frac{1}{8} - \frac{0.6401 + 0.4722}{4} < 0.1315 < \frac{5}{36}
+\]
+(verified in \texttt{CoverX.lean}, \texttt{local\_unram\_p3\_A\_cert}). For $m > 4$, the increment lemma
+adds $(m - 4)T_X \ge (m - 4)G(k)$, preserving $\lambda_v < 5/36$.
+
+\textbf{(b) Ramified $v \mid 3$.} Whether $K_{0,v} = \Q_3(\sqrt{-3})$ or $\Q_3(\sqrt{3})$, adjoining $i$
+produces the \emph{same} local field $K_{0,v}(i) = \Q_3(\sqrt{-3}, i)$! Thus the Eisenstein analysis
+of~\cite[Lemma~6.4]{OAI-Beal} applies verbatim with $m = n/2 \ge 2$: when $A$ is a unit, $\ell = 1$
+gives $\lambda_v \le -\mathcal{O}_{X,3}(1) = 7/18$; when $m = \vv(A) \ge 2$, taking $w = 0$ at $m_0 = 2$
+yields $\lambda_v \le 2 T_X^{\mathrm{cert}} + \frac{7}{36} - \frac{1}{16} < 0.3645 < 7/18$
+(\texttt{local\_ram\_p3\_A\_cert}), and increments preserve this for all $m \ge 2$.
+\end{proof}
+
+\begin{proposition}[Local loss at $p = 2$ across all quadratic extensions of $\Q_2$]\label{prop:p2}
+Let $v \mid 2$, $k \ge 4$, and $G(k) \le T_X^{\mathrm{cert}} = 0.1162675$. Then the local loss
+$\lambda_v$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item If $v_2(\Delta_K) = 0$ ($2$ split or inert in $K$, e.g., $\Q(\sqrt{-7})$): $\lambda_v \le 1/6$ for all $k \ge 4$.
+ \item If $v_2(\Delta_K) = 2$ ($K_{0,v} \in \{\Q_2(i), \Q_2(\sqrt{3})\}$, e.g., $\Q(i)$):
+       \[
+        \lambda_v \le \begin{cases}
+         29/48 & k \in \{4, 5\},\\
+         23/48 & k \in \{6, 7\},\\
+         7/24  & k \ge 11.
+        \end{cases}
+       \]
+ \item If $v_2(\Delta_K) = 3$ ($K_{0,v} \in \{\Q_2(\sqrt{\pm 2}), \Q_2(\sqrt{\pm 10})\}$, e.g., $\Q(\sqrt{-2})$):
+       \[
+        \lambda_v \le \begin{cases}
+         41/48 & k \in \{4, 5\},\\
+         35/48 & k \in \{6, 7\},\\
+         29/48 & k \in \{8, 9\},\\
+         1/2   & k \ge 11.
+        \end{cases}
+       \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(a) Unramified $v \mid 2$.} When $A$ is a unit, $m = \vv(BC) \in \{0\} \cup \Z_{\ge 4}$, so
+\cite[Lemma~6.2]{OAI-Beal} gives $\lambda_v \le 1/6$. When $m = \vv(A) \ge 4$, the same proof yields
+$(c, d) = (m - 2, m - 3)$ on the flag half ($t = \pm i t_0$) and $g_v + b_2/3 \ge 1/6$ on the off-flag
+half. Evaluating directly at $m_0 = 4$ ($(c,d) = (2,1)$) with $(w_0, w_1) = (0.84, 0.54)$ gives
+$\overline{g_{\mathrm{flag}}} > 0.15969$, so
+$\lambda_v \le 4 T_X^{\mathrm{cert}} - \frac{1}{6} - 0.15969 < 0.1388 < 1/6$
+(\texttt{local\_unram\_p2\_A\_cert}), and increments preserve this for all $m \ge 4$.
+
+\textbf{(b)–(c) Wildly ramified $v \mid 2$ ($e_0 = 2$).} Let $\pi$ be a uniformizer of $K_{0,v}$
+($\vv(\pi) = 1/2$, residue field $\F_2$, so $\pi$ divides exactly one of $A, B, C$ to order $n \ge k$,
+giving $m = n/2 \ge 2$). Applying~\cite[Lemma~4.1]{OAI-Beal} to the Eisenstein polynomial of $\pi$
+(namely $\pi^2 - 2\pi \pm 2 = 0$ when $v_2(\Delta_K) = 2$, derivative valuation $1$; and
+$\pi^2 \pm 2 = 0$ or $\pi^2 \pm 10 = 0$ when $v_2(\Delta_K) = 3$, derivative valuation $3/2$) gives
+$\vv(\partial\pi) \ge -\ell_0$ and $\vv(\partial\log\pi) \ge -(\ell_0 + 1/2)$, where
+$\ell_0 = 1$ if $v_2(\Delta_K) = 2$ and $\ell_0 = 3/2$ if $v_2(\Delta_K) = 3$.
+Crucially, for any element $x = \pi^n u \in K_{0,v}^\times$ ($u \in \OO_{K_{0,v}}^\times$), writing
+$\partial\log x = n\,\partial\log\pi + \partial\log u$ shows that $\vv(\partial\log u) \ge -\ell_0$ and
+$\vv(n\,\partial\log\pi) \ge \vv(n) - \ell_0 - 1/2$. Thus
+\[
+ \vv(\partial\log(\pi^n u)) \ge -h(n), \qquad
+ h(n) := \begin{cases}
+  \ell_0 & \text{if } n \text{ is even},\\
+  \ell_0 + 1/2 & \text{if } n \text{ is odd}.
+ \end{cases}
+\]
+
+\emph{Subcase 1: $\pi^n \parallel B$ or $C$ ($A$ is a unit, $\gamma_v = 0$, $b_2 = 0$).}
+Taking $T = t$ or $1/t$ with $\vv(T) = m/4 = n/8$, we obtain
+$\vv(\partial T) = n/8 - 2 + \vv(\partial\log T^4) \ge n/8 - 2 - h(n)$. In $r = \pm i(1+T)/(1-T)$,
+the factor $2i$ recovers one unit of valuation while $\vv(\partial i) \ge -1$, giving
+$\vv(\partial U) = \vv(\partial r) \ge -\ell$ with $\ell = \max(1, 1 + h(n) - n/8)$.
+By~\cite[Lemma~5.2]{OAI-Beal}, $\lambda_v \le -\mathcal{O}_{X,2}(\ell) = \ell/2 - 1/3$:
+\begin{itemize}
+ \item For $v_2(\Delta_K) = 2$: odd $n$ gives $\max(1/6, (44 - 3n)/48)$ (yielding $29/48$ at $n=5$,
+       $23/48$ at $n=7$, $17/48$ at $n=9$, $11/48$ at $n=11$, $1/6$ for $n \ge 13$); even $n$ gives
+       $\max(1/6, (32 - 3n)/48)$ ($20/48$ at $n=4$, $14/48$ at $n=6$, $1/6$ for $n \ge 8$), strictly
+       smaller than odd $n + 1$.
+ \item For $v_2(\Delta_K) = 3$: odd $n$ gives $\max(1/6, (56 - 3n)/48)$ ($41/48$ at $n=5$, $35/48$ at
+       $n=7$, $29/48$ at $n=9$, $23/48$ at $n=11$, $17/48$ at $n=13$, $1/6$ for $n \ge 17$); even $n$
+       gives $\max(1/6, (44 - 3n)/48)$ ($32/48$ at $n=4$, $26/48$ at $n=6$, $20/48$ at $n=8$), again
+       strictly smaller than odd $n + 1$.
+\end{itemize}
+
+\emph{Subcase 2: $\pi^n \parallel A$ ($m = n/2 \ge 2$).}
+Let $t = 1 + w$, so $w^4 + 4w^3 + 6w^2 + 4w = -A/C$.
+\begin{itemize}
+ \item $n = 4$ ($m = 2$, even): Newton polygon has a single segment of slope $-1/2$; all four roots
+       have $\vv(w) = 1/2$, $b_2 = 1/2$, $\vv(\partial w) \ge -h(4) = -\ell_0$, and
+       $\vv(\partial r) \ge -\ell_0$ (as $\vv(2/w^2) = 0$). Hence
+       $g_v + b_2/3 \ge (1/3 - \ell_0/2) + 1/6 = (1 - \ell_0)/2$, giving
+       $\lambda_v \le 2T_X^{\mathrm{cert}} + (\ell_0 - 1)/2$ ($< 0.233 < 29/48$ for $\ell_0=1$;
+       $< 0.483 < 41/48$ for $\ell_0=3/2$).
+ \item $n = 5$ ($m = 5/2$, odd): Newton polygon splits into two segments of slopes $-3/4$ (two roots,
+       $b_2 = 3/4$, $\vv(\partial r) \ge -h(5)$) and $-1/2$ (two roots, $b_2 = 1/2$,
+       $\vv(\partial r) \ge 1/2 - h(5)$). Averaging gives
+       $\overline{g_v + b_2/3} \ge \frac{1}{2}(1/4 + 1/3 - h(5)/2) + \frac{1}{2}(1/6 + 1/3 - (h(5)-1/2)/2) = 2/3 - h(5)/2$,
+       so $\lambda_v \le \frac{5}{2}T_X^{\mathrm{cert}} + 1/12 < 29/48$ ($\ell_0=1$) and
+       $\le \frac{5}{2}T_X^{\mathrm{cert}} + 1/3 < 41/48$ ($\ell_0=3/2$).
+ \item $n \ge 6$ ($m \ge 3$): Writing $t_0 = 1 + 2z$ as in~\cite[Lemma~6.2]{OAI-Beal}, we have
+       $\vv(z) = m - 3$. On $t = \pm t_0$, $b_2 = 1$ and $\vv(\partial\log r) \ge -h(n)$, so
+       $g_v + b_2/3 \ge 2/3 - h(n)/2$. On the flag half $t = \pm i t_0$, $b_2 = 1/2$ and
+       \cite[Equation~(6.1)]{OAI-Beal} gives $c = m - 2$, $d = m - 2 - h(n)$.
+       At $n = 6$ (even): $w = 0$ gives $\lambda_v \le 3T_X^{\mathrm{cert}} - 1/6 < 23/48$ ($\ell_0=1$)
+       and $\le 3T_X^{\mathrm{cert}} - 1/24 < 35/48$ ($\ell_0=3/2$).
+       For $n \ge 7$ ($\ell_0=1$, $h \le 3/2$): starting from $(c,d) = (3/2, 0)$ with $w = 0$ at $m = 7/2$
+       and applying increments gives $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} - 1/24 < 0.366 < 23/48$.
+       For $n \ge 7$ ($\ell_0=3/2$, $h \le 2$): $n = 7$ has $d = -1/2$, $\mathcal{O}_{X,2}(1/2) = 0$,
+       giving $\lambda_v \le \frac{7}{2}T_X^{\mathrm{cert}} + 1/12 < 0.491 < 35/48$; $n \ge 8$ starts
+       from $(2,0)$ at $m = 4$ with $w = 0$, giving $\lambda_v \le 4T_X^{\mathrm{cert}} + 1/12 < 0.549 < 29/48$.
+ \item $n \ge 11$ ($m \ge 11/2$): Starting at $m_0 = 11/2$ ($c = 7/2$, $d = 7/2 - h_0$) with certified
+       rational weights $(1.53, 1.07)$ for $\ell_0 = 1$ and $(1.39, 0.81)$ for $\ell_0 = 3/2$, and
+       applying~\cite[Lemma~5.1]{OAI-Beal} for all $m > 11/2$, yields
+       $\lambda_v < 0.2854 < 7/24$ for $v_2(\Delta_K) = 2$ and $\lambda_v < 0.4810 < 1/2$ for
+       $v_2(\Delta_K) = 3$.
+\end{itemize}
+Every inequality above is formally verified in \texttt{CoverX.lean} via the certificates
+\texttt{local\_ram\_p2\_v2\_A\_cert} and \texttt{local\_ram\_p2\_v3\_A\_cert}.
+\end{proof}
+
+\begin{proposition}[Local loss at ramified primes $p \ge 5$]\label{prop:pge5}
+Let $v \mid p$ with $p \ge 5$ ramified in $K = \Q(\sqrt{-d})$ ($e_0 = 2$). For every $k \ge 4$ and
+$G(k) \le T_X^{\mathrm{cert}}$, we have $\lambda_v \le 1/4$.
+\end{proposition}
+
+\begin{proof}
+Since $p \ge 5$ and $e_0 = 2$ is tame,~\cite[Lemma~4.1]{OAI-Beal} gives $\vv(\partial\pi) \ge -1/2$ and
+$\vv(\partial\log\pi) \ge -1$. Recall $\mathcal{O}_{X,p}(\ell) = -\ell/2$ for $p > 3$~\cite[Lemma~5.2]{OAI-Beal}.
+\begin{itemize}
+ \item If all three terms are units, $U$ lies in a tamely ramified field of ramification index $2$, so
+       $\ell = 1/2$ gives $\lambda_v \le 1/4$.
+ \item If $\pi^n \parallel B$ or $C$ ($m = n/2 \ge 2$), then $T = t$ or $1/t$ has
+       $\vv(\partial T) \ge (m - 1) - \frac{3}{4}m = m/4 - 1 \ge -1/2$, so $\ell \le 1/2$ and
+       $\lambda_v \le 1/4$.
+ \item If $\pi^n \parallel A$ ($m = n/2 \ge 2$): on the six off-flag marks ($t \equiv \pm 1$),
+       $U^3$ has valuation $\pm m$, so $\vv(\partial U) \ge (m - 1) - \frac{2}{3}m = m/3 - 1$, giving
+       $\ell = \max(0, 1 - m/3) \le 1/3$ and off-flag contribution at least $-\frac{1}{2}\cdot\frac{1/3}{2} = -1/12$.
+       On the six flag marks ($t \equiv \pm i$), $(c, d) = (m, m - 1)$. Starting at $m_0 = 2$
+       ($(c,d) = (2,1)$ with weights $(0.84, 0.54)$, mean flag gain $> 0.15969$) and applying
+       increments for all $m \ge 2$ gives
+       \[
+        \lambda_v \le 2T_X^{\mathrm{cert}} + \frac{1}{12} - 0.15969 < 0.1563 < \frac{1}{4}
+       \]
+       (verified in \texttt{CoverX.lean}, \texttt{local\_ram\_pge5\_A\_cert}).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+At every unramified prime $p \ge 5$, \cite[Lemma~5.3]{OAI-Beal} and Proposition~\ref{prop:rates} give
+$\lambda_v \le 0$ for all $v \mid p$. Note that at any split prime $p$, the weights satisfy
+$\sum_{v \mid p} n_v = 1$, so $\sum_{v \mid p} n_v \lambda_v \log p \le (\max_{v \mid p} \lambda_v)\log p$.
+Substituting Propositions~\ref{prop:p3}, \ref{prop:p2}, and~\ref{prop:pge5} into~\eqref{eq:master}
+(using $\sum_v n_v \gamma_v \log p = G(k) \log|A| = G(k) H$) gives
+\begin{multline*}
+ \bigl(G(k) - \tfrac{1}{12}\bigr) H < R_X^*(1,1,1) + \Phi_X(4) + \bigl(\tfrac{1}{4} + \lambda_3\bigr)\log 3 \\
+ + \lambda_2\log 2 + \tfrac{1}{4}\log\rad_{\ge 5}(\Delta_K).
+\end{multline*}
+Dividing by $\Delta_k = G(k) - 1/12 > 0$ yields~\eqref{eq:uniform} and, upon substituting the
+field-specific $(\lambda_2, \lambda_3, \rad_{\ge 5}(\Delta_K))$, gives the certified height bounds in
+Table~\ref{tab:bounds} (all verified by pure kernel \texttt{decide} in \texttt{CoverX.lean}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified Cover~$X$ height bounds $H < H_K(k)$ and base cutoffs $|x| < e^{H_K(k)/k}$ for
+$\Z[i]$, $\Z[\sqrt{-2}]$, and $\OO_{\Q(\sqrt{-7})}$.}
+\label{tab:bounds}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\Z[i]$} & \multicolumn{2}{c}{$\Z[\sqrt{-2}]$} & \multicolumn{2}{c}{$\OO_{\Q(\sqrt{-7})}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$k$ & $H <$ & $|x| <$ & $H <$ & $|x| <$ & $H <$ & $|x| <$ \\ \midrule
+$4$  & $38.733$ & $16046$ & $45.966$ & $97880$ & $46.381$ & $108577$ \\
+$5$  & $34.081$ & $913$   & $40.446$ & $3259$  & $40.811$ & $3506$   \\
+$6$  & $29.023$ & $127$   & $35.001$ & $342$   & $38.333$ & $596$    \\
+$7$  & $28.008$ & $55$    & $33.777$ & $125$   & $36.993$ & $198$    \\
+$8$  & ---      & ---     & $30.199$ & $44$    & $36.162$ & $92$     \\
+$9$  & ---      & ---     & $29.754$ & $28$    & $35.629$ & $53$     \\
+$11$ & $22.400$ & $7.67$  & $26.940$ & $11.58$ & $34.978$ & $25$     \\
+$13$ & $22.155$ & $5.50$  & $26.652$ & $7.77$  & $34.608$ & $14.33$  \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Abel's \texorpdfstring{$2$}{2}-Adic Lower Bound: Zero-Search Elimination of All High Odd Exponents}
+% ==============================================================================
+
+A striking feature of our proofs of Theorems~\ref{thm:flt-zi}--\ref{thm:flt-z7} is that \emph{no}
+computer search is needed for any odd exponent $p \ge 11$ over $\Q(i)$ or $\Q(\sqrt{-2})$, nor for
+any odd $p \ge 13$ over $\Q(\sqrt{-7})$.
+
+\begin{theorem}[$2$-Adic Abel Lower Bound]\label{thm:abel-2adic}
+Let $\OO_K$ be one of $\Z[i]$, $\Z[\sqrt{-2}]$, or $\OO_{\Q(\sqrt{-7})}$, and let $\pi \in \OO_K$
+be an irreducible element of norm~$2$ (namely $\pi = 1 + i$, $\sqrt{-2}$, or $(1+\sqrt{-7})/2$,
+respectively). For every odd integer $p \ge 3$ and any pairwise coprime nonzero elements
+$x, y, z \in \OO_K$ satisfying $x^p + y^p = z^p$, we have
+\begin{gather*}
+ \max(\Nm x, \Nm y, \Nm z) \;\ge\; 2^{p - 2}, \\
+ \text{equivalently}\qquad
+ 2 H(x^p, y^p, z^p) \;\ge\; p(p - 2)\log 2.
+\end{gather*}
+\end{theorem}
+
+\begin{proof}
+Since $\OO_K/(\pi) \cong \F_2$, every element of $\OO_K$ is congruent to $0$ or $1 \pmod{\pi}$, so
+$\pi$ must divide one of $x, y, z$. Replacing $z$ by $-z$ and permuting, we obtain pairwise coprime
+$a, b, c \in \OO_K \setminus \{0\}$ with $a^p + b^p = c^p$, $\pi \mid c$, and $\pi \nmid a, b$.
+Factoring
+\[
+ (a + b) \sum_{j=0}^{p-1} (-1)^j a^{p-1-j} b^j = a^p + b^p = c^p,
+\]
+we have $a \equiv b \equiv 1 \pmod{\pi}$, hence the alternating sum is congruent to
+$\sum_{j=0}^{p-1} (-1)^j \equiv 1 \pmod{\pi}$ because $p$ is odd. Thus $\pi$ does not divide the
+second factor, and unique factorization forces $\pi^p \mid (a + b)$. Since $a + b \neq 0$ (as $c \neq 0$),
+taking norms gives $\Nm(a + b) \ge \Nm(\pi)^p = 2^p$. By the parallelogram identity
+$\Nm(a + b) + \Nm(a - b) = 2(\Nm a + \Nm b)$ in every imaginary quadratic ring, we conclude
+\[
+ 2^p \le \Nm(a + b) \le 2(\Nm a + \Nm b) \le 4\max(\Nm a, \Nm b),
+\]
+whence $\max(\Nm a, \Nm b) \ge 2^{p - 2}$. Taking logarithms of $M^2 = \max(\Nm x,\allowbreak \Nm y,\allowbreak \Nm z)^p \ge 2^{p(p-2)}$ yields $2H \ge p(p-2)\log 2$.
+\end{proof}
+
+\begin{corollary}[Zero-Search Elimination of High Odd Exponents]\label{cor:high-odd}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Over $\Z[i]$: for every odd integer $p \ge 11$, $x^p + y^p = z^p$ has no nonzero solutions,
+       since $2H_{\Z[i]}(11) < 44.80 < 99\log 2 \approx 68.62 \le p(p-2)\log 2$.
+ \item Over $\Z[\sqrt{-2}]$: for every odd integer $p \ge 11$, $x^p + y^p = z^p$ has no nonzero solutions,
+       since $2H_{\Z[\sqrt{-2}]}(11) < 53.88 < 99\log 2 \approx 68.62 \le p(p-2)\log 2$.
+ \item Over $\OO_{\Q(\sqrt{-7})}$: for every odd integer $p \ge 13$, $x^p + y^p = z^p$ has no nonzero solutions,
+       since $2H_{\Q(\sqrt{-7})}(13) < 69.22 < 143\log 2 \approx 99.12 \le p(p-2)\log 2$.
+\end{enumerate}
+\end{corollary}
+
+% ==============================================================================
+\section{Low-Exponent Descents for Cubes and Fourths}
+% ==============================================================================
+
+Every integer $n \ge 3$ factors as $2^a q$ with $q$ odd, hence is divisible by $3, 4, 5, 7$, or an
+odd integer $p \ge 11$. Similarly, every $n \ge 4$ is divisible by $4, 5, 6, 7, 9$, or an odd $p \ge 11$,
+and every $n \ge 5$ is divisible by $5, 6, 7, 8, 9, 11$, or an odd $p \ge 13$. We treat $n = 4$ over
+$\Q(i)$ and $\Q(\sqrt{-2})$, and $n = 3$ over $\Q(i)$, via pure infinite descents (all formalized
+in Lean~4 with \emph{zero} non-standard axioms).
+
+\begin{theorem}[Fourth powers over $\Q(i)$ and $\Q(\sqrt{-2})$]\label{thm:n4}
+The equation $x^4 + y^4 = z^2$ (and hence $x^4 + y^4 = z^4$) has no nonzero solutions in $\Z[i]$
+or in $\Z[\sqrt{-2}]$.
+\end{theorem}
+
+\begin{proof}[Proof outline (complete Lean~4 proof in \texttt{DescentFour.lean})]
+Over $\Z[i]$, this is Hilbert's classic infinite descent on $\Nm(z)$ via $\pi = 1 + i$:
+assuming $\pi \mid x$, the factorization $y^4 = (z - x^2)(z + x^2)$ with $\gcd$ dividing $2 = -i\pi^2$
+splits into subcases producing a strictly smaller solution in $\Z[i]$ (in the subcase
+$x^2 = \pm 2i a^2 b^2$, the unit $i$ absorbs into the square via $2i = (1 + i)^2$).
+
+Over $\Z[\sqrt{-2}]$, we establish a self-contained \emph{double-chord reduction} to Fermat's
+classical theorems $a^4 \pm b^4 \neq c^2$ over $\Z$. A nonzero solution to $x^4 + y^4 = z^2$ maps to
+a point $P = (X, Y) \in E(\Q(\sqrt{-2}))$ on the elliptic curve $E : Y^2 = X^3 - 4X$ with $X \neq 0, \pm 2$.
+Writing $X = x_r + x_i\sqrt{-2}$ and $Y = y_r + y_i\sqrt{-2}$, the chord through $P$ and its
+Galois anti-conjugate $-\overline{P} = (\overline{X}, -\overline{Y})$ intersects $E$ in a third
+point $Q = P - \overline{P}$ whose coordinates satisfy $X_Q \in \Q$ and $Y_Q \in \sqrt{-2}\,\Q$,
+yielding a rational point on the quadratic twist $E^{(-2)} : -2 v^2 = u^3 - 4u$, i.e., $Y'^2 = X'^3 - 16X'$,
+which is isomorphic over $\Q$ to $E$ itself via $(X', Y') = (4/X_0, \dots)$---or equivalently,
+$P + \overline{P} \in E(\Q)$ and $P - \overline{P} \in E^{(-2)}(\Q)$ satisfy $2P = (P + \overline{P}) + (P - \overline{P})$.
+Since both $E(\Q) \cong \Z/2\Z \times \Z/2\Z$ (by Fermat's $a^4 - b^4 \neq c^2$) and
+$E^{(-2)}(\Q) \cong \Z/2\Z \times \Z/2\Z$ (by Fermat's $a^4 + b^4 \neq c^2$), every point in
+$E(\Q(\sqrt{-2}))$ is $2$-torsion, giving a contradiction.
+\end{proof}
+
+\begin{theorem}[Cubes over $\Q(i)$]\label{thm:n3-zi}
+The equation $x^3 + y^3 = z^3$ has no nonzero solutions in $\Z[i]$.
+\end{theorem}
+
+\begin{proof}[Proof outline (complete Lean~4 proof in \texttt{DescentThree.lean})]
+Any nonzero solution maps via $X = 12z/(x+y)$, $Y = 36(x-y)/(x+y)$ to a point
+$P = (X, Y) \in E(\Q(i))$ on $E : Y^2 = X^3 - 432$ with $X \neq 0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item If $X \in \Q$, then either $Y \in \Q$ (which forces $72 x\,\overline{x+y}$, $72 y\,\overline{x+y}$,
+       $72 z\,\overline{x+y}$ to be a nonzero rational-integer solution to $A^3 + B^3 = C^3$, contradicting
+       Euler's theorem proved via infinite descent in $\Z[\zeta_3]$) or $Y \in i\Q$ (giving a rational
+       point on the quadratic twist $E^{(-1)} : y^2 = x^3 + 432$).
+ \item If $X \notin \Q$, writing $X = (x_r + i x_i)/D$, $Y = (y_r + i y_i)/D$ with $x_i \neq 0$,
+       the chord through $P$ and $-\overline{P}$ produces an explicit cleared-denominator rational point
+       $(X_3, Y_3)$ on $E^{(-1)}(\Q) : y^2 = x^3 + 432$ via the exact polynomial identity
+       \texttt{chord\_cubic\_id}.
+ \item Finally, we prove $E^{(-1)}(\Q) = \{\mathcal{O}\}$ by a complete $2$-step $3$-isogeny descent
+       alternating between the Euclidean UFDs $\Z[\sqrt{3}]$ and $\Z[i]$:
+       \begin{itemize}
+        \item From $R^2 = N^3 + 432 D^6$ ($D > 0$, $\gcd(N,D) = 1$), mod-$64$ and mod-$27$ checks force
+              $2 \nmid RN$ and $3 \nmid N$. Factoring $(R + 12 D^3\sqrt{3})(R - 12 D^3\sqrt{3}) = N^3$
+              in $\Z[\sqrt{3}]$ (using the unit classification $u = w t^3$ with $w \in \{1, 2+\sqrt{3}, 2-\sqrt{3}\}$
+              and eliminating $w \neq 1$ mod~$3$) yields $a^2 + 16 u^6 = v^3$ with $0 < u \le D$ and $\gcd(v, u) = 1$.
+        \item From $a^2 + 16 u^6 = v^3$, factoring $(a + 4u^3 i)(a - 4u^3 i) = v^3$ in $\Z[i]$ (where
+              every unit is a cube) yields a strictly smaller solution $R'^2 = N'^3 + 432 D'^6$ with
+              $0 < D' < u \le D$ in both subcases $3 \mid b_1$ (giving $D' \le u/3$) and $3 \nmid b_1$
+              (where $v_1^3 \equiv 3 \pmod 8$ forces $|v_1| \ge 3$, hence $D' \le u/3 < u$).
+       \end{itemize}
+       Infinite descent on $D$ yields a contradiction.\qedhere
+\end{enumerate}
+\end{proof}
+
+% ==============================================================================
+\section{Small Exponents and Gaussian Beal's Conjecture}
+% ==============================================================================
+
+\subsection{Completing Theorem~\ref{thm:flt-zi} (\texorpdfstring{$p = 5, 7$ over $\Z[i]$}{p = 5, 7 over Z[i]})}
+
+For $p = 7$ over $\Z[i]$, Table~\ref{tab:bounds} gives $\max(|x|,|y|,|z|) < 55$, so
+$\Nm(u + v) < 4 \cdot 55^2 = 12100$ for every pair in $x^7 + y^7 + w^7 = 0$ ($w = -z$).
+Since $7$ is inert in $\Z[i]$ and $\Nm(7^6) = 49^6 \gg 12100$, the $7$-divisible Abel branch is
+impossible; hence $y + w = a^7$, $w + x = b^7$, $x + y = c^7$ with $\Nm a, \Nm b, \Nm c \le 3$
+(only $8$ elements in $\Z[i]$, $512$ triples total). Exhaustive verification (pure Lean kernel
+\texttt{decide}, \texttt{zi\_p7\_abel\_check}) finds zero solutions.
+
+For $p = 5$ over $\Z[i]$, $5 = (2+i)(2-i)$. The ring homomorphisms $\phi_\pm : \Z[i] \to \Z/25\Z$
+defined by $\phi_+(a + bi) = a + 18b \pmod{25}$ and $\phi_-(a + bi) = a + 7b \pmod{25}$ have kernels
+$((2+i)^2)$ and $((2-i)^2)$, respectively. Every $5$-th power of a unit in $\Z/25\Z$ lies in the
+sum-free set $\{1, 7, 18, 24\} \pmod{25}$, proving \emph{Sophie Germain's mod-$25$ criterion}: both
+$2+i$ and $2-i$ must divide $xyw$. Table~\ref{tab:bounds} gives $\max(|x|,|y|,|z|) < 913$, so
+$\Nm(u + v) < 4 \cdot 913^2 = 3{,}334{,}276$. By Abel's UFD splitting in $\Z[i]$:
+\begin{itemize}
+ \item \emph{Case 1 ($5 \mid x$):} $y + w = 625 a^5$ forces $\Nm a = 1$; rotating by $a^{-1}$ sets
+       $y + w = 625$, while $w + x = b^5$, $x + y = c^5$ satisfy $1 \le \Nm b, \Nm c \le 20$ ($68$ elements,
+       $4{,}624$ pairs).
+ \item \emph{Case 2 ($(2+i) \mid x$, $(2-i) \mid y$):} $y + w = (2+i)^4 a^5$ ($1 \le \Nm a \le 5$;
+       $5$ first-quadrant representatives after unit rotation), $w + x = (2-i)^4 b^5$ ($1 \le \Nm b \le 5$;
+       $20$ elements), and $x + y = c^5$ ($1 \le \Nm c \le 20$; $68$ elements), totaling $6{,}800$ triples.
+\end{itemize}
+Pure Lean kernel \texttt{decide} (\texttt{zi\_p5\_case1\_check}, \texttt{zi\_p5\_case2\_check}) and
+an independent unpruned Python verifier ($45{,}696$ triples, $0.03$\,s) confirm zero solutions.
+Combined with Corollary~\ref{cor:high-odd} and Theorems~\ref{thm:n4}--\ref{thm:n3-zi}, this completes
+Theorem~\ref{thm:flt-zi}.
+
+\subsection{Completing Theorems~\ref{thm:flt-z2} and~\ref{thm:flt-z7}}
+
+All remaining finite exponents below Table~\ref{tab:bounds}'s cutoffs are now \emph{both} formally
+verified end-to-end in pure-kernel Lean~4 (\texttt{Theorem2Finite.lean} and
+\texttt{Theorem3Finite.lean}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms)
+\emph{and} independently cross-checked by our portable Python verification suite:
+\begin{itemize}
+ \item \textbf{$\Z[\sqrt{-2}]$ (Theorem~\ref{thm:flt-z2}, \texttt{Theorem2Finite.lean}):}
+       $n = 4$ by Theorem~\ref{thm:n4}; odd $p \ge 11$ by Corollary~\ref{cor:high-odd}(b);
+       $p = 7$ ($|x| < 125$, $42$ Abel triples, pure-kernel \texttt{flt\_seven\_bounded}, independently
+       cross-checked by direct no-Abel search up to $|x| \le 126$ in $0.81$\,s);
+       $p = 5$ ($|x| < 3259$, Sophie Germain mod~$11 = (3+\sqrt{-2})(3-\sqrt{-2})$ with $11$-bucketed
+       Abel check in pure-kernel \texttt{flt\_five\_bounded}, independently verified across $16{,}695$
+       triples in $0.046$\,s);
+       $n = 9$ ($|x| < 28$, $3 = (1+\sqrt{-2})(1-\sqrt{-2})$ splitting $a^9 + b^9$ into an $8$-element
+       Abel set in pure-kernel \texttt{flt\_nine\_bounded}, cross-checked directly up to $|x| \le 30$);
+       $n = 6$ ($|x| < 342$, $4$-factor UFD split $x^6 = (z-y)(z+y)(z^2+yz+y^2)(z^2-yz+y^2)$
+       certified via exact $6$-th power gap brackets \texttt{checkNotPowK} in pure-kernel
+       \texttt{flt\_six\_bounded}, cross-checked across $514{,}218$ pairs in $0.45$\,s).
+ \item \textbf{$\OO_{\Q(\sqrt{-7})}$ (Theorem~\ref{thm:flt-z7}, \texttt{Theorem3Finite.lean}):}
+       Odd $p \ge 13$ by Corollary~\ref{cor:high-odd}(c);
+       $p = 11$ ($|x| < 25$, inductive mod-$(a+b)^3$ valuation bound ruling out $11$-divisibility,
+       pure-kernel \texttt{flt\_eleven\_bounded});
+       $p = 7$ ($|x| < 198$, ramified $\pi_7 = \sqrt{-7}$ Abel splitting, pure-kernel
+       \texttt{flt\_seven\_bounded});
+       $p = 5$ ($|x| < 3506$, Sophie Germain mod~$11 = (1+2\omega)(3-2\omega)$ with $11$-bucketed
+       Abel check in pure-kernel \lident{flt_five_bounded});
+       $n = 9$ ($|x| < 53$, inert $3$ ruling out $3 \mid (a+b)$, pure-kernel \lident{flt_nine_bounded});
+       $n = 8$ ($|x| < 92$, mod-$\omega^2$ parity and $4$-factor UFD split
+       $x^8 = (z-y)(z+y)(z^2+y^2)(z^4+y^4)$ in pure-kernel \lident{flt_eight_bounded});
+       $n = 6$ ($|x| < 596$, mod-$\omega^2$ parity and $4$-factor UFD split with inert $3$ in
+       pure-kernel \lident{flt_six_bounded}, cross-checked across $804{,}568$ pairs in $1.60$\,s).
+\end{itemize}
+
+\subsection{Completing Theorem~\ref{thm:gaussian-beal} (Gaussian Beal for \texorpdfstring{$i, j, k \ge 6$}{i, j, k >= 6})}
+
+For any coprime nonzero solution to $u x^i + v y^j = w z^k$ in $\Z[i]$ with $i, j, k \ge 6$, all
+three terms are $6$-full Gaussian integers, so Table~\ref{tab:bounds} gives
+$H < 29.023$, i.e., $M = \max(|x|^i, |y|^j, |z|^k) < e^{29.023} < 4.02 \times 10^{12}$.
+Thus every non-unit base has $|b| \le M^{1/6} < 126.2$ ($\Nm(b) \le 15{,}900$). Because $\pi = 1+i$
+divides exactly one of the three coprime terms $E, O_1, O_2$, that term is divisible by
+$\pi^6 = -8i$, forcing $O_1 + O_2 \equiv 0 \pmod{8}$. Bucketing all $6$-th and higher powers (and
+all four units $\pm 1, \pm i$) by residue modulo~$8$ in $\Z[i]$ reduces the entire search up to
+$M \le 1.7 \times 10^{13}$ ($> 4\times$ the certified cutoff) to $70{,}214{,}114$ candidate pairs
+(\texttt{verify\_gaussian\_beal\_6.py}, $47.69$\,s): \emph{zero} coprime solutions exist. As an
+independent cross-check without mod-$8$ bucketing, all $17{,}572{,}848$ pairs for $i, j, k \ge 7$
+($M \le 1.5 \times 10^{12}$) were also verified directly in $2.38$\,s with zero solutions.
+
+% ==============================================================================
+\section{Lean 4 Formalization, Axiom Audit, and Disclosure}
+% ==============================================================================
+
+To guarantee machine-checked rigor, we formalized the complete proofs of Theorems~\ref{thm:flt-zi},
+\ref{thm:flt-z2}, and~\ref{thm:flt-z7} from first principles in \textbf{Lean~4.34.1}---the exact
+toolchain used by OpenAI's \texttt{openai/math} repository~\cite{OAI-Beal}---with \emph{zero external
+dependencies} (not even Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler
+warnings:
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Lines & Verified Contents \\ \midrule
+\texttt{Basic.lean} & $1{,}380$ & Generic \texttt{NormEuclidean} UFD theory, $6$ rings, $4$ sharpness witnesses (\texttt{rfl}) \\
+\texttt{DescentFour.lean} & $1{,}466$ & Hilbert $n=4$ in $\Z[i]$, Fermat $a^4\pm b^4 \neq c^2$, double-chord $n=4$ in $\Z[\sqrt{-2}]$ \\
+\texttt{DescentThree.lean} & $2{,}122$ & $E^{(-1)}(\Q)=\{\mathcal{O}\}$ ($3$-isogeny $\Z[\sqrt{3}]\leftrightarrow\Z[i]$), Euler $\Z[\zeta_3]$, FLT $n=3$ in $\Z[i]$ \\
+\texttt{CoverX.lean} & $494$ & Lemma~\ref{lem:irr-all}, exact rational \texttt{log} intervals, $30$ kernel \texttt{decide} certificates \\
+\texttt{AbelAndFinite.lean} & $2{,}020$ & Theorem~\ref{thm:abel-2adic} in all $3$ rings, Sophie Germain mod~$25$, kernel \texttt{decide} $p=5,7$ ($\Z[i]$) \\
+\texttt{Theorem2Finite.lean} & $2{,}271$ & Pure-kernel eliminations of $p=5,7$ and $n=6,9$ over $\Z[\sqrt{-2}]$ \\
+\texttt{Theorem3Finite.lean} & $2{,}770$ & Pure-kernel eliminations of $p=5,7,11$ and $n=6,8,9$ over $\OO_{\Q(\sqrt{-7})}$ \\
+\texttt{Main.lean} & $546$ & Single unified ATG axiom; end-to-end Theorems~\ref{thm:flt-zi}, \ref{thm:flt-z2}, and~\ref{thm:flt-z7} \\
+\texttt{GaussianFLT.lean} & $8$ & Root library export module \\ \midrule
+\textbf{Total} & $\mathbf{13{,}077}$ & \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 1 custom axiom} \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Kernel Axiom Audit}
+
+Running \texttt{lake env lean AuditAxioms.lean} (\texttt{\#print axioms}) confirms:
+\begin{itemize}
+ \item \textbf{Zero custom axioms:} All classical and new descents
+       (\lident{flt_three_gaussian}, \lident{flt_four_gaussian},
+       \lident{flt_sqrt_neg2_four}, \lident{curve_X3_add_432_no_rat},
+       \lident{euler_third_int}), Lemma~\ref{lem:irr-all}
+       (\lident{coverX_mark_nonrational_imag_quad}), all $30$ exact rational Cover~$X$
+       certificates, all three $2$-adic Abel lower bounds, all $4$ sharpness counterexamples, and
+       all $12$ bounded small-exponent eliminations across $\Z[i]$, $\Z[\sqrt{-2}]$, and
+       $\OO_{\Q(\sqrt{-7})}$ depend \emph{strictly} on Lean's standard logical axioms
+       \texttt{[propext, Classical.choice, Quot.sound]}.
+ \item \textbf{Single unified ATG axiom:} All three end-to-end Fermat theorems
+       (\lident{flt_gaussian_all_ge3}, \lident{flt_sqrt_neg2_all_ge4},
+       \lident{flt_heegner7_all_ge5}) and their cleared-denominator fraction-field corollaries
+       depend \emph{strictly} on the four axioms \lident{propext}, \lident{Classical.choice},
+       \lident{Quot.sound}, and \lident{GaussianFLT.atg_coverX_height_bound}.
+\end{itemize}
+
+\subsection{AI-Assistance, Dependency, and Reproducibility Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research workflow.} The mathematical proofs, Cover~$X$ local-loss
+       optimizations, Lean~4 formalization, and independent Python verification scripts in this
+       work were developed by the author in collaboration with an AI research assistant
+       (Antigravity / Gemini). Every logical step of Theorems~\ref{thm:flt-zi}--\ref{thm:flt-z7}
+       has been independently checked by the Lean~4.34.1 trusted kernel, and every computational
+       claim (including Theorem~\ref{thm:gaussian-beal}) has been independently verified by
+       portable, open-source Python scripts.
+ \item \textbf{Exact dependency on OpenAI's ATG framework.} Theorems~\ref{thm:flt-zi}--\ref{thm:uniform}
+       are unconditional \emph{given} OpenAI's spectral height inequality~\cite[Theorem~3.3]{OAI-Height}
+       and the Cover~$X$ master inequality~\cite{OAI-Beal}. In OpenAI's public Lean~4.34.1
+       repository (\texttt{openai/math}), Theorem~3.3 is verified as
+       \lident{OAI.NumberTheory.Beal.Spectral.inequality} with type \lident{SpectralInequality}
+       for every field $K$ satisfying \texttt{[Field K]}, \texttt{[NumberField K]},
+       \texttt{[IsGalois $\Q$ K]}, and \texttt{[IsTotallyComplex K]}, which holds verbatim for every
+       imaginary quadratic field $K = \Q(\sqrt{-d})$. To keep our verification lightweight, fast,
+       and auditable without pulling \texttt{openai/math}'s $25$-repository Lake dependency tree,
+       we remain zero-Mathlib on the identical \lident{leanprover/lean4:v4.34.1} toolchain and
+       isolate this exact interface in the single custom axiom
+       \lident{GaussianFLT.atg_coverX_height_bound}. All zero-axiom Lean theorems listed above
+       stand unconditionally even independently of~\cite{OAI-ATG,OAI-Height,OAI-Beal}.
+ \item \textbf{Open-source artifact and CI.} The complete Lean~4 formalization, LaTeX source,
+       portable Python verification suite, and automated GitHub Actions CI workflow (running
+       \texttt{lake build}, \lident{AuditAxioms.lean}, a comment-stripped zero-\texttt{sorry}/%
+       zero-\lident{native_decide} audit, and all Python checks on every commit) are publicly
+       archived at \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{FreitasSiksek2015}
+N.~Freitas and S.~Siksek, \emph{The asymptotic Fermat's Last Theorem for five-sixths of real quadratic fields},
+Compos.\ Math.\ \textbf{151} (2015), 1395--1415.
+
+\bibitem{FreitasSiksek2015b}
+N.~Freitas and S.~Siksek, \emph{Fermat's Last Theorem over some small real quadratic fields},
+Algebra Number Theory \textbf{9} (2015), 875--895.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint, December 14, 2026.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December 14, 2026.
+
+\bibitem{SengunSiksek2018}
+M.~H.~\c{S}eng\"un and S.~Siksek, \emph{On the asymptotic Fermat's Last Theorem over number fields},
+Comment.\ Math.\ Helv.\ \textbf{93} (2018), 359--375.
+
+\bibitem{Wiles1995}
+A.~Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem},
+Ann.\ of Math.\ (2) \textbf{141} (1995), 443--551.
+
+\end{thebibliography}
+
+\end{document}

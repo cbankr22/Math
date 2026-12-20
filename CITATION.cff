@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification code, please cite it as below."
+title: "Unconditional Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7)), Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry"
+type: software
+authors:
+  - given-names: "Colin"
+    alias: "cbankr22"
+date-released: "2026-12-20"
+version: "1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/cbankr22/Math"
+url: "https://github.com/cbankr22/Math"
+keywords:
+  - "Fermat's Last Theorem"
+  - "imaginary quadratic fields"
+  - "Gaussian integers"
+  - "Beal's conjecture"
+  - "Arithmetic Tensor Geometry"
+  - "Lean 4"
+  - "formal verification"
+abstract: >-
+  Extension of the Cover X spectral height machinery of Arithmetic Tensor Geometry
+  to arbitrary imaginary quadratic fields K = Q(sqrt(-d)), yielding unconditional
+  Fermat's Last Theorem over Q(i) (all n >= 3), Q(sqrt(-2)) (all n >= 4, sharp),
+  and Q(sqrt(-7)) (all n >= 5, sharp), Gaussian Beal's conjecture for i, j, k >= 6,
+  and uniform tower-free height bounds across all imaginary quadratic fields,
+  accompanied by a self-contained zero-Mathlib Lean 4.34.1 formalization of all
+  three Fermat theorems under a single transparent ATG Cover X axiom boundary.

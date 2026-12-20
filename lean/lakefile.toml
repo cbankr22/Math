@@ -1,0 +1,6 @@
+name = "GaussianFLT"
+version = "0.1.0"
+defaultTargets = ["GaussianFLT"]
+
+[[lean_lib]]
+name = "GaussianFLT"
