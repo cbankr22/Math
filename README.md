@@ -1,6 +1,7 @@
 # Math
 
 [![CI — Lean 4 Verification, Axiom Audit, and Python Checks](https://github.com/cbankr22/Math/actions/workflows/ci.yml/badge.svg)](https://github.com/cbankr22/Math/actions/workflows/ci.yml)
+[![Hexagon: 2612.05237](https://img.shields.io/badge/Hexagon-2612.05237-teal)](https://hexagonmath.org/2612.05237)
 [![DOI](https://zenodo.org/badge/github/1504711912.svg)](https://doi.org/10.5281/zenodo.25465758)
 [![Lean 4.34.1](https://img.shields.io/badge/Lean-4.34.1-blue)](lean/lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/Code%20License-Apache--2.0-green)](LICENSE)

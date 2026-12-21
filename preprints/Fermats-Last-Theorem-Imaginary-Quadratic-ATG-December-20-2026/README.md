@@ -1,7 +1,7 @@
 # [Unconditional Fermat's Last Theorem over $\mathbb{Q}(i)$, $\mathbb{Q}(\sqrt{-2})$, and $\mathbb{Q}(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry](paper.pdf)
 
 Colin Acker ([`0009-0004-7750-305X`](https://orcid.org/0009-0004-7750-305X), `@cbankr22`, AI-assisted with Antigravity / Gemini)  
-December 20, 2026 · **DOI:** [`10.5281/zenodo.25465758`](https://doi.org/10.5281/zenodo.25465758)  
+December 20, 2026 · **Hexagon:** [`hexagon:2612.05237`](https://hexagonmath.org/2612.05237) · **DOI:** [`10.5281/zenodo.25465758`](https://doi.org/10.5281/zenodo.25465758)  
 **Family:** [001 — Arithmetic Tensor Geometry over Imaginary Quadratic Fields](../../CONTENTS.md#family-001) (Number Theory)
 
 ## Summary of Results
@@ -47,7 +47,7 @@ For the Lean 4.34.1 formalization (`13,115` lines, zero Mathlib, zero `sorry`, z
 @misc{Acker2026:FLT-Imaginary-Quadratic-ATG,
   author       = {Acker, Colin},
   title        = {{Unconditional Fermat's Last Theorem over $\mathbb{Q}(i)$, $\mathbb{Q}(\sqrt{-2})$, and $\mathbb{Q}(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry}},
-  howpublished = {Zenodo / GitHub preprint},
+  howpublished = {Hexagon preprint \texttt{hexagon:2612.05237} (\url{https://hexagonmath.org/2612.05237})},
   doi          = {10.5281/zenodo.25465758},
   url          = {https://doi.org/10.5281/zenodo.25465758},
   year         = {2026},

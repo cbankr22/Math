@@ -4,6 +4,10 @@ This log records new result families, manuscripts, formalization upgrades, and a
 
 ## December 20, 2026
 
+**Family 001 Published on Hexagon (`hexagon:2612.05237`)**
+
+- Published Family 001 live on Hexagon at [`https://hexagonmath.org/2612.05237`](https://hexagonmath.org/2612.05237) (Zenodo Concept DOI: [`10.5281/zenodo.25465758`](https://doi.org/10.5281/zenodo.25465758)).
+
 **Family 001 Bibliography & Prior-Work Attribution Upgrade**
 
 - Expanded bibliography in `paper.tex` from 7 to 21 verified references (all journals, volumes, years, and page numbers verified directly: Aigner 1934, Darmon–Granville 1995, de Moura–Ullrich 2021, Freitas–Siksek 2015a/b, Fueter 1913, Gross–Rohrlich 1978, Hao–Parry 1984, Hilbert 1897, Jarvis–Meekin 2004, Klassen–Tzermias 1997, Mauldin 1997, Mordell 1968, OpenAI 2026a/b/c, Şengün–Siksek 2018, Taylor–Wiles 1995, Ţurcaş 2018/2020, Wiles 1995) and moved Jarvis–Meekin (2004) accurately to the real-quadratic sentence ($\mathbb{Q}(\sqrt{2})$).
