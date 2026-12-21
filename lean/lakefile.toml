@@ -1,6 +1,15 @@
-name = "GaussianFLT"
-version = "0.1.0"
-defaultTargets = ["GaussianFLT"]
+name = "Math"
+version = "0.2.0"
+defaultTargets = ["GaussianFLT", "GenFermat23pSzpiro", "BinomialIrrThue", "UniversalFLT"]
 
 [[lean_lib]]
 name = "GaussianFLT"
+
+[[lean_lib]]
+name = "GenFermat23pSzpiro"
+
+[[lean_lib]]
+name = "BinomialIrrThue"
+
+[[lean_lib]]
+name = "UniversalFLT"

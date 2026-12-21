@@ -1,0 +1,2046 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage[left=0.82in,right=0.82in,top=0.72in,bottom=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\setlist[itemize]{itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{itemsep=1pt,topsep=2pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\spht}{h_{\mathrm{sp}}}
+\newcommand{\PhiDih}{\Phi_{\mathrm{dih}}}
+
+\title[Effective Irrationality Measures and Binomial Thue--Mahler via ATG]{%
+Uniform Effective Irrationality Measures for All $d$-th Roots $(b/a)^{1/d}$ ($d \ge 3$)
+and Explicit Tower-Free Polynomial Binomial Thue--Mahler Bounds
+via Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We apply the spectral height machinery of Arithmetic Tensor Geometry (ATG)---introduced by OpenAI
+in December 2026---to establish completely uniform, unconditional, tower-free effective
+irrationality measures for \emph{every} irrational $d$-th root $(b/a)^{1/d}$
+($a, b \in \Z_{\ge 1}$, $d \ge 3$) and explicit tower-free polynomial bounds for binomial
+Thue--Mahler equations $a x^d - b y^d = m \prod_{p \in S} p^{k_p}$, together with a sharp
+structural obstruction identifying binomial forms as the natural boundary of pure finite-place
+spectral height inequalities.
+
+Orchestrating three finite covers of $\PP^1$---OpenAI's pure $\Q$-rational Covers~$D$
+(degree~$6$) and~$X$ (degree~$12$), and an adapted dihedral $(2,2,6)$ cover (degree~$12$)
+over $F = \Q(\sqrt{3})$ equipped with a conjugation-compatible $F$-dependent split metric
+resolving the single-metric trap in~\cite{OAI-Height}---together with a $d$-independent
+prime-activation method for $p \mid ab$, exact product-rule local bounds at $p = 2, 3$, and an
+automatic wedge-stability proof, we establish four main results (every constant certified in exact
+\lident{fractions.Fraction} interval arithmetic, zero floating-point trust):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Uniform effective irrationality measures ($d \ge 3$):} For all $a, b \in \Z_{\ge 1}$
+       with $(b/a)^{1/d} \notin \Q$ and all $x \in \Z$, $y \in \Z_{\ge 1}$,
+       $|(b/a)^{1/d} - x/y| > C_d (ab)^{-K_d} y^{-\mu_d}$ ($\mu_d < d$). At $d = 3$,
+       Dihedral~$(2,2,6)$ yields $\mu_3 \le 2.95829 < 3$ uniformly for all $(a, b)$
+       ($K_3 \le 1.3814$, $C_3 > e^{-5.973}$). Using pure $\Q$-rational flags (zero stability
+       check), Cover~$X$ gives $\mu_d \le 0.912164\,d + 0.095758$ ($\kappa_d = 1$, $K_d < 1.92$)
+       for all $d \ge 4$, and Cover~$D$ gives $\mu_d \le 0.789118\,d + 0.664919$
+       ($\kappa_d < 1.12$, $K_d < 1.91$) for all $d \ge 6$.
+ \item \textbf{All-signs tower-free binomial Thue--Mahler ($d \ge 4$):} For all $d \ge 4$,
+       $a, b, m \in \Z \setminus \{0\}$, and finite prime sets $S$ ($P_S = \prod_{p \in S} p$),
+       every coprime nonzero solution to $a x^d - b y^d = m \prod_{p \in S} p^{k_p}$ (arbitrary
+       signs and $k_p \ge 0$) satisfies
+       $\max(|a x^d|, |b y^d|) \le 2.01 \times 10^{36} \cdot |ab| \cdot \rad(|ab|)^{15.6504} \cdot \rad(|m| P_S)^{15.6504}$,
+       with zero dependence on $|S|$ or $k_p$, tightening to $E_m \le 10.7815$ at $d = 20$.
+ \item \textbf{Two-regime cubic Thue--Mahler ($d = 3$):} With
+       $\theta = \frac{\log\min(|a x^3|, |b y^3|)}{\log\max(|a x^3|, |b y^3|, |m u_S|)}$, we prove
+       tower-free polynomial bounds for $a x^3 \cdot b y^3 > 0$, $\theta > 0.89248$ (in particular
+       $|m u_S| \le \frac{1}{2}\max(|a x^3|, |b y^3|)$) and for all-signs $\theta < 0.40230$ (in
+       particular $a x^3 \pm b = m u_S$), isolating $\theta \in [0.4023, 0.8925]$ as the exact
+       open cubic gap for current degree-$12$ covers.
+ \item \textbf{General unit Thue obstruction:} For any irreducible binary form
+       $F(x, y) = a_0 \prod_{i=1}^d (x - \alpha_i y) \in \Z[x, y]$ ($d \ge 3$) and coprime
+       solution of $F(x, y) = 1$, $\nu_v(x - \alpha_i y) = 0$ at all $p \nmid a_0\Delta_F$ and
+       total finite-place contact is $O(\log|a_0\Delta_F|)$, independent of $\max(|x|, |y|)$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+\subsection{Historical Context and Motivation}
+
+For an irrational algebraic number $\alpha \in \R$ of degree $d \ge 3$, an \emph{irrationality
+measure} $\mu$ asserts the existence of an effective or ineffective constant $C = C(\alpha, \mu) > 0$
+such that
+\begin{equation}\label{eq:irr-def}
+ \left|\alpha - \frac{x}{y}\right| \;>\; C\,y^{-\mu}
+ \qquad\text{for all } x \in \Z,\; y \in \Z_{\ge 1}.
+\end{equation}
+Liouville~\cite{Liouville1851} established the classical effective baseline $\mu = d$ in 1844--1851.
+In a landmark sequence of ineffective breakthroughs, Thue~\cite{Thue1909} lowered the exponent to
+$\mu > \frac{d}{2} + 1$ (proving finiteness of integer solutions to Thue equations $F(x, y) = m$),
+Siegel~\cite{Siegel1929} improved this to $\mu > 2\sqrt{d}$, Mahler~\cite{Mahler1933} proved the
+ineffective finiteness of $S$-integer solutions to Thue--Mahler equations
+$F(x, y) = m \prod_{p \in S} p^{k_p}$, and Roth~\cite{Roth1955} achieved the optimal ineffective
+exponent $\mu > 2$. Because all four proofs rely on the construction of an auxiliary polynomial via
+Dirichlet's box principle without locating the first exceptionally good approximation, none of them
+yields an effective constant $C$ in~\eqref{eq:irr-def} or an effective upper bound on solutions to
+Thue or Thue--Mahler equations.
+
+Over the past six decades, three major methods have produced \emph{effective} improvements on
+Liouville's theorem for $d$-th roots $\alpha = (b/a)^{1/d}$ and for binomial Thue--Mahler equations,
+each encountering a distinct structural limitation:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Hypergeometric / Pad\'e approximations} (Baker~\cite{Baker1964},
+       Chudnovsky~\cite{Chudnovsky1983}, Bennett~\cite{Bennett1997,Bennett2001}).
+       These yield remarkably sharp effective exponents $\mu < d$ (for instance, near $\sqrt{d}$
+       or even close to $2$ for specific numbers such as $\sqrt[3]{2}$), but they require $b/a$
+       to lie extraordinarily close to $1$ (e.g., $|b - a|$ tiny relative to $\max(a, b)$) or
+       satisfy restrictive height-gap hypotheses so that the hypergeometric denominators remain
+       controlled. They do \emph{not} provide a uniform saving $\mu_d < d$ valid across all
+       positive integer pairs $(a, b) \in \Z_{\ge 1}^2$.
+ \item \textbf{Linear forms in logarithms} (Baker~\cite{Baker1968}, Coates~\cite{Coates1969},
+       Feldman~\cite{Feldman1971}, Baker--W\"ustholz~\cite{BakerWustholz1993},
+       Bugeaud--Gy\H{o}ry~\cite{BugeaudGyory1996}, Matveev~\cite{Matveev2000},
+       Gy\H{o}ry--Yu~\cite{GyoryYu2006}).
+       Feldman's refinement of Baker's method yields an effective saving $\mu = d - c_{\mathrm{LF}}(\alpha)$
+       for \emph{every} algebraic number $\alpha$ of degree $d \ge 3$, and its $p$-adic extension
+       solves general Thue--Mahler equations effectively. However, the effective saving
+       $c_{\mathrm{LF}}((b/a)^{1/d})$ decays inversely with $\log\max(a, b)$ and exponentially
+       with $d$, so no uniform exponent $\mu_d < d$ independent of $(a, b)$ emerges. Moreover,
+       for Thue--Mahler equations $F(x, y) = m \prod_{p \in S} p^{k_p}$, the sharpest known bounds
+       via $p$-adic linear forms in logarithms~\cite{BugeaudGyory1996,GyoryYu2006} grow
+       exponentially in the largest prime $P = \max(S)$ and doubly exponentially in the
+       cardinality $s = |S|$.
+ \item \textbf{Effective Thue--Siegel--Dyson method} (Bombieri~\cite{Bombieri1993},
+       Bombieri, van der Poorten, and Vaaler~\cite{BVV1996}; see also~\cite{BombieriGubler2006}).
+       Using Dyson's lemma and a single known good approximation to seed the zero-estimate,
+       this method gives effective improvements over Liouville without requiring $b/a \approx 1$,
+       but requires the base height $H(\alpha)$ to exceed a large threshold (or assumes an
+       effective auxiliary approximation), rather than providing a single uniform linear saving
+       $\mu_d \le 0.790\,d + 0.68$ with explicit $C_d > 10^{-4}$ for every pair $(a, b)$.
+\end{enumerate}
+
+In December 2026, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG,OAI-ABC,OAI-Height,OAI-Beal,OAI-EMW}, establishing unconditional adelic
+spectral height inequalities on $\PP^1$ via simultaneous comparison of archimedean tensor norms
+and $p$-adic $A_{\inf}$ Hodge filtrations. While OpenAI's general proof of the $abc$
+conjecture~\cite{OAI-ABC} implies qualitative effective irrationality and Thue--Mahler bounds,
+its general constant involves a six-fold exponential tower $\mathrm{tow}_6(\cdot)$. By contrast,
+direct finite-cover instantiations of the spectral height inequality~\cite{OAI-Height}---used
+in~\cite{OAI-Beal} to prove Beal's conjecture, in~\cite{OAI-EMW} to resolve the
+Erd\H{o}s--Mollin--Walsh conjecture, and in~\cite{Acker2026} to prove unconditional Fermat's Last
+Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$---produce completely
+\emph{tower-free} explicit height bounds with modest constants.
+
+The purpose of this paper is to develop the full ATG theory of \emph{binomial} Diophantine
+approximation and binomial Thue--Mahler equations, resolving both the sharp quantitative
+capabilities and the exact structural frontier of pure finite-place spectral height inequalities.
+
+\subsection{Statements of the Main Theorems}
+
+Throughout, for any nonzero integer $n$ we write $\rad(n) = \prod_{p \mid n} p$ for its radical
+(with $\rad(\pm 1) = 1$), and for an integer $e \ge 2$ we write
+$\rad_e(n) = \prod_{p \mid n,\, v_p(n) < e} p$ for its $e$-truncated radical.
+
+\begin{theorem}[Uniform Effective Irrationality Measures for All $d$-th Roots, $d \ge 3$]\label{thm:irr-main}
+Let $d \ge 3$ be an integer and let $a, b \in \Z_{\ge 1}$ satisfy $(b/a)^{1/d} \notin \Q$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Diophantine power-form lower bound.} For all coprime $x, y \in \Z_{\ge 1}$ with
+       $a x^d \neq b y^d$,
+       \begin{equation}\label{eq:power-form}
+        |a x^d - b y^d|
+        \;\ge\; c_d \cdot \rad(ab)^{-\kappa_d} \cdot \max(a x^d, b y^d)^{\delta_d}.
+       \end{equation}
+ \item \textbf{Uniform effective irrationality measure.} For all $x \in \Z$ and $y \in \Z_{\ge 1}$,
+       \begin{equation}\label{eq:irr-measure}
+        \left|\left(\frac{b}{a}\right)^{1/d} - \frac{x}{y}\right|
+        \;>\; C_d \cdot (ab)^{-K_d} \cdot y^{-\mu_d},
+        \qquad \mu_d = d(1 - \delta_d) < d.
+       \end{equation}
+\end{enumerate}
+The bounds~\eqref{eq:power-form}--\eqref{eq:irr-measure} hold with the exact rational-interval
+certified parameters $(\delta_d, \mu_d, \kappa_d, K_d, C_d)$ listed in Table~\ref{tab:irr-best}
+for individual degrees $d \in \{3, 4, 5, 6, 7, 8, 10, 20\}$, and with the uniform closed-form
+families of Corollary~\ref{cor:uniform-families} for all $d \ge 4$ and all $d \ge 6$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified uniform effective irrationality measures for all $(b/a)^{1/d}$ ($d \ge 3$),
+verified in exact \lident{fractions.Fraction} interval arithmetic in \lident{verify_irr_thue.py}.
+Here $c_d = \frac{d}{\log 2}\,C_d$ satisfies~\eqref{eq:power-form}, and $C_d > e^{-\log(1/C_d)}$
+satisfies~\eqref{eq:irr-measure}.}
+\label{tab:irr-best}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l l r r r r r r@{}}
+\toprule
+$d$ & Cover & Profile $(T_1, T_2)$ & $\delta_d \ge$ & $\mu_d \le$ & $\mu_d/d$ & $\kappa_d \le$ & $K_d \le$ & $\log(1/C_d) \le$ \\
+\midrule
+$3$  & Dihedral $(2,2,6)$ & $(27/10, 103/10)$ & $0.013906$ & $\mathbf{2.95829}$ & $0.9861$ & $0.7287$ & $1.3814$ & $5.973$ \\
+$3$  & Dihedral $(2,2,6)$ (clean) & $(8/3, 10)$ & $0.013863$ & $\mathbf{2.95842}$ & $0.9861$ & $0.7289$ & $1.3817$ & $5.976$ \\
+$4$  & Cover $X$ ($\Q$-rat) & $(7/2, 39/10)$ & $0.065404$ & $\mathbf{3.73839}$ & $0.9346$ & $\mathbf{1.0000}$ & $1.6846$ & $6.798$ \\
+$4$  & Cover $X$ ($\Q$-rat, 2L) & $(4, 4)$ & $0.063896$ & $\mathbf{3.74442}$ & $0.9361$ & $\mathbf{1.0000}$ & $1.6861$ & $6.846$ \\
+$5$  & Dihedral $(2,2,6)$ & $(7, 39/5)$ & $0.086340$ & $\mathbf{4.56831}$ & $0.9137$ & $0.7440$ & $1.4577$ & $6.701$ \\
+$5$  & Cover $X$ ($\Q$-rat) & $(33/10, 37/10)$ & $0.075331$ & $\mathbf{4.62334}$ & $0.9247$ & $\mathbf{1.0000}$ & $1.7247$ & $6.987$ \\
+$6$  & Dihedral $(2,2,6)$ & $(13/2, 71/10)$ & $0.106017$ & $\mathbf{5.36390}$ & $0.8940$ & $0.7689$ & $1.4962$ & $7.138$ \\
+$6$  & Cover $D$ ($\Q$-rat) & $(3, 21/5)$ & $0.104471$ & $\mathbf{5.37317}$ & $0.8955$ & $1.0701$ & $1.7990$ & $7.198$ \\
+$7$  & Cover $D$ ($\Q$-rat) & $(14/5, 4)$ & $0.129993$ & $\mathbf{6.09005}$ & $0.8700$ & $1.0858$ & $1.8130$ & $7.364$ \\
+$8$  & Cover $D$ ($\Q$-rat) & $(17/5, 19/5)$ & $0.147222$ & $\mathbf{6.82223}$ & $0.8528$ & $1.0791$ & $1.8069$ & $7.490$ \\
+$10$ & Cover $D$ ($\Q$-rat) & $(16/5, 19/5)$ & $0.169322$ & $\mathbf{8.30679}$ & $0.8307$ & $1.0936$ & $1.8243$ & $7.714$ \\
+$20$ & Cover $D$ ($\Q$-rat) & $(3, 18/5)$ & $0.200477$ & $\mathbf{15.99047}$ & $0.7995$ & $1.1107$ & $1.8602$ & $8.377$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Uniform Closed-Form Families via Pure $\Q$-Rational Flags]\label{cor:uniform-families}
+Using pure $\Q$-rational flags (requiring neither stability verification nor relative number-field
+spectral theory), Theorem~\ref{thm:irr-main} holds uniformly across all degrees in two explicit
+closed-form families:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{All $d \ge 4$ (Cover $X$, fixed profile $2\cdot\mathbf{1}_{[1, 4)}$):}
+       \[
+        \mu_d \;\le\; 0.912164\,d + 0.095758 \;<\; 0.913\,d + 0.10,
+        \qquad \kappa_d = 1, \quad K_d < 1.92,
+       \]
+       with $c_d > 5.93 \times 10^{-3}$ and $C_d > 4.11 \times 10^{-3}/d$.
+ \item \textbf{All $d \ge 6$ (Cover $D$, fixed profile $2\cdot\mathbf{1}_{[1, 3)} + \mathbf{1}_{[3, 18/5)}$):}
+       \[
+        \mu_d \;\le\; 0.789118\,d + 0.664919 \;<\; 0.790\,d + 0.68,
+        \qquad \kappa_d < 1.12, \quad K_d < 1.91,
+       \]
+       with $c_d > 6.57 \times 10^{-3}$ and $C_d > 4.55 \times 10^{-3}/d$.
+\end{enumerate}
+\end{corollary}
+
+In particular, Theorem~\ref{thm:irr-main} gives the first uniform effective irrationality exponent
+strictly below~$3$ for \emph{all} rational cube roots $(b/a)^{1/3}$ ($\mu_3 \le 2.95829 < 3$,
+with $C_3 > 2.54 \times 10^{-3}$) and a uniform asymptotic saving exceeding $21\%$ of Liouville's
+exponent ($\mu_d / d \to 0.7891$) for all $d$-th roots with a universal $O(1)$ radical penalty
+$\kappa_d < 1.12$ completely independent of~$d$.
+
+Turning to $S$-integer Diophantine equations, our second main theorem establishes a completely
+unconditional, all-signs, tower-free polynomial bound for binomial Thue--Mahler equations of every
+degree $d \ge 4$, using only the pure $\Q$-rational Cover~$X$.
+
+\begin{theorem}[Unconditional Tower-Free Polynomial Binomial Thue--Mahler Bound for All $d \ge 4$]\label{thm:tm-d4}
+Let $d \ge 4$, let $a, b, m \in \Z \setminus \{0\}$, and let $S$ be any finite set of rational
+primes with $P_S = \prod_{p \in S} p$ (setting $P_\emptyset = 1$). Then every solution
+$(x, y, (k_p)_{p \in S}) \in \Z^2 \times \Z_{\ge 0}^{|S|}$ with $\gcd(x, y) = 1$, $x y \neq 0$,
+and arbitrary signs to
+\begin{equation}\label{eq:tm-eq}
+ a x^d - b y^d \;=\; m \prod_{p \in S} p^{k_p}
+\end{equation}
+satisfies
+\begin{equation}\label{eq:tm-bound}
+ \max(|a x^d|, |b y^d|)
+ \;\le\; C_{\mathrm{TM}}(d) \cdot |ab| \cdot \rad(|ab|)^{E_r(d)} \cdot \rad(|m| P_S)^{E_m(d)}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Uniform bound for all $d \ge 4$ (Cover $X$, fixed profile $2\cdot\mathbf{1}_{[1, 4)}$):}
+       \[
+        E_m(d) \;\le\; \frac{3/8}{0.032939 - 0.035909/d} \;\le\; 15.6504,
+        \qquad E_r(d) \;\le\; 15.6504,
+       \]
+       (hence total $|ab|$-exponent $E_{ab,\mathrm{tot}}(d) = 1 + E_r(d) \le 16.6504$), and
+       \[
+        C_{\mathrm{TM}}(d) \;\le\; e^{83.591} \;\le\; 2.01 \times 10^{36} \;<\; 10^{37}.
+       \]
+ \item \textbf{Optimized per-degree bounds:} For $d \in \{4, 5, 6, 8, 10, 20\}$, the sharper
+       certified exponents and constants of Table~\ref{tab:tm-table} hold; as $d \to \infty$,
+       $E_m(d) \to 10.78$ (hybrid Cover~$X$) and $E_m(d) \to 11.3848$ (fixed $T = 4$).
+\end{enumerate}
+Crucially,~\eqref{eq:tm-bound} has \emph{zero dependence} on the cardinality $|S|$ or on the
+exponents $k_p \ge 0$, and is polynomial in $|a|, |b|, |m|, P_S$ with no exponential towers.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified all-signs tower-free polynomial binomial Thue--Mahler bounds~\eqref{eq:tm-bound}
+for $d \ge 4$ via pure $\Q$-rational Cover~$X$ (zero stability check, zero regime split).}
+\label{tab:tm-table}
+\small
+\begin{tabular}{@{}r l r r r r r r@{}}
+\toprule
+$d$ & Profile $(T_1, T_2)$ & $\mathrm{exc}_X \ge$ & $E_m \le$ & $E_r \le$ & $E_{ab,\mathrm{tot}} \le$ & $\log C_{\mathrm{TM}} \le$ & $C_{\mathrm{TM}} \le$ \\
+\midrule
+$4$  & $(4, 4)$ (2L)   & $0.023961$ & $15.6504$ & $15.6504$ & $16.6504$ & $82.8110$ & $9.22 \times 10^{35}$ \\
+$4$  & $(7/2, 39/10)$  & $0.024033$ & $15.2896$ & $15.2896$ & $16.2896$ & $80.2429$ & $7.064 \times 10^{34}$ \\
+$5$  & $(33/10, 37/10)$& $0.027601$ & $13.2747$ & $13.2747$ & $14.2747$ & $69.2998$ & $1.249 \times 10^{30}$ \\
+$6$  & $(31/10, 37/10)$& $0.029214$ & $12.3592$ & $12.3592$ & $13.3592$ & $64.5157$ & $1.044 \times 10^{28}$ \\
+$8$  & $(31/10, 37/10)$& $0.031228$ & $11.5622$ & $11.5622$ & $12.5622$ & $60.4894$ & $1.863 \times 10^{26}$ \\
+$10$ & $(29/10, 7/2)$  & $0.031974$ & $11.2220$ & $11.2220$ & $12.2220$ & $58.3543$ & $2.203 \times 10^{25}$ \\
+$20$ & $(29/10, 7/2)$  & $0.033280$ & $10.7815$ & $10.7815$ & $11.7815$ & $56.1454$ & $2.419 \times 10^{24}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At degree $d = 3$, the ramification order $e_B = 4$ of Cover~$X$ exceeds $d = 3$, while
+Dihedral~$(2,2,6)$ requires both cubes to contribute positively to overcome the height
+slope~$1/12$. Combining both covers yields explicit tower-free polynomial bounds across two
+complementary regimes and precisely locates the remaining cubic gap.
+
+\begin{theorem}[Tower-Free Polynomial Cubic Thue--Mahler Bounds in Two Regimes, $d = 3$]\label{thm:tm-d3}
+Let $a, b, m \in \Z \setminus \{0\}$, let $S$ be any finite set of rational primes with
+$P_S = \prod_{p \in S} p$, and let $(x, y, (k_p)_{p \in S})$ be a coprime nonzero solution to
+$a x^3 - b y^3 = m u_S$, where $u_S = \prod_{p \in S} p^{k_p}$. Define the balance ratio
+\[
+ \theta \;:=\; \frac{\log\min(|a x^3|, |b y^3|)}{\log\max(|a x^3|, |b y^3|, |m u_S|)} \;\in\; [0, 1].
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Regime A (Balanced / Small-RHS, Dihedral $(2,2,6)$ at $(8/3, 10)$):}
+       For any fixed $\theta_0 > \theta_{\mathrm{crit}, A}$ (where
+       $\theta_{\mathrm{crit}, A} < 0.89248$), all solutions with $a x^3 \cdot b y^3 > 0$ and
+       $\theta \ge \theta_0$ satisfy an explicit tower-free polynomial bound in
+       $|ab|$ and $\rad(|m| P_S)$. In particular, whenever
+       $|m u_S| \le \frac{1}{2}\max(|a x^3|, |b y^3|)$ (which forces $a x^3 \cdot b y^3 > 0$),
+       \begin{equation}\label{eq:tm-d3-A}
+        \max(|a x^3|, |b y^3|)
+        \;\le\; e^{325.37} \cdot |ab| \cdot \rad(|ab|)^{52.5828} \cdot \rad(|m| P_S)^{72.1368}.
+       \end{equation}
+ \item \textbf{Regime B (Lopsided / Fixed-$y$, Cover $X$ at $T = 4$, pure $\Q$-rational, all signs):}
+       For any fixed $\theta_1 < \theta_{\mathrm{crit}, B}$ (where
+       $\theta_{\mathrm{crit}, B} > 0.40230$), all solutions with arbitrary signs and
+       $\theta \le \theta_1$ satisfy an explicit tower-free polynomial bound. In particular, for
+       the fixed-$y$ cubic Thue--Mahler equation $a x^3 \pm b = m \prod_{p \in S} p^{k_p}$
+       ($y = 1$, arbitrary signs),
+       \begin{equation}\label{eq:tm-d3-B}
+        \max(|a x^3|, |b|)
+        \;\le\; e^{117.481} \cdot |ab| \cdot \rad(|ab|)^{22.3712} \cdot \rad(|m| P_S)^{22.3712}.
+       \end{equation}
+\end{enumerate}
+The open interval $\theta \in [0.4023, 0.8925]$ remains unresolved for unrestricted cubic binomial
+Thue--Mahler equations via current degree-$12$ covers.
+\end{theorem}
+
+Finally, it is natural to ask whether pure finite-place spectral height inequalities of the
+form~\cite{OAI-Height} can also resolve \emph{general} (non-binomial) unit Thue equations
+$F(x, y) = 1$, or general algebraic numbers $\alpha$ of degree $d \ge 3$. Our fourth main theorem
+proves a sharp structural obstruction showing that binomial forms constitute the exact natural
+boundary of pure finite-place ATG.
+
+\begin{theorem}[Finite-Place Obstruction for General Unit Thue Equations]\label{thm:obstruction}
+Let $F(x, y) = a_0 \prod_{i=1}^d (x - \alpha_i y) \in \Z[x, y]$ be an irreducible binary form of
+degree $d \ge 3$ with nonzero discriminant $\Delta_F \neq 0$, and let
+$L = \Q(\alpha_1, \dots, \alpha_d)$ be its splitting field. For any coprime integer solution
+$(x, y) \in \Z^2$ of the unit Thue equation $F(x, y) = 1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item At every rational prime $p \nmid a_0 \Delta_F$ and every place $v \mid p$ of $L$,
+       \[
+        \nu_v(x - \alpha_i y) \;=\; 0 \qquad\text{for all } 1 \le i \le d.
+       \]
+ \item Across all bad primes $p \mid a_0 \Delta_F$, the total finite-place contact satisfies
+       \[
+        \sum_{p} \sum_{v \mid p} n_v \max_{1 \le i \le d} \nu_v(x - \alpha_i y)
+        \;=\; O(\log|a_0 \Delta_F|),
+       \]
+       completely independent of $H = \log\max(|x|, |y|)$.
+\end{enumerate}
+Consequently, on any finite cover $\pi : \PP^1_U \to \PP^1_t$ branched over the roots of $F$
+(or along any Siegel three-term identity $c_1 L_1 + c_2 L_2 + c_3 L_3 = 0$ among linear factors of
+$F$), the finite-place spectral gain $\sum_v n_v G_v$ is $O(\log|a_0\Delta_F|)$ while the
+archimedean height grows as $\frac{1}{D}\log\max(|x|, |y|)$.
+\end{theorem}
+
+\subsection{Comparison with Prior Methods}
+
+Table~\ref{tab:comparison} summarizes how Theorems~\ref{thm:irr-main}--\ref{thm:obstruction}
+compare against classical and recent methods in Diophantine approximation and Thue--Mahler theory.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of effective irrationality measures for $(b/a)^{1/d}$ and binomial
+Thue--Mahler bounds across major methods.}
+\label{tab:comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Uniform $\mu_d < d$ for all $(a, b)$? & Dependence on $(a, b, m, P_S, |S|)$ in Thue--Mahler & Explicit / Tower-free? \\
+\midrule
+Liouville~\cite{Liouville1851} & No ($\mu_d = d$) & N/A & Effective, trivial \\
+Thue--Siegel--Roth--Mahler~\cite{Thue1909,Siegel1929,Mahler1933,Roth1955} & Ineffective ($\mu > 2$) & Ineffective finiteness only & Ineffective \\
+Pad\'e / Hypergeometric~\cite{Baker1964,Chudnovsky1983,Bennett1997,Bennett2001} & No (needs $|b-a|$ small vs.\ $\max(a,b)$) & Special $|a x^d - b y^d| = 1$ / near-unit ratios & Effective, non-uniform \\
+Linear Forms in Logarithms~\cite{Baker1968,Coates1969,Feldman1971,BakerWustholz1993,BugeaudGyory1996,Matveev2000,GyoryYu2006} & No ($d - c(\alpha)$, $c \to 0$ as $a, b, d \to \infty$) & $\exp(\text{poly}(P_S, d))$, doubly exp.\ in $|S|$ & Effective, exponential in $P_S, |S|$ \\
+Thue--Siegel--Dyson~\cite{Bombieri1993,BVV1996} & Large-height / auxiliary-approx.\ regime & Effective Thue bounds (non-uniform in small $a, b$) & Effective, conditional on height \\
+OpenAI General $abc$~\cite{OAI-ATG,OAI-ABC} & Qualitative $\mu < 3$ (via $abc$) & Polynomial in $\rad$, but $\mathrm{tow}_6(\cdot)$ constant & $6$-fold exponential tower \\
+\textbf{This work (ATG Covers $D, X$, Dihedral $(2,2,6)$)} & \textbf{Yes! $\mu_3 \le 2.95829$; $\mu_d \le 0.790\,d + 0.68$ ($d \ge 6$)} & \textbf{Polynomial in $|ab|, \rad(|m| P_S)$; zero dep.\ on $|S|, k_p$} & \textbf{Tower-free! $C_3 > 2.54\times 10^{-3}$, $C_{\mathrm{TM}} < 10^{37}$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Spectral Height Machinery and the Three Covers}
+% ==============================================================================
+
+\subsection{Overview and Structural Selection of the Three Covers}
+
+Let $A_0, B_0, C_0 \in \Z \setminus \{0\}$ be pairwise coprime integers satisfying $A_0 = B_0 + C_0$,
+and set $M = \max(|A_0|, |B_0|, |C_0|)$ and $H = \log M$. In the spectral height framework
+of~\cite{OAI-Height}, one lifts the three-point ratio $-B_0/C_0 \in \PP^1(\Q)\setminus\{0, 1, \infty\}$
+through a finite ramified cover $\pi : \PP^1_U \to \PP^1$ of degree $D$, sends the fibre
+$\{U\}$ to algebraic points $P_U \in \PP^1(\overline{\Q})$ via a fixed projective frame $L$, and
+balances the mean Weil height $\overline{h(P_U)} \approx H/D$ against finite-place spectral gains
+accumulated near a finite set of flags defined over a totally real base field $F$.
+
+Our theorems use three covers whose exact ramification and height data are gathered in
+Table~\ref{tab:covers}: OpenAI's pure $\Q$-rational Covers~$D$ and~$X$
+(\cite[\lident{sec:covers}, \lident{eq:F3maps}]{OAI-Beal}) and an adapted dihedral $(2,2,6)$ cover
+over $F = \Q(\sqrt{3})$ (\cite[\lident{A:cover}]{OAI-EMW}). (To guarantee unambiguous
+cross-referencing against the December 2026 primary \LaTeX{} sources archived at
+\url{https://github.com/openai/math}, all citations to specific theorems, lemmas, and equations
+in~\cite{OAI-Height,OAI-Beal,OAI-EMW} carry their canonical source labels alongside descriptive
+names.)
+
+\begin{table}[htbp]
+\centering
+\caption{The three finite covers of $\PP^1$ used in Theorems~\ref{thm:irr-main}--\ref{thm:tm-d3}.}
+\label{tab:covers}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l r l l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+Cover & Defining equations & $D$ & Ramif.\ $(e_B, e_C, e_A)$ & $F$ ($m$) & Flag heights & Height \\
+\midrule
+Cover $D$ & $r^2 = -\frac{B_0}{C_0},\; U^3 = \frac{1+r}{1-r}$ & $6$ & $(2, 2, 3)$ & $\Q$ ($1$) & $6$ $\Q$-flags: $S_0 = \frac{1}{2}\log\frac{2}{\sqrt{3}}$, $S_1 = S_0 + \frac{1}{2}\log 3$ & $H/6$ \\[4pt]
+Cover $X$ & $t^4 = -\frac{B_0}{C_0},\; U^3 = i\frac{1+t}{1-t}$ & $12$ & $(4, 4, (1^6, 3^2))$ & $\Q$ ($1$) & Same $6$ $\Q$-flags ($3$ short $S_0$, $3$ long $S_1$) & $H/12$ \\[4pt]
+Dihedral $(2,2,6)$ & $r^2 = -\frac{B_0}{C_0},\; U^6 = \frac{1+r}{1-r}$ & $12$ & $(2, 2, 6)$ & $\Q(\sqrt{3})$ ($2$) & $12$ $F$-flags: $\spht = \frac{1}{2}\log 2$ ($S_{\mathrm{eff}} = \log 2$) & $H/12$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each cover fills an exact structural role:
+\begin{itemize}
+ \item \textbf{Why Cover $D$ fails at $d = 3$ and excels at $d \ge 6$.} On Cover~$D$, the
+       ramification over $B_0$ and $C_0$ is $(2, 2)$, so both $B_+$ and $C_+$ contribute
+       positively (with slope $2 r_{\mathrm{avg}}(d)$ compared against $H/6$). At $d = 3$,
+       exhaustive optimization over two-band hybrid profiles
+       $a(z) = 2\cdot\mathbf{1}_{[1, T_1)} + \mathbf{1}_{[T_1, T_2)}$ yields a maximum gain
+       rate of $0.154902\,H < \frac{1}{6}H = 0.166667\,H$ (a deficit of $-0.011765$). Thus
+       Cover~$D$ cannot produce $\mu_3 < 3$. For $d \ge 6$, however, Cover~$D$'s small
+       $A$-ramification $e_A = 3$ gives a small defect coefficient $L_m = \frac{2}{3}\rho_2$
+       while averaging over the tiny flag height $S_0 \approx 0.0719$, producing our sharpest
+       asymptotic irrationality slope $\mu_d / d \to 0.7891$.
+ \item \textbf{Why Cover $X$ dominates all-signs binomial Thue--Mahler for $d \ge 4$.} On
+       Cover~$X$, the fibre splits over $A_0$ into six flag-approaching marks ($t \equiv \pm i$,
+       ramification $1^6$) and six off-flag marks ($t \equiv \pm 1$, ramification $3^2$), while
+       the other two cusps have ramification $e_B = e_C = 4$. Placing a single $d$-th power with
+       $d \ge 4$ at the measured cusp $A_{\mathrm{X}}$ gives gain $G_X(d) > 1/12$ from that
+       \emph{one} term alone, while a second $d$-th power at $B_{\mathrm{X}}$ incurs \emph{zero}
+       defect at all $p \ge 5, p \nmid ab$ because $d \ge 4 = e_B$, regardless of signs or relative
+       sizes. Furthermore, all flags are $\Q$-rational, bypassing stability checks completely.
+ \item \textbf{Why Dihedral $(2,2,6)$ is uniquely optimal at $d = 3$.} Raising the $A$-ramification
+       from $3$ to $6$ halves the height slope from $H/6$ to $H/12$ while keeping the ramification
+       over $B_+$ and $C_+$ equal to~$2$. Among all dihedral $(2, 2, n)$ covers (with flag field
+       $F_n = \Q(\cos(\pi/n))$ of degree $m_n = \varphi(2n)/2$ and effective flag charge
+       $S_{\mathrm{eff}} = \frac{m_n}{2}\log 2$), $n = 4$ and $n = 5$ share $m_n = 2$ and
+       $S_{\mathrm{eff}} = \log 2$ but have smaller degrees $D = 8, 10$ (failing at $d = 3$),
+       whereas every $n \ge 7$ jumps to $m_n \ge 3$ and $S_{\mathrm{eff}} \ge \frac{3}{2}\log 2$
+       (for example, $n = 9$ yields $\mu_3 \approx 2.983$ and $n = 15$ yields $\mu_3 \approx 2.960$,
+       both beaten by $n = 6$ with $\mu_3 \le 2.95829$). Moreover, at $d = 3$ pure $2$-layer
+       profiles fail on Dihedral~$(2,2,6)$: a genuine hybrid $2+1$ profile
+       $2\cdot\mathbf{1}_{[1, T_1)} + \mathbf{1}_{[T_1, T_2)}$ is strictly necessary.
+\end{itemize}
+
+\subsection{Pure \texorpdfstring{$\Q$}{Q}-Rational Covers \texorpdfstring{$D$}{D} and \texorpdfstring{$X$}{X} (Zero Stability Check)}
+
+Let $\zeta_3 = e^{2\pi i/3}$. On both Cover~$D$ and Cover~$X$ (\cite[\lident{eq:F3maps}, \lident{eq:F3row}]{OAI-Beal}),
+each fibre point $U$ is mapped to $P_U = [L(U)] \in \PP^1(\overline{\Q})$ via the linear map
+$L(U) = (1 - U, \zeta_3 - \zeta_3^2 U)$, endowed with the $\mathrm{SL}_2(\R)$ archimedean metric
+whose Gram matrix is
+\[
+ L_\infty L_\infty^{\mathsf{T}} \;=\; \frac{2}{\sqrt{3}}\begin{pmatrix} 1 & 1/2 \\ 1/2 & 1 \end{pmatrix} \in \SL_2(\R).
+\]
+Because $\overline{P_U} = P_{1/\overline{U}}$, the six roots of $\omega^6 = 1$ map to six
+$\Q$-rational flags $P_\omega \in \PP^1(\Q)$, partitioned into three short flags ($\omega^3 = 1$,
+height $S_0 = \frac{1}{2}\log\frac{2}{\sqrt{3}} = \frac{1}{2}\log 2 - \frac{1}{4}\log 3$) and three
+long flags ($\omega^3 = -1$, height $S_1 = S_0 + \frac{1}{2}\log 3 = \frac{1}{2}\log 2 + \frac{1}{4}\log 3$).
+
+\begin{lemma}[Non-rationality of Cover~$D$ and Cover~$X$ marks]\label{lem:DX-irr}
+Let $A_0, B_0, C_0 \in \Z \setminus \{0\}$ be pairwise coprime with $A_0 = B_0 + C_0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item On Cover~$X$, none of the $12$ marks $P_U$ lies in $\PP^1(\Q)$ (for arbitrary signs of $A_0, B_0, C_0$).
+ \item On Cover~$D$, whenever $B_0 C_0 < 0$, none of the $6$ marks $P_U$ lies in $\PP^1(\Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is \cite[\lident{lem:irr}]{OAI-Beal} (see also~\cite[Lemma~2.1]{Acker2026} for a
+four-line proof over any $K \subset \C$ with $K \cap \R = \Q$). For part~(2), if $B_0 C_0 < 0$
+then $-B_0/C_0 > 0$ and $-B_0/C_0 \neq 1$ (since $A_0 = B_0 + C_0 \neq 0$), so both square roots
+$r = \pm\sqrt{-B_0/C_0}$ lie in $\R \setminus \{0, \pm 1\}$. Hence
+\[
+ |U|^3 \;=\; \left|\frac{1 + r}{1 - r}\right| \;\neq\; 1,
+\]
+because $|1 + r| = |1 - r|$ for $r \in \R$ forces $r = 0$. On the other hand, if $P_U \in \PP^1(\Q)$,
+then $P_U = \overline{P_U} = P_{1/\overline{U}}$ forces $U = 1/\overline{U}$, i.e., $|U| = 1$,
+a contradiction.
+\end{proof}
+
+For any two-band step profile
+\begin{equation}\label{eq:step-profile}
+ a(z) \;=\; 2\cdot\mathbf{1}_{[1, T_1)}(z) + L_h\cdot\mathbf{1}_{[T_1, T_2)}(z)
+ \qquad (1 < T_1 \le T_2,\; L_h \in \{0, 1\}),
+\end{equation}
+set $I_1 = [1/T_1, 1]$ with weight $b_1 = 2$ and (when $L_h = 1$ and $T_2 > T_1$) $I_2 = [1/T_2, 1/T_1]$
+with weight $b_2 = 1$. Define the total profile mass $R(a) = \int_1^\infty a(z)\,\frac{dz}{z^2} = \sum_i b_i(h_i - l_i)$,
+the $2$-layer fraction $\rho_2(a) = (1 - 1/T_1)/R(a) \le 1/2$, and the archimedean/contact terms
+(with $F_{\mathrm{ent}}(q) := q \log q$ and $\Gamma_0 := \gamma + \log(2\pi)$):
+\begin{align}
+ C_P(a) &\;=\; \frac{1}{2}\sum_i b_i^2\bigl(F_{\mathrm{ent}}(h_i) - F_{\mathrm{ent}}(l_i) - F_{\mathrm{ent}}(h_i - l_i) - (h_i - l_i)\Gamma_0\bigr) \nonumber \\
+        &\qquad -\; \frac{1}{2}\sum_{l_i > l_j} b_i b_j\bigl(F_{\mathrm{ent}}(h_i - l_j) - F_{\mathrm{ent}}(l_i - l_j) - F_{\mathrm{ent}}(h_i - h_j) + F_{\mathrm{ent}}(l_i - h_j)\bigr), \label{eq:CP} \\
+ D_+(a) &\;=\; \frac{1}{4}\sum_{i, j} b_i b_j\bigl(F_{\mathrm{ent}}(h_i + h_j) - F_{\mathrm{ent}}(h_i + l_j) - F_{\mathrm{ent}}(l_i + h_j) + F_{\mathrm{ent}}(l_i + l_j)\bigr), \label{eq:Dplus} \\
+ C_p^0(a) &\;=\; \log p \sum_{k \ge 1} \sum_{i, j} b_i b_j \max\bigl(0,\, \min(h_i, h_j/p^k) - \max(l_i, l_j/p^k)\bigr), \label{eq:Cp0}
+\end{align}
+and put
+\begin{equation}\label{eq:Phi-Q}
+ \Phi(a) \;:=\; \frac{C_P(a) + D_+(a) + \sum_{p < T_{\max}} C_p^0(a)}{2 R(a)},
+ \qquad T_{\max} := \begin{cases} T_2 & \text{if } L_h = 1, \\ T_1 & \text{if } L_h = 0. \end{cases}
+\end{equation}
+
+\begin{proposition}[Master Inequality for Pure $\Q$-Rational Covers~$D$ and~$X$]\label{prop:DX-master}
+Let $A_0, B_0, C_0 \in \Z\setminus\{0\}$ be pairwise coprime with $A_0 = B_0 + C_0$,
+$M = \max(|A_0|, |B_0|, |C_0|)$, and $H = \log M$. Let $E/\Q$ be a finite Galois splitting field
+containing $\Q(\zeta_3, i)$ and the fibre of Cover~$D$ (assuming $B_0 C_0 < 0$) or Cover~$X$
+(arbitrary signs), with normalized place weights $n_v = [E_v : \Q_p]/[E : \Q]$
+($\sum_{v \mid p} n_v = 1$). Then for \emph{any} step profile $a$ of the form~\eqref{eq:step-profile}
+and \emph{any} nonnegative finitely supported flag weights $\{w_v\}$ (with \emph{zero} stability
+hypothesis),
+\begin{equation}\label{eq:DX-master}
+ \sum_p \sum_{v \mid p} n_v\,\overline{g_v + \delta_v}\,\log p
+ \;\le\; \frac{H}{D} + \frac{1}{4}\log 3 + \mathcal{R}_{\max} + \Phi(a),
+\end{equation}
+where $\overline{g_v + \delta_v}$ denotes the fibre average of the normalized local gain plus the
+finite height-reduction term $\delta_v$ (non-zero only at $p \in \{2, 3\}$), and the archimedean
+height excess satisfies
+\begin{align*}
+ \mathcal{R}_D(a_0, b_0, c_0) &\;\le\; R_D(1, 1, 1) = \tfrac{1}{2}\log Z_4(1) \;<\; 0.39356, \\
+ \mathcal{R}_X^*(a_0, b_0, c_0) &\;\le\; \tfrac{1}{2}\log Z_4(2^{1/3}) \;<\; 0.41404,
+\end{align*}
+where $Z_4(y)$ denotes the unique positive root of $Z^3 - 3 y Z - 4 = 0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:DX-irr}, every fibre mark satisfies $P_U \notin \PP^1(\Q)$, and every flag height
+$S_0, S_1 > 0$ is strictly positive. Consequently, the capped spectral height inequality over $\Q$
+(\cite[\lident{thm:W-stability}, \lident{eq:W-capped}]{OAI-Height}) applies unconditionally for
+every choice of nonnegative weights $\{w_v\}$ with no stability hypothesis required. Averaging
+over the fibre and inserting the mean Weil height identity (\cite[\lident{lem:F3height}]{OAI-Beal})
+together with its monotonicity and Jensen upper bounds (\cite[\lident{lem:F3mono}]{OAI-Beal})
+yields~\eqref{eq:DX-master} (cf.~\cite[\lident{eq:master}]{OAI-Beal}). For the numerical bounds
+on $Z_4(y)$, since $f_y(Z) = Z^3 - 3 y Z - 4$ is strictly increasing for $Z \ge \sqrt{y}$, exact
+rational evaluation verifies $2^{1/3} < 126/100$ ($(126/100)^3 = 2.000376 > 2$),
+$f_1(2.195824) > 0$, and $f_{1.26}(2.288952) > 0$, certifying
+$\frac{1}{2}\log Z_4(1) < 0.39356$ and $\frac{1}{2}\log Z_4(2^{1/3}) < 0.41404$.
+\end{proof}
+
+\subsection{Dihedral \texorpdfstring{$(2,2,6)$}{(2,2,6)} over \texorpdfstring{$F = \Q(\sqrt{3})$}{F = Q(sqrt(3))}: Metric Resolution, Split Height, and Stability}
+
+To break Liouville's exponent at $d = 3$ (and to sharpen $d = 5, 6$), we adapt the dihedral
+$(2,2,6)$ cover of~\cite[\lident{A:cover}]{OAI-EMW} to general coprime positive integers. Let
+$B_+, C_+ \in \Z_{\ge 1}$ be coprime with $A_+ := |B_+ - C_+| > 0$, put
+$M_{\max} := \max(B_+, C_+)$, $H := \log M_{\max}$, and define
+\[
+ x_{\mathrm{emw}} \;:=\; \frac{B_+ + C_+}{A_+} \;>\; 1.
+\]
+Let $U$ satisfy the reciprocal degree-$12$ equation
+\begin{equation}\label{eq:dih-U}
+ U^6 + U^{-6} \;=\; 2 x_{\mathrm{emw}}
+ \qquad\Longleftrightarrow\qquad
+ U^{12} - 2 x_{\mathrm{emw}} U^6 + 1 \;=\; 0,
+\end{equation}
+equivalently $r^2 = B_+/C_+$ and $U^6 = \frac{1 + r}{1 - r}$ (up to sign of $U^6$). Let
+$\zeta := e^{\pi i/6}$, $F := \Q(\sqrt{3})$, $K := F(i) = \Q(\zeta)$, and set
+\[
+ P_0 \;:=\; \begin{pmatrix} 1 & \zeta \\ 1 & \zeta^{-1} \end{pmatrix}
+ \quad (\det P_0 = \zeta^{-1} - \zeta = -i),
+ \qquad L(u) \;:=\; (u, 1)\,P_0 \;=\; (u + 1,\; u\zeta + \zeta^{-1}),
+\]
+with projective mark $P_U := [L(U)] \in \PP^1(\overline{\Q})$.
+
+\begin{lemma}[Field structure and non-$F$-rationality; cf.~{\cite[\lident{A:descent}]{OAI-EMW}}]\label{lem:dih-field}
+Let $U$ satisfy~\eqref{eq:dih-U}. Every complex conjugate of $U$ has modulus $|U| = M^{\pm 1}$,
+where
+\begin{equation}\label{eq:M-def}
+ M \;:=\; \left(x_{\mathrm{emw}} + \sqrt{x_{\mathrm{emw}}^2 - 1}\right)^{1/6}
+ \;=\; \left(\frac{\sqrt{B_+} + \sqrt{C_+}}{|\sqrt{B_+} - \sqrt{C_+}|}\right)^{1/6} \;>\; 1.
+\end{equation}
+Moreover:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item Every mark $P_U$ satisfies $P_U \notin \PP^1(\R)$ at every complex embedding; in
+       particular, $P_U \notin \PP^1(F)$.
+ \item The field $E := F(P_U)$ is totally imaginary and Galois over $\Q$, and the degree
+       $k := [E : F] \ge 2$ is even.
+ \item All $12$ flags $[L(t)]$ ($t \in \mu_{12}$) lie in $\PP^1(F)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $x_{\mathrm{emw}} > 1$ is rational, the quadratic $Y^2 - 2 x_{\mathrm{emw}} Y + 1 = 0$ has
+two distinct positive real reciprocal roots $Y_\pm = x_{\mathrm{emw}} \pm \sqrt{x_{\mathrm{emw}}^2 - 1} = M^{\pm 6}$,
+where the identity $x_{\mathrm{emw}} + \sqrt{x_{\mathrm{emw}}^2 - 1} = \frac{B_+ + C_+ + 2\sqrt{B_+ C_+}}{|B_+ - C_+|} = \frac{\sqrt{B_+} + \sqrt{C_+}}{|\sqrt{B_+} - \sqrt{C_+}|}$
+gives~\eqref{eq:M-def}. Taking $6$-th roots yields $|U| = M^{\pm 1} \neq 1$ at every complex
+embedding. Since $\overline{\zeta} = \zeta^{-1}$, we have
+\[
+ \overline{L(u)} \;=\; (\bar{u} + 1,\; \bar{u}\zeta^{-1} + \zeta) \;=\; \bar{u}\,L(1/\bar{u}).
+\]
+Thus $[L(u)] \in \PP^1(\R)$ if and only if $u = 1/\bar{u}$, i.e., $|u| = 1$. Since $|U| = M^{\pm 1} \neq 1$,
+we get $P_U \notin \PP^1(\R)$ at every embedding, hence $P_U \notin \PP^1(F)$ (as $F = \Q(\sqrt{3})$
+is totally real), proving~(1). Since $E = F(P_U)$ is generated over $F$ by a point outside
+$\PP^1(\R)$ at every complex embedding, $E$ is totally imaginary and $k = [E : F]$ is even (hence
+$k \ge 2$). The equation $U^{12} - 2 x_{\mathrm{emw}} U^6 + 1 = 0$ has all its roots of the form
+$\zeta^{2j} U^{\pm 1}$ ($0 \le j \le 5$), and since $\zeta^2 = \frac{1 + i\sqrt{3}}{2}$ and
+$L(u^{-1})$ is obtained from $L(u)$ by swapping coordinates (up to $\Q(\zeta)$-units), the ratio
+generating $E$ over $F$ produces the full Galois closure over $\Q$ (cf.~\cite[\lident{A:descent}]{OAI-EMW}).
+Finally, for $t \in \mu_{12}$, $|t| = 1$ implies $\overline{[L(t)]} = [L(t)]$; since the entries of
+$L(t)$ lie in $K = \Q(\zeta)$ and complex conjugation fixes $K \cap \R = F$, we conclude
+$[L(t)] \in \PP^1(F)$, proving~(3).
+\end{proof}
+
+\begin{remark}[Resolution of the Single-Metric Trap in~{\cite[\lident{thm:V-relative}]{OAI-Height}}]\label{rem:metric-trap}
+A crucial subtlety arises when applying relative spectral height inequalities over a real quadratic
+field $F = \Q(\sqrt{3})$. Theorem~\lident{thm:V-relative} of~\cite{OAI-Height} is formulated with a
+\emph{single} real metric $L \in \SL_2(\R)$ independent of the embedding $\iota : E \hookrightarrow \C$.
+If one naively used the single real Gram matrix
+$G = \bigl(\begin{smallmatrix} 2 & -\sqrt{3} \\ -\sqrt{3} & 2 \end{smallmatrix}\bigr)$
+at both embeddings of $F = \Q(\sqrt{3})$, then for the flag $P_1 = [L(1)] = [2 : \sqrt{3}]$
+the conjugate embedding $\sigma(\sqrt{3}) = -\sqrt{3}$ would evaluate
+\[
+ (2, -\sqrt{3})\,G\,(2, -\sqrt{3})^{\mathsf{T}} \;=\; 8 + 12 + 6 \;=\; 26 \;\neq\; 2,
+\]
+inflating the effective flag charge $2 h([L(1)])$ from $\log 2 \approx 0.6931$ to
+$\frac{1}{2}\log(2 \cdot 26) = \frac{1}{2}\log 52 \approx 1.9756$ and completely destroying the
+positive margin at $d = 3$! We resolve this rigorously by invoking the general theorem
+\cite[\lident{thm:V}]{OAI-Height} together with \cite[\lident{lem:V-base}]{OAI-Height} directly,
+equipped with the conjugation-compatible $F$-dependent split metric of
+Proposition~\ref{prop:split-height} below.
+\end{remark}
+
+\begin{proposition}[$F$-Dependent Split Metric and Exact Closed-Form Split Height]\label{prop:split-height}
+At each complex embedding $\iota : E \hookrightarrow \C$, define the Euclidean norm on $\C^2$ by
+\[
+ \|x\|_\iota \;:=\; \|\iota(x)\,\iota(P_0)^{-1}\|_2,
+\]
+whose Gram matrix is the real positive-definite unimodular matrix
+\[
+ G_\iota \;=\; (\iota(P_0)^{-1})(\iota(P_0)^{-1})^{\ast}
+ \;=\; \begin{pmatrix} 2 & -\iota(\sqrt{3}) \\ -\iota(\sqrt{3}) & 2 \end{pmatrix} \in \SL_2(\R),
+\]
+depending only on $\iota|_F$ and hence automatically conjugation-compatible ($\| \bar{x} \|_{\bar{\iota}} = \|x\|_\iota$).
+Let $\spht$ denote the resulting absolute Weil height on $\PP^1(E)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item For every flag $t \in \mu_{12}$,
+       \begin{equation}\label{eq:flag-height-dih}
+        \spht([L(t)]) \;=\; \frac{1}{2}\log 2.
+       \end{equation}
+ \item The split height of every fibre mark $P_U = [L(U)]$ satisfies the exact closed-form identity
+       \begin{align}
+        \spht(P_U) &\;=\; \frac{1}{2}\log(M + M^{-1}) + \frac{1}{12}\log\frac{A_+}{\gcd(4, A_+)} \nonumber \\
+                   &\;=\; \frac{1}{2}\log\!\left((\sqrt{B_+} + \sqrt{C_+})^{1/3} + |\sqrt{B_+} - \sqrt{C_+}|^{1/3}\right)
+                          - \frac{1}{12}\log\gcd(4, A_+). \label{eq:split-height-exact}
+       \end{align}
+ \item Writing $u = \min(B_+, C_+)/M_{\max} \in (0, 1]$ and $H = \log M_{\max}$:
+       \begin{itemize}
+        \item Always: $\spht(P_U) \le \frac{H}{12} + \frac{1}{2}\log 2 < \frac{H}{12} + 0.346574$.
+        \item In the balanced regime $A_+ < \frac{1}{2} M_{\max}$ (so $u > 1/2$ and $\sqrt{u} > 7/10$):
+              \begin{equation}\label{eq:split-height-bal}
+               \spht(P_U) \;\le\; \frac{H}{12} + \frac{1}{2}\log\!\left((1.7)^{1/3} + (0.3)^{1/3}\right)
+               \;<\; \frac{H}{12} + 0.311094.
+              \end{equation}
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At any embedding $\iota : E \hookrightarrow \C$, for any $u \in E$ we have
+\[
+ \|L(u)\|_\iota \;=\; \|(\iota(u), 1)\,\iota(P_0)\,\iota(P_0)^{-1}\|_2 \;=\; \sqrt{|\iota(u)|^2 + 1}.
+\]
+Because $P_0 \in \mathrm{GL}_2(\OO_K)$ ($\det P_0 = -i \in \OO_K^\times$), at every finite place
+$v$ of $E$ we have $\|L(u)\|_v = \max(|u|_v, 1)$.
+
+For~(1): if $t \in \mu_{12}$, then $|\iota(t)| = 1$ at every infinite place and $|t|_v = 1$ at
+every finite place, so $\|L(t)\|_\iota = \sqrt{2}$ and $\|L(t)\|_v = 1$. Averaging over places gives
+$\spht([L(t)]) = \log\sqrt{2} = \frac{1}{2}\log 2$.
+
+For~(2): at every infinite place $\iota$, Lemma~\ref{lem:dih-field} gives $|\iota(U)| = M^{\pm 1}$, so
+\[
+ \log\sqrt{|\iota(U)|^2 + 1} - \frac{1}{2}\log|\iota(U)| \;=\; \frac{1}{2}\log(M + M^{-1}).
+\]
+At every finite place $v \mid p$, the minimal polynomial~\eqref{eq:dih-U},
+$U^{12} - \frac{2(B_+ + C_+)}{A_+} U^6 + 1 = 0$, has Newton polygon determined by $v_p\!\left(\frac{2(B_+ + C_+)}{A_+}\right)$:
+\begin{itemize}
+ \item If $p$ is odd and $p \nmid A_+$, then $v_p(2(B_+ + C_+)/A_+) \ge 0$, so $v_p(U) = 0$.
+ \item If $p$ is odd and $p \mid A_+$, then since $\gcd(B_+, C_+) = 1$ and $B_+ \equiv C_+ \pmod{p}$,
+       we have $p \nmid (B_+ + C_+)$, so $v_p(2(B_+ + C_+)/A_+) = -v_p(A_+) < 0$, forcing
+       $|v_p(U)| = \frac{1}{6} v_p(A_+)$ at every $v \mid p$.
+ \item If $p = 2$: when $2 \nmid A_+$, $v_2(2(B_+ + C_+)/A_+) \ge 1 \implies v_2(U) = 0$. When
+       $2 \parallel A_+$, $B_+$ and $C_+$ are odd with $B_+ - C_+ \equiv 2 \pmod{4}$, so
+       $4 \mid (B_+ + C_+)$ and $v_2(2(B_+ + C_+)/A_+) \ge 2 \implies v_2(U) = 0$. When
+       $4 \mid A_+$, $B_+ \equiv C_+ \pmod{4}$ are odd so $2 \parallel (B_+ + C_+)$, giving
+       $v_2(2(B_+ + C_+)/A_+) = 2 - v_2(A_+) < 0$ and $|v_2(U)| = \frac{v_2(A_+) - 2}{6}$.
+\end{itemize}
+At every finite place $v$, $\log\max(|U|_v, 1) - \frac{1}{2}\log|U|_v = \frac{1}{2}|\log|U|_v|$.
+Summing over all infinite and finite places and cancelling $\sum_v \frac{1}{2}\log|U|_v = 0$ by
+the product formula gives the first equality of~\eqref{eq:split-height-exact}:
+\[
+ \spht(P_U) \;=\; \frac{1}{2}\log(M + M^{-1}) + \frac{1}{12}\log\frac{A_+}{\gcd(4, A_+)}.
+\]
+Substituting $M = \bigl(\frac{\sqrt{B_+} + \sqrt{C_+}}{|\sqrt{B_+} - \sqrt{C_+}|}\bigr)^{1/6}$
+and noting that $(\sqrt{B_+} + \sqrt{C_+})|\sqrt{B_+} - \sqrt{C_+}| = |B_+ - C_+| = A_+$, we find
+\begin{align*}
+ (M + M^{-1})\,A_+^{1/6}
+ &\;=\; \left(\frac{\sqrt{B_+} + \sqrt{C_+}}{|\sqrt{B_+} - \sqrt{C_+}|}\right)^{1/6} A_+^{1/6}
+       + \left(\frac{|\sqrt{B_+} - \sqrt{C_+}|}{\sqrt{B_+} + \sqrt{C_+}}\right)^{1/6} A_+^{1/6} \\
+ &\;=\; (\sqrt{B_+} + \sqrt{C_+})^{1/3} + |\sqrt{B_+} - \sqrt{C_+}|^{1/3},
+\end{align*}
+establishing the second equality of~\eqref{eq:split-height-exact}.
+
+For~(3): factoring out $M_{\max}^{1/6}$ inside the logarithm gives
+\[
+ \spht(P_U) \;\le\; \frac{H}{12} + \frac{1}{2}\log f(\sqrt{u}),
+ \qquad f(t) \;:=\; (1 + t)^{1/3} + (1 - t)^{1/3}.
+\]
+On $[0, 1]$, $f'(t) = \frac{1}{3}\bigl((1+t)^{-2/3} - (1-t)^{-2/3}\bigr) < 0$ for $t \in (0, 1)$,
+so $f$ is strictly decreasing. Always $f(\sqrt{u}) \le f(0) = 2$, yielding $\spht(P_U) \le \frac{H}{12} + \frac{1}{2}\log 2$.
+When $A_+ < \frac{1}{2}M_{\max}$, we have $u > 1/2$, so $\sqrt{u} > 1/\sqrt{2} > 7/10$ (since
+$49/100 < 1/2$), giving $f(\sqrt{u}) < f(7/10) = (1.7)^{1/3} + (0.3)^{1/3}$. Exact rational cubes
+certify $(1.1935)^3 > 1.7$ and $(0.6695)^3 > 0.3$, whence
+$\frac{1}{2}\log(1.1935 + 0.6695) < 0.311094$, proving~\eqref{eq:split-height-bal}.
+\end{proof}
+
+We now instantiate \cite[\lident{thm:V} and \lident{lem:V-base}]{OAI-Height} for Dihedral~$(2,2,6)$.
+
+\begin{proposition}[Dihedral $(2,2,6)$ Master Inequality]\label{prop:dih-master}
+Let $B_+, C_+ \in \Z_{\ge 1}$ be coprime with $A_+ = |B_+ - C_+| > 0$, let $F = \Q(\sqrt{3})$,
+and let $E = F(P_U)$ be the totally imaginary Galois field of Lemma~\ref{lem:dih-field}. Let $a$
+be any step profile~\eqref{eq:step-profile} with mass $R = R(a)$, and let $\{w_v\}$ be nonnegative
+finitely supported weights attached to the flags $\alpha_v \in \{[L(t)] : t \in \mu_{12}\} \subset \PP^1(F)$
+satisfying the stability condition
+\begin{equation}\label{eq:stability-cond}
+ M(L) \;\le\; \frac{1}{2} M_{\mathrm{tot}} \;=\; \frac{1}{4} R + \frac{1}{2}\sum_v n_v w_v
+ \qquad\text{for every line } L \in \PP^1(E),
+\end{equation}
+where $M(L)$ is the total marked plus flag mass supported on $L$. Then
+\begin{equation}\label{eq:dih-master}
+ \sum_v n_v \frac{V_v^F - w_v \log 2}{R} \;\le\; \spht(P_U) + \PhiDih(a),
+\end{equation}
+where $D_F = \frac{1}{2}\log 12 = \log 2 + \frac{1}{2}\log 3$ is the normalized log-discriminant of
+$F = \Q(\sqrt{3})$, $V_v^F$ is the local $F$-potential of~\cite[\lident{lem:V-base}]{OAI-Height}, and
+\begin{equation}\label{eq:Phi-dih}
+ \PhiDih(a) \;:=\; \frac{C_{P}(a) + D_+(a) + \sum_{p < T_{\max}} \langle C_v^F(a)\rangle_p + \frac{1}{2} D_F \int_1^\infty a(z)^2\,\frac{dz}{z^2}}{2 R(a)},
+\end{equation}
+with scalar contact terms $\langle C_v^F(a)\rangle_p$ given by~\cite[\lident{eq:B1contact}, \lident{eq:B6contact}]{OAI-Height}:
+\begin{itemize}
+ \item At ramified primes $p \in \{2, 3\}$ ($e_w = 2, f_w = 1$): $\langle C_v^F(a)\rangle_p = \frac{1}{2} C_p^0(a)$.
+ \item At split primes $p \equiv \pm 1 \pmod{12}$ ($e_w = 1, f_w = 1$): $\langle C_v^F(a)\rangle_p = C_p^0(a)$ (zero for $T_{\max} \le 11$).
+ \item At inert primes $p \equiv \pm 5 \pmod{12}$ ($e_w = 1, f_w = 2$, including $p = 5, 7$): overlaps occur at powers $p^{2k} \ge 25$ (zero for $T_{\max} \le 25$).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+We apply \cite[\lident{thm:V}]{OAI-Height} on the Galois totally imaginary field $E/\Q$ with the
+conjugation-compatible $F$-dependent split metric $G_\iota$ of Proposition~\ref{prop:split-height}.
+Define the Galois-indexed profile weights $a_g := a$ if $g|_F = \id_F$ and $a_g := 0$ otherwise,
+and assign marked lines $\Lambda_g := g^{-1} P_U$ whenever $g|_F = \id_F$. Three structural
+verifications make all extra error terms vanish identically:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \emph{Zero clipping correction:} Because $F = \Q(\sqrt{3})$ is totally real, every complex
+       conjugation fixes $F$, so the conjugation subgroup $\mathcal{G}^+$ lies inside $\Gal(E/F)$.
+       Hence $a_{kg} = a_g$ for all $k \in \mathcal{G}^+$, so the envelope $\mathbf{b} = \mathbf{a}$
+       is already admissible with zero clipping correction.
+ \item \emph{Exact invariance of marked height:} Whenever $a_g > 0$, we have $g|_F = \id_F$,
+       whence $(\iota \circ g^{-1})|_F = \iota|_F$ for every embedding $\iota : E \hookrightarrow \C$.
+       Since $G_\iota$ depends only on $\iota|_F$, the split height is strictly preserved:
+       $\spht(\Lambda_g) = \spht(g^{-1} P_U) = \spht(P_U)$ identically for every active $g$.
+ \item \emph{Exact base-field reduction and $m = 2$ scaling:} By
+       \cite[\lident{lem:V-base}, \lident{V:relative-gain}]{OAI-Height}, the local spectral gain
+       satisfies
+       \[
+        G_v^E \;=\; G_v^F \;=\; \frac{1}{2}\!\left(V_v^F - \frac{1}{2} C_v^F(\mathbf{a}_F) - \frac{1}{4}\delta_{v, \id}\int_1^\infty a(z)^2\,\frac{dz}{z^2}\right),
+       \]
+       with $\sum_v n_v \delta_{v, \id} = D_F = \frac{1}{2}\log 12$, while the single active
+       embedding $\sigma = \id$ over $F$ of degree $m = [F : \Q] = 2$ has total marked mass
+       $\frac{1}{m} R = \frac{1}{2} R$ and effective flag charge $m\,\spht([L(t)]) = 2 \cdot \frac{1}{2}\log 2 = \log 2$.
+\end{enumerate}
+Under the stability hypothesis~\eqref{eq:stability-cond}, multiplying the main inequality
+\cite[\lident{V:main}]{OAI-Height} by $m = 2$, moving the scalar contacts and discriminant term
+to the right-hand side, and dividing by $R = R(a)$ yields~\eqref{eq:dih-master}--\eqref{eq:Phi-dih},
+with the stated contact evaluations following directly from
+\cite[\lident{eq:B1contact}, \lident{eq:B6contact}]{OAI-Height}.
+\end{proof}
+
+We now prove that~\eqref{eq:stability-cond} holds \emph{automatically} outside an explicit small-$H$
+region that folds harmlessly into the main additive constant.
+
+\begin{proposition}[Wedge Estimate and Automatic Stability for Dihedral $(2,2,6)$]\label{prop:stability}
+In the setting of Proposition~\ref{prop:dih-master}, suppose that at every active place $v$
+(with contact depth $c_v > 0$ to its flag $\alpha_v \in \{[L(t)] : t \in \mu_{12}\}$) the assigned
+weight satisfies
+\begin{equation}\label{eq:w-ratio}
+ w_{\min}\,c_v \;\le\; w_v \;\le\; w_{\max}\,c_v
+ \qquad\text{for constants } 0 < w_{\min} \le w_{\max} \text{ with } \frac{w_{\max}}{w_{\min}} < 6.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Wedge estimate (\cite[\lident{A:wedge}]{OAI-EMW}):} For every flag
+       $\ell = [L(t)] \in \PP^1(F)$,
+       \begin{equation}\label{eq:wedge}
+        \sum_{v :\, \alpha_v = \ell} n_v c_v \;\le\; \spht(P_U) + \frac{1}{2}\log 2.
+       \end{equation}
+ \item \textbf{Automatic stability threshold:} Suppose $A_+ < \frac{1}{2}M_{\max}$ and that we
+       activate every prime $p \ge 5$ with $v_p(B_+ C_+) \ge d$ (including primes dividing $ab$),
+       as well as $p = 2$ whenever $v_2(B_+ C_+) \ge d + 2$ (with $c_2 = \frac{v_2(B_+ C_+) - 2}{2}\log 2$)
+       and $p = 3$ whenever $v_3(B_+ C_+) \ge d + 3$ (with $c_3 = \frac{v_3(B_+ C_+) - 3}{2}\log 3$).
+       Set $\sigma_{\mathrm{stab}} := \frac{1}{2}w_{\min} - \frac{1}{12}w_{\max} > 0$,
+       \begin{align*}
+        \alpha_{\mathrm{stab}} &\;:=\; \frac{(d - 1)\,w_{\min}}{4\,\sigma_{\mathrm{stab}}}, \\
+        C_{\mathrm{stab}} &\;:=\; \max\!\left(0,\; \frac{w_{\max}\bigl(R_{\mathrm{dih,bal}} + \frac{1}{2}\log 2\bigr) + \frac{1}{2}w_{\min}\bigl(\frac{d+2}{2}\log 2 + \frac{d+2}{2}\log 3\bigr) - \frac{1}{4}R}{\sigma_{\mathrm{stab}}}\right),
+       \end{align*}
+       where $R_{\mathrm{dih,bal}} < 0.311094$ is the balanced excess from~\eqref{eq:split-height-bal}.
+       Then the stability condition~\eqref{eq:stability-cond} holds strictly whenever
+       \begin{equation}\label{eq:H-stab}
+        H \;\ge\; H_{\mathrm{stab}} \;:=\; \alpha_{\mathrm{stab}}\log\rad(ab) + C_{\mathrm{stab}}.
+       \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\eqref{eq:wedge}: since $\OO_F = \Z[\sqrt{3}]$ is a principal ideal domain, choose a primitive
+row vector $\alpha \in \OO_F^2$ representing $\ell = [L(t)] \in \PP^1(F)$. Because $P_U \notin \PP^1(F)$
+by Lemma~\ref{lem:dih-field}(1), the determinant $\Delta := \det(L(U), \alpha)$ is a nonzero element
+of $E$. By the product formula $\sum_{\text{all } v} n_v \log|\Delta|_v = 0$,
+\[
+ \sum_{v \text{ finite}} n_v \log\frac{\|L(U)\|_v \|\alpha\|_v}{|\Delta|_v}
+ \;=\; \sum_{v \text{ finite}} n_v \log(\|L(U)\|_v \|\alpha\|_v)
+       + \sum_{\iota \mid \infty} n_\iota \log|\iota(\Delta)|.
+\]
+At every infinite embedding $\iota$, Hadamard's inequality in the unimodular split metric $G_\iota$
+($\det G_\iota = 1$) gives $|\iota(\Delta)| \le \|L(U)\|_\iota \|\alpha\|_\iota$. On the left-hand
+side, every place $v$ with $\alpha_v = \ell$ contributes at least $n_v c_v$, while all remaining
+finite terms are nonnegative by the ultrametric inequality. Hence
+\[
+ \sum_{v :\, \alpha_v = \ell} n_v c_v \;\le\; \spht(P_U) + \spht(\ell) \;=\; \spht(P_U) + \frac{1}{2}\log 2,
+\]
+proving~(1).
+
+For~(2), we check~\eqref{eq:stability-cond} for every line $L \in \PP^1(E)$:
+\begin{itemize}
+ \item \emph{Non-flag lines $L \notin \{[L(t)] : t \in \mu_{12}\}$.} Such a line receives zero flag
+       mass. Since the active marked lines $\Lambda_g = g^{-1} P_U$ ($g \in \Gal(E/F)$) are
+       distributed uniformly across the $k = [E : F]$ distinct conjugates of $P_U$ over $F$, and
+       $k \ge 2$ by Lemma~\ref{lem:dih-field}(2), $L$ receives at most
+       $\frac{1}{k}\cdot\frac{1}{2}R \le \frac{1}{4}R \le \frac{1}{2}M_{\mathrm{tot}}$. Thus every
+       non-flag line is automatically stable.
+ \item \emph{Flag lines $\ell = [L(t)] \in \PP^1(F)$.} Because $P_U \notin \PP^1(F)$, $\ell$
+       receives zero marked mass, so $M(\ell) = \sum_{v : \alpha_v = \ell} n_v w_v$. By~\eqref{eq:w-ratio}
+       and~\eqref{eq:wedge},
+       \[
+        M(\ell) \;\le\; w_{\max}\bigl(\spht(P_U) + \tfrac{1}{2}\log 2\bigr)
+                \;\le\; w_{\max}\bigl(\tfrac{H}{12} + R_{\mathrm{dih,bal}} + \tfrac{1}{2}\log 2\bigr).
+       \]
+       Meanwhile, on the right-hand side of~\eqref{eq:stability-cond},
+       $\frac{1}{2} M_{\mathrm{tot}} \ge \frac{1}{4} R + \frac{1}{2}w_{\min}\sum_{v \text{ active}} n_v c_v$.
+       Since $A_+ < \frac{1}{2}M_{\max}$, we have $\min(B_+, C_+) > \frac{1}{2}M_{\max}$, so
+       $\frac{1}{2}(\log B_+ + \log C_+) > H - \frac{1}{2}\log 2$. Every prime $p \ge 5$ dividing
+       $B_+ C_+$ that is \emph{inactive} has $1 \le v_p(B_+ C_+) \le d - 1$, hence necessarily
+       $p \mid ab$, losing at most $\frac{d - 1}{2}\log p$; across $p = 2$ the missing mass is at
+       most $\frac{d + 1}{2}\log 2$ (whether inactive with $v_2 \le d + 1$ or active with shift $1\cdot\log 2$);
+       and across $p = 3$ the missing mass is at most $\frac{d + 2}{2}\log 3$. Therefore
+       \[
+        \sum_{v \text{ active}} n_v c_v
+        \;\ge\; H - \frac{d + 2}{2}\log 2 - \frac{d + 2}{2}\log 3 - \frac{d - 1}{2}\log\rad(ab).
+       \]
+       Comparing upper and lower bounds shows that $M(\ell) \le \frac{1}{2} M_{\mathrm{tot}}$
+       whenever
+       \[
+        \sigma_{\mathrm{stab}} H \;\ge\; \frac{d - 1}{4}\,w_{\min}\log\rad(ab) + \sigma_{\mathrm{stab}} C_{\mathrm{stab}},
+       \]
+       which is precisely~\eqref{eq:H-stab}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Defeating the $S$-Unit Stability Trap and Small-$H$ Folding]\label{rem:stab-fold}
+Activating $p = 2$ ($v_2 \ge d + 2$), $p = 3$ ($v_3 \ge d + 3$), and primes $p \ge 5$ dividing
+$ab$ ($v_p \ge d$) is essential: if one only activated $p \ge 5, p \nmid ab$, then $2,3$-smooth
+approximations such as $x = 2^r, y = 3^s$ would leave $\sum_{\text{active}} n_v c_v = 0$, breaking
+stability for arbitrarily large $H$! With Proposition~\ref{prop:stability}, at $d = 3$ and the
+clean profile $(8/3, 10)$ with $(w_3, w_{\mathrm{inc}}) = (27/100, 26/100)$, we have
+$c_{\mathrm{base}} = 3/2$, $w_{\min} = 18/100$, $w_{\max} = 26/100$, so
+\[
+ \frac{w_{\max}}{w_{\min}} \;=\; \frac{26}{18} \;=\; 1.4444\ldots \;\ll\; 6,
+ \qquad H_{\mathrm{stab}} \;=\; 1.3171\log\rad(ab) + 2.8228.
+\]
+In the complementary small-$H$ region $H < H_{\mathrm{stab}}$, since $A_+ \ge 1$ ($\log A_+ \ge 0$),
+the desired lower bound holds \emph{trivially}:
+\[
+ \log A_+ \;\ge\; 0 \;>\; \delta_d H - \delta_d \alpha_{\mathrm{stab}}\log\rad(ab) - \delta_d C_{\mathrm{stab}}.
+\]
+At $d = 3$, $(8/3, 10)$, the small-$H$ penalty is
+$\delta_3 H_{\mathrm{stab}} = 0.0183\log\rad(ab) + 0.0391$, completely dominated by the
+main-inequality penalty $0.7289\log\rad(ab) + 4.5105$! Thus stability introduces \emph{zero} loss
+into the final constants of Theorem~\ref{thm:irr-main}.
+\end{remark}
+
+% ==============================================================================
+\section{Superadditivity, Prime-by-Prime Local Analysis, and Proof of Theorem~\ref{thm:irr-main}}
+% ==============================================================================
+
+\subsection{Isolated Local Gains and the 3-Line Superadditivity Lemma}
+
+At any finite place $v \mid p$ where a mark $P_U$ has contact depth $c \log p$ to a flag $\ell$
+and logarithmic derivative depth $d' \log p$ ($d' \le c$), dropping cross-slot interactions in the
+Hodge-polygon pivot formula (\cite[\lident{E1separate}, \lident{lem:E1layers}, \lident{lem:E1pivots}, \lident{E1same}--\lident{E1opposite}]{OAI-Height})
+only decreases the local potential, giving the isolated normalized local gain lower bound
+for a two-band step profile~\eqref{eq:step-profile} with flag charge $S > 0$ and weight $w \ge 0$:
+\begin{equation}\label{eq:isolated-gain}
+ g_v(c, d'; w) \;:=\; \frac{1}{R}\!\left(\int_1^{T_1} \min(w z,\, d',\, 2c - w z)\,\frac{dz}{z^2}
+ + L_h \int_{T_1}^{T_2} \min\!\left(\frac{w z}{2},\, c - \frac{w z}{2}\right)\frac{dz}{z^2} - S w\right).
+\end{equation}
+Here $S = S_0$ or $S_1$ on Covers~$D$ and~$X$, and $S = \log 2$ on Dihedral~$(2,2,6)$. When
+$w = 0$ and $d' < 0$, the integrand is constant equal to $d'$ on $[1, T_1)$ and $0$ on $[T_1, T_2)$,
+so~\eqref{eq:isolated-gain} reduces to the zero-weight defect penalty
+\begin{equation}\label{eq:zero-weight}
+ g_v(c, -\ell; 0) \;=\; -\ell\,\rho_2, \qquad \rho_2 \;=\; \frac{1 - 1/T_1}{R} \;\le\; \frac{1}{2}.
+\end{equation}
+Crucially, for any rational parameters $(c, d', T_1, T_2, w)$, the integrands in~\eqref{eq:isolated-gain}
+are piecewise linear in $z$ with \emph{exact rational breakpoints} among
+$\{1, T_1, T_2, d'/w, (2c - d')/w, c/w\}$, so each sub-interval $[u_0, u_1]$ integrates in closed
+form to linear combinations of $\int_{u_0}^{u_1} \frac{dz}{z} = \log(u_1/u_0)$ and
+$\int_{u_0}^{u_1} \frac{dz}{z^2} = \frac{1}{u_0} - \frac{1}{u_1}$, making~\eqref{eq:isolated-gain}
+directly certifiable in exact rational interval arithmetic.
+
+\begin{lemma}[3-Line Superadditivity Increment Lemma; cf.~{\cite[\lident{lem:F4inc}]{OAI-Beal}}]\label{lem:superadd}
+For any $c \ge 0$, $d' \le c$, $w \ge 0$, $w_{\mathrm{inc}} \ge 0$, and any real increment $s' \ge 0$,
+\begin{equation}\label{eq:superadd}
+ g_v(c + s',\, d' + s';\, w + s' w_{\mathrm{inc}}) \;\ge\; g_v(c, d'; w) + s'\,g_v(1, 1; w_{\mathrm{inc}}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Define $I_2(u, v, x) := \min(u, v, 2x - u)$ and $I_1(u, x) := \min(u/2, x - u/2)$. Because
+$\min(a_1 + a_2, b_1 + b_2) \ge \min(a_1, b_1) + \min(a_2, b_2)$ and both $I_2$ and $I_1$ are
+positively homogeneous of degree~$1$, for every $z > 0$ we have
+\begin{align*}
+ I_2\bigl((w + s' w_{\mathrm{inc}})z,\, d' + s',\, c + s'\bigr)
+ &\;\ge\; I_2(w z, d', c) + s'\,I_2(w_{\mathrm{inc}} z, 1, 1), \\
+ I_1\bigl((w + s' w_{\mathrm{inc}})z,\, c + s'\bigr)
+ &\;\ge\; I_1(w z, c) + s'\,I_1(w_{\mathrm{inc}} z, 1).
+\end{align*}
+Integrating against $dz/z^2$ over $[1, T_1)$ and $[T_1, T_2)$, subtracting
+$S(w + s' w_{\mathrm{inc}}) = S w + s'(S w_{\mathrm{inc}})$, and dividing by $R > 0$
+yields~\eqref{eq:superadd}.
+\end{proof}
+
+Note that when $w = w_{\mathrm{base}} + (c - c_{\mathrm{base}}) w_{\mathrm{inc}}$, the ratio
+$w / c$ is a convex combination of $w_{\mathrm{base}} / c_{\mathrm{base}}$ and $w_{\mathrm{inc}}$,
+automatically preserving~\eqref{eq:w-ratio} across all $c \ge c_{\mathrm{base}}$ on Dihedral~$(2,2,6)$!
+
+\subsection{Primes \texorpdfstring{$p \ge 5$}{p >= 5} and the \texorpdfstring{$d$}{d}-Independent Activation Trick}
+
+Let $(A_+, B_+, C_+)$ be a pairwise coprime positive triple derived from $a x^d - b y^d = m$
+($\gcd(x, y) = 1$) via $g = \gcd(a x^d, b y^d)$ (so $B_+ = a x^d/g$, $C_+ = b y^d/g$,
+$A_+ = |m|/g$). As verified in Section~\ref{sec:proof-thm1} below, every prime $p \nmid ab$
+satisfies $v_p(g) = 0$, hence $v_p(B_+) = d v_p(x)$ and $v_p(C_+) = d v_p(y)$ lie in
+$\{0\} \cup d\Z_{\ge 1}$. Thus any prime $p$ with $1 \le v_p(B_+) \le d - 1$ or
+$1 \le v_p(C_+) \le d - 1$ necessarily divides $ab$.
+
+\begin{proposition}[Complete $p \ge 5$ Accounting and $d$-Independent Radical Shortfall]\label{prop:pge5}
+Let $p \ge 5$ and $v \mid p$. For any two-band step profile~\eqref{eq:step-profile} with
+$\rho_2 = (1 - 1/T_1)/R$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Unramified unit primes ($p \nmid A_+ B_+ C_+$):} All marks are unramified
+       ($d' \ge 0$), so $w = 0$ gives local gain $\ge 0$ (loss $\le 0$).
+ \item \textbf{Primes dividing the difference ($m_p = v_p(A_+) \ge 1$):} By tame ramification of
+       order $e_A \in \{3, 4, 6\}$ ($e_A = 3$ on Cover~$D$, $e_A = 4$ on Cover~$X$ with $A_+$ placed
+       at cusp $C_{\mathrm{X}}$, $e_A = 6$ on Dihedral~$(2,2,6)$), the derivative defect is at most
+       $\ell = (1 - m_p / e_A)_+$, which vanishes whenever $m_p \ge e_A$ and is at most
+       $(e_A - 1)/e_A$ otherwise (\cite[\lident{lem:F4off}, \lident{lem:F4good}]{OAI-Beal}).
+       Setting $w = 0$ gives local loss at most $L_m \log p$ for $m_p < e_A$ and $0$ for
+       $m_p \ge e_A$, where
+       \[
+        L_m \;:=\; \frac{e_A - 1}{e_A}\,\rho_2.
+       \]
+       Summing over all $p \ge 5$ dividing $A_+$ contributes at most
+       $L_m \log\rad_{e_A}(A_+) \le L_m \log A_+$.
+ \item \textbf{Active $d$-full primes ($p \mid B_+ C_+$ with $m_p \ge d$):}
+       \begin{itemize}
+        \item On Dihedral~$(2,2,6)$: $c = m_p/2$, $d' = m_p/2 - 1$. Choosing
+              $w = w_d + \frac{m_p - d}{2} w_{\mathrm{inc}}$ yields gain
+              $\ge g_v(d/2, d/2 - 1; w_d) + \frac{m_p - d}{2} g_v(1, 1; w_{\mathrm{inc}}) \ge m_p r_d$
+              by Lemma~\ref{lem:superadd}, provided $r_d := g_v(d/2, d/2 - 1; w_d)/d \le \frac{1}{2} g_v(1, 1; w_{\mathrm{inc}})$.
+        \item On Cover~$D$: averaging the two orderings $(B_+, C_+)$ and $(C_+, B_+)$ places
+              $B_+$ and $C_+$ equally at the short-flag and long-flag cusps, each with $c = m_p/2$,
+              $d' = m_p/2 - 1$, giving mean gain $\ge m_p r_{\mathrm{avg}}$ where
+              $r_{\mathrm{avg}} = (r_0 + r_1)/2$, $r_j = g_{v,j}(d/2, d/2 - 1; w_{j,d})/d \le \frac{1}{2} g_{v,j}(1, 1; w_{j,\mathrm{inc}})$.
+        \item On Cover~$X$ (with $B_+$ placed at the measured cusp $A_{\mathrm{X}}$, $C_+$ at
+              $B_{\mathrm{X}}$, $A_+$ at $C_{\mathrm{X}}$): when $p \mid C_+$ with $m_p \ge d \ge 4 = e_B$,
+              tame ramification gives defect $(1 - m_p/4)_+ = 0$ (zero loss!). When $p \mid B_+$
+              with $m_p \ge d$, the $6$ off-flag marks ($t \equiv \pm 1$, $e = 3$) have defect
+              $(1 - m_p/3)_+ = 0$ (since $m_p \ge d \ge 3$), while the $3$ short and $3$ long flag
+              marks ($t \equiv \pm i$) have $(c, d') = (m_p, m_p - 1)$, giving mean fibre gain
+              $\ge m_p G_X(d)$ where
+              $G_X(d) := \frac{1}{4d}\bigl(g_{v,0}(d, d - 1; w_{0,d}) + g_{v,1}(d, d - 1; w_{1,d})\bigr) \le T_X := \frac{1}{4}\bigl(g_{v,0}(1, 1; w_{0,\mathrm{inc}}) + g_{v,1}(1, 1; w_{1,\mathrm{inc}})\bigr)$.
+       \end{itemize}
+ \item \textbf{Bad primes $p \mid ab$ ($1 \le m_p \le d - 1$) and the $d$-independent activation trick:}
+       Every prime $p \ge 5$ dividing $B_+ C_+$ with $1 \le m_p \le d - 1$ divides $ab$.
+       \begin{itemize}
+        \item On Cover~$X$ ($d \ge 4$): for $p \mid C_+$ with $1 \le m_p \le 3$, the defect is at
+              most $\frac{3}{4}\rho_2$. For $p \mid B_+$: at $m_p = 1$ ($w = 0$), the off-flag half
+              has $\ell = 2/3$, giving shortfall $\le G_X(d) + \frac{1}{3}\rho_2$; at $m_p = 2$
+              ($w = 0$), the off-flag half has $\ell = 1/3$, giving shortfall $\le 2 G_X(d) + \frac{1}{6}\rho_2$;
+              at $m_p = 3$, activating $(3, 2)$ with weights $(w_{0,3}, w_{1,3})$ caps the shortfall
+              at $\max(0,\, 3 G_X(d) - G_{X,3}^{\mathrm{tot}})$; and for $4 \le m_p \le d - 1$,
+              activating $(4, 3) + (m_p - 4)(1, 1)$ via Lemma~\ref{lem:superadd} yields gain
+              $\ge G_{X,4}^{\mathrm{tot}} + (m_p - 4) T_X$, capping the shortfall at
+              \[
+               m_p G_X(d) - \bigl(G_{X,4}^{\mathrm{tot}} + (m_p - 4) T_X\bigr)
+               \;\le\; 4 G_X(d) - G_{X,4}^{\mathrm{tot}}
+               \;\le\; 4\bigl(T_X - G_X(4)\bigr),
+              \]
+              \emph{completely independent of $d$!} In particular, at $T = 4$ ($\rho_2 = 1/2$,
+              $L_m = 3/8$), exact rational certification shows all five branches are $\le 3/8$, so
+              $K_{ab,\mathrm{raw}} = \frac{3}{8}$ and $\kappa_d = K_{ab,\mathrm{raw}}/L_m = 1$
+              \emph{identically for every $d \ge 4$}.
+        \item On Cover~$D$ ($d \ge 6$): at $m_p = 1$, $(c, d') = (1/2, -1/2)$ gives shortfall
+              $\le r_{\mathrm{avg}} + \frac{1}{2}\rho_2$; at $m_p = 2, 3$, $d' \ge 0$ gives
+              shortfalls $\le 2 r_{\mathrm{avg}}, 3 r_{\mathrm{avg}}$; and for $4 \le m_p \le d - 1$,
+              activating $(2, 1) + \frac{m_p - 4}{2}(1, 1)$ caps the shortfall at
+              $\max(0,\, 4 r_{\mathrm{avg}} - g_{\mathrm{avg},4})$, again completely independent of~$d$!
+        \item On Dihedral~$(2,2,6)$ ($d \in \{3, 4, 5, 6\}$): leaving $1 \le m_p \le d - 1$
+              inactive gives $K_{ab,\mathrm{raw}} = \max\bigl((d - 1)r_d,\, r_d + \frac{1}{2}\rho_2\bigr)$
+              (already $< 0.32$ for $d \le 6$, yielding $\kappa_d \le 0.77$).
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All ramification orders and $(c, d')$ coordinates at tamely ramified primes $p \ge 5$ follow
+directly from~\cite[\lident{lem:F4off}, \lident{lem:F4good}]{OAI-Beal} (for Covers~$D$ and~$X$)
+and~\cite[\lident{A:transfer}]{OAI-EMW} (for Dihedral~$(2,2,6)$). For the activation trick on
+Cover~$X$: since $G_X(d) \le T_X$ by superadditivity, the function
+$m_p \mapsto m_p G_X(d) - (G_{X,4}^{\mathrm{tot}} + (m_p - 4)T_X)$ is non-increasing for
+$m_p \ge 4$, so its maximum on $[4, d - 1]$ is attained at $m_p = 4$ and equals
+$4 G_X(d) - G_{X,4}^{\mathrm{tot}}$. The identical monotonicity argument applies on Cover~$D$ for
+$m_p \ge 4$ since $\frac{1}{2} T_{\mathrm{avg}} \ge r_{\mathrm{avg}}$.
+\end{proof}
+
+\subsection{Wildly Ramified Primes \texorpdfstring{$p = 2$}{p = 2} and \texorpdfstring{$p = 3$}{p = 3} Across All Three Covers}
+
+Because our theorems cover \emph{all} pairs $(a, b)$ and \emph{all} profiles $(T_1, T_2)$
+(including hybrid $2 + 1$ profiles where paired zero-weight gains are not invoked), we bound the
+local losses $\lambda_2$ and $\lambda_3$ using \emph{only} isolated tests~\eqref{eq:isolated-gain}
+and~\eqref{eq:zero-weight}, valid uniformly for every valuation $m \ge 0$ and every step profile
+$(T_1, T_2)$. Throughout, $\vv$ denotes the $\Q_p$-normalized valuation ($\vv(p) = 1$), and
+$\partial$ denotes the $A_{\inf}$ Fontaine derivative (\cite[\lident{lem:Fcoefficient}]{OAI-Beal}).
+
+\begin{proposition}[Isolated Local Losses on Cover~$X$ at $p = 2$ and $p = 3$]\label{prop:X-23}
+On Cover~$X$ (with $A_{\mathrm{X}} = B_0$, $B_{\mathrm{X}} = -C_0$, $C_{\mathrm{X}} = A_0$) and
+target rate $G_d = G_X(d) \le T_X$, for any step profile~\eqref{eq:step-profile} with
+$\rho_2 = (1 - 1/T_1)/R$, the local losses at $p = 2$ and $p = 3$ satisfy uniformly for all
+$m \ge 0$:
+\begin{align}
+ \lambda_2 &\;\le\; \max\!\left(\frac{7}{4}\rho_2,\;\; 2 G_d + 2\rho_2,\;\; 3 G_d + \frac{1}{2}\rho_2 - \frac{1}{4}\right), \label{eq:X-lam2} \\
+ \lambda_3 &\;\le\; \max\!\left(\frac{5}{4}\rho_2,\;\; 2 G_d + \frac{2}{3}\rho_2,\;\; 3 G_d + \frac{1}{4}\rho_2 - \frac{1}{8}\right). \label{eq:X-lam3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\textbf{Prime $p = 2$.} Since $A_{\mathrm{X}} + B_{\mathrm{X}} + C_{\mathrm{X}} = 0$ is primitive
+in $\Z$, exactly one term is even (with valuation $m \ge 1$).
+\begin{itemize}
+ \item If $2 \mid B_{\mathrm{X}} C_{\mathrm{X}}$ ($\gamma_2 = 0$, $\delta_2 = 0$): setting
+       $T = t$ or $1/t$ gives $\vv(T) = m/4$. As in the proof of~\cite[\lident{lem:Xtwo}]{OAI-Beal},
+       $\vv(\partial T) = m/4 - 2 + \vv(\partial\log T^4) \ge m/4 - 2$, and the factor $2i$ in
+       $r = \pm i(1 + T)/(1 - T)$ recovers one unit while $\vv(\partial i) \ge -1$, yielding
+       $\vv(\partial U) = \vv(\partial r) \ge -\ell$ with $\ell = \max(1, 2 - m/4) \le 7/4$.
+       Setting $w = 0$ gives $\lambda_2 \le \frac{7}{4}\rho_2$.
+ \item If $2 \mid A_{\mathrm{X}}$ with $m \in \{1, 2\}$: since $1 - t^4 = -A_{\mathrm{X}}/C_{\mathrm{X}}$
+       has valuation $m$, every root satisfies $\vv(1 - t) = m/4$; moreover, $t^4 = -B_{\mathrm{X}}/C_{\mathrm{X}} \in \Z_2^\times$
+       gives $4 t^3\,\partial t \in \OO_{\C_2}$ by~\cite[\lident{lem:Fcoefficient}]{OAI-Beal}, hence
+       $\vv(\partial t) \ge -2$. Applying~\cite[\lident{lem:Fcoefficient}]{OAI-Beal} to the integral
+       relation $Q(t, r, i) = (1 - t)(r + i) - 2i = 0$ (where $\vv(r + i) = 1 - m/4 \ge 1/2$, so
+       $r \in \OO_{\C_2}$) yields
+       \[
+        (1 - t)\,\partial r - (r + i)\,\partial t - (1 + t)\,\partial i \;\equiv\; 0 \pmod{\OO_{\C_2}}.
+       \]
+       Since $\vv((r + i)\,\partial t) \ge (1 - m/4) - 2 = -1 - m/4$ and $\vv((1 + t)\,\partial i) \ge -1$,
+       dividing by $1 - t$ (of valuation $m/4$) gives $\vv(\partial r) \ge -1 - m/2 \ge -2$.
+       Because $U^3 = r$ and $3 \in \Z_2^\times$, we obtain $\vv(\partial U) = \vv(\partial r) \ge -2$
+       ($\ell \le 2$). Setting $w = 0$ (dropping $\delta_2 \ge 0$) gives
+       $\lambda_2 \le m G_d + 2\rho_2 \le 2 G_d + 2\rho_2$.
+ \item If $2 \mid A_{\mathrm{X}}$ with $m \ge 3$: by~\cite[\lident{lem:Xtwo}]{OAI-Beal}, on the
+       off-flag half ($t = \pm t_0$), $\vv(\partial\log r) \ge -1$ ($\ell \le 1$) and the height
+       reduction is $b_2/3 = 1/3$, giving contribution $\ge 1/3 - \rho_2$; on the flag half
+       ($t = \pm i t_0$), $b_2/3 = 1/6$ and $(c, d') = (m - 2, m - 3)$. At $m_0 = 3$, taking
+       $w = 0$ gives $(c, d') = (1, 0)$ (zero defect on the flag half!) and mean contribution
+       $\ge \frac{1}{2}(1/3 - \rho_2) + \frac{1}{2}(1/6) = \frac{1}{4} - \frac{1}{2}\rho_2$, whence
+       $\lambda_2 \le 3 G_d + \frac{1}{2}\rho_2 - \frac{1}{4}$. For every $m > 3$, activating the
+       flag half with $(m - 3)(1, 1)$ adds $(m - 3)T_X \ge (m - 3)G_d$ by Lemma~\ref{lem:superadd},
+       preserving~\eqref{eq:X-lam2}.
+\end{itemize}
+
+\textbf{Prime $p = 3$.}
+\begin{itemize}
+ \item If $3 \nmid A_{\mathrm{X}} B_{\mathrm{X}} C_{\mathrm{X}}$: all marks are unramified over
+       $\Q_3(\zeta_3, i)$ ($\ell = 1/2$), giving $\lambda_3 \le \frac{1}{2}\rho_2$.
+ \item If $3 \mid B_{\mathrm{X}} C_{\mathrm{X}}$ ($m \ge 1$): $T = t$ or $1/t$ has $\vv(T) = m/4$
+       and $\vv(\partial T) \ge m/4 - 1$, so $\vv(\partial U) \ge \min(-1, m/4 - 2)$ and passing
+       to $s = (1 - U)/(\zeta_3 - \zeta_3^2 U)$ shifts by $1/2$, giving $\ell \le 3/2 - m/4 \le 5/4$
+       and $\lambda_3 \le \frac{5}{4}\rho_2$.
+ \item If $3 \mid A_{\mathrm{X}}$: on the off-flag half ($t \equiv \pm 1$), $U^3 = \pm i \cdot u$
+       has $\ell \le 1/2$. On the flag half ($t \equiv \mp i$): for $m = 1$, writing
+       $-w(s - \zeta_3^2) = \rho$ with $\vv(w) = 1/2$, $\vv(\rho) = 1/3$ gives
+       $\vv(\partial s) \ge -7/6$ (and $\delta_3 \ge 0$), hence mean defect
+       $\le \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot\frac{7}{6} = \frac{5}{6} < 1$, so
+       $\lambda_3 \le G_d + \rho_2$. For $m = 2$, $3$-adic Newton polygon gives $\ell \le 5/6$ on
+       the flag half and mean defect $\le \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot\frac{5}{6} = \frac{2}{3}$,
+       giving $\lambda_3 \le 2 G_d + \frac{2}{3}\rho_2$. For $m \ge 3$,
+       \cite[\lident{lem:F4cube}]{OAI-Beal} gives $(c, d') = (m - 3/2, m - 5/2)$ with $e = 1/2$
+       on the short flags and $(c, d') = (m - 1/2, m - 3/2)$ with $e = 0$ on the long flags. At
+       $m_0 = 3$, taking $w = 0$ gives $d' \ge 1/2 > 0$ (zero defect on the entire flag half!) and
+       mean height reduction $\frac{1}{4}\cdot\frac{1}{2} = \frac{1}{8}$, while the off-flag half
+       loses $\le \frac{1}{2}\cdot\frac{1}{2}\rho_2 = \frac{1}{4}\rho_2$, giving
+       $\lambda_3 \le 3 G_d + \frac{1}{4}\rho_2 - \frac{1}{8}$. For $m > 3$, activating the flag
+       half with $(m - 3)(1, 1)$ adds $(m - 3)T_X \ge (m - 3)G_d$ by Lemma~\ref{lem:superadd},
+       establishing~\eqref{eq:X-lam3}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Isolated Local Losses on Cover~$D$ at $p = 2$ and $p = 3$]\label{prop:D-23}
+On Cover~$D$ (averaged over the two orderings $(B_+, C_+)$ and $(C_+, B_+)$, with short/long rates
+$r_0 \ge r_1$), for any step profile~\eqref{eq:step-profile} with $\rho_2 = (1 - 1/T_1)/R$, the
+local losses at $p = 2$ and $p = 3$ satisfy uniformly for all $m \ge 0$:
+\begin{align}
+ \lambda_2 &\;\le\; \max\!\left(2\rho_2 - \frac{1}{6},\;\; r_0 + \frac{1}{2}\rho_2,\;\; 2 r_0\right), \label{eq:D-lam2} \\
+ \lambda_3 &\;\le\; \max\!\left(\frac{7}{6}\rho_2,\;\; r_0 + \frac{4}{3}\rho_2 - \frac{1}{6},\;\; 2 r_0 + \frac{7}{6}\rho_2 - \frac{1}{3},\;\; 4 r_0 + \frac{1}{2}\rho_2 - \frac{1}{2},\;\; 5 r_0 - \frac{1}{2},\;\; 3 r_1\right). \label{eq:D-lam3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\textbf{Prime $p = 2$.}
+\begin{itemize}
+ \item If $2 \mid A_+$: from $(1 - r)(U^3 + 1) = 2$ and $1 - r^2 = A_+/C_+$, for $m \in \{1, 2\}$
+       we have $\ell \le 2$ and height reduction $b_2/3 \ge 1/6$ ($b_2 \ge 1/2$), giving
+       $\lambda_2 \le 2\rho_2 - \frac{1}{6}$. For $m \ge 3$, $r \equiv \pm 1 \pmod{2}$ gives
+       $\ell = 0$ and $\lambda_2 \le 0$.
+ \item If $2 \mid B_+ C_+$ ($m \ge 1$): by~\cite[\lident{eq:twochart}]{OAI-Beal}, the fibre has
+       $(c, d') = (1 + m/2, m/2 - 1)$ (note $b_2 = 0$). At $m = 1$, $d' = -1/2$ gives
+       $\lambda_2 \le r_j + \frac{1}{2}\rho_2 \le r_0 + \frac{1}{2}\rho_2$. At $m = 2$,
+       $(c, d') = (2, 0)$ has zero defect, giving $\lambda_2 \le 2 r_j \le 2 r_0$. For $m \ge 3$,
+       activating $(c, d') = (2, 0) + \frac{m - 2}{2}(1, 1)$ by Lemma~\ref{lem:superadd} adds at
+       least $(m - 2)r_j$, preserving $\lambda_2 \le 2 r_0$.
+\end{itemize}
+
+\textbf{Prime $p = 3$.}
+\begin{itemize}
+ \item If $3 \nmid A_+ B_+ C_+$: units give $\ell = 1/2$, hence $\lambda_3 \le \frac{1}{2}\rho_2$.
+ \item If $3 \mid A_+$ ($m \ge 1$): $U^3$ has valuation $\pm m$, so $\ell \le (3/2 - m/3)_+ \le 7/6$
+       (attained at $m = 1$), giving $\lambda_3 \le \frac{7}{6}\rho_2$.
+ \item If $3 \mid B_+ C_+$ ($m \ge 1$): on the short-flag cusp ($j = 0$, rate $r_0$), by
+       \cite[\lident{eq:F4chart}, \lident{lem:F4cube}]{OAI-Beal}: at $m = 1$, $e = 1/6$ and
+       $\ell \le 4/3$, giving $\lambda_3 \le r_0 + \frac{4}{3}\rho_2 - \frac{1}{6}$; at $m = 2$,
+       $e = 1/3$ and $\ell \le 7/6$, giving $\lambda_3 \le 2 r_0 + \frac{7}{6}\rho_2 - \frac{1}{3}$;
+       for $m \ge 3$, $e = 1/2$ and $(c, d') = (m/2 - 3/2, m/2 - 5/2)$ (at $m = 3$, $d' = -1$ gives
+       $3 r_0 + \rho_2 - 1/2 < \frac{7}{6}\rho_2$ whenever $3 r_0 < \frac{1}{2} + \frac{1}{6}\rho_2$;
+       at $m = 4$, $d' = -1/2$ gives $4 r_0 + \frac{1}{2}\rho_2 - \frac{1}{2}$; at $m = 5$, $d' = 0$
+       gives $5 r_0 - \frac{1}{2}$; and for $m > 5$, Lemma~\ref{lem:superadd} adds $(m - 5) r_0$).
+       On the long-flag cusp ($j = 1$, rate $r_1$), $e = 0$ and $(c, d') = (m/2 - 1/2, m/2 - 3/2)$:
+       for $m = 1$, $\ell \le 1$ gives $r_1 + \rho_2$ (dominated by $r_0 + \frac{4}{3}\rho_2 - \frac{1}{6}$
+       whenever $r_0 - r_1 + \frac{1}{3}\rho_2 \ge \frac{1}{6}$); for $m = 2$, $\ell \le 1/2$ gives
+       $2 r_1 + \frac{1}{2}\rho_2$ (dominated by $\frac{7}{6}\rho_2$ whenever $r_1 \le \frac{1}{3}\rho_2$);
+       for $m = 3$, $d' = 0$ gives $3 r_1$; and for $m > 3$, increments add $(m - 3) r_1$. Taking
+       the maximum across both cusps yields~\eqref{eq:D-lam3} for all profiles satisfying these
+       mild inequalities (in particular all certified Cover~$D$ profiles in Table~\ref{tab:weights}). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Isolated Local Losses on Dihedral $(2,2,6)$ at $p = 2$ and $p = 3$]\label{prop:dih-23}
+On Dihedral~$(2,2,6)$ over $F_0 = \Q_p(\sqrt{3})$ (ramification excess $\delta_2 = 1$ at $p = 2$,
+$\delta_3 = 1/2$ at $p = 3$), with target rate $r_d \le \frac{1}{2} g_v(1, 1; w_{\mathrm{inc}})$ and
+any step profile~\eqref{eq:step-profile} with $\rho_2 = (1 - 1/T_1)/R$, activating $p = 2$ for
+$v_2(B_+ C_+) \ge d + 2$ and $p = 3$ for $v_3(B_+ C_+) \ge d + 3$ yields uniformly for all
+$m \ge 0$:
+\begin{align}
+ \lambda_2 &\;\le\; \max\!\left(\rho_2,\;\; 2 r_d + \rho_2,\;\; 3 r_d + \frac{1}{2}\rho_2,\;\; (d + 1) r_d\right), \label{eq:dih-lam2} \\
+ \lambda_3 &\;\le\; \max\!\left(\frac{4}{3}\rho_2,\;\; (d + 2) r_d + \rho_2\right). \label{eq:dih-lam3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Because $F_0 = \Q_p(\sqrt{3})$ is ramified of degree~$2$ over $\Q_p$ for $p \in \{2, 3\}$, the
+relative derivative $\partial_{F_0}$ satisfies $\vv(\partial_{F_0} x) = 0$ for $x \in \OO_{F_0}$
+and shifts $\vv(\partial_{\Q_p} x)$ by $\delta_2 = 1$ (at $p = 2$) and $\delta_3 = 1/2$ (at $p = 3$);
+see~\cite[\lident{A:even}, \lident{A:six}]{OAI-EMW}.
+
+\textbf{Prime $p = 2$.} Recall $Y = U^6$ satisfies $Y^2 - 2 x_{\mathrm{emw}} Y + 1 = 0$, where
+$2 x_{\mathrm{emw}} = \frac{2(B_+ + C_+)}{A_+}$.
+\begin{itemize}
+ \item \emph{Case $2 \mid A_+$ ($m = v_2(A_+) \ge 1$).} If $m = 1$, then $4 \mid (B_+ + C_+)$, so
+       $Y^2 - 4 u Y + 1 = 0$ ($u \in \Z_2$). Setting $Y = i + 2\eta$ gives
+       $\eta^2 + i\eta - u i - 2 u \eta = 0$, which is separable modulo the maximal ideal; since
+       $F_0(i) = \Q_2(\sqrt{3}, i) = F_0(\zeta_3)$ is the unramified quadratic extension of $F_0$
+       (as $\zeta_3^2 + \zeta_3 + 1 = 0$ is separable over $\F_2$), we have $Y \in F_0^{\nr}$, so
+       $\vv(\partial_{F_0} Y) \ge 0$. Taking the $6$-th root $U^6 = Y$ loses only $v_2(6) = 1$,
+       giving $\ell \le 1$. If $m = 2$, then $2 \parallel (B_+ + C_+)$, so
+       $Y^2 - u Y + 1 \equiv Y^2 + Y + 1 \pmod{2}$ ($u \in \Z_2^\times$) is separable over $\F_2$;
+       hence $Y \in F_0^{\nr}$ again has $\vv(\partial_{F_0} Y) \ge 0$, and $U^6 = Y$ gives
+       $\ell \le 1$. If $m \ge 3$, then~\cite[\lident{A:even}]{OAI-EMW} gives
+       $\ell \le (1 - (m - 2)/6)_+ \le 1$. Thus $\ell \le 1$ for all $m \ge 1$, giving
+       $\lambda_2 \le \rho_2$.
+ \item \emph{Case $2 \mid B_+ C_+$ ($m = v_2(B_+ C_+) \ge 1$).} Write $z = \sqrt{B_+/C_+}$ (or
+       $\sqrt{C_+/B_+}$) with $\vv(z) = m/2$, so $y := U^6 = \frac{1 + z}{1 - z}$ satisfies
+       $(1 - z) y = 1 + z$, i.e., $y - 1 = \frac{2z}{1 - z}$ has $\vv(y - 1) = 1 + m/2$. Because
+       $2$ is ramified of index~$2$ in $F_0 = \Q_2(\sqrt{3})$ ($2 = u_0 \pi_2^2$ with
+       $\vv(\partial_{F_0}\log\pi_2) \ge -1/2$), we have $\vv(\partial_{F_0}\log(2^m u)) \ge 0$
+       for every $2^m u \in \Q_2^\times$, whence $\vv(\partial_{F_0}\log z) = \vv(\frac{1}{2}\partial_{F_0}\log(B_+/C_+)) \ge -1$
+       and $\vv(\partial_{F_0} z) \ge m/2 - 1$.
+       \begin{itemize}
+        \item For $m \in \{1, 2\}$: differentiating $(1 - z) y = 1 + z$ over $F_0$ yields
+              $(1 - z)\,\partial_{F_0} y \equiv (y + 1)\,\partial_{F_0} z \pmod{\OO_{\C_2}}$. Since
+              $y + 1 = \frac{2}{1 - z}$ has $\vv(y + 1) = 1$ and $\vv(\partial_{F_0} z) \ge m/2 - 1$,
+              we obtain $\vv(\partial_{F_0} y) \ge 1 + (m/2 - 1) = m/2 > 0$, so $y = U^6$ has zero
+              defect. Dividing by $6 U^5$ loses $v_2(6) = 1$, giving $\ell \le 1$ and
+              $\lambda_2 \le m r_d + \rho_2 \le 2 r_d + \rho_2$.
+        \item For $m \ge 3$ (\emph{exact product-rule bound}): here $\vv(y - 1) = 1 + m/2 \ge 5/2$.
+              Factor
+              \[
+               U^6 - 1 \;=\; (U - t)(U + t)\prod_{t' \neq \pm t} (U - t'),
+              \]
+              where $t \in \mu_6$ is the unique root closest to $U$. Note that a naive application
+              of the polynomial derivative rule to $U^6 - 1 = y - 1$ suffers an integral-error trap
+              (losing all depth $> 0$ due to the $\OO_{\C_2}$ error term). Instead, noting that
+              $\vv(U + t) = \vv(2t) = 1$ and $\vv(U - t') = 0$ for the four cube-root conjugates
+              $t' \neq \pm t$, we have $c := \vv(U - t) = (1 + m/2) - 1 = m/2 \ge 3/2$. Applying the
+              exact logarithmic product rule to $U^6 - 1 = (U - t)(U + t)\prod_{t' \neq \pm t}(U - t')$
+              with compatible brackets yields
+              \[
+               \left(1 + \frac{U - t}{U + t} + \sum_{t' \neq \pm t}\frac{U - t}{U - t'}\right)
+               \partial_{F_0}\log(U - t) \;=\; \partial_{F_0}\log\!\left(\frac{2 z}{1 - z}\right).
+              \]
+              Since $\vv\bigl((U - t)/(U + t)\bigr) = m/2 - 1 \ge 1/2 > 0$ and
+              $\vv\bigl((U - t)/(U - t')\bigr) = m/2 > 0$, the parenthetical factor is a $2$-adic
+              unit, and the right-hand side satisfies $\vv(\partial_{F_0}\log(U - t)) \ge -2$.
+              Hence $(c, d') = (m/2,\, m/2 - 2)$ for every $m \ge 3$:
+              \begin{itemize}
+               \item At $m = 3$: $d' = -1/2$, so $w = 0$ gives $\lambda_2 \le 3 r_d + \frac{1}{2}\rho_2$.
+               \item For $4 \le m \le d + 1$: $d' \ge 0$, so $w = 0$ gives $\lambda_2 \le m r_d \le (d + 1) r_d$.
+               \item For $m \ge d + 2$: since $(c, d') = (m/2, m/2 - 2) \ge \bigl(\frac{m - 2}{2}, \frac{m - 2}{2} - 1\bigr)$,
+                     activating with base $(d/2, d/2 - 1)$ plus $\frac{m - (d + 2)}{2}(1, 1)$ gives
+                     gain $\ge (m - 2)r_d$ by Lemma~\ref{lem:superadd}, so $\lambda_2 \le 2 r_d \le (d + 1) r_d$.
+              \end{itemize}
+       \end{itemize}
+\end{itemize}
+Taking the maximum across all cases proves~\eqref{eq:dih-lam2}.
+
+\textbf{Prime $p = 3$.}
+\begin{itemize}
+ \item If $3 \nmid A_+ B_+ C_+$: units satisfy $\ell \le 1$, giving $\lambda_3 \le \rho_2$.
+ \item If $3 \mid A_+$ ($m \ge 1$): by~\cite[\lident{A:six}]{OAI-EMW},
+       $\ell \le (3/2 - m/6)_+ \le 4/3$, giving $\lambda_3 \le \frac{4}{3}\rho_2$.
+ \item If $3 \mid B_+ C_+$ ($m \ge 1$): \emph{crucially}, because $\sqrt{3} \in F_0 = \Q_3(\sqrt{3})$,
+       $z = \sqrt{B_+/C_+}$ (or $\sqrt{C_+/B_+}$) lies in the unramified extension $F_0^{\nr}$ for
+       \emph{every} $m \ge 1$ (whether $m$ is even or odd!). Hence $y = U^6 = \frac{1 + z}{1 - z} \in F_0^{\nr}$
+       has zero defect ($\vv(\partial_{F_0} y) \ge 0$), and taking the $6$-th root $U^6 = y$ loses
+       at most $v_3(6) = 1$, giving $\ell \le 1$ for \emph{all} $m \ge 1$!
+       \begin{itemize}
+        \item For $1 \le m \le d + 2$: setting $w = 0$ gives $\lambda_3 \le m r_d + \rho_2 \le (d + 2) r_d + \rho_2$.
+        \item For $m \ge d + 3$: $y - 1 = \frac{2z}{1 - z}$ has $\vv(y - 1) = m/2 \ge 3$. In the
+              product $U^6 - 1 = (U - t)(U - \zeta_3 t)(U - \zeta_3^2 t)\prod_{t' \in -\mu_3 t}(U - t')$,
+              the two cube-root companions $U - \zeta_3^{\pm 1} t$ each have valuation
+              $\vv(1 - \zeta_3) = 1/2$, while the three opposite factors have valuation $0$. Thus
+              $c := \vv(U - t) = m/2 - 1$. Applying the exact logarithmic product rule
+              (cf.~\cite[\lident{lem:F4cube}]{OAI-Beal}) to $\log(U^6 - 1)$ with $c = m/2 - 1 \ge 2 > 1/2$
+              gives $\vv(\partial_{F_0}\log(U - t)) \ge -3/2$, i.e.,
+              $(c, d') = (m/2 - 1,\, m/2 - 5/2) \ge \bigl(\frac{m - 3}{2},\, \frac{m - 3}{2} - 1\bigr)$.
+              Activating with $(d/2, d/2 - 1) + \frac{m - (d + 3)}{2}(1, 1)$ via
+              Lemma~\ref{lem:superadd} yields gain $\ge (m - 3) r_d$, so
+              $\lambda_3 \le 3 r_d < (d + 2) r_d + \rho_2$.
+       \end{itemize}
+\end{itemize}
+Combining all cases yields~\eqref{eq:dih-lam3}.
+\end{proof}
+
+\subsection{Exact Reduction and Proof of Theorem~\ref{thm:irr-main} and Corollary~\ref{cor:uniform-families}}\label{sec:proof-thm1}
+
+We now assemble Sections~2 and~3 to prove Theorem~\ref{thm:irr-main} and
+Corollary~\ref{cor:uniform-families}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:irr-main} and Corollary~\ref{cor:uniform-families}]
+\textbf{Step 1: Reduction to primitive triples and exact dichotomy.}
+Let $d \ge 3$ and $a, b \in \Z_{\ge 1}$ with $(b/a)^{1/d} \notin \Q$. Suppose first that
+$\gcd(a, b) = 1$, and let $x, y \in \Z_{\ge 1}$ be coprime with $m := a x^d - b y^d \neq 0$. Put
+$g := \gcd(a x^d, b y^d)$. For every prime $p$, since $\gcd(x, y) = 1$, at least one of $v_p(x)$
+and $v_p(y)$ vanishes, so
+\[
+ v_p(g) \;=\; \min\bigl(v_p(a) + d v_p(x),\, v_p(b) + d v_p(y)\bigr)
+ \;\le\; \max\bigl(v_p(a),\, v_p(b)\bigr) \;\le\; v_p(ab),
+\]
+whence $g \mid ab$. Furthermore, if $p \nmid ab$, then $v_p(g) = 0$, so $v_p(a x^d / g) = d v_p(x)$
+and $v_p(b y^d / g) = d v_p(y)$ are multiples of $d$. Define the pairwise coprime positive integers
+\[
+ B_+ \;:=\; \frac{a x^d}{g}, \qquad C_+ \;:=\; \frac{b y^d}{g}, \qquad A_+ \;:=\; \frac{|m|}{g} \;=\; |B_+ - C_+|,
+\]
+and set $M := \max(B_+, C_+)$ and $H := \log M$.
+
+We split into two cases:
+\begin{itemize}
+ \item \emph{Trivial case ($|a x^d - b y^d| \ge \frac{1}{2}\max(a x^d, b y^d)$).}
+       Then~\eqref{eq:power-form} holds immediately for any $c_d \le 1/2$, $\kappa_d \ge 0$, and
+       $\delta_d \in (0, 1)$, since $\frac{1}{2}\max(a x^d, b y^d) \ge \frac{1}{2}\max(a x^d, b y^d)^{\delta_d}$.
+ \item \emph{Balanced case ($|a x^d - b y^d| < \frac{1}{2}\max(a x^d, b y^d)$).}
+       Then $A_+ < \frac{1}{2} M$, so $\min(B_+, C_+) > \frac{1}{2} M$ and
+       \begin{equation}\label{eq:balanced-log}
+        \log B_+ + \log C_+ \;>\; 2 H - \log 2.
+       \end{equation}
+       We now apply the optimal cover for degree $d$:
+       \begin{enumerate}[label=\textup{(\roman*)}]
+        \item \emph{Dihedral $(2,2,6)$ ($d \in \{3, 4, 5, 6\}$):}
+              If $H \ge H_{\mathrm{stab}}$ (Proposition~\ref{prop:stability}), the stability
+              condition~\eqref{eq:stability-cond} holds strictly. Substituting
+              Propositions~\ref{prop:split-height}(3), \ref{prop:pge5}, and~\ref{prop:dih-23}
+              into~\eqref{eq:dih-master}, using~\eqref{eq:balanced-log}, yields
+              \[
+               \Bigl(2 r_d - \frac{1}{12}\Bigr) H
+               \;\le\; L_m \log A_+ + K_{ab,\mathrm{raw}}\log\rad(ab) + C_{\mathrm{main}},
+              \]
+              where $C_{\mathrm{main}} = R_{\mathrm{dih,bal}} + \PhiDih(a) + (r_d + \lambda_2)\log 2 + \lambda_3\log 3$.
+              Putting $\mathrm{exc} := 2 r_d - 1/12 > 0$ and $\delta_d := \mathrm{exc}/L_m \in (0, 1)$,
+              dividing by $L_m$, and combining with the trivial small-$H$ region
+              $H < H_{\mathrm{stab}}$ (Remark~\ref{rem:stab-fold}) gives
+              \begin{equation}\label{eq:Aplus-bound}
+               \log A_+ \;\ge\; \delta_d H - \kappa_d \log\rad(ab) - C_{\mathrm{exp}},
+              \end{equation}
+              where $\kappa_d = \max(K_{ab,\mathrm{raw}}/L_m,\, \delta_d \alpha_{\mathrm{stab}})$
+              and $C_{\mathrm{exp}} = \max(C_{\mathrm{main}}/L_m,\, \delta_d C_{\mathrm{stab}},\, \log 2)$.
+        \item \emph{Cover $X$ ($d \ge 4$, pure $\Q$-rational, zero stability check):}
+              Swap $(B_+, C_+)$ if necessary so that $B_+ = M$ ($\log B_+ = H$ \emph{exactly}!),
+              and apply Proposition~\ref{prop:DX-master} with $(A_{\mathrm{X}}, B_{\mathrm{X}}, C_{\mathrm{X}}) = (B_+, -C_+, \pm A_+)$
+              together with Propositions~\ref{prop:pge5} and~\ref{prop:X-23}. Since $\log B_+ = H$
+              with no $\log 2$ loss, we obtain~\eqref{eq:Aplus-bound} unconditionally with
+              $\mathrm{exc} = G_X(d) - 1/12 > 0$, $\delta_d = \mathrm{exc}/L_m$,
+              $\kappa_d = K_{ab,\mathrm{raw}}/L_m$, and
+              $C_{\mathrm{exp}} = \max(C_{\mathrm{irr,main}}/L_m, \log 2)$, where
+              $C_{\mathrm{irr,main}} = \frac{1}{4}\log 3 + \mathcal{R}_{X,\max} + \Phi(a) + \lambda_2\log 2 + \lambda_3\log 3$.
+        \item \emph{Cover $D$ ($d \ge 4$, pure $\Q$-rational, zero stability check):}
+              Set $B_0 = B_+$, $C_0 = -C_+$ (so $B_0 C_0 < 0$, satisfying Lemma~\ref{lem:DX-irr}(2)!),
+              and average Proposition~\ref{prop:DX-master} over the two orderings $(B_0, C_0)$ and
+              $(C_0, B_0)$. Inserting~\eqref{eq:balanced-log}, Propositions~\ref{prop:pge5}
+              and~\ref{prop:D-23} gives~\eqref{eq:Aplus-bound} unconditionally with
+              $\mathrm{exc} = 2 r_{\mathrm{avg}} - 1/6 > 0$, $\delta_d = \mathrm{exc}/L_m$,
+              $\kappa_d = K_{ab,\mathrm{raw}}/L_m$, and
+              $C_{\mathrm{exp}} = \max(C_{\mathrm{main}}/L_m, \log 2)$, where
+              $C_{\mathrm{main}} = \frac{1}{4}\log 3 + \mathcal{R}_{D,\max} + \Phi(a) + (r_{\mathrm{avg}} + \lambda_2)\log 2 + \lambda_3\log 3$.
+       \end{enumerate}
+\end{itemize}
+Setting $c_d := e^{-C_{\mathrm{exp}}} \le 1/2$, exponentiating~\eqref{eq:Aplus-bound}, and
+multiplying by $g \ge g^{\delta_d}$ (as $g \ge 1$ and $\delta_d \in (0, 1)$) recovers
+\begin{align*}
+ |a x^d - b y^d| \;=\; g A_+ &\;\ge\; c_d\,\rad(ab)^{-\kappa_d}\,g M^{\delta_d} \\
+ &\;\ge\; c_d\,\rad(ab)^{-\kappa_d}\,(g M)^{\delta_d}
+ \;=\; c_d\,\rad(ab)^{-\kappa_d}\max(a x^d, b y^d)^{\delta_d},
+\end{align*}
+proving~\eqref{eq:power-form} when $\gcd(a, b) = 1$. If $\eta := \gcd(a, b) > 1$, writing
+$(a, b) = (\eta a', \eta b')$ multiplies the left-hand side by $\eta$, multiplies
+$\max(a x^d, b y^d)^{\delta_d}$ by $\eta^{\delta_d} \le \eta$, and satisfies
+$\rad(a' b') \mid \rad(ab)$, so~\eqref{eq:power-form} holds for all $a, b \in \Z_{\ge 1}$.
+
+\textbf{Step 2: Exact passage to the irrationality measure~\eqref{eq:irr-measure}.}
+Set $\alpha := (b/a)^{1/d} > 0$, $C_d := \frac{\log 2}{d} c_d$,
+$K_d := \kappa_d + \max\bigl(\frac{1}{d},\, 1 - \frac{1}{d} - \delta_d\bigr)$, and
+$\mu_d := d(1 - \delta_d)$. Reducing $x/y$ and $b/a$ to lowest terms only decreases $y \ge 1$ and
+$ab \ge 1$, so we may assume $\gcd(x, y) = \gcd(a, b) = 1$. If $x \le 0$, then
+$|\alpha - x/y| \ge \alpha = b^{1/d} a^{-1/d} \ge a^{-1/d} > C_d (ab)^{-K_d} y^{-\mu_d}$.
+Suppose $x \ge 1$.
+\begin{itemize}
+ \item If $|a x^d - b y^d| \ge \frac{1}{2}\max(a x^d, b y^d)$, then either $x/y \ge 2^{1/d}\alpha$
+       or $x/y \le 2^{-1/d}\alpha$. In both cases,
+       $|\alpha - x/y| \ge (1 - 2^{-1/d})\alpha$. Since $1 - e^{-t} \ge t/2$ for all $t \in [0, 1]$,
+       putting $t = (\log 2)/d \in (0, 1)$ gives
+       \[
+        \left|\alpha - \frac{x}{y}\right| \;\ge\; \frac{\log 2}{2 d}\,\alpha
+        \;=\; \frac{\log 2}{2 d}\,b^{1/d} a^{-1/d}
+        \;\ge\; \frac{\log 2}{d}\,c_d\,(ab)^{-K_d}\,y^{-\mu_d} \;=\; C_d (ab)^{-K_d} y^{-\mu_d},
+       \]
+       because $c_d \le 1/2$, $K_d \ge 1/d$, and $y \ge 1$.
+ \item If $|a x^d - b y^d| < \frac{1}{2}\max(a x^d, b y^d)$, then $2^{-1/d}\alpha < x/y < 2^{1/d}\alpha$,
+       whence $(x/y)^j \alpha^{d - 1 - j} < 2^{j/d}\alpha^{d - 1}$ for each $0 \le j \le d - 1$.
+       Summing the geometric progression and using $2^{1/d} - 1 = e^{(\log 2)/d} - 1 > (\log 2)/d$
+       gives
+       \[
+        \sum_{j=0}^{d-1} \left(\frac{x}{y}\right)^j \alpha^{d - 1 - j}
+        \;<\; \alpha^{d - 1} \sum_{j=0}^{d-1} 2^{j/d}
+        \;=\; \frac{\alpha^{d - 1}}{2^{1/d} - 1}
+        \;<\; \frac{d}{\log 2}\,\alpha^{d - 1}.
+       \]
+       Since $a \alpha^{d - 1} = a^{1/d} b^{1 - 1/d}$, factoring $a x^d - b y^d = a y^d((x/y)^d - \alpha^d)$
+       gives
+       \[
+        |a x^d - b y^d| \;<\; \frac{d}{\log 2}\,a^{1/d} b^{1 - 1/d}\,y^d \left|\alpha - \frac{x}{y}\right|.
+       \]
+       Comparing with~\eqref{eq:power-form} (using $\max(a x^d, b y^d) \ge b y^d$ and
+       $\rad(ab) \le ab$) yields
+       \[
+        \left|\alpha - \frac{x}{y}\right|
+        \;>\; \frac{\log 2}{d}\,c_d\,(ab)^{-\kappa_d}\,a^{-1/d}\,b^{-(1 - 1/d - \delta_d)}\,y^{-d(1 - \delta_d)}
+        \;\ge\; C_d\,(ab)^{-K_d}\,y^{-\mu_d},
+       \]
+       since $1/d > 0$ and $1 - 1/d - \delta_d > 0$ (as $\delta_d < 1/2 \le 1 - 1/d$ for all $d \ge 3$).
+\end{itemize}
+
+\textbf{Step 3: Exact rational certification of Table~\ref{tab:irr-best} and Corollary~\ref{cor:uniform-families}.}
+Every entry of Table~\ref{tab:irr-best} is certified in exact \lident{fractions.Fraction}
+interval arithmetic in \lident{verify_irr_thue.py} using the explicit rational weights recorded
+in Table~\ref{tab:weights}.
+
+For Corollary~\ref{cor:uniform-families}(a) (all $d \ge 4$ on Cover~$X$ at fixed $T = 4$, $L_h = 0$,
+$\rho_2 = 1/2$, $L_m = 3/8$): certifying $G_X(4) \ge 0.107295$ at $(w_0, w_1) = (1.87, 1.42)$ and
+$T_X \ge 0.116272$ at $(w_{0,\mathrm{inc}}, w_{1,\mathrm{inc}}) = (0.48, 0.37)$,
+Lemma~\ref{lem:superadd} gives for every $d \ge 4$:
+\[
+ G_X(d) \;\ge\; \frac{4 G_X(4) + (d - 4) T_X}{d} \;=\; T_X - \frac{4(T_X - G_X(4))}{d},
+\]
+so $\mathrm{exc}_X(d) = G_X(d) - \frac{1}{12} \ge 0.032939 - \frac{0.035909}{d}$. Dividing by
+$L_m = 3/8$ gives $\delta_d \ge 0.087836 - \frac{0.095758}{d}$, whence
+\[
+ \mu_d \;=\; d(1 - \delta_d) \;\le\; 0.912164\,d + 0.095758 \;<\; 0.913\,d + 0.10.
+\]
+Using the certified upper bound $T_X^{\mathrm{ub}}$ in Proposition~\ref{prop:pge5}(4) and
+Proposition~\ref{prop:X-23} gives $K_{ab,\mathrm{raw}} = 3/8$ identically (hence $\kappa_d = 1$
+and $K_d \le 1 + 0.912164 < 1.92$), $C_{\mathrm{exp}} \le 5.1262$, $c_d > 5.939 \times 10^{-3}$,
+and $C_d = \frac{\log 2}{d} c_d > 4.11 \times 10^{-3}/d$ for every $d \ge 4$.
+
+For Corollary~\ref{cor:uniform-families}(b) (all $d \ge 6$ on Cover~$D$ at fixed profile
+$(3, 18/5)$, $L_h = 1$): certifying $r_{\mathrm{avg}}(6) \ge 0.099343$ at
+$(w_0, w_1) = (1.46, 1.02)$ and $\frac{1}{2} T_{\mathrm{avg}} \ge 0.117074$ at
+$(w_{0,\mathrm{inc}}, w_{1,\mathrm{inc}}) = (0.52, 0.40)$ (with $m_p = 4$ activation weights
+$(w_{0,4}, w_{1,4}) = (0.90, 0.67)$), Lemma~\ref{lem:superadd} gives
+\[
+ 2 r_{\mathrm{avg}}(d) - \frac{1}{6} \;\ge\; 0.067482 - \frac{0.212774}{d}
+ \qquad\text{for all } d \ge 6,
+\]
+whence $\mu_d \le 0.789118\,d + 0.664919 < 0.790\,d + 0.68$, $\kappa_d \le 1.1159 < 1.12$,
+$K_d < 1.91$, $C_{\mathrm{exp}} \le 5.0246$, $c_d > 6.573 \times 10^{-3}$, and
+$C_d > 4.55 \times 10^{-3}/d$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational weight certificates verifying every row of Table~\ref{tab:irr-best}
+(and Table~\ref{tab:tm-table}) in \lident{verify_irr_thue.py}.}
+\label{tab:weights}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l l l l l@{}}
+\toprule
+$d$ & Cover & $(T_1, T_2)$ & Base weights & Increment weights & $m_p \in \{3, 4\}$ weights \\
+\midrule
+$3$  & Dihedral $(2,2,6)$ & $(27/10, 103/10)$ & $w_3 = 0.267$ & $w_{\mathrm{inc}} = 0.256$ & --- \\
+$3$  & Dihedral $(2,2,6)$ & $(8/3, 10)$ & $w_3 = 0.27$ & $w_{\mathrm{inc}} = 0.26$ & --- \\
+$4$  & Cover $X$ & $(7/2, 39/10)$ & $(1.944, 1.477)$ & $(0.502, 0.381)$ & $m=3$: $(1.420, 1.018)$ \\
+$4$  & Cover $X$ (2L) & $(4, 4)$ & $(1.87, 1.42)$ & $(0.48, 0.37)$ & $m=3$: $(1.36, 1.04)$ \\
+$5$  & Dihedral $(2,2,6)$ & $(7, 39/5)$ & $w_5 = 0.60$ & $w_{\mathrm{inc}} = 0.26$ & --- \\
+$5$  & Cover $X$ & $(33/10, 37/10)$ & $(2.528, 1.921)$ & $(0.516, 0.392)$ & $(1.460,1.015), (1.999,1.519)$ \\
+$6$  & Dihedral $(2,2,6)$ & $(13/2, 71/10)$ & $w_6 = 0.77$ & $w_{\mathrm{inc}} = 0.27$ & --- \\
+$6$  & Cover $D$ & $(3, 21/5)$ & $(1.45, 0.95)$ & $(0.52, 0.39)$ & $m=4$: $(0.91, 0.64)$ \\
+$7$  & Cover $D$ & $(14/5, 4)$ & $(1.77, 1.19)$ & $(0.52, 0.39)$ & $m=4$: $(0.90, 0.64)$ \\
+$8$  & Cover $D$ & $(17/5, 19/5)$ & $(1.97, 1.50)$ & $(0.50, 0.38)$ & $m=4$: $(0.91, 0.68)$ \\
+$10$ & Cover $D$ & $(16/5, 19/5)$ & $(2.57, 1.95)$ & $(0.51, 0.39)$ & $m=4$: $(0.91, 0.67)$ \\
+$20$ & Cover $D$ & $(3, 18/5)$ & $(5.37, 4.08)$ & $(0.52, 0.40)$ & $m=4$: $(0.90, 0.67)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Tower-Free Polynomial Binomial Thue--Mahler Bounds}
+% ==============================================================================
+
+\subsection{Universal All-Signs Reduction and Proof of Theorem~\ref{thm:tm-d4}}
+
+Consider the binomial Thue--Mahler equation~\eqref{eq:tm-eq},
+\[
+ a x^d - b y^d \;=\; m u_S, \qquad u_S \;:=\; \prod_{p \in S} p^{k_p},
+\]
+where $a, b, m \in \Z \setminus \{0\}$, $S$ is any finite set of primes, and
+$(x, y) \in \Z^2$ satisfies $\gcd(x, y) = 1$ and $x y \neq 0$, with \emph{arbitrary signs}
+(we do not even assume $\gcd(a, b) = 1$).
+
+\begin{lemma}[Universal All-Signs Primitive Reduction]\label{lem:tm-reduce}
+Put $g := \gcd(a x^d, b y^d) \ge 1$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $g \mid |ab|$, and every prime $p \nmid ab$ satisfies $v_p(g) = 0$.
+ \item Setting $B_0 := a x^d / g$, $C_0 := -b y^d / g$, and $A_0 := (m u_S)/g$, the integers
+       $A_0, B_0, C_0 \in \Z \setminus \{0\}$ are pairwise coprime with $B_0 + C_0 = A_0$, and
+       $\rad(|A_0|) \mid \rad(|m| P_S)$.
+ \item Swapping $(a, x) \leftrightarrow (b, y)$ (and negating $m$) if necessary so that
+       $|B_0| \ge |C_0|$, we have unconditionally for \emph{all signs}:
+       \begin{equation}\label{eq:half-M}
+        |B_0| \;\ge\; \frac{1}{2} M,
+        \qquad\text{where } M := \max(|A_0|, |B_0|, |C_0|),
+       \end{equation}
+       and hence $\log|B_0| \ge H - \log 2$ ($H := \log M$), while $\max(|a x^d|, |b y^d|) \le |ab|\,M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1): at every prime $p$, since $\gcd(x, y) = 1$, either $v_p(x) = 0$ (giving
+$v_p(g) \le v_p(a x^d) = v_p(a) \le v_p(ab)$) or $v_p(y) = 0$ (giving
+$v_p(g) \le v_p(b y^d) = v_p(b) \le v_p(ab)$). Hence $g \mid |ab|$, and $p \nmid ab$ forces
+$v_p(g) = 0$. Part~(2) is immediate from $a x^d - b y^d = m u_S \neq 0$ and $A_0 \mid m u_S$.
+For~(3): by the triangle inequality and $|B_0| \ge |C_0|$,
+\[
+ |A_0| \;=\; |B_0 + C_0| \;\le\; |B_0| + |C_0| \;\le\; 2|B_0|,
+\]
+so $M = \max(|A_0|, |B_0|, |C_0|) = \max(|A_0|, |B_0|) \le 2|B_0|$, proving~\eqref{eq:half-M}.
+Finally, $\max(|a x^d|, |b y^d|) = g |B_0| \le g M \le |ab|\,M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tm-d4}]
+Let $d \ge 4$ and apply Lemma~\ref{lem:tm-reduce} to obtain pairwise coprime nonzero integers
+$B_0 + C_0 = A_0$ with $|B_0| \ge \frac{1}{2} M$ ($\log|B_0| \ge H - \log 2$),
+$\rad(|A_0|) \mid \rad(|m| P_S)$, and $v_p(B_0), v_p(C_0) \in \{0\} \cup d\Z_{\ge 1}$ for every
+$p \nmid ab$.
+
+We apply \textbf{Cover~$X$} (Proposition~\ref{prop:DX-master}, pure $\Q$-rational flags, zero
+stability condition, unconditional for all signs by Lemma~\ref{lem:DX-irr}(1)) with cusp assignment
+\[
+ (A_{\mathrm{X}},\, B_{\mathrm{X}},\, C_{\mathrm{X}}) \;:=\; (B_0,\, -C_0,\, A_0)
+ \qquad (A_{\mathrm{X}} = B_{\mathrm{X}} + C_{\mathrm{X}}).
+\]
+Now account for every prime $p$:
+\begin{itemize}
+ \item \emph{Primes $p \ge 5$ dividing $C_0$ with $p \nmid ab$:} Since $v_p(C_0) = d v_p(y) \ge d \ge 4 = e_B$,
+       Proposition~\ref{prop:pge5}(3) gives \emph{zero} defect (loss $\le 0$).
+ \item \emph{Primes $p \ge 5$ dividing $A_0$:} Every such prime divides $|m| P_S$, regardless of
+       the exponent $k_p \ge 0$ or the cardinality $|S|$! By Proposition~\ref{prop:pge5}(2),
+       their total defect is at most $L_m \log\rad_4(|A_0|) \le L_m \log\rad(|m| P_S)$ (where
+       $L_m = \frac{3}{4}\rho_2$).
+ \item \emph{Primes $p \ge 5$ dividing $B_0$ with $m_p \ge d$:} Gain $\ge m_p G_X(d)\log p$.
+ \item \emph{Bad primes $p \ge 5$ dividing $ab$ (whether $p \mid C_0$ with $1 \le m_p \le 3$ or
+       $p \mid B_0$ with $1 \le m_p \le d - 1$):} By Proposition~\ref{prop:pge5}(4), activating
+       $m_p = 3$ and $4 \le m_p \le d - 1$ caps the shortfall against $G_X(d)\log|B_0|$ at
+       $K_{ab,\mathrm{raw}}\log\rad(|ab|)$, completely independent of $d$.
+ \item \emph{Primes $p = 2, 3$:} Bounded by $\lambda_2\log 2 + \lambda_3\log 3$ via
+       Proposition~\ref{prop:X-23}.
+\end{itemize}
+Substituting into~\eqref{eq:DX-master} and using $G_X(d)\log|B_0| \ge G_X(d) H - G_X(d)\log 2$ gives
+\[
+ \Bigl(G_X(d) - \frac{1}{12}\Bigr) H
+ \;\le\; L_m \log\rad(|m| P_S) + K_{ab,\mathrm{raw}}\log\rad(|ab|) + C_{\mathrm{TM,main}},
+\]
+where $C_{\mathrm{TM,main}} = \frac{1}{4}\log 3 + \mathcal{R}_{X,\max} + \Phi(a) + (G_X(d) + \lambda_2)\log 2 + \lambda_3\log 3$.
+Dividing by $\mathrm{exc}_X(d) := G_X(d) - \frac{1}{12} > 0$, adding $\log|ab|$ via
+$\log\max(|a x^d|, |b y^d|) \le \log|ab| + H$, and exponentiating proves~\eqref{eq:tm-bound} with
+\[
+ E_m(d) \;=\; \frac{L_m}{\mathrm{exc}_X(d)}, \qquad
+ E_r(d) \;=\; \frac{K_{ab,\mathrm{raw}}}{\mathrm{exc}_X(d)}, \qquad
+ C_{\mathrm{TM}}(d) \;=\; \exp\!\left(\frac{C_{\mathrm{TM,main}}}{\mathrm{exc}_X(d)}\right).
+\]
+
+For part~(a) (fixed profile $T = 4$, $L_h = 0$): we have $L_m = 3/8$, $K_{ab,\mathrm{raw}} = 3/8$
+identically for all $d \ge 4$ (Proposition~\ref{prop:pge5}(4)), and
+$\mathrm{exc}_X(d) \ge 0.032939 - \frac{0.035909}{d} \ge \mathrm{exc}_X(4) \ge 0.023961$.
+Hence $E_m(d) = E_r(d) \le \frac{3/8}{0.023961} \le 15.6504$ (shrinking monotonically to
+$\frac{3/8}{0.032939} = 11.3848$ as $d \to \infty$), $E_{ab,\mathrm{tot}}(d) = 1 + E_r(d) \le 16.6504$,
+and using $T_X^{\mathrm{ub}}$ in $C_{\mathrm{TM,main}}$ gives
+$\log C_{\mathrm{TM}}(d) \le 83.591$, certified via exact rational exponential upper bounds in
+\lident{verify_irr_thue.py} to satisfy $C_{\mathrm{TM}}(d) \le 2.01 \times 10^{36} < 10^{37}$.
+
+For part~(b), exact rational certification of Cover~$X$ with hybrid profiles $(T_1, T_2)$ at
+$d \in \{4, 5, 6, 8, 10, 20\}$ (using the weights in \lident{verify_irr_thue.py}, lines~1010--1018:
+at $d = 6, 8$ profile $(31/10, 37/10)$, base weights $(3.101, 2.356)$ and $(4.161, 3.161)$,
+increment $(0.524, 0.398)$; at $d = 10, 20$ profile $(29/10, 7/2)$, base weights $(5.378, 4.086)$
+and $(10.796, 8.203)$, increment $(0.540, 0.411)$) yields every entry of Table~\ref{tab:tm-table}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:tm-d3} (Two-Regime Cubic Thue--Mahler) and the Open Cubic Gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tm-d3}]
+Apply Lemma~\ref{lem:tm-reduce} to $a x^3 - b y^3 = m u_S$ to obtain pairwise coprime nonzero
+integers $B_0 + C_0 = A_0$ with $|B_0| \ge |C_0|$, $g = \gcd(a x^3, b y^3) \mid |ab|$,
+$M = \max(|A_0|, |B_0|, |C_0|)$, and $H = \log M$.
+
+\textbf{Part~(a): Regime A (Balanced / Small-RHS, Dihedral $(2,2,6)$ at $(8/3, 10)$).}
+Suppose $a x^3 \cdot b y^3 > 0$. Then $B_0$ and $C_0$ have opposite signs, so
+$|A_0| = |B_0 + C_0| = ||B_0| - |C_0|| < |B_0|$; consequently $M = |B_0|$ and
+$\max(|a x^3|, |b y^3|, |m u_S|) = \max(|a x^3|, |b y^3|) = g M$. Setting $B_+ := |B_0|$,
+$C_+ := |C_0|$, and $A_+ := |A_0| = |B_+ - C_+|$ gives a coprime positive triple with
+$\log B_+ = H$ and
+\[
+ \log C_+ \;=\; \log\min(|a x^3|, |b y^3|) - \log g
+ \;=\; \theta (H + \log g) - \log g
+ \;=\; \theta H - (1 - \theta)\log g.
+\]
+Using Dihedral~$(2,2,6)$ at the clean profile $(8/3, 10)$ with $(w_3, w_{\mathrm{inc}}) = (27/100, 26/100)$:
+the certified rate $r_3 = g_v(3/2, 1/2; 27/100)/3$ yields combined $(B_+, C_+)$ gain
+$r_3(\log B_+ + \log C_+) \ge r_3(1 + \theta) H - r_3(1 - \theta)\log|ab|$, which strictly beats
+the archimedean height slope $H/12$ whenever
+\[
+ r_3(1 + \theta) \;>\; \frac{1}{12}
+ \qquad\Longleftrightarrow\qquad
+ \theta \;>\; \theta_{\mathrm{crit}, A} \;:=\; \frac{1}{12 r_3} - 1 \;<\; 0.89248.
+\]
+Furthermore, in the wedge-stability test of Proposition~\ref{prop:stability}, the lower bound on
+active mass grows as $\frac{1 + \theta}{2} H - O(\log|ab|)$, giving stability slope
+$\frac{1 + \theta}{4} w_{\min} - \frac{1}{12} w_{\max} > 0.473\,w_{\min} - 0.121\,w_{\min} > 0$
+for every $\theta > \theta_{\mathrm{crit}, A}$. Thus for every fixed $\theta_0 > \theta_{\mathrm{crit}, A}$,
+either $H < H_{\mathrm{stab}}(\theta_0)$ or stability holds and Proposition~\ref{prop:dih-master}
+bounds $H$ linearly in $\log|ab|$ and $\log\rad(|m| P_S)$, giving an explicit tower-free polynomial bound.
+
+In the special small-RHS case $|m u_S| \le \frac{1}{2}\max(|a x^3|, |b y^3|)$, the reverse triangle
+inequality forces $a x^3 \cdot b y^3 > 0$ and $A_+ \le \frac{1}{2} M$, so $\log B_+ + \log C_+ \ge 2H - \log 2$
+and the sharper balanced height excess~\eqref{eq:split-height-bal} applies directly. Taking the
+maximum of the main inequality bound and the small-$H$ stability threshold $H_{\mathrm{stab}}$
+(certified in \lident{verify_irr_thue.py}, lines~1055--1063) yields
+\[
+ E_m \;=\; \frac{L_m}{\mathrm{exc}_3} \;\le\; 72.1368, \qquad
+ E_r \;=\; \max\!\left(\frac{K_{ab,\mathrm{raw}}}{\mathrm{exc}_3},\, \alpha_{\mathrm{stab}}\right) \;\le\; 52.5828,
+\]
+and $\log C_{\mathrm{TM}} = \max(C_{\mathrm{main}}/\mathrm{exc}_3, C_{\mathrm{stab}}) \le 325.37$.
+Adding $\log|ab|$ to recover $\max(|a x^3|, |b y^3|) \le |ab|\,M$ establishes~\eqref{eq:tm-d3-A}.
+
+\textbf{Part~(b): Regime B (Lopsided / Fixed-$y$, Cover $X$ at $T = 4$, pure $\Q$-rational, all signs).}
+Apply Cover~$X$ at $T = 4$ ($L_h = 0$, $\rho_2 = 1/2$, $L_m = 3/8$) with
+$(A_{\mathrm{X}}, B_{\mathrm{X}}, C_{\mathrm{X}}) = (B_0, -C_0, A_0)$ and base weights
+$(w_{0,3}, w_{1,3}) = (1.36, 1.04)$ at $(c, d') = (3, 2)$. Exact rational certification gives
+\[
+ G_X(3) \;=\; \frac{g_0(3, 2; 1.36) + g_1(3, 2; 1.04)}{12} \;\ge\; 0.100096,
+ \quad
+ \mathrm{exc}_X(3) \;:=\; G_X(3) - \frac{1}{12} \;\ge\; 0.016763 \;>\; 0.
+\]
+What is the worst-case defect from the smaller cube $C_0$ at primes $p \ge 5, p \nmid ab$? Every
+such prime has $v_p(C_0) = 3 v_p(y) \ge 3$. Since $e_B = 4$ on Cover~$X$: if $v_p(y) \ge 2$ then
+$v_p(C_0) \ge 6 \ge 4$ gives zero defect; if $v_p(y) = 1$ then $v_p(C_0) = 3$ gives defect
+$\ell = 1 - 3/4 = 1/4$, contributing local loss
+\[
+ \frac{1}{4}\rho_2 \log p \;=\; \frac{1}{8}\log p \;=\; \frac{1}{24}\bigl(v_p(C_0)\log p\bigr).
+\]
+Summing over all $p \ge 5, p \nmid ab$ dividing $C_0$ caps their total defect at
+\[
+ \frac{1}{24}\log|C_0|
+ \;=\; \frac{1}{24}\bigl(\log\min(|a x^3|, |b y^3|) - \log g\bigr)
+ \;\le\; \frac{1}{24}\bigl(\theta(H + \log g) - \log g\bigr)
+ \;\le\; \frac{\theta}{24}\,H,
+\]
+since $(1 - \theta)\log g \ge 0$! Hence the net $H$-margin is
+\[
+ \mathrm{exc}_X(3) - \frac{\theta}{24} \;>\; 0
+ \qquad\Longleftrightarrow\qquad
+ \theta \;<\; \theta_{\mathrm{crit}, B} \;:=\; 24\,\mathrm{exc}_X(3) \;>\; 0.40230,
+\]
+producing an explicit tower-free polynomial bound for every fixed $\theta_1 < \theta_{\mathrm{crit}, B}$
+and arbitrary signs.
+
+In the special case $y = 1$ ($a x^3 \pm b = m u_S$, arbitrary signs): if $|a x^3| \le |b|$ then
+$\max(|a x^3|, |b|) = |b|$ trivially satisfies~\eqref{eq:tm-d3-B}; if $|a x^3| > |b|$, then
+$B_0 = a x^3 / g$ and $C_0 = \mp b / g$, so \emph{every} prime dividing $C_0$ already divides $b$
+(and hence $ab$), incurring \emph{zero} $\theta$-loss! All bad primes $p \mid ab$ have shortfall
+bounded by $K_{ab} = \max(3/8,\, G_X(3) + 1/6,\, 2 G_X(3) + 1/12) = 3/8$, giving
+\[
+ E_m \;=\; E_r \;=\; \frac{3/8}{\mathrm{exc}_X(3)} \;\le\; 22.3712,
+ \qquad
+ \log C_{\mathrm{TM}} \;=\; \frac{C_{X,3,\mathrm{num}}}{\mathrm{exc}_X(3)} \;\le\; 117.481,
+\]
+which proves~\eqref{eq:tm-d3-B}.
+\end{proof}
+
+\begin{remark}[Nature of the Open Cubic Gap {$\theta \in [0.4023, 0.8925]$}]\label{rem:cubic-gap}
+The gap $\theta \in [0.4023, 0.8925]$ in Theorem~\ref{thm:tm-d3} reflects a clean geometric trade-off
+between our two degree-$12$ covers:
+\begin{itemize}
+ \item Cover~$X$ harvests gain from the single larger cube $B_0$ (winning even at $\theta = 0$),
+       but its $e_B = 4$ ramification penalizes the smaller cube $C_0$ by $\frac{1}{24}\theta H$,
+       exhausting $\mathrm{exc}_X(3) \approx 0.01676$ at $\theta \approx 0.4023$.
+ \item Dihedral~$(2,2,6)$ harvests positive gain from \emph{both} $B_0$ and $C_0$ (with zero
+       defect on either), but its per-cube rate $r_3 \approx 0.04403$ requires
+       $(1 + \theta)r_3 > 1/12$, i.e., $\theta > 0.8925$ (and same-sign cubes).
+\end{itemize}
+Closing the intermediate cubic regime without exponential towers would require a cover of degree
+$D > 12$ whose ramification over both cubes is $\le 3$ and whose flag field has sufficiently small
+effective flag height $S_{\mathrm{eff}}$ to achieve single-cube gain exceeding $1/D$.
+\end{remark}
+
+% ==============================================================================
+\section{The Exact Frontier of Finite-Place ATG: Proof of Theorem~\ref{thm:obstruction}}
+% ==============================================================================
+
+Theorems~\ref{thm:irr-main}--\ref{thm:tm-d3} demonstrate that finite-place spectral height
+inequalities yield sharp, uniform, tower-free effective bounds for \emph{binomial} Diophantine
+approximation and binomial Thue--Mahler equations. It is natural to ask whether an analogous
+finite-cover argument can bound solutions to \emph{general} (non-binomial) unit Thue equations
+$F(x, y) = 1$, such as cyclic cubic Thue equations, or establish uniform irrationality measures for
+general algebraic numbers $\alpha$ of degree $d \ge 3$. Theorem~\ref{thm:obstruction} answers this
+question decisively in the negative for pure finite-place ATG, showing that binomial forms sit at
+the exact structural frontier.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+Let $F(x, y) = a_0 \prod_{i=1}^d (x - \alpha_i y) \in \Z[x, y]$ be an irreducible binary form of
+degree $d \ge 3$ with leading coefficient $a_0 \in \Z \setminus \{0\}$ and discriminant
+$\Delta_F \neq 0$, and let $L = \Q(\alpha_1, \dots, \alpha_d)$. Suppose $(x, y) \in \Z^2$ is a
+coprime solution to $F(x, y) = 1$.
+
+\textbf{Part~(1): Good primes $p \nmid a_0 \Delta_F$.}
+Let $p$ be a rational prime with $p \nmid a_0 \Delta_F$, and let $v \mid p$ be any finite place of
+$L$, with valuation $\nu_v$ normalized so that $\nu_v(p) = 1$. Because $a_0$ is a $p$-adic unit
+($\nu_v(a_0) = 0$), the polynomial $a_0^{-1} F(t, 1) = \prod_{i=1}^d (t - \alpha_i)$ is monic with
+coefficients in $\Z_p \subset \OO_{L_v}$. Hence every root $\alpha_i$ is $v$-integral
+($\nu_v(\alpha_i) \ge 0$), and therefore every linear factor satisfies
+\[
+ x - \alpha_i y \in \OO_{L_v}, \qquad\text{so}\qquad \nu_v(x - \alpha_i y) \;\ge\; 0
+ \qquad (1 \le i \le d).
+\]
+On the other hand, taking valuations of $F(x, y) = a_0 \prod_{i=1}^d (x - \alpha_i y) = 1$ gives
+\[
+ \sum_{i=1}^d \nu_v(x - \alpha_i y) \;=\; -\nu_v(a_0) \;=\; 0.
+\]
+A sum of $d$ nonnegative real numbers vanishes if and only if every summand vanishes:
+$\nu_v(x - \alpha_i y) = 0$ for all $1 \le i \le d$.
+
+\textbf{Part~(2): Bad primes $p \mid a_0 \Delta_F$.}
+Now let $p \mid a_0 \Delta_F$ and $v \mid p$. Note first that each root satisfies
+$a_0 \alpha_i \in \OO_{L_v}$, hence $\nu_v(\alpha_i) \ge -\nu_v(a_0)$ and
+$\nu_v(x - \alpha_i y) \ge -\nu_v(a_0)$ for every $i = 1, \dots, d$. Furthermore, because
+$\gcd(x, y) = 1$, at least one of $x, y$ is a $p$-unit ($\min(\nu_v(x), \nu_v(y)) = 0$). For any
+pair of distinct roots $\alpha_i \neq \alpha_j$, solving the linear system
+\[
+ (\alpha_j - \alpha_i) y \;=\; (x - \alpha_i y) - (x - \alpha_j y),
+ \qquad
+ (\alpha_j - \alpha_i) x \;=\; \alpha_j(x - \alpha_i y) - \alpha_i(x - \alpha_j y)
+\]
+shows that
+\begin{align*}
+ \nu_v(\alpha_i - \alpha_j) + \nu_v(y) &\;\ge\; \min\bigl(\nu_v(x - \alpha_i y),\, \nu_v(x - \alpha_j y)\bigr), \\
+ \nu_v(\alpha_i - \alpha_j) + \nu_v(x) &\;\ge\; \min\bigl(\nu_v(x - \alpha_i y),\, \nu_v(x - \alpha_j y)\bigr)
+                                                 - \nu_v(a_0).
+\end{align*}
+Since $\min(\nu_v(x), \nu_v(y)) = 0$, taking the minimum of the two inequalities yields
+\[
+ \min\bigl(\nu_v(x - \alpha_i y),\, \nu_v(x - \alpha_j y)\bigr)
+ \;\le\; \nu_v(\alpha_i - \alpha_j) + \nu_v(a_0)
+ \qquad\text{for all } i \neq j.
+\]
+Let $i_0 \in \{1, \dots, d\}$ maximize $\nu_v(x - \alpha_i y)$. Because
+$\nu_v(x - \alpha_j y) \ge -\nu_v(a_0)$ for every $j \neq i_0$ and
+$\sum_{i=1}^d \nu_v(x - \alpha_i y) = -\nu_v(a_0)$, we immediately obtain
+\[
+ \nu_v(x - \alpha_{i_0} y)
+ \;=\; -\nu_v(a_0) - \sum_{j \neq i_0} \nu_v(x - \alpha_j y)
+ \;\le\; (d - 2)\nu_v(a_0).
+\]
+Likewise, for any Siegel three-term identity $c_1 L_1 + c_2 L_2 + c_3 L_3 = 0$ with
+$L_k = x - \alpha_{i_k} y$ and $c_k = \alpha_{i_{k+1}} - \alpha_{i_{k+2}}$, each term satisfies
+\[
+ -2\nu_v(a_0) \;\le\; \nu_v(c_k L_k) \;\le\; \nu_v(\alpha_{i_{k+1}} - \alpha_{i_{k+2}}) + (d - 2)\nu_v(a_0),
+\]
+while $\nu_v(c_k L_k) = 0$ at every $p \nmid a_0\Delta_F$. Summing over all places $v \mid p$ and
+all primes $p \mid a_0 \Delta_F$ (with $\sum_{v \mid p} n_v = 1$, noting
+$\Delta_F = a_0^{2d - 2} \prod_{i < j} (\alpha_i - \alpha_j)^2$) gives
+\[
+ \sum_{p} \sum_{v \mid p} n_v \max_{1 \le i \le d} \nu_v(x - \alpha_i y)\,\log p
+ \;\le\; (d - 2)\log|a_0| \;=\; O\bigl(\log|a_0 \Delta_F|\bigr),
+\]
+and total finite-place contact $O(\log|a_0 \Delta_F|)$ across all Siegel terms,
+independent of $H = \log\max(|x|, |y|)$.
+
+\textbf{Consequence for finite covers and Siegel unit identities.}
+Consider any finite cover $\pi : \PP^1_U \to \PP^1_t$ branched over the roots
+$\{\alpha_1, \dots, \alpha_d\}$ (evaluated at $t = x/y$), or any Siegel three-term unit identity
+$c_1 L_1 + c_2 L_2 + c_3 L_3 = 0$. At every prime $p \nmid a_0 \Delta_F$, part~(1) gives
+$\nu_v(t - \alpha_i) = -\nu_v(y) \le 0$ for every $i = 1, \dots, d$, so $t = x/y$ has zero
+finite-place contact with any branch point $\alpha_i$ (and at $p \mid y$, $t$ approaches $\infty$
+only with generic $1$-full valuation $\nu_v(y)$, never $k$-full), while every Siegel term $c_k L_k$
+is a $v$-unit. Across all primes $p \mid a_0 \Delta_F$, part~(2) bounds the total finite-place
+contact by $O(\log|a_0\Delta_F|)$. Therefore, in any pure finite-place spectral height inequality
+of the form~\cite{OAI-Height}, the total finite-place spectral gain $\sum_{v \text{ finite}} n_v G_v$
+is $O(\log|a_0\Delta_F|)$, whereas the archimedean height grows linearly as
+$\frac{1}{D}\log\max(|x|, |y|)$ (driven purely by the real archimedean proximity
+$|x - \alpha_1 y| \asymp |y|^{-(d - 1)}$). No $H$-linear contradiction can arise from finite-place
+contact alone.
+\end{proof}
+
+\begin{remark}[Worked Example: Cyclic Cubic Unit Thue vs.\ Binomial Thue]\label{rem:cyclic-example}
+Consider the classical cyclic cubic unit Thue equation
+\[
+ F(x, y) \;=\; x^3 - 3 x y^2 + y^3 \;=\; 1,
+\]
+which has leading coefficient $a_0 = 1$, discriminant $\Delta_F = 81 = 3^4$, and splitting field
+$L = \Q(2\cos(2\pi/9))$ (a totally real cyclic cubic field). As checked in
+\lident{verify_irr_thue.py}, it admits the six primitive unit solutions
+\[
+ (x, y) \;\in\; \bigl\{(1, 0),\; (0, 1),\; (-1, -1),\; (1, 3),\; (-3, -2),\; (2, -1)\bigr\}.
+\]
+For \emph{every} solution $(x, y)$ of $F(x, y) = 1$, the algebraic integer $x - \alpha_i y \in \OO_L$
+has norm $N_{L/\Q}(x - \alpha_i y) = F(x, y) = 1$, so it is a global unit in $\OO_L^\times$!
+Hence $\nu_v(x - \alpha_i y) = 0$ at \emph{every} finite place $v$ of $L$ (even at $p = 3$!).
+If one attempts to embed this into a three-term Siegel identity
+\[
+ (\alpha_2 - \alpha_3)(x - \alpha_1 y) + (\alpha_3 - \alpha_1)(x - \alpha_2 y) + (\alpha_1 - \alpha_2)(x - \alpha_3 y) \;=\; 0,
+\]
+every term is an $S$-unit supported exclusively at $p = 3$, carrying \emph{zero} finite-place
+$k$-full valuations at any prime $p \neq 3$, regardless of how large $\max(|x|, |y|)$ might be!
+
+By sharp contrast, a \emph{binomial} form $a x^d - b y^d = m u_S$ (evaluated on $\PP^1$ at
+$t = -(a x^d)/(b y^d)$) concentrates the \emph{entire} height $\log|a x^d| + \log|b y^d|$ into
+$d$-full \emph{finite-place} valuations at the two cusps $0$ and $\infty$, which is precisely why
+Covers~$D$, $X$, and Dihedral~$(2,2,6)$ harvest linear-in-$H$ spectral gain across all finite
+places $p \mid x y$ and succeed unconditionally. Overcoming Theorem~\ref{thm:obstruction} for
+general unit Thue equations would require an \emph{archimedean-proximity} spectral height
+inequality (incorporating infinite-place contact weights into~\cite{OAI-Height}), a fundamentally
+different analytic mechanism.
+\end{remark}
+
+% ==============================================================================
+\section{Exact Rational Certification, Lean 4.34.1 Formalization, and Disclosure}
+% ==============================================================================
+
+\subsection{Zero-Floating-Point-Trust Rational Certification (\texorpdfstring{\lident{verify_irr_thue.py}}{verify\_irr\_thue.py})}
+
+Every numerical bound in Theorems~\ref{thm:irr-main}--\ref{thm:tm-d3},
+Corollary~\ref{cor:uniform-families}, and Tables~\ref{tab:irr-best}, \ref{tab:tm-table},
+and~\ref{tab:weights} is certified by the standalone Python suite \lident{verify_irr_thue.py},
+which performs all rigorous inequalities strictly in closed rational intervals
+$[\mathrm{lo}, \mathrm{hi}] \subset \Q$ backed by \lident{fractions.Fraction} (zero floating-point
+trust in any assertion):
+\begin{itemize}
+ \item \textbf{Transcendental enclosures:} $\log q$ for $q \in \Q_{>0}$ is reduced to $t \in [1, 2]$
+       and enclosed via the exact alternating/geometric tail bound
+       $0 \le \log t - 2\sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1} \le \frac{2 y^{2N+1}}{(2N+1)(1 - y^2)}$
+       with $y = (t-1)/(t+1) \in [0, 1/3]$ (\cite[\lident{eq:logs}]{OAI-Beal}), giving
+       $\log 2, \log 3$ to width $< 2 \times 10^{-23}$; $\pi$ is enclosed via Machin's formula
+       $16\arctan(1/5) - 4\arctan(1/239)$ to width $< 5 \times 10^{-24}$; Euler's $\gamma$ is
+       enclosed via the $n = 20$ Euler--Maclaurin bracket to width $< 7 \times 10^{-11}$, yielding
+       $\Gamma_0 = \gamma + \log(2\pi) \in [2.4150927312, 2.4150927313]$; and $\exp(x)$ upper
+       bounds use binary range reduction plus a certified Taylor tail.
+ \item \textbf{Benchmark cross-checks against~\cite{OAI-Beal}:} The identical engine reproduces
+       $\Phi_D(2, 5) \in [-0.2560405700,\allowbreak -0.2560405700] < -0.256040$,
+       $\Phi_X(4) \in [-0.3189185461,\allowbreak -0.3189185461] < -0.31891$, and Cover~$X$
+       $k = 4$ gain $> 0.107295 > 0.10729$.
+ \item \textbf{Split height and sanity checks:} The closed-form split height
+       identity~\eqref{eq:split-height-exact} and the $F$-rationality of all $12$ flags $[L(t)]$
+       are independently verified across coprime pairs $(B_+, C_+)$ (max discrepancy $5.55 \times 10^{-16}$),
+       and concrete Diophantine evaluations confirm $|63^3 - 2 \cdot 50^3| = 47 > 7.87 \times 10^{-3}$,
+       $|19^4 - 2 \cdot 16^4| = 751 > 6.95 \times 10^{-3}$, and $|2 \cdot 1^7 - 3 \cdot 1^7| = 1 > 1.05 \times 10^{-3}$.
+\end{itemize}
+
+\subsection{Lean 4.34.1 Formalization (\texorpdfstring{\texttt{BinomialIrrThue}}{BinomialIrrThue})}
+
+To provide machine-checked verification matching our zero-Mathlib Lean~4.34.1 methodology
+in~\cite{Acker2026}, the algebraic reductions, exact rational interval certificates, superadditivity
+lemma, stability thresholds, and main theorems of this paper are formalized in the standalone
+Lean~4.34.1 package \texttt{BinomialIrrThue} (zero external dependencies, zero \texttt{sorry}, zero
+\texttt{native\_decide}).
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Module (under \texttt{BinomialIrrThue/}) & Lines & Verified Contents \\
+\midrule
+\texttt{BinomialIrrThue.lean} & $5$ & Root re-export of all library modules \\
+\texttt{Basic.lean} & $3{,}261$ & Exact \texttt{Q} and \texttt{IV}, pure-kernel \texttt{decide} bounds for $\log 2, \log 3, \log 5, \log 7, \pi, \gamma, \Gamma_0$, \texttt{expUb}, superadditivity, $\gcd(a x^d, b y^d)\mid ab$, $\rad(A_0)\mid\rad(|m| P_S)$, telescoping irrationality reduction \\
+\texttt{CoverIdentities.lean} & $644$ & Exact rings $\Z[i], \Z[\sqrt{3}]$, Cover~$D$, Cover~$X$, and Dihedral~$(2,2,6)$ ramification identities, $\det G_\iota = 1$, $12$ real norm-$2$ flags, and algebraic split-height identity \\
+\texttt{UnitThueObstruction.lean} & $652$ & \textbf{Zero-axiom} formalization of Theorem~\ref{thm:obstruction} (good-place vanishing, bad-place pairwise bound, and cyclic cubic unit witness) \\
+\texttt{SpectralCerts.lean} & $1{,}598$ & Sound fixed-scale ($10^{12}$) interval arithmetic \texttt{FIV} and pure-kernel \texttt{decide} certificates for \texttt{OAI-Beal} benchmarks, $d = 3..20$, uniform $d \ge 4$ / $d \ge 6$ families, stability spread $w_{\max}/w_{\min} < 6$, and Thue--Mahler Regimes~A and~B \\
+\texttt{Main.lean} & $2{,}270$ & Exact $3$-axiom ATG boundary and $24$ proved top-level theorems (Theorems~\ref{thm:irr-main}--\ref{thm:obstruction} and Corollary~\ref{cor:uniform-families}) \\
+\texttt{AuditAxioms.lean} & $78$ & Automated \texttt{\#print axioms} audit across every module and main theorem \\
+\midrule
+\textbf{Total} & $\mathbf{8{,}508}$ & \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 0 external deps} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Verified \texttt{\#print axioms} audit.}
+A full clean rebuild (\texttt{lake clean}, \texttt{lake build}, \texttt{lake build AuditAxioms})
+finishes in $28\,\mathrm{s}$ with zero warnings, and neither \texttt{sorryAx} nor
+\texttt{Lean.ofReduceBool} appears anywhere in the dependency graph:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+ \item \textbf{Zero custom axioms (pure Lean core only):} every theorem in \texttt{Basic},
+       \texttt{CoverIdentities}, \texttt{SpectralCerts}, and \texttt{UnitThueObstruction}
+       (including Theorem~\ref{thm:obstruction} and all rational certificates).
+ \item \textbf{Exact $3$-axiom ATG boundary:} exactly three custom axioms exist in
+       \texttt{Main.lean}, each encoding only the raw \texttt{OAI-Height} master spectral-height
+       inequality for its cover on primitive coprime triples: \lident{atg_dihedral226_master}
+       ($d = 3, 5, 6$ and cubic Regime~A), \lident{atg_coverX_master} ($d = 4$, uniform $d \ge 4$,
+       all-signs Thue--Mahler $d \ge 4$, and cubic Regime~B), and \lident{atg_coverD_master}
+       ($d \ge 6$ and $d = 7, 8, 10, 20$).
+\end{itemize}
+
+\subsection{Acknowledgements and AI-Assistance / Dependency Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research workflow.} The mathematical proof architecture, cover
+       optimizations, exact rational verifier \lident{verify_irr_thue.py}, and companion
+       Lean~4.34.1 formalization \texttt{BinomialIrrThue} were developed by the author
+       (Colin Acker) in collaboration with an AI research assistant (Antigravity / Gemini). Every
+       numerical certificate has been independently verified in exact rational arithmetic
+       (\lident{fractions.Fraction}, zero floating-point trust) and checked by the companion
+       Lean~4.34.1 formalization.
+ \item \textbf{Exact dependency on OpenAI's December 2026 ATG framework.}
+       Theorems~\ref{thm:irr-main}, \ref{thm:tm-d4}, and~\ref{thm:tm-d3} (and
+       Corollary~\ref{cor:uniform-families}) are unconditional \emph{given} OpenAI's spectral
+       height inequalities and local-cover estimates in~\cite{OAI-Height,OAI-Beal,OAI-EMW}:
+       specifically, the capped spectral height inequality
+       \cite[\lident{thm:W-stability}, \lident{eq:W-capped}]{OAI-Height}, the relative spectral
+       height inequality and base-field reduction
+       \cite[\lident{thm:V}, \lident{lem:V-base}, \lident{V:relative-gain}]{OAI-Height}, the
+       isolated pivot and contact formulas
+       \cite[\lident{thm:E}, \lident{lem:E1layers}, \lident{lem:E1pivots}, \lident{E1separate}, \lident{eq:B1contact}, \lident{eq:B6contact}]{OAI-Height},
+       the Cover~$D$ and Cover~$X$ height and local derivative bounds
+       \cite[\lident{sec:covers}, \lident{lem:irr}, \lident{lem:F3height}, \lident{lem:F3mono}, \lident{lem:Fcoefficient}, \lident{lem:F4off}, \lident{lem:F4good}, \lident{lem:F4cube}, \lident{lem:Xtwo}, \lident{eq:master}]{OAI-Beal},
+       and the dihedral $(2,2,6)$ descent, wedge, and wild-prime estimates
+       \cite[\lident{A:cover}, \lident{A:descent}, \lident{A:wedge}, \lident{A:transfer}, \lident{A:even}, \lident{A:six}]{OAI-EMW}.
+       All algebraic reductions, the $F$-dependent split-height identity
+       (Proposition~\ref{prop:split-height}), the superadditivity lemma
+       (Lemma~\ref{lem:superadd}), the exact rational interval certificates, and the general unit
+       Thue obstruction (Theorem~\ref{thm:obstruction}) stand unconditionally even independently
+       of~\cite{OAI-ATG,OAI-ABC,OAI-Height,OAI-Beal,OAI-EMW}.
+ \item \textbf{Open-source reproducibility.} The \LaTeX{} source, exact rational verifier
+       \lident{verify_irr_thue.py}, and companion Lean~4.34.1 formalization
+       \texttt{BinomialIrrThue} are publicly archived at \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5pt}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$,
+Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry},
+Preprint, December 20, 2026, \texttt{hexagon:2612.05237}, \url{https://github.com/cbankr22/Math}.
+
+\bibitem{Baker1964}
+A.~Baker, \emph{Rational approximations to certain algebraic numbers},
+Proc.\ London Math.\ Soc.\ (3) \textbf{14} (1964), 385--398.
+
+\bibitem{Baker1968}
+A.~Baker, \emph{Contributions to the theory of Diophantine equations. I. On the representation of integers by binary forms},
+Philos.\ Trans.\ Roy.\ Soc.\ London Ser.\ A \textbf{263} (1968), 173--191.
+
+\bibitem{BakerWustholz1993}
+A.~Baker and G.~W\"ustholz, \emph{Logarithmic forms and group varieties},
+J.\ Reine Angew.\ Math.\ \textbf{442} (1993), 19--62.
+
+\bibitem{Bennett1997}
+M.~A.~Bennett, \emph{Effective measures of irrationality for certain algebraic numbers},
+J.\ Austral.\ Math.\ Soc.\ Ser.\ A \textbf{62} (1997), 329--344.
+
+\bibitem{Bennett2001}
+M.~A.~Bennett, \emph{Rational approximation to algebraic numbers of small height: the Diophantine equation $|ax^n - by^n| = 1$},
+J.\ Reine Angew.\ Math.\ \textbf{535} (2001), 1--49.
+
+\bibitem{Bombieri1993}
+E.~Bombieri, \emph{Effective Diophantine approximation on $\mathbb{G}_m$},
+Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (4) \textbf{20} (1993), 61--89.
+
+\bibitem{BombieriGubler2006}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry},
+New Mathematical Monographs \textbf{4}, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{BVV1996}
+E.~Bombieri, A.~J.~van~der~Poorten, and J.~D.~Vaaler,
+\emph{Effective measures of irrationality for cubic extensions of number fields},
+Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (4) \textbf{23} (1996), 211--248.
+
+\bibitem{BugeaudGyory1996}
+Y.~Bugeaud and K.~Gy\H{o}ry, \emph{Bounds for the solutions of Thue--Mahler equations and norm form equations},
+Acta Arith.\ \textbf{74} (1996), 273--292.
+
+\bibitem{Chudnovsky1983}
+G.~V.~Chudnovsky, \emph{On the method of Thue--Siegel},
+Ann.\ of Math.\ (2) \textbf{117} (1983), 325--382.
+
+\bibitem{Coates1969}
+J.~Coates, \emph{An effective $p$-adic analogue of a theorem of Thue},
+Acta Arith.\ \textbf{15} (1969), 279--305.
+
+\bibitem{Feldman1971}
+N.~I.~Feldman, \emph{An effective refinement of the exponent in Liouville's theorem},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{35} (1971), 973--990;
+English transl., Math.\ USSR-Izv.\ \textbf{5} (1971), 985--1002.
+
+\bibitem{GyoryYu2006}
+K.~Gy\H{o}ry and K.~Yu, \emph{Bounds for the solutions of $S$-unit equations and decomposable form equations},
+Acta Arith.\ \textbf{123} (2006), 9--41.
+
+\bibitem{Liouville1851}
+J.~Liouville, \emph{Sur des classes tr\`es-\'etendues de quantit\'es dont la valeur n'est ni alg\'ebrique, ni m\^eme r\'eductible \`a des irrationnelles alg\'ebriques},
+J.\ Math.\ Pures Appl.\ \textbf{16} (1851), 133--142
+(announced in C.\ R.\ Acad.\ Sci.\ Paris \textbf{18} (1844), 883--885, 910--911).
+
+\bibitem{Mahler1933}
+K.~Mahler, \emph{Zur Approximation algebraischer Zahlen. I. (\"Uber den gr\"o\ss{}ten Primteiler bin\"arer Formen)},
+Math.\ Ann.\ \textbf{107} (1933), 691--730.
+
+\bibitem{Matveev2000}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers. II},
+Izv.\ Ross.\ Akad.\ Nauk Ser.\ Mat.\ \textbf{64} (2000), no.~6, 125--180;
+English transl., Izv.\ Math.\ \textbf{64} (2000), 1217--1269.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{The $abc$ conjecture}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint, December 14, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December 14, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-EMW}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, Preprint, December 14, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{Roth1955}
+K.~F.~Roth, \emph{Rational approximations to algebraic numbers},
+Mathematika \textbf{2} (1955), 1--20.
+
+\bibitem{Siegel1929}
+C.~L.~Siegel, \emph{\"Uber einige Anwendungen diophantischer Approximationen},
+Abh.\ Preuss.\ Akad.\ Wiss.\ Phys.-Math.\ Kl.\ (1929), 1--70.
+
+\bibitem{Thue1909}
+A.~Thue, \emph{\"Uber Ann\"aherungswerte algebraischer Zahlen},
+J.\ Reine Angew.\ Math.\ \textbf{135} (1909), 284--305.
+
+\end{thebibliography}
+}
+
+\end{document}

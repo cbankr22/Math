@@ -8,24 +8,33 @@ authors:
     alias: "cbankr22"
     orcid: "https://orcid.org/0009-0004-7750-305X"
 doi: "10.5281/zenodo.25465758"
-date-released: "2026-12-20"
-version: "1.0.2"
+date-released: "2026-12-21"
+version: "2.0.0"
 license: "Apache-2.0"
 repository-code: "https://github.com/cbankr22/Math"
 url: "https://github.com/cbankr22/Math"
 keywords:
   - "mathematics"
-  - "Fermat's Last Theorem"
-  - "imaginary quadratic fields"
-  - "Beal's conjecture"
   - "Arithmetic Tensor Geometry"
+  - "Fermat's Last Theorem"
+  - "generalized Fermat equation"
+  - "Szpiro's conjecture"
+  - "irrationality measure"
+  - "Thue-Mahler equation"
+  - "Belyi covers"
   - "Lean 4"
   - "formal verification"
 abstract: >-
   Open-source collection of LLM-assisted mathematical research preprints,
-  self-contained Lean 4 formalizations, and independent computational
-  verification suites. Family 001 extends OpenAI's Arithmetic Tensor Geometry
-  Cover X spectral height framework to arbitrary imaginary quadratic fields,
-  establishing Fermat's Last Theorem over Q(i) (n >= 3), Q(sqrt(-2)) (n >= 4),
-  and Q(sqrt(-7)) (n >= 5), Gaussian Beal's conjecture for i, j, k >= 6, and
-  uniform tower-free height bounds across all imaginary quadratic fields.
+  self-contained zero-Mathlib Lean 4.34.1 formalizations (38,681 lines across
+  35 files, 0 sorry, 0 native_decide), and exact-rational Python verification
+  suites across four number-theory families expanding Arithmetic Tensor
+  Geometry: (001) Fermat's Last Theorem over Q(i), Q(sqrt(-2)), and Q(sqrt(-7))
+  plus Gaussian Beal; (002) unconditional resolution of x^2 + y^3 = z^p for
+  p >= 223 (positive) and p >= 293 (all signs), explicit GRH-free bounds for
+  all p >= 11, and explicit tower-free polynomial Szpiro's conjecture for all
+  minimal elliptic curves over Q; (003) uniform effective irrationality
+  measures for all d-th roots (d >= 3) and unconditional all-signs polynomial
+  binomial Thue-Mahler bounds (d >= 4); and (004) the pure-Q degree-8 cover
+  X_4(4, 2), sharp r_1 + r_2 = 2 signature wall, universal linear-in-D_K FLT
+  bounds, and unconditional FLT over Q(sqrt(3)) and Q(zeta_5).

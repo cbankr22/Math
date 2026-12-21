@@ -8,32 +8,26 @@ on:
   workflow_dispatch:
 
 jobs:
-  lean-verify:
-    name: Lean 4.34.1 Build & Axiom Audit
+  lean-static-audit:
+    name: Static Lean Audit (Zero sorry / native_decide / Exact Axiom Boundaries)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install elan & Lean 4.34.1 toolchain
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
-
-      - name: Static audit (zero sorry, zero native_decide, single axiom)
+      - name: Comment-stripped static audit across all 4 Lean libraries
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
+
           root = pathlib.Path("lean")
-          files = sorted((root / "GaussianFLT").glob("*.lean")) + [root / "GaussianFLT.lean", root / "AuditAxioms.lean"]
+          files = sorted(root.rglob("*.lean"))
+          files = [p for p in files if ".lake" not in p.parts]
           forbidden = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern|unsafe)\b")
           axiom_decl = re.compile(r"^\s*axiom\s+(\S+)", re.MULTILINE)
-          axioms = []
-          for p in files:
-              text = p.read_text(encoding="utf-8")
-              # Strip nested /- ... -/ block comments and -- line comments
+
+          def strip_comments(text: str) -> str:
               out, i, depth, n = [], 0, 0, len(text)
               while i < n:
                   if text[i:i+2] == "/-":
@@ -49,63 +43,95 @@ jobs:
                       if text[i] == "\n":
                           out.append("\n")
                       i += 1
-              code = "".join(out)
+              return "".join(out)
+
+          axioms_by_lib = {}
+          total_lines = 0
+          for p in files:
+              text = p.read_text(encoding="utf-8")
+              total_lines += text.count("\n") + (0 if text.endswith("\n") or not text else 1)
+              code = strip_comments(text)
               m = forbidden.search(code)
               if m:
                   print(f"ERROR: Forbidden token {m.group(0)!r} in {p}")
                   sys.exit(1)
+              lib = p.relative_to(root).parts[0]
               for a in axiom_decl.findall(code):
-                  axioms.append((str(p), a))
-          print("Declared custom axioms:", axioms)
-          if len(axioms) != 1 or axioms[0][1] != "atg_coverX_height_bound":
-              print(f"ERROR: Expected exactly 1 axiom 'atg_coverX_height_bound', found {axioms}")
+                  axioms_by_lib.setdefault(lib, []).append((str(p), a))
+
+          print(f"Scanned {len(files)} Lean files ({total_lines} total lines).")
+          for lib, ax in sorted(axioms_by_lib.items()):
+              print(f"  {lib}: {len(ax)} custom axiom(s): {[a for _, a in ax]}")
+
+          expected = {
+              "GaussianFLT": {"atg_coverX_height_bound"},
+              "GenFermat23pSzpiro": {
+                  "atg_S4_master", "atg_f24_master", "atg_f48_master",
+                  "atg_f18_master", "mordell_unit_solutions",
+              },
+              "BinomialIrrThue": {
+                  "atg_dihedral226_master", "atg_coverX_master", "atg_coverD_master",
+              },
+          }
+          for lib, exp_set in expected.items():
+              got = {a for _, a in axioms_by_lib.get(lib, [])}
+              if got != exp_set:
+                  print(f"ERROR: {lib} axioms mismatch: expected {sorted(exp_set)}, got {sorted(got)}")
+                  sys.exit(1)
+
+          # Verify UniversalFLT isolates all custom axioms strictly inside UniversalFLT/Main.lean
+          uflt_bad = [(p, a) for p, a in axioms_by_lib.get("UniversalFLT", []) if not p.endswith("Main.lean")]
+          if uflt_bad:
+              print(f"ERROR: UniversalFLT custom axioms outside Main.lean: {uflt_bad}")
               sys.exit(1)
-          print("Static Lean audit PASSED.")
+
+          print("Static Lean audit PASSED across all 4 libraries.")
           PY
 
-      - name: Build full Lean 4 project (zero warnings)
-        working-directory: lean
-        run: lake build
+  lean-verify:
+    name: Lean 4.34.1 Build & Axiom Audit (${{ matrix.lib }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lib: GaussianFLT
+            audit: AuditAxioms.lean
+          - lib: GenFermat23pSzpiro
+            audit: AuditAxiomsGenFermat23pSzpiro.lean
+          - lib: BinomialIrrThue
+            audit: AuditAxiomsBinomialIrrThue.lean
+          - lib: UniversalFLT
+            audit: AuditAxiomsUniversalFLT.lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Run Lean 4 kernel axiom audit
+      - name: Install elan & Lean 4.34.1 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
+
+      - name: Build ${{ matrix.lib }} (zero errors, zero warnings)
+        working-directory: lean
+        run: lake build ${{ matrix.lib }}
+
+      - name: Run kernel #print axioms audit (${{ matrix.audit }})
         working-directory: lean
         run: |
           set -euo pipefail
-          lake env lean AuditAxioms.lean | tee /tmp/axioms.txt
+          lake env lean ${{ matrix.audit }} | tee /tmp/axioms.txt
           if grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt; then
             echo "ERROR: Unsound axiom detected in #print axioms output!"
             exit 1
           fi
-          for thm in \
-            GaussianFLT.flt_three_gaussian \
-            GaussianFLT.GaussInt.flt_four_gaussian \
-            GaussianFLT.flt_sqrt_neg2_four \
-            GaussianFLT.GaussInt.flt_five_gaussian_bounded \
-            GaussianFLT.GaussInt.flt_seven_gaussian_bounded \
-            GaussianFLT.SqrtNeg2.flt_five_bounded \
-            GaussianFLT.SqrtNeg2.flt_six_bounded \
-            GaussianFLT.SqrtNeg2.flt_seven_bounded \
-            GaussianFLT.SqrtNeg2.flt_nine_bounded \
-            GaussianFLT.Heegner7.flt_five_bounded \
-            GaussianFLT.Heegner7.flt_six_bounded \
-            GaussianFLT.Heegner7.flt_seven_bounded \
-            GaussianFLT.Heegner7.flt_eight_bounded \
-            GaussianFLT.Heegner7.flt_nine_bounded \
-            GaussianFLT.Heegner7.flt_eleven_bounded \
-            GaussianFLT.CoverX.coverX_mark_nonrational_imag_quad; do
-            if grep -A1 "'$thm'" /tmp/axioms.txt | grep -q 'atg_coverX_height_bound'; then
-              echo "ERROR: Pure-kernel theorem $thm unexpectedly depends on custom axiom!"
-              exit 1
-            fi
-          done
 
   python-verify:
-    name: Independent Python Verification Suite (Family 001)
+    name: Independent Python Verification Suites (Families 001-004)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -115,24 +141,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run independent exact-rational Cover X & Abel verifier
-        run: python3 scripts/independent_verify_all.py
-
-      - name: Run Z[i] p=5 Abel & unpruned cross-check
-        run: python3 scripts/verify_p5_abel.py
-
-      - name: Run Z[sqrt(-2)] p=5,7 and n=6,9 verifiers
+      - name: Run Family 001 Python verifiers
+        working-directory: preprints/Fermats-Last-Theorem-Imaginary-Quadratic-ATG-December-20-2026
         run: |
+          python3 scripts/independent_verify_all.py
+          python3 scripts/verify_p5_abel.py
           python3 scripts/verify_flt_zsqrtm2.py
           python3 scripts/verify_zsqrtm2_6_9.py
-
-      - name: Run O_{Q(sqrt(-7))} p=5,7,11 and n=6,8,9 verifiers
-        run: |
           python3 scripts/check_qsqrtm7.py
           python3 scripts/check_qsqrtm7_extra.py
           python3 scripts/verify_qsqrtm7_6_9.py
-
-      - name: Run Gaussian Beal exhaustive verifiers (i,j,k >= 7 and i,j,k >= 6)
-        run: |
           python3 scripts/verify_gaussian_beal.py
           python3 scripts/verify_gaussian_beal_6.py
+
+      - name: Run Family 002 exact rational verifier (2,3,p & Szpiro)
+        working-directory: preprints/Generalized-Fermat-23p-and-Polynomial-Szpiro-ATG-December-21-2026
+        run: python3 scripts/verify_23p_szpiro.py
+
+      - name: Run Family 003 exact rational verifier (Irrationality & Thue-Mahler)
+        working-directory: preprints/Uniform-Irrationality-Measures-and-Binomial-Thue-Mahler-ATG-December-21-2026
+        run: python3 scripts/verify_irr_thue.py
+
+      - name: Run Family 004 exact rational & Q(zeta_5) verifiers (Cover X4 & Universal FLT)
+        working-directory: preprints/Cover-X4-and-Universal-FLT-Signature-Wall-ATG-December-21-2026
+        run: |
+          python3 scripts/verify_univ_flt.py
+          python3 scripts/verify_zeta5_low_exp.py

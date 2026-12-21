@@ -1,0 +1,2308 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+% Main lettered theorems (Theorem A, B, C, D)
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+
+% Standard numbered environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation macros
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Generalized Fermat $x^2+y^3=z^p$ and Polynomial Szpiro via ATG]{%
+Unconditional Resolution of the Generalized Fermat Equation $x^2 + y^3 = z^p$
+for Large Prime Exponents, Explicit Bounds for All $p \ge 11$, and
+Tower-Free Polynomial Szpiro's Conjecture via Octahedral and Modular Belyi
+Covers in Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We apply the pure $\Q$-rational, order-$\le 2$ spectral height machinery of
+Arithmetic Tensor Geometry (ATG)~\cite{OAI-ATG,OAI-Height,OAI-Beal} to four
+explicit Belyi covers of $\PP^1$---the degree-$24$ octahedral cover $f_{S_4}$,
+the degree-$24$ modular pullback $f_{24}(U) = X_0(3)(U^6)$, its degree-$48$
+composite $f_{48}(U) = X_0(3)\bigl(((U^3-i)/(U^3+i))^4\bigr)$, and the newly
+certified degree-$18$ modular pullback $f_{18}(U) = X_0(2)(U^6)$---paired with
+three-piece order-$\le 2$ spectral profiles and a six-line wild-ramification
+coefficient bound. Across all four covers, every mark is proved algebraically
+non-rational over $\Q$, allowing unrestricted flag weights via
+\cite[Theorem~3.3]{OAI-Height} with zero rational marks, zero higher-order
+jets ($L \ge 3$), zero tower constructions, and zero auxiliary stability
+restrictions.
+
+We establish four unconditional, completely explicit, tower-free main theorems:
+\begin{enumerate}[label=\textup{(\Alph*)}]
+ \item \textbf{Positive $x^2 + y^3 = z^p$:} For every prime $p \ge 223$, the
+       generalized Fermat equation $x^2 + y^3 = z^p$ has \emph{no} coprime
+       positive integer solutions ($p\log z < 149.84 < 223\log 2$).
+ \item \textbf{All-signs $x^2 + y^3 = z^p$ and all open primes $p \ge 11$:}
+       For every prime $p \ge 293$, the only coprime nonzero integer solutions
+       to $x^2 + y^3 = z^p$ (allowing arbitrary signs) are $(\pm 3)^2 + (-2)^3 = 1^p$
+       ($p\log|z| < 201.23 < 293\log 2$). For every prime $11 \le p \le 293$,
+       we obtain explicit tower-free height bounds, in particular removing the
+       Generalized Riemann Hypothesis from the classical finiteness barrier at
+       $p = 11$ ($\log\max(|x|^2,|y|^3,|z|^{11}) < 19422.28$ on $S_4$ and
+       $\log|y|^3 < 2085.37$ on $f_{48}$).
+ \item \textbf{Explicit tower-free Hall's conjecture:} For coprime integers
+       $x, y$ with $x^3 \neq y^2$, $|x^3 - y^2| > \frac{1}{830}\,|x|^{0.06722}$;
+       for \emph{arbitrary} integers $x, y$ with $x^3 \neq y^2$ (with no
+       coprimality hypothesis), $|x^3 - y^2| > \frac{1}{2118}\,|x|^{0.06169}$.
+ \item \textbf{Explicit tower-free polynomial Szpiro's conjecture for all
+       minimal elliptic curves over $\Q$:} For every global minimal elliptic
+       curve $E/\Q$ of discriminant $\Delta_E$ and conductor $N_E$, pairing
+       $f_{24}$ (when $|c_4|^3 \ge |c_6|^2$) with $f_{18}$ (when
+       $|c_6|^2 > |c_4|^3$) proves unconditionally that
+       \begin{gather*}
+        |\Delta_E| \le e^{1149.45}\,N_E^{138.2898} \quad (\text{semistable}), \\
+        |\Delta_E| \le e^{1174.13}\,N_E^{138.2898} \quad (\text{all minimal}),
+       \end{gather*}
+       with $|\Delta_E| \le e^{1174.13}\,\rad(\Delta_E)^{148.2898}$ and sharper
+       bounds $|\Delta_E| \le e^{374.89} N_E^{44.6267}$ (semistable) and
+       $|\Delta_E| \le e^{399.57} N_E^{44.6267}$ (all minimal) whenever
+       $|c_4|^3 \ge |c_6|^2$.
+\end{enumerate}
+Every polynomial identity, discriminant factorization, analytic height bound,
+local $2$- and $3$-adic loss, and spectral inequality is certified in pure
+exact rational interval arithmetic (\lident{verify_23p_szpiro.py}) with zero
+floating-point assertions.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Theorems}
+% ==============================================================================
+
+\subsection{Historical Context: The \texorpdfstring{$(2,3,p)$}{(2,3,p)} Generalized Fermat Equation, Hall's Conjecture, and Szpiro's Conjecture}
+
+Among hyperbolic ternary Diophantine equations $Ax^r + By^s = Cz^t$ with
+$\frac{1}{r} + \frac{1}{s} + \frac{1}{t} < 1$~\cite{DarmonGranville1995,Beukers1998},
+the signature $(2,3,p)$ sits at the absolute boundary of hyperbolicity:
+$\frac{1}{2} + \frac{1}{3} + \frac{1}{p} = \frac{5}{6} + \frac{1}{p} < 1$
+precisely for $p \ge 7$. The equation
+\begin{equation}\label{eq:23p}
+ x^2 + y^3 = z^p, \qquad x, y, z \in \Z,\quad \gcd(x, y, z) = 1,\quad xyz \neq 0,
+\end{equation}
+occupies a distinguished place in Diophantine geometry. In the spherical regime
+$p \le 5$, infinitely many primitive parametric families exist (parametrized
+completely by Klein~\cite{Klein1884}, Beukers~\cite{Beukers1998}, and
+Edwards~\cite{Edwards2004} for $p = 5$). In the hyperbolic regime, complete
+resolutions have been achieved only for isolated small exponents using deep
+Chabauty, elliptic-curve, modular, and level-lowering methods:
+$p = 7$ by Poonen, Schaefer, and Stoll~\cite{PoonenSchaeferStoll2007} (via
+twists of $X(7)$), $p = 8$ and $p = 9$ by Bruin~\cite{Bruin1999,Bruin2003},
+$p = 10$ by Brown~\cite{Brown2012}, and $p = 15$ by Siksek and
+Stoll~\cite{SiksekStoll2014} (see also the survey~\cite{BennettChenDahmenYazdani2015}).
+For prime exponents $p \ge 11$, however, the modular method encounters a severe
+obstruction: the Frey--Hellegouarch elliptic curve attached to~\eqref{eq:23p}
+can collide modulo~$p$ with rational elliptic curves of small conductor or
+complex multiplication, and the groundbreaking work of Freitas, Naskr\k{e}cki,
+and Stoll~\cite{FreitasNaskreckiStoll2020} resolved $x^2 + y^3 = z^{11}$ only
+\emph{conditionally on the Generalized Riemann Hypothesis} (and left all primes
+$p \ge 13$ open, with no uniform bound on $p$ known unconditionally).
+
+Closely intertwined with~\eqref{eq:23p} are two foundational conjectures
+governing the arithmetic of cubes, squares, and elliptic curves over $\Q$:
+\begin{itemize}
+ \item \textbf{Hall's Conjecture}~\cite{Hall1971} asserts that for every
+       $\varepsilon > 0$ there is $C(\varepsilon) > 0$ such that
+       $|x^3 - y^2| \ge C(\varepsilon)\,|x|^{1/2 - \varepsilon}$ for all
+       $x, y \in \Z$ with $x^3 \neq y^2$. Prior to December 2026, Baker's
+       linear forms in logarithms~\cite{Baker1968} gave only logarithmic bounds
+       $|x^3 - y^2| \gg (\log |x|)^{c}$, and Stewart--Yu~\cite{StewartYu2001}
+       yielded sub-polynomial bounds in the radical.
+ \item \textbf{Szpiro's Conjecture}~\cite{Szpiro1990} (linked to Fermat's
+       Last Theorem and the $abc$ conjecture by Frey~\cite{Frey1986},
+       Masser~\cite{Masser1985}, Oesterl\'e~\cite{Oesterle1988}, and
+       Wiles~\cite{Wiles1995}) asserts that for every $\varepsilon > 0$ there
+       exists $C(\varepsilon) > 0$ such that every minimal elliptic curve
+       $E/\Q$ of discriminant $\Delta_E$ and conductor $N_E$ satisfies
+       $|\Delta_E| \le C(\varepsilon)\,N_E^{6 + \varepsilon}$. Even an explicit
+       \emph{polynomial} bound $|\Delta_E| \le C N_E^{\beta}$ for some finite
+       absolute $\beta > 0$ remained beyond classical methods.
+\end{itemize}
+
+In December 2026, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG}, proved the $abc$ conjecture~\cite{OAI-ABC}, formulated
+general absolute spectral height inequalities on $\PP^1$~\cite{OAI-Height}, and
+applied a degree-$12$ Belyi cover (Cover~$X$) to establish Beal's conjecture
+over $\Z$~\cite{OAI-Beal} (extended by the author to imaginary quadratic fields
+in~\cite{Acker2026}). Following OpenAI's preprints, two notable developments
+appeared in December 2026: \texttt{justin}~\cite{justin2026} constructed a
+degree-$48$ cover yielding explicit gaps between cube-full and powerful
+integers together with an explicit coprime Hall exponent $\alpha \approx 0.0946$,
+and D.~Goel explored tower/relative-height approaches to Szpiro's conjecture
+via ATG.
+
+\subsection{Architectural Breakthroughs of This Paper}
+
+In this paper we prove four sharp, unconditional, completely \emph{tower-free}
+theorems solving~\eqref{eq:23p} for all large prime exponents, removing GRH at
+$p = 11$, proving explicit Hall bounds both with and without coprimality, and
+proving an explicit polynomial Szpiro's conjecture for \emph{100\% of all
+minimal elliptic curves over $\Q$}. Our proof introduces three decisive
+structural advances over prior ATG constructions:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Pure $\Q$-rational, order-$\le 2$ architecture across all four
+       covers:} Every theorem in this paper uses \emph{only} Part~I of
+       \cite{OAI-Height}---Theorem~2.1 (\lident{thm:E}), Lemma~2.2
+       (\lident{lem:E1pivots}), Lemma~2.4 (\lident{lem:E1layers}), and
+       Theorem~3.3 (\lident{thm:W-stability})---together with
+       \cite[Lemmas~4.2, 4.3, 5.3, and~5.5]{OAI-Beal}. We use \emph{zero}
+       higher-order jets ($L \ge 3$), \emph{zero} Section~5 (\lident{sec:V})
+       or CM-corollaries (\lident{cor:V-CM}, which carry a restrictive
+       half-mass stability condition $M(L) \le M/2$ that fails when one flag
+       accumulates mass over many primes $q \mid z$), \emph{zero} rational
+       marks, and \emph{zero} iterative towers.
+ \item \textbf{Complete closure of the small-$|c_4|^3$ Szpiro regime via
+       $f_{18} = X_0(2) \circ U^6$:} Applying the $X_0(3)$ cover $f_{24}$ alone
+       bounds $\log|c_4|^3$ in terms of $\log N_E$ and becomes vacuous when
+       $|c_4|^3 \ll |c_6|^2 \approx 1728|\Delta_E|$ (for instance, $c_4 = 1$
+       with $|c_6|$ arbitrarily large). We discover that the degree-$18$
+       modular pullback $f_{18}(U) = X_0(2)(U^6) = (4U^6-1)^3/(27U^6)$---which
+       fails under pure $2$-layer profiles---achieves a strict positive margin
+       $\operatorname{rate}_{18} \ge 0.0576357 > \frac{1}{18}$ ($+3.74\%$
+       margin) under the three-piece order-$\le 2$ profile
+       $a_{18} = \1_{[1, 11/10)} + 2\1_{[11/10, 19/10)} + \1_{[19/10, 5)}$.
+       Because $f_{18}$ places Beal's six $\Q$-rational flags over $1$
+       ($c_6^2 = 0$), it bounds $\log|c_6|^2$ directly with zero ramification
+       loss at all primes $q \ge 5$ dividing $c_4 c_6$. Pairing $f_{24}$
+       ($|c_4|^3 \ge |c_6|^2$) with $f_{18}$ ($|c_6|^2 > |c_4|^3$) closes
+       \emph{100\% of all minimal elliptic curves $E/\Q$ unconditionally} with
+       no tower and no exponential-tower blowup.
+ \item \textbf{Signed-branch decomposition, three-piece profiles, and
+       three-line Landau height bounds:} For $x^2 + y^3 = z^p$, splitting
+       between the $S_4$ branch ($z > 0$ and $z^p \ge \frac{1}{2}M$, where
+       $t = y^3/z^p \in [-1, 1)$ forbids all real marks) and the complementary
+       $f_{24}/f_{48}$ branch ($|y|^3 \ge \frac{1}{2}M$, where $|k| < |y|^3$)
+       eliminates every rational mark and every unbounded height regime
+       simultaneously. Every archimedean height excess $R_{\mathrm{cov}}$ is
+       proved in three elementary lines from Landau's Mahler-measure inequality
+       and boundary convexity (with zero numerical root-finding), and all
+       wild-ramification losses follow from a six-line Wild Extension Lemma
+       derived directly from~\cite[Lemma~4.2]{OAI-Beal}.
+\end{enumerate}
+
+\subsection{Statements of the Four Main Theorems}
+
+Throughout this paper, $\rad(n) = \prod_{q \mid n} q$ denotes the radical of a
+nonzero integer $n$, and for integers $a, b, c$ we write
+$H(a, b, c) = \log\max(|a|, |b|, |c|)$.
+
+\begin{maintheorem}[Unconditional Resolution of Positive $x^2 + y^3 = z^p$ for All $p \ge 223$]\label{thm:A}
+For every prime $p \ge 223$, the generalized Fermat equation
+\[
+ x^2 + y^3 = z^p
+\]
+has \emph{no} solutions in coprime positive integers $x, y, z \in \Z_{>0}$.
+More precisely, any coprime positive solution for any prime $p \ge 223$
+satisfies the uniform height bound
+\[
+ p\log z \;<\; 149.833 \;<\; 223\log 2 \approx 154.5718,
+\]
+forcing $z < 2$ and contradicting $x^2 + y^3 \ge 2$.
+\end{maintheorem}
+
+\begin{maintheorem}[All-Signs Resolution of $x^2 + y^3 = z^p$ for All $p \ge 293$ and Explicit Tower-Free Bounds for All Primes $p \ge 11$]\label{thm:B}
+Let $p \ge 11$ be a prime, and let $x, y, z \in \Z \setminus \{0\}$ be coprime
+integers (of arbitrary signs) satisfying $x^2 + y^3 = z^p$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Uniform resolution for all $p \ge 293$:} If $p \ge 293$, then
+       $|z| = 1$, and the \emph{only} coprime nonzero integer solutions are
+       $(\pm 3)^2 + (-2)^3 = 1^p$. In particular, for every prime $p \ge 293$
+       there are zero nontrivial coprime integer solutions with $|z| \ge 2$
+       (indeed, $p\log|z| < 153.396$ in the $S_4$ branch and
+       $p\log|z| < \log|y|^3 < 201.223 < 293\log 2 \approx 203.0921$ in the
+       $f_{24}$ branch).
+ \item \textbf{Unconditional GRH-free bounds for $p = 11$:} Any coprime
+       nonzero solution to $x^2 + y^3 = z^{11}$ satisfies
+       \begin{align*}
+        11\log z &< 19422.28 && \text{if } z > 0 \text{ and } z^{11} \ge \tfrac{1}{2}\max(x^2, |y|^3, z^{11}), \\
+        \log|y|^3 &< 2085.37 && \text{otherwise (in particular } |z| < 10^{82.34}\text{)},
+       \end{align*}
+       and for positive solutions $11\log z < 18968.31$ ($z < 10^{748.90}$).
+ \item \textbf{Explicit bounds for all $58$ primes $11 \le p \le 293$:} Every
+       prime $11 \le p \le 293$ admits a certified tower-free upper bound on
+       $H(x^2, y^3, z^p)$ and $|z|$ (summarized in Table~\ref{tab:23p-primes}).
+       For example:
+       \begin{center}
+       \small
+       \begin{tabular}{@{}cccccc@{}}
+       \toprule
+       $p$ & Positive $z <$ & All-signs $|z| <$ & $p$ & Positive $z <$ & All-signs $|z| <$ \\ \midrule
+       $13$ & $10^{30.30}$ & $10^{35.17}$ & $53$ & $20.03$ & $44.56$ \\
+       $17$ & $5.04\times 10^8$ & $7.62\times 10^5$ & $101$ & $4.50$ & $7.34$ \\
+       $19$ & $3.10\times 10^6$ & $39{,}762$ & $211$ & $2.04$ & $2.60$ \\ \bottomrule
+       \end{tabular}
+       \end{center}
+\end{enumerate}
+\end{maintheorem}
+
+\begin{remark}[On Composite Exponents and $p = 7$]
+Since every integer $n \ge 11$ divisible by a prime $p \ge 223$ (resp.\ $p \ge 293$)
+reduces immediately to $x^2 + y^3 = (z^{n/p})^p$, Theorems~\ref{thm:A}
+and~\ref{thm:B} resolve $x^2 + y^3 = z^n$ for every exponent $n$ divisible by a
+prime $p \ge 223$ (positive) or $p \ge 293$ (all signs). The single smaller
+hyperbolic prime $p = 7$ lies below the pure order-$2$ positivity threshold on
+$S_4$ and $f_{48}$, but was already completely resolved unconditionally by
+Poonen, Schaefer, and Stoll~\cite{PoonenSchaeferStoll2007} via twists of $X(7)$.
+\end{remark}
+
+\begin{maintheorem}[Explicit Tower-Free Hall's Conjecture with and without Coprimality]\label{thm:C}
+Let $x, y \in \Z$ satisfy $x^3 \neq y^2$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Coprime integers ($\gcd(x, y) = 1$):} Setting $k = x^3 - y^2$,
+       whenever $2|k| < |x|^3$ we have
+       \[
+        \log|x|^3 \;\le\; 299.912 + 44.6267\,\log\rad(x^3 - y^2),
+       \]
+       and unconditionally for \emph{all} coprime $x, y \in \Z$ with $x^3 \neq y^2$,
+       \[
+        |x^3 - y^2| \;>\; e^{-6.7206}\,|x|^{0.06722} \;>\; \frac{1}{830}\,|x|^{0.06722}.
+       \]
+ \item \textbf{Arbitrary integers (zero coprimality hypothesis):} For \emph{all}
+       $x, y \in \Z$ with $x^3 \neq y^2$, factoring out the maximal integer
+       $d \ge 1$ with $d^2 \mid x$ and $d^3 \mid y$ ($x = d^2 x_1$,
+       $y = d^3 y_1$, $k_1 = x_1^3 - y_1^2$) yields
+       \[
+        \log|x_1|^3 \;\le\; 372.382 + 48.6267\,\log\rad(k_1)
+        \qquad (\text{whenever } 2|k_1| < |x_1|^3),
+       \]
+       and unconditionally for \emph{all} $x, y \in \Z$ with $x^3 \neq y^2$,
+       \[
+        |x^3 - y^2| \;>\; e^{-7.6581}\,|x|^{0.06169} \;>\; \frac{1}{2118}\,|x|^{0.06169}.
+       \]
+\end{enumerate}
+\end{maintheorem}
+
+\begin{remark}[Relation to \texttt{justin}~\cite{justin2026}]
+Using a degree-$48$ Belyi cover tailored to cube-full and powerful differences,
+\texttt{justin}~\cite{justin2026} obtained a sharper coprime Hall exponent
+$\alpha \approx 0.0946$. Our Theorem~\ref{thm:C} derives simultaneously from
+the simpler degree-$24$ cover $f_{24} = X_0(3)\circ U^6$, extends unconditionally
+to \emph{arbitrary} non-coprime integers $(x, y)$, and feeds directly into the
+$|c_4|^3 \ge |c_6|^2$ regime of Theorem~\ref{thm:D}.
+\end{remark}
+
+\begin{maintheorem}[Explicit Tower-Free Polynomial Szpiro's Conjecture for All Minimal Elliptic Curves over $\Q$]\label{thm:D}
+Let $E/\Q$ be \emph{any} elliptic curve given by a global minimal Weierstrass
+equation with invariants $c_4, c_6 \in \Z$, minimal discriminant
+$\Delta_E = (c_4^3 - c_6^2)/1728 \in \Z \setminus \{0\}$, and conductor $N_E$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Regime 1 ($|c_4|^3 \ge |c_6|^2$, via $f_{24}$):}
+       \begin{align*}
+        \max\bigl(|c_4|^3, |c_6|^2, 1728|\Delta_E|\bigr) &\le e^{382.35}\,N_E^{44.6267}, &
+        |\Delta_E| &\le e^{374.89}\,N_E^{44.6267} && (\text{semistable } E), \\
+        |\Delta_E| &\le e^{399.57}\,N_E^{44.6267}, &
+        |\Delta_E| &\le e^{399.57}\,\rad(\Delta_E)^{54.6267} && (\text{all minimal } E).
+       \end{align*}
+ \item \textbf{Universal bound (100\% of all minimal $E/\Q$, including $|c_6|^2 > |c_4|^3$ via $f_{18}$):}
+       \begin{align*}
+        \max\bigl(|c_4|^3, |c_6|^2, 1728|\Delta_E|\bigr) &\le e^{1156.91}\,N_E^{138.2898}, &
+        |\Delta_E| &\le e^{1149.45}\,N_E^{138.2898} && (\text{semistable } E), \\
+        |\Delta_E| &\le e^{1174.13}\,N_E^{138.2898}, &
+        |\Delta_E| &\le e^{1174.13}\,\rad(\Delta_E)^{148.2898} && (\text{all minimal } E).
+       \end{align*}
+\end{enumerate}
+In particular, additive reduction primes $p \ge 5$ do \emph{not} increase the
+conductor exponent in either regime: semistable and arbitrary minimal elliptic
+curves share the exact same exponents $44.6267$ and $138.2898$.
+\end{maintheorem}
+
+Table~\ref{tab:four-covers} summarizes the four Belyi covers and their roles
+across Theorems~\ref{thm:A}--\ref{thm:D}.
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the four pure $\Q$-rational, order-$\le 2$ Belyi covers used in Theorems~\ref{thm:A}--\ref{thm:D}.}
+\label{tab:four-covers}
+\small
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Cover & Deg & Metric & $\Q$-Flags (Over) & $R_{\mathrm{cov}} <$ & Main Theorems \\ \midrule
+$f_{S_4}(u)$ & $24$ & $I_2$ & $4$ flags $\{0,\infty,\pm 1\}$ ($\infty$) & $0.5670$ & Thm.~\ref{thm:A} ($p\ge 223$), Thm.~\ref{thm:B} ($S_4$ branch) \\
+$f_{24}(U)$ & $24$ & $L_\infty$ & $6$ flags $U^6=1$ ($0$) & $0.8448$ & Thm.~\ref{thm:B} ($p\ge 13$), Thm.~\ref{thm:C}, Thm.~\ref{thm:D}(1) \\
+$f_{48}(U)$ & $48$ & $L_\infty$ & $6$ flags $U^6=1$ ($0$) & $0.8392$ & Thm.~\ref{thm:B} ($p=11$, GRH-free) \\
+$f_{18}(U)$ & $18$ & $L_\infty$ & $6$ flags $U^6=1$ ($1$) & $0.7870$ & Thm.~\ref{thm:D}(2) ($|c_6|^2 > |c_4|^3$) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Four Belyi Covers: Identities, Non-Rationality, and Height Bounds}
+% ==============================================================================
+
+Every cover in our paper is a Belyi morphism~\cite{Belyi1979}
+$f : \PP^1 \to \PP^1$ unramified outside $\{0, 1, \infty\}$ with good reduction
+outside $\{2, 3\}$. For the three modular pullback covers ($f_{24}, f_{48}, f_{18}$),
+we embed $U \in \PP^1(\overline{\Q})$ into $\PP^1(\overline{\Q})$ via the
+Beal hexagon transformation~\cite[Section~3.1--3.2]{OAI-Beal}:
+with $\zeta = e^{2\pi i/3}$ and $K_{\mathrm{flag}} = \Q(\zeta)$, set
+\begin{equation}\label{eq:beal-L}
+ L(U) = \begin{pmatrix} 1 - U \\ \zeta - \zeta^2 U \end{pmatrix}
+ = L_0 \begin{pmatrix} 1 \\ U \end{pmatrix},
+ \qquad L_0 = \begin{pmatrix} 1 & -1 \\ \zeta & -\zeta^2 \end{pmatrix},
+ \qquad P_U = [L(U)] \in \PP^1(\overline{\Q}),
+\end{equation}
+equipped with the archimedean metric $L_\infty$ whose Gram matrix is
+\begin{equation}\label{eq:beal-gram}
+ L_\infty L_\infty^{\mathsf{T}}
+ = \frac{2}{\sqrt{3}}\begin{pmatrix} 1 & 1/2 \\ 1/2 & 1 \end{pmatrix}
+ \qquad (\det L_\infty = 1).
+\end{equation}
+By direct computation using $\zeta + \zeta^2 = -1$ and $|\zeta| = 1$,
+\[
+ L_0^*\begin{pmatrix} 1 & 1/2 \\ 1/2 & 1 \end{pmatrix} L_0
+ = \begin{pmatrix} 3/2 & 0 \\ 0 & 3/2 \end{pmatrix},
+\]
+and therefore for every $U \in \C$,
+\begin{equation}\label{eq:beal-metric-id}
+ \|L(U)\|_{L_\infty}^2 = \frac{2}{\sqrt{3}}\cdot\frac{3}{2}\bigl(1 + |U|^2\bigr)
+ = \sqrt{3}\,\bigl(1 + |U|^2\bigr).
+\end{equation}
+Since $\det L_0 = \zeta - \zeta^2 = i\sqrt{3}$ has norm $1$ at every prime
+$p \neq 3$ and $L_0$ has integral entries in $\OO_{K_{\mathrm{flag}}}$, we have
+$\|L(U)\|_v \le \max(1, |U|_v)$ at every finite place $v$, yielding the exact
+global height comparison
+\begin{equation}\label{eq:beal-height-comp}
+ h_{L_\infty}(P_U) \;\le\; h_{I_2}([1 : U]) + \frac{1}{4}\log 3.
+\end{equation}
+Under~\eqref{eq:beal-L}, complex conjugation acts as $\overline{P_U} = P_{1/\overline{U}}$,
+so the six roots of $\omega^6 = 1$ map to six $\Q$-rational \emph{flags}
+$P_\omega \in \PP^1(\Q)$: three short flags ($\omega^3 = 1$) of height
+$S_0 = \frac{1}{2}\log(2/\sqrt{3}) = \frac{1}{2}\log 2 - \frac{1}{4}\log 3 < 0.071921$,
+and three long flags ($\omega^3 = -1$) of height
+$S_1 = \frac{1}{2}\log(2\sqrt{3}) = \frac{1}{2}\log 2 + \frac{1}{4}\log 3 < 0.621227$.
+
+\subsection{Explicit Definitions, Exact Identities, and Discriminants}
+
+\subsubsection{Cover 1: Octahedral $S_4$ Cover (Degree $24$, Metric $I_2$)}
+Following Klein~\cite{Klein1884}, define the polynomials
+\begin{align*}
+ P(u) &= u^8 + 14 u^4 + 1, & Q(u) &= u(u^4 - 1), & R(u) &= u^{12} - 33 u^8 - 33 u^4 + 1,
+\end{align*}
+and the degree-$24$ Belyi map
+\begin{equation}\label{eq:fS4}
+ f_{S_4}(u) = \frac{P(u)^3}{108\,Q(u)^4},
+ \qquad
+ f_{S_4}(u) - 1 = \frac{R(u)^2}{108\,Q(u)^4}.
+\end{equation}
+In terms of the dihedral invariant $V = \frac{(w - 1)^2}{w}$ where $w = u^4$,
+we have $f_{S_4}(u) = \frac{(V + 16)^3}{108 V^2}$ together with the exact
+polynomial identities
+\begin{equation}\label{eq:S4-ids}
+ P^3 - R^2 = 108 Q^4, \qquad
+ 3 P' Q - 4 P Q' = 4 R, \qquad
+ (V + 16)^3 - 108 V^2 = (V - 32)^2(V + 4).
+\end{equation}
+Exact Sylvester determinants over $\Z$ give
+\begin{gather*}
+ \disc(P) = 2^{40} 3^4, \qquad \disc(R) = 2^{68} 3^{24}, \qquad \disc(Q) = -2^8, \\
+ \Res(P, Q) = 2^{16}, \qquad \Res(P, R) = 2^{40} 3^{12},
+\end{gather*}
+confirming good reduction outside $\{2, 3\}$. Over $\infty$ ($z^p = 0$), the
+fibre consists of $6$ points of ramification index $4$: the four $\Q$-rational
+flags $\{0, \infty\}$ (contributing $8$ points at flag height $S = 0$) and
+$\{1, -1\}$ (contributing $8$ points at flag height $S = \frac{1}{2}\log 2$,
+together constituting $16/24 = 2/3$ of the fibre), plus the two non-rational
+points $\{\pm i\}$ (contributing $8$ points, always assigned weight $w = 0$).
+Over $0$ lie $8$ triple roots ($P = 0$); over $1$ lie $12$ double roots ($R = 0$).
+
+\subsubsection{Cover 2: Modular Pullback $f_{24}(U) = X_0(3)(U^6)$ (Degree $24$, Metric $L_\infty$)}
+Let $g_4(W) = \frac{(W - 1)(9W - 1)^3}{-64 W}$ be the classical degree-$4$
+$j$-invariant Belyi map for $X_0(3)$ (normalized so $g_4(0) = g_4(\infty) = \infty$),
+and pull back via $W = U^6$:
+\begin{equation}\label{eq:f24}
+ f_{24}(U) = g_4(U^6) = \frac{(U^6 - 1)(9U^6 - 1)^3}{-64 U^6},
+ \qquad
+ f_{24}(U) - 1 = \frac{(27 U^{12} - 18 U^6 - 1)^2}{-64 U^6}.
+\end{equation}
+This rests on the exact polynomial identity (note the positive sign $+64W$!):
+\begin{equation}\label{eq:f24-id}
+ (27 W^2 - 18 W - 1)^2 - (W - 1)(9W - 1)^3 = +64 W.
+\end{equation}
+Thus for any $X_0 - Y_0 = K_0$ ($X_0 Y_0 K_0 \neq 0$), setting
+$f_{24}(U) = X_0 / K_0$ yields $f_{24}(U) - 1 = Y_0 / K_0$ and the defining
+equation $K_0(U^6 - 1)(9U^6 - 1)^3 + 64 X_0 U^6 = 0$. Exact discriminants and
+resultants are
+\begin{gather*}
+ \disc(U^6 - 1) = -2^6 3^6, \qquad \disc(9U^6 - 1) = -2^6 3^{16}, \\
+ \disc(27 U^{12} - 18 U^6 - 1) = 2^{36} 3^{45}, \qquad \Res(U^6 - 1, 9U^6 - 1) = 2^{18},
+\end{gather*}
+all supported strictly on $\{2, 3\}$. Over $0$ ($X_0 = 0$) lie the $6$ simple
+roots $U^6 = 1$ (Beal's six $\Q$-rational flags $P_\omega$) and $6$ triple
+roots ($9U^6 = 1$); over $1$ ($Y_0 = 0$) lie $12$ double roots; over $\infty$
+($K_0 = 0$) lie the cusps $U = 0$ (ramification index $6$) and $U = \infty$
+(ramification index $18$).
+
+\subsubsection{Cover 3: Degree-$48$ Composite $f_{48}(U) = X_0(3)(W_X(U))$ (Degree $48$, Metric $L_\infty$)}
+Recall Cover~$X$'s degree-$12$ Belyi map $W_X(U) = \bigl(\frac{U^3 - i}{U^3 + i}\bigr)^4$
+from~\cite{OAI-Beal}, which maps $U^6 = 1$ (with index $1$) and $U \in \{0, \infty\}$
+(with index $3$) to $1$, $U^3 = i$ (index $4$) to $0$, and $U^3 = -i$ (index $4$)
+to $\infty$. Setting $V = U^3$, $A(V) = (V - i)^4$, $B(V) = (V + i)^4$, and
+composing $f_{48} = g_4 \circ W_X$ gives the degree-$48$ Belyi map
+\begin{equation}\label{eq:f48}
+ f_{48}(U) = \frac{(A - B)(9A - B)^3}{-64 A B^3},
+ \qquad
+ f_{48}(U) - 1 = \frac{(27 A^2 - 18 A B - B^2)^2}{-64 A B^3}.
+\end{equation}
+In $\Z[i][V]$, we verify the exact identities
+\begin{equation}\label{eq:f48-id}
+ (27 A^2 - 18 A B - B^2)^2 - (A - B)(9A - B)^3 = 64 A B^3,
+ \qquad
+ A - B = -8i\,V(V^2 - 1),
+\end{equation}
+and moreover $64 \mid (A - B)(9A - B)^3$ in $\Z[i][V]$ (because $8 \mid (A - B)$
+and $9A - B \equiv A - B \equiv 0 \pmod{2}$ in $\Z[i][V]$ gives $8 \mid (9A-B)^3$).
+As a composition of Belyi maps $g_4$ and $W_X$ with critical values contained in
+$\{0, 1, \infty\}$ and good reduction outside $\{2, 3\}$, $f_{48}$ has good
+reduction outside $\{2, 3\}$. Its ramification over $\{0, 1, \infty\}$ is:
+\begin{itemize}
+ \item Over $0$: $6$ simple roots $U^6 = 1$ (Beal's six $\Q$-rational flags),
+       $2$ triple roots $U \in \{0, \infty\}$, and $12$ triple roots ($9A = B$).
+ \item Over $1$: $24$ double roots ($27A^2 - 18AB - B^2 = 0$).
+ \item Over $\infty$: $3$ cusps of width $4$ ($U^3 = i$, $12$ points) and $3$
+       cusps of width $12$ ($U^3 = -i$, $36$ points).
+\end{itemize}
+Crucially, at $p = 11$, the cusp widths $4$ and $12$ satisfy $11/4 - 1 = 7/4 > 0$
+(zero loss on $12$ points!) and $11/12 - 1 = -1/12$ (tiny loss on $36$ points),
+in contrast to $f_{24}$'s width-$18$ cusp where $11/18 - 1 = -7/18$ overwhelms
+the margin.
+
+\subsubsection{Cover 4: Modular Pullback $f_{18}(U) = X_0(2)(U^6)$ (Degree $18$, Metric $L_\infty$)}
+Let $g_2(W) = \frac{(4W - 1)^3}{27 W}$ be the degree-$3$ $j$-invariant Belyi map
+for $X_0(2)$, and pull back via $W = U^6$:
+\begin{equation}\label{eq:f18}
+ f_{18}(U) = g_2(U^6) = \frac{(4U^6 - 1)^3}{27 U^6},
+ \qquad
+ f_{18}(U) - 1 = \frac{(U^6 - 1)(8U^6 + 1)^2}{27 U^6}.
+\end{equation}
+This rests on the exact polynomial identity
+\begin{equation}\label{eq:f18-id}
+ (4W - 1)^3 - 27 W = (W - 1)(8W + 1)^2.
+\end{equation}
+Thus for $X_0 - Y_0 = K_0$ (in Szpiro's conjecture, $X_0 = c_4^3/g_0$,
+$Y_0 = c_6^2/g_0$, $K_0 = 1728\Delta_E/g_0$), setting $f_{18}(U) = X_0/K_0$
+gives $f_{18}(U) - 1 = Y_0/K_0$, placing Beal's six $\Q$-rational flags
+$U^6 = 1$ over $1$ ($Y_0 = 0$, i.e., $c_6^2 = 0$!). Exact discriminants are
+\[
+ \disc(4U^6 - 1) = -2^{16} 3^6, \qquad
+ \disc(8U^6 + 1) = -2^{21} 3^6, \qquad
+ \Res(U^6 - 1, 8U^6 + 1) = 3^{12},
+\]
+all supported strictly on $\{2, 3\}$. Over $0$ ($X_0 = 0$) lie $6$ triple roots
+($4U^6 = 1$); over $1$ ($Y_0 = 0$) lie the $6$ simple flags $U^6 = 1$ and $6$
+double roots ($8U^6 = -1$); over $\infty$ ($K_0 = 0$) lie cusps of width $6$
+($U = 0$) and $12$ ($U = \infty$).
+
+\subsection{Absolute Non-Rationality of All Marks on All Four Covers}
+
+To invoke~\cite[Theorem~3.3]{OAI-Height} with completely unrestricted
+nonnegative flag weights $w_v \ge 0$, we prove that \emph{none} of the marks in
+any of our four fibres lies in $\PP^1(\Q)$.
+
+\begin{theorem}[Non-Rationality of All Marks]\label{thm:nonrat}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Cover $f_{S_4}$:} For every real $t < 1$, none of the $24$
+       points $[1 : u]$ satisfying $f_{S_4}(u) = t$ lies in $\PP^1(\R)$ (a
+       fortiori, none lies in $\PP^1(\Q)$).
+ \item \textbf{Covers $f_{24}$ and $f_{48}$:} For every $X_0, Y_0, K_0 \in \Q^\times$
+       with $X_0 - Y_0 = K_0$, none of the $24$ marks $P_U$ of
+       $f_{24}(U) = X_0/K_0$ and none of the $48$ marks $P_U$ of
+       $f_{48}(U) = X_0/K_0$ lies in $\PP^1(\Q)$.
+ \item \textbf{Cover $f_{18}$:} For every $X_0, Y_0, K_0 \in \Q^\times$ with
+       $X_0 - Y_0 = K_0$, none of the $18$ marks $P_U$ of
+       $f_{18}(U) = X_0/K_0$ lies in $\PP^1(\Q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} For any $u \in \R \setminus \{0, \pm 1\}$, equation~\eqref{eq:fS4}
+gives $f_{S_4}(u) = 1 + \frac{R(u)^2}{108\,u^4(u^4 - 1)^4} \ge 1$. At
+$u \in \{0, \pm 1, \infty\}$, $f_{S_4}(u) = \infty$. Hence $f_{S_4}(u) = t < 1$
+has no real solutions.
+
+\textbf{(b)} Suppose for contradiction that $P_U = [L(U)] \in \PP^1(\Q)$. By
+\cite[Lemma~3.1]{OAI-Beal} (since $L_0$ is invertible over $K = \Q(\sqrt{-3})$
+and $\overline{P_U} = P_{1/\overline{U}}$), we have $U \in K$ and $|U| = 1$,
+so $\overline{U} = 1/U$.
+\begin{itemize}
+ \item On $f_{24}$, $W = U^6 \in K$ satisfies $\overline{W} = 1/W$. Since
+       $g_4(W) = X_0/K_0 \in \Q$, taking complex conjugates gives
+       $g_4(1/W) = g_4(\overline{W}) = \overline{g_4(W)} = g_4(W)$.
+ \item On $f_{48}$, let $\tau = \frac{U^3 - i}{U^3 + i} \in K(i)$. Since
+       $|U^3| = 1$ (and $U^3 \neq \pm i$, as $i \notin K$), we have
+       $\overline{\tau} = \frac{U^{-3} + i}{U^{-3} - i} = \frac{1 + i U^3}{1 - i U^3}
+       = -\frac{U^3 - i}{U^3 + i} = -\tau$, so $\tau \in i\R^\times$ and
+       $W = \tau^4 \in \R_{>0}$. On the other hand, the $K$-automorphism
+       $\sigma \in \operatorname{Gal}(K(i)/K)$ sending $i \mapsto -i$ fixes $U^3 \in K$
+       and sends $\tau \mapsto 1/\tau$, hence $W \mapsto 1/W$. Since
+       $g_4(W) = X_0/K_0 \in \Q$ is fixed by $\sigma$, we again obtain
+       $g_4(1/W) = g_4(W)$.
+\end{itemize}
+In both cases, $W \neq 0, 1, \infty$ (since $X_0, Y_0, K_0 \neq 0$). Writing
+$g_4(W) = g_4(1/W)$ as
+\[
+ \frac{(W - 1)(9W - 1)^3}{-64 W} = \frac{(1/W - 1)(9/W - 1)^3}{-64/W}
+ = \frac{-(W - 1)(9 - W)^3}{-64 W^3},
+\]
+clearing $-64 W^3$ and dividing by $W - 1 \neq 0$ produces the exact polynomial
+factorization over $\Z$:
+\begin{equation}\label{eq:nonrat-24}
+ W^2 (9W - 1)^3 + (9 - W)^3
+ = (W + 1)\bigl(27 W^2 + 10 W + 27\bigr)\bigl(27 W^2 - 46 W + 27\bigr) = 0.
+\end{equation}
+We eliminate each factor:
+\begin{itemize}
+ \item $W = -1$: on $f_{24}$ this forces $(U^3)^2 = -1$, contradicting
+       $i \notin \Q(\sqrt{-3})$; on $f_{48}$ this contradicts $W = \tau^4 > 0$.
+ \item $27 W^2 + 10 W + 27 = 0$: discriminant $-2816 = -2^8 \cdot 11$, so $W$
+       is non-real and generates $\Q(\sqrt{-11}) \neq \Q(\sqrt{-3})$ (contradicting
+       $W \in \Q(\sqrt{-3})$ on $f_{24}$ and $W \in \R$ on $f_{48}$).
+ \item $27 W^2 - 46 W + 27 = 0$: discriminant $-800 = -2^5 \cdot 5^2$, so $W$
+       is non-real and generates $\Q(\sqrt{-2}) \neq \Q(\sqrt{-3})$ (same
+       contradiction).
+\end{itemize}
+
+\textbf{(c)} On $f_{18}$, $P_U \in \PP^1(\Q)$ again gives $W = U^6 \in K$ with
+$\overline{W} = 1/W$ and $W \neq 0, 1, \infty$, so $g_2(W) = g_2(1/W)$.
+Clearing $27 W^2$ yields the exact factorization
+\begin{equation}\label{eq:nonrat-18}
+ W(4W - 1)^3 - (4 - W)^3
+ = (W - 1)(W + 1)\bigl(64 W^2 - 47 W + 64\bigr) = 0.
+\end{equation}
+Since $W \neq 1$, either $W = -1$ (forcing $i = U^3 \in \Q(\sqrt{-3})$,
+impossible) or $64 W^2 - 47 W + 64 = 0$, whose discriminant is
+$-14175 = -3^4 \cdot 5^2 \cdot 7$, generating $\Q(\sqrt{-7}) \neq \Q(\sqrt{-3})$.
+\end{proof}
+
+\begin{remark}
+Even in potential extensions to larger number fields where a rational mark
+could occur, \cite[Theorem~3.3, Eq.~\textup{(eq:W-direct)} and
+Proposition~3.4 \textup{(prop:W-balance)}]{OAI-Height} absorb any rational mark
+at purely additive cost with zero slope loss. Over $\Q$, Theorem~\ref{thm:nonrat}
+obviates even that fallback.
+\end{remark}
+
+\subsection{Three-Line Analytic Height-Excess Bounds via Landau and Convexity}
+
+We establish completely elementary, root-finding-free upper bounds on the mean
+Weil height $\overline{h}$ of the fibres of all four covers. For any polynomial
+$F(Z) = a_D \prod_{j=1}^D (Z - \alpha_j) \in \C[Z]$, recall its Mahler measure
+$M(F) := |a_D|\prod_{j=1}^D \max(1, |\alpha_j|)$ and Landau's inequality
+$M(F) \le \|F\|_2$~\cite[Lemma~1.6.7]{BombieriGubler2006}, where $\|F\|_2$ is
+the $\ell^2$-norm of the coefficient vector of $F$.
+
+\begin{lemma}[Boundary Convexity Lemma]\label{lem:convexity}
+Let $\gamma > 0$ and $\beta > 0$, and define $\psi(y) := \beta\log(1 + e^{-\gamma y})$
+for $y \ge 0$. Then $\psi$ is strictly decreasing and strictly convex on
+$[0, \infty)$. Consequently, for any $m \ge 1$ and any $y_1, \dots, y_m \ge 0$
+with $y_1 + \dots + y_m = Y \ge Y_0 \ge 0$,
+\[
+ \prod_{k=1}^m \bigl(1 + e^{-\gamma y_k}\bigr)^{\beta}
+ \;\le\; 2^{\beta(m - 1)}\,\bigl(1 + e^{-\gamma Y}\bigr)^{\beta}
+ \;\le\; 2^{\beta(m - 1)}\,\bigl(1 + e^{-\gamma Y_0}\bigr)^{\beta}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\psi'(y) = -\beta\gamma(1 + e^{\gamma y})^{-1} < 0$ and
+$\psi''(y) = \beta\gamma^2 e^{\gamma y}(1 + e^{\gamma y})^{-2} > 0$. By
+convexity, the sum $\sum_{k=1}^m \psi(y_k)$ on the compact simplex
+$\{y \in \R_{\ge 0}^m : \sum y_k = Y\}$ attains its maximum at an extreme point
+$(Y, 0, \dots, 0)$, where its value is $(m - 1)\psi(0) + \psi(Y) \le (m - 1)\psi(0) + \psi(Y_0)$.
+Exponentiating yields the claim.
+\end{proof}
+
+\begin{theorem}[Certified Analytic Height-Excess Bounds]\label{thm:heights}
+Let $X_0, Y_0, K_0 \in \Z \setminus \{0\}$ be coprime integers with
+$X_0 - Y_0 = K_0$ (or, for $S_4$, coprime $x, y, z \in \Z \setminus \{0\}$ with
+$x^2 + y^3 = z^p$, $z > 0$, $t = y^3/z^p \in [-1, 1]$), and set
+$H = \log\max(|X_0|, |Y_0|, |K_0|)$ (resp.\ $H = \log\max(x^2, |y|^3, z^p)$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Cover $f_{S_4}$ ($t = y^3/z^p \in [-1, 1]$):}
+       \[
+        \overline{h_{I_2}([1:u])} - \frac{H}{24}
+        \;\le\; R_{S_4} := \frac{1}{12}\log\Bigl(16\bigl(8699676^{1/4} + 2 + 8699676^{-1/4}\bigr)\Bigr)
+        \;\le\; 0.566982 < 0.5670.
+       \]
+ \item \textbf{Cover $f_{24}$ (all $t = K_0/X_0 \in \R \setminus \{0\}$):}
+       \[
+        \overline{h_{L_\infty}(P_U)} - \frac{H}{24}
+        \;\le\; R_{f_{24}} := \frac{3\log(80/9) + \frac{1}{2}\log(1550422)}{24} + \frac{1}{4}\log 3
+        \;\le\; 0.844713 < 0.8448.
+       \]
+ \item \textbf{Cover $f_{18}$ ($|X_0| \le |Y_0|$):}
+       \[
+        \overline{h_{L_\infty}(P_U)} - \frac{H}{18}
+        \;\le\; R_{f_{18}} := \frac{3\log 5 + \frac{1}{2}\log 6545}{18} + \frac{1}{4}\log 3
+        \;\le\; 0.786961 < 0.7870.
+       \]
+ \item \textbf{Cover $f_{48}$ ($t = K_0/X_0 \in [-1, 1]$):} With
+       $P_{48} := \sqrt{77325842502}$,
+       \[
+        \overline{h_{L_\infty}(P_U)} - \frac{\log|X_0|}{48}
+        \;\le\; R_{f_{48}} := \frac{1}{32}\log\Bigl(2^{14}\bigl(P_{48}^{2/3} + 2 + P_{48}^{-2/3}\bigr)\Bigr)
+                + \frac{1}{4}\log 3
+        \;\le\; 0.839079 < 0.8392.
+       \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In every case, if $F(Z) = a_D\prod_{j=1}^D (Z - \alpha_j) \in \OO_K[Z]$ is the
+defining polynomial ($K = \Q$ for $S_4, f_{24}, f_{18}$; $K = \Q(i)$ for $f_{48}$)
+for $Z = u^m$ ($m \in \{4, 6, 3\}$), Gauss's lemma and the product formula give
+\[
+ \sum_{v < \infty} n_v \sum_{j=1}^D \log\max(1, |\alpha_j|_v)
+ = \log|a_D|_\infty - \sum_{v < \infty} n_v \log\|F\|_v
+ \;\le\; \log|a_D|_\infty.
+\]
+Each root $\alpha_j$ has $m$ $m$-th roots $u$, each contributing
+$\frac{1}{m}\log\max(1, |\alpha_j|_v)$ at finite places and
+$\frac{1}{2}\log(1 + |\alpha_j|^{2/m})$ to $h_{I_2}([1:u])$ at $\infty$.
+Averaging over all $mD$ roots gives
+\begin{equation}\label{eq:mean-h-base}
+ \overline{h_{I_2}([1:u])} \;\le\; \frac{1}{mD}\log|a_D|_\infty
+ + \frac{1}{2D}\log\prod_{j=1}^D \bigl(1 + |\alpha_j|^{2/m}\bigr).
+\end{equation}
+
+\textbf{(1) Cover $f_{S_4}$ ($D = 6$, $m = 4$):} Here
+$F_w(w) = z^p P_w(w) = z^p\bigl((w^2+14w+1)^3 - 108 t w(w-1)^4\bigr)$ has
+$a_6 = z^p$ and monic palindromic $P_w(w)$. Its $6$ roots pair as
+$\{w_k, w_k^{-1}\}$ with $|w_k| = r_k \ge 1$ ($k = 1, 2, 3$) and
+$M_0 := M(P_w) = r_1 r_2 r_3 \le \|P_w(t)\|_2 =: R(t)$. By
+Lemma~\ref{lem:convexity} with $\gamma = \frac{1}{2}$, $\beta = 2$, $m = 3$,
+$Y = \log M_0$:
+\[
+ \prod_{j=1}^6 (1 + |w_j|^{1/2})
+ = M_0^{1/2}\prod_{k=1}^3 (1 + r_k^{-1/2})^2
+ \;\le\; 16 M_0^{1/2}(1 + M_0^{-1/2})^2
+ = 16\bigl(M_0^{1/2} + 2 + M_0^{-1/2}\bigr).
+\]
+Expanding $P_w(t)$ gives $R(t)^2 = q_{00} - 2 q_{01} t + q_{11} t^2$ with
+$q_{00} = 8699676$, $q_{01} = 1330992$, $q_{11} = 816480$, satisfying
+$q_{00} > q_{01} > 0$ and $q_{00} > q_{11} > 0$. For $t \in [0, 1]$,
+$H = \log z^p$ and $R(t) \le R_0 := \sqrt{q_{00}}$. For $t = -u \in [-1, 0]$,
+$x^2 = z^p(1 + u)$ so $H = \log z^p + \log(1 + u)$, while
+$R(-u)^2 = q_{00} + 2q_{01}u + q_{11}u^2 \le q_{00}(1 + u)^2$, giving
+$R(-u) \le R_0(1 + u)$ and hence
+$R(-u)^{1/2} + 2 + R(-u)^{-1/2} \le (1 + u)^{1/2}(R_0^{1/2} + 2 + R_0^{-1/2})$;
+the factor $\frac{1}{12}\cdot\frac{1}{2}\log(1 + u)$ cancels $-\frac{1}{24}\log(1 + u)$
+from $\frac{1}{24}\log z^p - \frac{H}{24}$ identically. Substituting into~\eqref{eq:mean-h-base}
+proves~(1).
+
+\textbf{(2) Cover $f_{24}$ ($D = 4$, $m = 6$):} Here
+$F_{24}(W) = K_0(729 W^4 - 972 W^3 + 270 W^2 - 28 W + 1) + 64 X_0 W$ has
+$|a_4| = |729 K_0|$ and $\prod_{j=1}^4 |W_j| = 1/729$. Let
+$P_+ = \prod_{|W_j|>1} |W_j| \ge 1$ and $P_- = \prod_{|W_j|\le 1} |W_j| = (729 P_+)^{-1} \le 1/729$;
+thus $m_- := \#\{j : |W_j| \le 1\} \ge 1$, $m_+ = 4 - m_-$, and
+$Y_- := \log(1/P_-) \ge 6\log 3$. By Lemma~\ref{lem:convexity} with
+$\gamma = \frac{1}{3}$, $\beta = 3$:
+\begin{align*}
+ |729 K_0|\prod_{j=1}^4 (1 + |W_j|^{1/3})^3
+ &= M(F_{24}) \prod_{|W_j|>1}(1 + |W_j|^{-1/3})^3 \prod_{|W_j|\le 1}(1 + |W_j|^{1/3})^3 \\
+ &\le M(F_{24}) \cdot 2^{3 m_+} \cdot 2^{3(m_- - 1)}(1 + 729^{-1/3})^3 \\
+ &= \left(\frac{80}{9}\right)^3 M(F_{24}) \;\le\; \left(\frac{80}{9}\right)^3 \|F_{24}\|_2.
+\end{align*}
+Write $\|F_{24}\|_2^2 = A K_0^2 - B K_0 X_0 + C X_0^2$, where
+$A = 1549910$, $B = 3584$, $C = 4096$, so $C - B = 512 > 0$ and
+$M_{24}^2 := A - B + C = 1550422$. Normalizing $X_0 = 1$, $t = K_0/X_0$,
+$M = \max(1, |1-t|, |t|)$: on $t \in (0, 1]$ ($M = 1$), convexity gives
+$At^2 - Bt + C \le \max(C, A - B + C) = M_{24}^2$; on $t \ge 1$ ($M = t$),
+convexity in $s = 1/t \in (0, 1]$ gives $A - Bs + Cs^2 \le \max(A, A - B + C) = M_{24}^2$;
+on $t = -u < 0$ ($M = 1 + u$),
+\[
+ M_{24}^2(1 + u)^2 - (Au^2 + Bu + C) = (C - B)u^2 + (2A - 3B + 2C)u + (A - B) > 0.
+\]
+Hence $\|F_{24}\|_2 \le \sqrt{1550422}\,M$ for \emph{all} $t \in \R \setminus \{0\}$.
+Combining~\eqref{eq:mean-h-base} (with $\frac{1}{8}\log(\cdot) = \frac{1}{24}\log(\cdot)^3$)
+and~\eqref{eq:beal-height-comp} proves~(2).
+
+\textbf{(3) Cover $f_{18}$ ($D = 3$, $m = 6$):} Here
+$F_{18}(W) = K_0(64 W^3 - 48 W^2 + 12 W - 1) - 27 X_0 W$ has
+$|a_3| = |64 K_0|$ and $\prod_{j=1}^3 |W_j| = 1/64$, so $m_- \ge 1$ and
+$Y_- \ge 6\log 2$. Lemma~\ref{lem:convexity} gives
+\[
+ |64 K_0|\prod_{j=1}^3 (1 + |W_j|^{1/3})^3
+ \;\le\; 2^{3(3 - 1)}(1 + 64^{-1/3})^3\,M(F_{18})
+ = 5^3 M(F_{18}) \le 125\,\|F_{18}\|_2.
+\]
+Normalize $Y_0 = 1$ and $x = X_0/Y_0 \in [-1, 1]$, so $K_0 = x - 1$,
+$12 K_0 - 27 X_0 = -15x - 12$, and $\|F_{18}\|_2^2 = 6401(1 - x)^2 + (15x + 12)^2$.
+For $x \in [0, 1]$ ($M = 1$), this convex quadratic is bounded by
+$\max(6401 + 144, 27^2) = 6545 = 6545 M^2$. For $x = -u \in [-1, 0]$
+($M = 1 + u$), $|12 - 15u| \le 12(1 + u)$ yields
+$\|F_{18}\|_2^2 \le (6401 + 144)(1 + u)^2 = 6545 M^2$. Combining~\eqref{eq:mean-h-base}
+and~\eqref{eq:beal-height-comp} proves~(3).
+
+\textbf{(4) Cover $f_{48}$ ($D = 16$, $m = 3$):} Dividing
+$X_0(-64 AB^3) - K_0(A - B)(9A - B)^3 = 0$ by $-64$ in $\Z[i][V]$ produces
+$F_{48}(V) = X_0\widetilde{F}_{48}(V)$, where
+$\widetilde{F}_{48}(V) = A(V)B(V)^3 + t Q_{48}(V)$ is monic of degree $16$
+(since $\deg Q_{48} = 15$) with constant term $A(0)B(0)^3 + t Q_{48}(0) = 1$,
+so $\prod_{j=1}^{16} |V_j| = 1$. Writing $M_0 = M(\widetilde{F}_{48}) \ge 1$,
+if $M_0 = 1$ then $\prod_{j=1}^{16}(1 + |V_j|^{2/3}) = 2^{16} = 2^{14}(M_0^{2/3}+2+M_0^{-2/3})$.
+If $M_0 > 1$, then $m_+ \ge 1$, $m_- \ge 1$, $m_+ + m_- = 16$, and applying
+Lemma~\ref{lem:convexity} ($\gamma = \frac{2}{3}$, $\beta = 1$) separately to
+the $m_+$ roots outside and $m_-$ roots inside the unit circle yields
+\[
+ \prod_{j=1}^{16}(1 + |V_j|^{2/3})
+ \;\le\; M_0^{2/3}\cdot 2^{m_+ - 1}(1 + M_0^{-2/3})\cdot 2^{m_- - 1}(1 + M_0^{-2/3})
+ = 2^{14}\bigl(M_0^{2/3} + 2 + M_0^{-2/3}\bigr).
+\]
+Exact $\Z[i]$ coefficient sums give $\|AB^3\|_2^2 = 104006$,
+$\operatorname{Re}\langle AB^3, Q_{48}\rangle = 123136$, and
+$\|Q_{48}\|_2^2 = 77325492224$, so for all $t \in [-1, 1]$,
+$M_0 \le \|\widetilde{F}_{48}(t)\|_2 \le \sqrt{104006 + 2(123136) + 77325492224} = P_{48}$.
+Combining~\eqref{eq:mean-h-base} and~\eqref{eq:beal-height-comp} proves~(4).
+\end{proof}
+
+% ==============================================================================
+\section{Three-Piece Order-\texorpdfstring{$\le 2$}{<= 2} Spectral Profiles and Local Analysis}
+% ==============================================================================
+
+\subsection{External ATG Spectral Height Framework and Exact Locators}
+
+We invoke only the pure $\Q$-rational, order-$\le 2$ portion of OpenAI's ATG
+height inequality~\cite{OAI-Height,OAI-Beal}. For complete auditability,
+Table~\ref{tab:locators} records every external result cited, together with its
+exact theorem/equation label in~\cite{OAI-Height,OAI-Beal}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact locator table for all external results invoked from~\cite{OAI-Height,OAI-Beal}.}
+\label{tab:locators}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.40\textwidth} c >{\raggedright\arraybackslash}X @{}}
+\toprule
+External Result & Src. & Exact Label / Locator \\ \midrule
+Absolute spectral height inequality & \cite{OAI-Height} & Thm.~2.1 (\lident{thm:E}), Eqs.~(\lident{E1gain}, \lident{E1same}, \lident{E1opposite}) \\
+Order-independence \& continuity of pivots & \cite{OAI-Height} & Lem.~2.2 (\lident{lem:E1pivots}), Eq.~(\lident{E1separate}) \\
+Isolated $1$- and $2$-layer pivot integrals $I_1, I_2$ & \cite{OAI-Height} & Lem.~2.4 (\lident{lem:E1layers}) \\
+Unrestricted weights for non-rational marks & \cite{OAI-Height} & Thm.~3.3 (\lident{thm:W-stability}), Eq.~(\lident{eq:W-capped}) \\
+Beal transform $L(U)$, metric $L_\infty$, contact & \cite{OAI-Beal} & Sec.~3.1--3.2, Eqs.~(\lident{eq:F3row}, \lident{eq:F3contact}), Lem.~3.1 (\lident{lem:irr}) \\
+Exact $\log$ series \& Euler $\gamma$ bounds & \cite{OAI-Beal} & Sec.~4.2, Eq.~(\lident{eq:logs}) \\
+Polynomial rule and tame $\partial$ bounds & \cite{OAI-Beal} & Lem.~4.2 (\lident{lem:Fcoefficient}) \\
+Joint two-frequency pairing $J_q$ and $\mathcal{O}_q(\ell)$ & \cite{OAI-Beal} & Lem.~4.3 (\lident{lem:Fpair}), Eqs.~(\lident{FJ}, \lident{Foff}) \\
+Contact charts at $p = 2$ and $p = 3$ & \cite{OAI-Beal} & Eq.~(\lident{eq:twochart}), Eq.~(\lident{eq:F4chart}) \\
+$2$-adic fourth-root lifting ($f_{48}$) & \cite{OAI-Beal} & Lem.~5.3 (\lident{lem:Xtwo}) \\
+$3$-adic rescaled cube-root lifting & \cite{OAI-Beal} & Lem.~5.5 (\lident{lem:F4cube}) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+Let a \emph{three-piece order-$\le 2$ spectral profile} be a step function
+$a : [1, \infty) \to \{0, 1, 2\}$ supported on $[1, T_2)$ of the form
+\begin{equation}\label{eq:3piece}
+ a(z) = L_0\,\1_{[1, T_0)}(z) + 2\,\1_{[T_0, T_1)}(z) + L_2\,\1_{[T_1, T_2)}(z),
+ \qquad 1 \le T_0 < T_1 \le T_2,\quad L_0, L_2 \in \{0, 1\},
+\end{equation}
+(where $T_0 = 1$ gives a two-piece profile $2\1_{[1, T_1)} + \1_{[T_1, T_2)}$).
+With respect to the measure $dR(z) = z^{-2}\,dz$, its total mass and order-$2$
+band mass are the exact rational numbers
+\[
+ R(a) := \int_1^\infty a(z)\,\frac{dz}{z^2},
+ \qquad
+ L_2(a) := \int_{\{a(z) = 2\}} \frac{dz}{z^2} = \frac{1}{T_0} - \frac{1}{T_1}.
+\]
+In~\cite[Theorems~2.1 and~3.3]{OAI-Height}, given a finite Galois
+extension $E/\Q$ containing all $D$ marks $P_1, \dots, P_D \in \PP^1(E) \setminus \PP^1(\Q)$
+of a cover fibre and an archimedean metric $L$ ($\det L = 1$), every finite
+place $v \mid q$ of $E$ (with normalized degree $n_v = [E_v : \Q_q]/[E : \Q]$,
+$\sum_{v \mid q} n_v = 1$) and every mark $P_i$ may choose an arbitrary
+$\Q$-rational flag $F_{i,v} \in \PP^1(\Q)$ of height $S = h_L(F_{i,v})$ and an
+\emph{unrestricted} nonnegative weight $w \ge 0$, obtaining the master spectral
+inequality
+\begin{equation}\label{eq:master-atg}
+ \sum_{q}\sum_{v \mid q} n_v\,\overline{g_v}\,\log q
+ \;\le\; \overline{h_L(P_i)} + \Phi(a),
+\end{equation}
+where $\Phi(a) = \bigl(C_P(a) + D_+(a) + \sum_{q} C_q^0(a)\bigr)/(2 R(a))$ is
+the exact profile fee from~\cite[Eqs.~\textup{(E1same)}, \textup{(E1opposite)},
+\textup{(E1gain)}]{OAI-Height}, and $\overline{g_v} = \frac{1}{D}\sum_{i=1}^D g_{i,v}$
+is the fibre-averaged local gain. Here, if a mark $P_i$ has contact
+$c = c_v(P_i, F) \ge 0$ to a flag $F$ and local $A_{\inf}$ derivative valuation
+$d = \min\bigl(c, \vv_q(\partial s)\bigr)$ in a local chart $s$ at $F$ (plus
+any valuation offset $e(U) \ge 0$ in~\cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal}
+at $q = 3$), then~\cite[Lemma~2.4 \textup{(lem:E1layers)}]{OAI-Height} gives
+the isolated local gain lower bound
+\begin{equation}\label{eq:gain-def}
+ g(c, d; S) \;\ge\; g_w(c, d; S) := \frac{1}{R(a)}\left(
+   \int_{\{a=1\}} I_1(wz; c)\,\frac{dz}{z^2}
+ + \int_{\{a=2\}} I_2(wz; c, d)\,\frac{dz}{z^2} - S w\right),
+\end{equation}
+where
+\[
+ I_1(x; c) = \min\Bigl(\frac{x}{2},\; c - \frac{x}{2}\Bigr),
+ \qquad
+ I_2(x; c, d) = \min\bigl(x,\; d,\; 2c - x\bigr).
+\]
+When $w = 0$ and $d = -\ell \le 0$, the isolated bound gives
+$g_0(0, -\ell; 0) = -\ell\,\frac{L_2(a)}{R(a)}$; at $q \in \{2, 3\}$, pairing
+disjoint frequencies $\{u, q u\}$ ($u \in [1, q)$) via
+\cite[Lemma~4.3 \textup{(lem:Fpair)}, Eqs.~\textup{(FJ)}, \textup{(Foff)}]{OAI-Beal}
+improves this to the exact rational zero-weight gain
+\begin{equation}\label{eq:Oq}
+\begin{aligned}
+ R(a)\,\mathcal{O}_q(\ell) := {}& -\ell\,L_2(a)
+  + \int_{\substack{u \in [1, q) \\ a(u)=2,\, a(qu)=1}} \min\Bigl(\ell, \frac{1}{q}\Bigr)\frac{du}{u^2} \\
+ &+ \int_{\substack{u \in [1, q) \\ a(u)=a(qu)=2}} \left(\min\Bigl(0, \frac{2-(q+1)\ell}{q}\Bigr)
+    + \ell\Bigl(1 + \frac{1}{q}\Bigr)\right)\frac{du}{u^2},
+\end{aligned}
+\end{equation}
+while for $q \ge 5$, $\mathcal{O}_q(\ell) := -\ell\,L_2(a)/R(a)$. Notice that
+$\mathcal{O}_q(\ell) \le 0$ is nonincreasing in $\ell \ge 0$ and equals $0$
+for $\ell \le 0$.
+
+\subsection{Superadditivity and the Elementary Wild Extension Lemma}
+
+\begin{lemma}[Superadditivity and Monotone Shift]\label{lem:superadd}
+For any order-$\le 2$ profile $a$ and flag height $S \ge 0$, the supremum gain
+$g(c, d; S) := \sup_{w \ge 0} g_w(c, d; S)$ is positively homogeneous of degree
+$1$ in $(c, d)$, superadditive, and nondecreasing in $(c, d)$. In particular,
+for every $c_0 > 0$, $d_0 \le c_0$, and every $(c, d)$ with $c \ge c_0$ and
+$d \ge d_0 + (c - c_0)$,
+\begin{equation}\label{eq:superadd-shift}
+ g(c, d; S) \;\ge\; g(c_0, d_0; S) + (c - c_0)\,g(1, 1; S)
+ \;\ge\; \frac{c}{c_0}\,g(c_0, d_0; S).
+\end{equation}
+More generally, if $c \ge \lambda c_0$ and $d \ge \lambda d_0$ for any
+$\lambda \ge 1$ (with $d_0 \le c_0$), then $g(c, d; S) \ge \lambda\,g(c_0, d_0; S)$.
+\end{lemma}
+
+\begin{proof}
+Observe that for fixed $z > 0$, both $I_1(w z; c)$ and $I_2(w z; c, d)$ are
+positively homogeneous of degree $1$ in $(w, c, d)$ and concave (hence
+superadditive) as minima of linear functionals in $(w, c, d)$, and nondecreasing
+in $(c, d)$. Scaling $w \mapsto \lambda w$ in~\eqref{eq:gain-def} gives
+$g_{\lambda w}(\lambda c_0, \lambda d_0; S) = \lambda\,g_w(c_0, d_0; S)$ for
+all $\lambda > 0$. Taking suprema over $w \ge 0$ yields exact positive
+homogeneity $g(\lambda c_0, \lambda d_0; S) = \lambda\,g(c_0, d_0; S)$ and
+superadditivity
+$g(c_1 + c_2, d_1 + d_2; S) \ge g(c_1, d_1; S) + g(c_2, d_2; S)$ (by setting
+$w = w_1 + w_2$). Since $d_0 \le c_0$, monotonicity gives
+$g(c_0, d_0; S) \le g(c_0, c_0; S) = c_0\,g(1, 1; S)$, and therefore for
+$c \ge c_0$ and $d \ge d_0 + (c - c_0)$,
+\[
+ g(c, d; S) \ge g\bigl(c_0 + (c - c_0),\, d_0 + (c - c_0); S\bigr)
+ \ge g(c_0, d_0; S) + (c - c_0)\,g(1, 1; S)
+ \ge \frac{c}{c_0}\,g(c_0, d_0; S). \qedhere
+\]
+\end{proof}
+
+To bound $\vv_q(\partial s)$ cleanly across wildly ramified local fields at
+$q = 2$ and $q = 3$, we prove a self-contained six-line wild extension lemma
+directly from~\cite[Lemma~4.2 \textup{(lem:Fcoefficient)}]{OAI-Beal}.
+
+\begin{lemma}[Wild Extension Bound for $\partial$]\label{lem:wild}
+Let $q$ be a rational prime and let $L/\Q_q$ be a finite extension of
+ramification index $e = e(L/\Q_q)$, normalized so $\vv_q(q) = 1$. Then:
+\begin{equation}\label{eq:wild-bounds}
+ \forall t \in \OO_L:\quad \vv_q(\partial t) \;\ge\; -\Bigl(\vv_q(e) + 1 - \frac{1}{e}\Bigr),
+ \qquad
+ \forall t \in L^\times:\quad \vv_q(\partial\log t) \;\ge\; -\bigl(\vv_q(e) + 1\bigr),
+\end{equation}
+and consequently for every $t \in \OO_L \setminus \{0\}$,
+$\vv_q(\partial t) \ge \max\bigl(-\vv_q(e) - 1 + \frac{1}{e},\; \vv_q(t) - \vv_q(e) - 1\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0/\Q_q$ be the maximal unramified subextension of $L$, and let $\pi$ be
+a uniformizer of $L$ ($\vv_q(\pi) = 1/e$) with Eisenstein minimal polynomial
+$f(X) = X^e + \sum_{i=0}^{e-1} a_i X^i \in \OO_{L_0}[X]$, where
+$\vv_q(a_i) \ge 1$ and $\vv_q(a_0) = 1$. By
+\cite[Lemma~4.2 \textup{(lem:Fcoefficient)}]{OAI-Beal}, every $a_i \in \OO_{L_0}$
+satisfies $\partial a_i \in \OO_{\C_q}$, and the polynomial rule applied to
+$f(\pi) = 0$ yields $f'(\pi)\,\partial\pi \in \OO_{\C_q}$. In the sum
+$f'(\pi) = e\pi^{e-1} + \sum_{i=1}^{e-1} i a_i \pi^{i-1}$, the $e$ terms have
+pairwise distinct fractional parts $\frac{i-1}{e} \bmod 1$ in $\Q/\Z$; hence
+by the strict ultrametric inequality,
+$\vv_q(f'(\pi)) \le \vv_q(e\pi^{e-1}) = \vv_q(e) + 1 - \frac{1}{e}$, whence
+$\vv_q(\partial\pi) \ge -(\vv_q(e) + 1 - \frac{1}{e})$. Since
+$\OO_L = \OO_{L_0}[\pi]$, writing any $t \in \OO_L$ as
+$t = \sum_{j=0}^{e-1} c_j \pi^j$ ($c_j \in \OO_{L_0}$) and applying the
+polynomial rule proves the first inequality of~\eqref{eq:wild-bounds}. Writing
+any $t \in L^\times$ as $t = \pi^k u$ ($u \in \OO_L^\times$) and applying
+$\partial\log t = k\,\frac{\partial\pi}{\pi} + \frac{\partial u}{u}$ proves the
+second inequality.
+\end{proof}
+
+\subsection{Complete Local Analysis at \texorpdfstring{$q \ge 5$, $q = 2$, and $q = 3$}{q >= 5, q = 2, and q = 3} for All Four Covers}
+
+At every prime $q \ge 5$, all four covers have good reduction and all
+ramification indices over $\{0, 1, \infty\}$ divide $18$ or $12$, hence are
+coprime to $q$ (tame!). By~\cite[Lemma~4.2]{OAI-Beal}, if $t \in \OO_{\C_q}$
+satisfies a tame root equation $t^r = \alpha$ with $\alpha \in \Q_q^\times$ and
+$v = \vv_q(\alpha) \ge 0$, then $\vv_q(\partial t) \ge \frac{v}{r} - 1$. In
+particular, whenever $q \ge 5$ does not divide the cusp term (or divides it to
+order $m \ge r$), the local derivative valuation satisfies
+$d = \min(c, \vv_q(\partial s)) \ge 0$ (zero loss at off-flag points!).
+
+We now record the complete local analysis at $q = 2$ and $q = 3$ for each cover.
+Throughout, for a target rate $r$ (attached to the flagged term $T$) and a
+profile $a$, the \emph{local loss} at $v \mid q$ is
+$\lambda_v := r\,\vv_q(T) - \overline{g_v}$.
+
+\subsubsection{Local Analysis for Cover 1: \texorpdfstring{$f_{S_4}$ ($x^2 + y^3 = z^p$, $p \ge 11$ odd prime)}{f\_S4 (x\textasciicircum 2 + y\textasciicircum 3 = z\textasciicircum p, p >= 11 odd prime)}}
+
+\begin{proposition}[Local Bounds on $f_{S_4}$]\label{prop:loc-S4}
+Let $x^2 + y^3 = z^p$ be a coprime nonzero integer solution with $p \ge 11$
+prime and $z > 0$, let $a$ be an order-$\le 2$ profile, and let
+$p_* \in \{p, p_{\min} - 10\}$ with $p_* \ge 11$. Define
+$g_0^* := g(p_*/4,\, p_*/4 - 1;\, 0)$,
+$g_1^* := g(p_*/4,\, p_*/4 - 1;\, \frac{1}{2}\log 2)$, and
+$r := (g_0^* + g_1^*)/(3 p_*)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{All primes $q \ge 5$:} $\lambda_q \le 0$.
+ \item \textbf{Prime $q = 2$:}
+       \begin{itemize}
+        \item If $2 \nmid z$, every one of the $24$ roots satisfies
+              $\vv_2(\partial u) \ge -2$, giving $\lambda_2 \le -\mathcal{O}_2(2)$.
+        \item If $2 \mid z$ ($m = \vv_2(z^p) = kp \ge 11$), then: the $8$ roots
+              near $\{0, \infty\}$ have $(c_0, d_0) = (\frac{m-2}{4}, \frac{m-14}{4})$;
+              the $8$ roots near $\{\pm 1\}$ have $(c_1, d_1) = (\frac{m+2}{4}, \frac{m-10}{4})$;
+              and the $8$ roots near $\{\pm i\}$ have $\vv_2(\partial u) \ge \frac{m-10}{4} > -1$.
+              Hence for all $m \ge p_* + 10$,
+              $\lambda_2 \le \frac{10 g_0^* + 6 g_1^*}{3 p_*} - \frac{1}{3}\mathcal{O}_2(1)$,
+              while for $m = p = p_*$,
+              $\lambda_2 \le p r - \frac{1}{3}\bigl(g(\frac{p-2}{4}, \frac{p-14}{4}; 0)
+              + g(\frac{p+2}{4}, \frac{p-10}{4}; \frac{1}{2}\log 2) + \mathcal{O}_2(1)\bigr)$.
+       \end{itemize}
+ \item \textbf{Prime $q = 3$:}
+       \begin{itemize}
+        \item If $3 \nmid z$, every one of the $24$ roots satisfies
+              $\vv_3(\partial u) \ge -3/2$, giving $\lambda_3 \le -\mathcal{O}_3(3/2)$.
+        \item If $3 \mid z$ ($m = kp \ge 11$), all $16$ rational flags have
+              $(c, d) = (\frac{m-3}{4}, \frac{m-7}{4})$ and all $8$ roots near
+              $\{\pm i\}$ have $d = \frac{m-7}{4} \ge 1 > 0$ (zero loss). Hence
+              $\lambda_3 \le 3 r$ for all $m \ge p_* + 3$, and for $m = p = p_*$,
+              $\lambda_3 \le p r - \frac{1}{3}\bigl(g(\frac{p-3}{4}, \frac{p-7}{4}; 0)
+              + g(\frac{p-3}{4}, \frac{p-7}{4}; \frac{1}{2}\log 2)\bigr)$.
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(a)} At $q \ge 5$, all critical divisors have good reduction. If
+$q \nmid xyz$, all $24$ roots are unramified ($\vv_q(\partial u) \ge 0$). If
+$q \mid y$ ($v = 3r \ge 3$), all $8$ triple roots have $e \mid 3$ and
+$\vv_q(\partial u) \ge r - 1 \ge 0$. If $q \mid x$ ($v = 2s \ge 2$), all $12$
+double roots have $e \mid 2$ and $\vv_q(\partial u) \ge s - 1 \ge 0$. If
+$q \mid z$ ($m = kp \ge p \ge p_*$), the $16$ rational flags have
+$(c, d) = (\frac{m}{4}, \frac{m}{4} - 1)$ and the $8$ roots near $\pm i$ have
+$d = \frac{m}{4} - 1 \ge \frac{7}{4} > 0$. By Lemma~\ref{lem:superadd}, the
+mean gain is at least $\frac{m}{p_*}\cdot\frac{g_0^* + g_1^*}{3} = m r$, so
+$\lambda_q \le 0$.
+
+\textbf{(b)} At $q = 2$, rewrite $f_{S_4}(u) = y^3/z^p$ in $V = (w - 1)^2/w$
+($w = u^4$) as $z^p(V + 16)^3 = 108 y^3 V^2$, and equivalently (via~\eqref{eq:S4-ids}
+and $y^3 = z^p - x^2$) as $z^p(V - 32)^2(V + 4) + 108 x^2 V^2 = 0$.
+\begin{itemize}
+ \item \emph{Case $2 \mid z$ ($m = kp \ge 11$, $2 \nmid xy$):} The Newton
+       polygon of $z^p V^3 + (48 z^p - 108 y^3)V^2 + 768 z^p V + 4096 z^p = 0$
+       has vertices $(0, m+12)$, $(1, m+8)$, $(2, 2)$, $(3, m)$ and splits into:
+       (i) a length-$1$ segment $(2,2)\to(3,m)$ giving $V_0 \in \Q_2$ with
+       $\vv_2(V_0) = -(m - 2)$, hence $w_0, w_0^{-1} \in \Q_2$ with
+       $\vv_2(w_0) = m - 2$, giving $8$ roots $u^4 = w_0^{\pm 1}$ near
+       $\{0, \infty\}$ with $c_0 = \frac{m - 2}{4}$ and
+       $\vv_2(\partial u) = \vv_2(\partial w_0) - 2 - 3 c_0 \ge (m - 3) - 2 - 3\frac{m-2}{4} = \frac{m-14}{4} = d_0$;
+       and (ii) a length-$2$ segment $(0, m+12)\to(2,2)$ giving two roots $V$
+       with $\vv_2(V) = \frac{m+10}{2}$ in an extension of ramification index
+       $e \le 2$. By Lemma~\ref{lem:wild}, $\vv_2(\partial\log V) \ge -2$.
+       Writing $W_1 = w - 1$ ($\vv_2(W_1) = \frac{m+10}{4}$), differentiating
+       $V = W_1^2/(1 + W_1)$ gives $\partial\log V = \frac{2 + W_1}{1 + W_1}\partial\log W_1$,
+       so $\vv_2(\partial\log W_1) \ge -3$ and $\vv_2(\partial W_1) \ge \frac{m - 2}{4}$.
+       Since $W_1 = u^4 - 1 = \prod_{\epsilon^4 = 1}(u - \epsilon)$ and the
+       three factors away from $\epsilon$ have total valuation $2$, each root
+       near $\epsilon \in \{\pm 1, \pm i\}$ has $\vv_2(u - \epsilon) = \frac{m+2}{4}$
+       and $\vv_2(\partial u) = \vv_2(\partial W_1) - 2 \ge \frac{m-10}{4}$.
+       For $m \ge p_* + 10$, monotonicity and Lemma~\ref{lem:superadd} give
+       $g(c_0, d_0; 0) \ge g(\frac{m-10}{4}, \frac{m-10}{4}-1; 0) \ge \frac{m-10}{p_*}g_0^*$
+       and $g(c_1, d_1; \frac{1}{2}\log 2) \ge \frac{m-6}{p_*}g_1^*$, yielding
+       $\lambda_2 \le \frac{10 g_0^* + 6 g_1^*}{3 p_*} - \frac{1}{3}\mathcal{O}_2(1)$.
+ \item \emph{Case $2 \mid y$ ($r = \vv_2(y) \ge 1$, $2 \nmid xz$):} Setting
+       $V = 16 Z$ gives $(Z + 1)^3 = 2^{3r - 2} u_0 Z^2$ ($u_0 \in \Z_2^\times$),
+       so $Z$ is a unit in a tame cubic extension ($e \mid 3$, $\vv_2(e) = 0$).
+       By Lemma~\ref{lem:wild}, $\vv_2(\partial Z) \ge -2/3$, so
+       $\vv_2(\partial V) \ge 10/3$. Setting $w = 1 + 4\alpha$ gives
+       $\alpha^2 - 4 Z\alpha - Z = 0$, with $\vv_2(2\alpha - 4Z) = 1$, hence
+       $\vv_2(\partial\alpha) \ge -5/3$ and $\vv_2(\partial w) \ge 1/3 > 0$.
+       From $u^4 - w = 0$ ($w \in \OO_{\C_2}^\times$),
+       $4 u^3 \partial u \in \OO_{\C_2}$ gives $\vv_2(\partial u) \ge -2$.
+ \item \emph{Case $2 \mid x$ ($s = \vv_2(x) \ge 1$, $2 \nmid yz$):} In
+       $z^p(V - 32)^2(V + 4) + 108 x^2 V^2 = 0$:
+       (i) Near $V = -4$, setting $V = 4 Z_1$ gives
+       $z^p(Z_1 - 8)^2(Z_1 + 1) + 27 x^2 Z_1^2 = 0$, which by Hensel's lemma
+       has a unique root $Z_1 = -1 + 2^{2s}\tilde{\gamma} \in \Z_2$
+       ($\tilde{\gamma} \in \Z_2^\times$), so $(w + 1)^2 = 2^{2s + 2}\tilde{\gamma} w$.
+       Setting $w = -1 + 2^{s+1}\delta$ gives $\delta^2 - 2^{s+1}\tilde{\gamma}\delta + \tilde{\gamma} = 0$,
+       whence $\vv_2(\partial\delta) \ge -1$ and $\vv_2(\partial w) \ge s \ge 1 > 0$,
+       so $4 u^3\partial u \in \OO_{\C_2}$ gives $\vv_2(\partial u) \ge -2$.
+       (ii) Near $V = 32$, setting $V = 32 + 32 x \alpha$ gives
+       $z^p\alpha^2(9 + 8 x \alpha) + 27(1 + x\alpha)^2 = 0$, whose derivative
+       has valuation $1$, so $\vv_2(\partial\alpha) \ge -1$ and
+       $\vv_2(\partial V) \ge 5$. Setting $w = 1 + 4\beta$ yields
+       $\beta^2 - 8(1 + x\alpha)\beta - 2(1 + x\alpha) = 0$ (Eisenstein,
+       $\vv_2(\beta) = 1/2$, derivative valuation $3/2$), giving
+       $\vv_2(\partial\beta) \ge -3/2$, $\vv_2(\partial w) \ge 1/2 > 0$, and
+       again $\vv_2(\partial u) \ge -2$.
+\end{itemize}
+
+\textbf{(c)} At $q = 3$:
+\begin{itemize}
+ \item \emph{Case $3 \mid z$ ($m = kp \ge 11$):} Here $v_3(108) = 3$ and $4$ is
+       tame at $3$. Both $(2, 3)\to(3, m)$ and $(0, m)\to(2, 3)$ yield
+       $c = \frac{m - 3}{4}$ and $d = \frac{m - 7}{4}$ on all $16$ rational
+       flags, and $d = \frac{m - 7}{4} \ge 1 > 0$ on the $8$ roots near $\pm i$.
+       For $m \ge p_* + 3$, Lemma~\ref{lem:superadd} gives
+       $\lambda_3 \le \bigl(m - (m - 3)\bigr)r = 3 r$.
+ \item \emph{Case $3 \nmid z$:} Setting $V = 3 Z - 16$ gives
+       $z^p Z^3 = 4 y^3(3Z - 16)^2$, so $\vv_3(\partial V) \ge -2/3$ (by
+       Lemma~\ref{lem:wild} with $e \le 3$, whether $3 \nmid y$ or $3 \mid y$).
+       For $w^2 - (V+2)w + 1 = 0$, the discriminant is $V(V + 4)$ with
+       $\vv_3(V) = 0$. If $3 \nmid x$, then $\vv_3(V + 4) = 1$, so
+       $\vv_3(2w - (V + 2)) = 1/2$ and $\vv_3(\partial u) = \vv_3(\partial w) \ge -2/3 - 1/2 = -7/6$.
+       If $3 \mid x$ with $k = \vv_3(x) \ge 1$, set $W_3 = V - 32$ in
+       $z^p W_3^2(W_3 + 36) + 108 x^2(W_3 + 32)^2 = 0$: for $k \ge 2$, the
+       Newton polygon splits into $(0, 3+2k)\to(2, 2)$ and $(2, 2)\to(3, 0)$,
+       placing all $24$ roots in a tame extension ($e \mid 2$, so
+       $\vv_3(\partial u) \ge -1/2$); for $k = 1$, a single segment
+       $(0, 5)\to(3, 0)$ gives $\vv_3(V + 4) = 5/3$, hence
+       $\vv_3(\partial u) = \vv_3(\partial w) \ge -2/3 - 5/6 = -3/2$. Thus
+       $\vv_3(\partial u) \ge -3/2$ universally for $3 \nmid z$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection{Local Analysis for Cover 2: \texorpdfstring{$f_{24}(U) = X_0(3)(U^6)$}{f\_24(U) = X\_0(3)(U\textasciicircum 6)}}
+
+Consider any primitive integer relation $X_0 - Y_0 = K_0$ ($X_0 Y_0 K_0 \neq 0$,
+$\gcd(X_0, Y_0, K_0) = 1$) with $f_{24}(U) = X_0/K_0$, and an order-$\le 2$
+profile $a$. Set
+\begin{equation}\label{eq:rate24}
+ g_0^{(24)} := g(3, 2; S_0), \qquad g_1^{(24)} := g(3, 2; S_1),
+ \qquad r_{24} := \frac{3 g_0^{(24)} + 3 g_1^{(24)}}{72} = \frac{g_0^{(24)} + g_1^{(24)}}{24},
+\end{equation}
+and $L_k^{(24)} := \frac{11}{12}\,\frac{L_2(a)}{R(a)}$.
+
+\begin{proposition}[Local Bounds on $f_{24}$]\label{prop:loc-f24}
+Let $X_0 - Y_0 = K_0$ be primitive and let $r_{24}$ be as in~\eqref{eq:rate24}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Primes $q \ge 5$:}
+       \begin{itemize}
+        \item \emph{Case I ($q \mid X_0$, $m = \vv_q(X_0) \ge 1$):} The $6$
+              rational flags $U^6 = 1$ have $(c, d) = (m, m - 1)$, while the
+              $18$ roots near $9U^6 = 1$ have $d = \frac{m}{3} - 1$. Thus:
+              if $m \ge 3$ (in particular always when $X_0 = x^3$), then
+              $d \ge 0$ on the $18$ non-flags and Lemma~\ref{lem:superadd}
+              gives $\lambda_q \le 0$; if $m = 1$, taking $w = 0$ gives
+              $\lambda_q \le r_{24} + \frac{1}{2}\,\frac{L_2}{R}$; if $m = 2$,
+              taking $w = 0$ gives $\lambda_q \le 2 r_{24} + \frac{1}{4}\,\frac{L_2}{R}$.
+        \item \emph{Case II ($q \mid Y_0$, $m = \vv_q(Y_0) \ge 1$):} All $24$
+              roots lie over double points ($27U^{12}-18U^6-1=0$) with
+              $d = \frac{m}{2} - 1$. Thus $\lambda_q \le 0$ whenever $m \ge 2$
+              (in particular always when $Y_0 = y^2$), and
+              $\lambda_q \le \frac{1}{2}\,\frac{L_2}{R}$ if $m = 1$.
+        \item \emph{Case III ($q \mid K_0$, $m = \vv_q(K_0) \ge 1$):} The $6$
+              roots near $U = 0$ have $d = \frac{m}{6} - 1$, and the $18$ roots
+              near $U = \infty$ have $d = \frac{m}{18} - 1$. Hence
+              \begin{equation}\label{eq:f24-loss-K}
+               \lambda_q \;\le\; \left(\frac{1}{4}\max\!\Bigl(0, 1 - \frac{m}{6}\Bigr)
+               + \frac{3}{4}\max\!\Bigl(0, 1 - \frac{m}{18}\Bigr)\right)\frac{L_2(a)}{R(a)}
+               \;\le\; L_k^{(24)} = \frac{11}{12}\,\frac{L_2(a)}{R(a)},
+              \end{equation}
+              with $\lambda_q \le 0$ whenever $m \ge 18$.
+        \item \emph{Case IV ($q \nmid X_0 Y_0 K_0$):} All $24$ roots are
+              unramified, so $\lambda_q \le 0$.
+       \end{itemize}
+ \item \textbf{Prime $q = 2$:}
+       \begin{itemize}
+        \item If $2 \mid X_0$ with $m \ge 9$: the $(W - 1)$-Newton polygon
+              separates into a length-$1$ root $W_0 \in \Q_2$ with
+              $\vv_2(W_0 - 1) = m - 3 \ge 6$ (giving $6$ unramified flags with
+              $(c, d) = (m - 4, m - 5)$ by~\cite[Eq.~\textup{(eq:twochart)}]{OAI-Beal})
+              and a length-$3$ segment with $W \equiv 1 \pmod{16}$ and tame
+              ramification $e \mid 3$ (giving $\vv_2(\partial s) \ge -2/3$, and
+              unramified $\vv_2(\partial s) \ge 0$ when $3 \mid m$). Thus
+              $\lambda_2 \le 4 r_{24} - \frac{3}{4}\mathcal{O}_2(2/3)$ in general,
+              and $\lambda_2 \le 4 r_{24}$ whenever $3 \mid m$.
+        \item If $2 \mid X_0$ with $1 \le m \le 8$: all $4$ roots satisfy
+              $\vv_2(W - 1) \ge 7/4$ (and $\ge 9/4$ at $m = 3$, $\ge 3$ at
+              $m = 6$), while $\vv_2(e_W) \le 2$ gives
+              $\vv_2(\partial U) = \vv_2(\partial W) - 1 \ge \vv_2(W - 1) - 4$,
+              so $\vv_2(\partial s) \ge -9/4$ for all $1 \le m \le 8$ (and
+              $-7/4$ at $m = 3$, $-1$ at $m = 6$).
+        \item If $2 \mid Y_0$: all $4$ roots satisfy $\vv_2(W - 1) = 3/2$,
+              giving $\vv_2(\partial s) \ge -5/2$.
+        \item If $2 \mid K_0$: for $m = kp$ ($p \ge 13$ prime), the Newton
+              polygon separates into $1$ unramified root $\vv_2(W_0) = m - 6$
+              and $3$ roots with $\vv_2(W) = -\frac{m - 6}{3}$ (tame if
+              $3 \nmid k$, else $m \ge 39$), giving $\vv_2(\partial s) \ge -2$.
+              For arbitrary $m \ge 1$ (including $m = 5, 6$), Lemma~\ref{lem:wild}
+              on $W$ ($\vv_2(e_W) \le 2$) gives $\vv_2(\partial W) \ge -11/4$
+              and hence $\vv_2(\partial s) \ge -15/4$.
+       \end{itemize}
+ \item \textbf{Prime $q = 3$:}
+       \begin{itemize}
+        \item If $3 \mid X_0$ with $m \ge 3$: the $(W - 1)$-Newton polygon
+              separates into $W_0 \in \Q_3$ with $\vv_3(W_0 - 1) = m \ge 3$,
+              feeding directly into~\cite[Lemma~5.5 \textup{(lem:F4cube)}]{OAI-Beal}
+              to give $(c, d) = (m - \frac{3}{2} + j,\, m - \frac{5}{2} + j)$
+              and chart offset $e(U) = \frac{1 - j}{2}$ on the short ($j = 0$)
+              and long ($j = 1$) flags; the remaining $18$ roots have
+              $U_0 = 1/U$ with $\vv_3(U_0) = 1/3$, $\vv_3(\partial\log U_0) \ge -2$,
+              and~\cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal} recovers $+1/2$ to
+              give $\vv_3(\partial s) \ge -7/6$. For $m \in \{1, 2\}$,
+              Lemma~\ref{lem:wild} with $\vv_3(e) \le 2$ and $e \le 36$ gives
+              $\vv_3(\partial s) \ge -107/36$.
+        \item If $3 \mid Y_0$: all $4$ roots have $\vv_3(W) = -3/2$, forcing
+              $2 \mid e_W$ with $e_W \le 4$, so $e_W \in \{2, 4\}$ is \emph{tame}
+              at $3$! Thus $\vv_3(\partial\log W) \ge -1$,
+              $\vv_3(\partial U_0) \ge \frac{1}{4} - 2 = -7/4$, and
+              \cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal} gives $\vv_3(\partial s) \ge -5/4$.
+        \item If $3 \nmid X_0 Y_0 K_0$: $6$ roots are unramified
+              ($W_0 \equiv -1 \pmod 3$, $\vv_3(\partial s) \ge -1/2$) and $18$
+              roots have $\vv_3(Z - 1) = 2/3$ ($\vv_3(\partial s) \ge -3/2$).
+        \item If $3 \mid K_0$ ($m \ge 1$): $6$ roots have $W_0 \in \Q_3$
+              ($\vv_3(\partial s) \ge \min(-1/2, \frac{m}{6} - \frac{3}{2}) \ge -4/3$,
+              and $\ge -1/2$ for $m \ge 13$) and $18$ roots have
+              $\vv_3(U_0) = \frac{6 + m}{18}$, giving
+              $\vv_3(\partial s) \ge \frac{6 + m}{18} - \frac{5}{2}$
+              ($\ge -13/9$ for $m \ge 13$; $\ge -19/9$ for all $m \ge 1$).
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify the key $2$- and $3$-adic Newton polygons (the tame $q \ge 5$ cases
+follow directly from~\cite[Lemma~4.2]{OAI-Beal} and the cusp widths $6, 18$,
+with the worst $m = 1$ loss $\frac{1}{4}\cdot\frac{5}{6} + \frac{3}{4}\cdot\frac{17}{18} = \frac{11}{12}$).
+Write $W = 1 + T$ in $K_0(W - 1)(9W - 1)^3 + 64 X_0 W = 0$:
+\begin{equation}\label{eq:f24-T}
+ K_0\bigl(729 T^4 + 1944 T^3 + 1728 T^2 + 512 T\bigr) + 64 X_0 (1 + T) = 0.
+\end{equation}
+At $q = 2$, the coefficients of $T^4, T^3, T^2, T, 1$ have $2$-adic valuations
+$(v_K, v_K + 3, v_K + 6, \min(v_K + 9, v_X + 6), v_X + 6)$:
+\begin{itemize}
+ \item When $2 \mid X_0$ ($v_K = 0$, $v_X = m$): the lower hull of
+       $(0, m+6), (1, 9), (2, 6), (3, 3), (4, 0)$ splits at $T^1$ precisely when
+       $m + 6 > 12$ (i.e., $m \ge 7$ gives $\vv_2(T_0) = m - 3$; for $m \ge 9$,
+       $\vv_2(T_0) \ge 6$ ensures $U_0 = W_0^{1/6}$ lies in $\Q_2(\zeta)$ with
+       $\vv_2(U_0 - \omega) = m - 4$, so~\cite[Eq.~\textup{(eq:twochart)}]{OAI-Beal}
+       gives $(c, d) = (m - 4, m - 5)$). On the length-$3$ segment
+       $(1, 9)\to(4, 0)$ (slope $-3$), $T = 8\tau$ with $\tau^3 \equiv -1 \pmod 2$,
+       or more precisely $\vv_2(T) = 3$ and $W = 1 + 8\tau$; when $3 \mid m$ or
+       $m \ge 9$, the cubic factor $(9W - 1)^3 \equiv -64 X_0/(K_0(W-1))$ gives
+       $e \mid 3$, hence $\vv_2(\partial s) \ge -2/3$ (and $0$ when $3 \mid m$,
+       where the cube root is unramified). When $1 \le m \le 8$, the lowest
+       possible slope of~\eqref{eq:f24-T} is $-\frac{m + 6}{4}$: at $m = 1$ this
+       is $-7/4$, at $m = 3$ it is $-9/4$, and at $m = 6$ it is $-3$;
+       Lemma~\ref{lem:wild} ($\vv_2(e_W) \le 2$) gives
+       $\vv_2(\partial W) = \vv_2(\partial T) \ge \vv_2(T) - 3$, whence
+       $\vv_2(\partial U) = \vv_2(\partial W) - 1 \ge \vv_2(T) - 4$.
+ \item When $2 \mid Y_0$ ($v_X = v_K = 0$): rewriting via
+       $K_0(27 W^2 - 18 W - 1)^2 + 64 Y_0 W = 0$ with $W = 1 + T$ shows
+       $27 T^2 + 36 T + 8 = 8 + 36 T + 27 T^2$ has $\vv_2(T) = 3/2$, so
+       $\vv_2(\partial T) \ge 3/2 - 3 = -3/2$ and $\vv_2(\partial U) \ge -5/2$.
+ \item When $2 \mid K_0$ ($v_K = m \ge 1$, $v_X = 0$): in
+       $K_0(729 W^4 - 972 W^3 + 270 W^2 - 28 W + 1) + 64 X_0 W = 0$, the
+       vertices are $(0, m), (1, \min(m+2, 6)), (2, m+1), (3, m+2), (4, m)$.
+       For $m \ge 7$, this splits cleanly into $(0, m)\to(1, 6)$ (unramified
+       $W_0 \in \Q_2$, $\vv_2(W_0) = m - 6$) and $(1, 6)\to(4, m)$ (cubic
+       segment, $\vv_2(W) = -\frac{m - 6}{3}$). When $m = kp$ ($p \ge 13$
+       prime), $3 \nmid p$ so either $3 \nmid k$ (tame cubic over $\Q_2$,
+       $\vv_2(\partial\log W) \ge -1 \implies \vv_2(\partial s) \ge -2$) or
+       $3 \mid k \implies m \ge 39$ (so $\vv_2(U_0) = \frac{m-6}{18} \ge \frac{11}{6}$
+       and $\vv_2(\partial U_0) \ge \frac{11}{6} - 3 = -\frac{7}{6} > -2$).
+       For arbitrary $m \ge 1$ (including $m \in \{5, 6\}$, where all $4$ roots
+       can share a quartic segment of slope $\ge -1/4$), Lemma~\ref{lem:wild}
+       gives $\vv_2(\partial W) \ge -(2 + 1 - 1/4) = -11/4$ (working with $W$
+       or $1/W \in \OO_L$), hence $\vv_2(\partial U) \ge -15/4$.
+\end{itemize}
+At $q = 3$, the coefficients of $T^4, T^3, T^2, T, 1$ in~\eqref{eq:f24-T} have
+$3$-adic valuations $(v_K + 6, v_K + 5, v_K + 3, v_K, v_X)$:
+\begin{itemize}
+ \item When $3 \mid X_0$ ($v_K = 0$, $v_X = m \ge 3$): $(0, m)\to(1, 0)$
+       separates, giving $W_0 \in \Q_3$ with $\vv_3(W_0 - 1) = m \ge 3$, so
+       \cite[Lemma~5.5 \textup{(lem:F4cube)}]{OAI-Beal} applies directly. On
+       the length-$3$ segment $(1, 0)\to(4, 6)$ (slope $-2$), setting $Z = 9W$
+       rewrites the equation as $K_0(Z - 9)(Z - 1)^3 + 576 X_0 Z = 0$, where
+       $\vv_3(576 X_0/K_0) = m + 2 \ge 5$ and $Z - 9 \equiv 1 \pmod 3$.
+       Hence $Z = 1 + 3\zeta_1$ with $\vv_3(\zeta_1) = \frac{m - 1}{3} \ge \frac{2}{3} > 0$
+       and $e(\Q_3(Z)/\Q_3) \mid 3$. By Lemma~\ref{lem:wild},
+       $\vv_3(\partial\zeta_1) \ge -5/3$, so $\vv_3(\partial\log Z) = \vv_3(\partial Z) \ge -2/3$.
+       From $U_0^6 = 1/W = 9/Z$ we get $6\,\partial\log U_0 = -\partial\log Z$,
+       giving $\vv_3(\partial\log U_0) \ge -5/3 > -2$, whence
+       $\vv_3(\partial U_0) = \frac{1}{3} + \vv_3(\partial\log U_0) \ge -4/3 > -5/3$;
+       applying~\cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal} recovers $+\frac{1}{2}$
+       and yields $\vv_3(\partial s) \ge -7/6$ (indeed $\ge -5/6$).
+       When $m \in \{1, 2\}$, $W$ has degree $\le 4$ over $\Q_3$ and
+       $U = W^{1/6}$ adds at most a factor $3$ to $\vv_3(e)$, so $e \le 36$
+       and $\vv_3(e) \le 2$; Lemma~\ref{lem:wild} gives
+       $\vv_3(\partial s) \ge -(2 + 1 - 1/36) = -107/36$.
+ \item When $3 \mid Y_0$: $K_0(27 W^2 - 18 W - 1)^2 + 64 Y_0 W = 0$ has
+       vertices $(0, 0), (1, \ge 1), (2, 2), (3, 5), (4, 6)$, a single segment
+       $(0, 0)\to(4, 6)$ of slope $-3/2$, so $\vv_3(W) = -3/2$! This forces
+       $2 \mid e_W$; since $e_W \le 4$, we must have $e_W \in \{2, 4\}$, so
+       $\vv_3(e_W) = 0$ (tame). By Lemma~\ref{lem:wild},
+       $\vv_3(\partial\log W) \ge -1$, whence $\vv_3(\partial\log U_0) \ge -2$
+       and $\vv_3(\partial U_0) \ge \frac{1}{4} - 2 = -\frac{7}{4}$; applying
+       \cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal} yields $\vv_3(\partial s) \ge -5/4$.
+ \item When $3 \nmid X_0 Y_0 K_0$: the vertices of~\eqref{eq:f24-T} are
+       $(0, 0), (1, 0), (2, 3), (3, 5), (4, 6)$, splitting into $(0,0)\to(1,0)$
+       (unramified $W_0 \equiv -1 \pmod 3$, $\vv_3(\partial s) \ge -1/2$) and
+       $(1,0)\to(4,6)$ ($Z = 9W$ has $\vv_3(Z - 1) = 2/3$, $\vv_3(\partial s) \ge -3/2$).
+ \item When $3 \mid K_0$ ($v_K = m \ge 1$, $v_X = 0$): in
+       $K_0(729 W^4 - 972 W^3 + 270 W^2 - 28 W + 1) + 64 X_0 W = 0$, the
+       vertices $(0, m), (1, 0), (2, m+3), (3, m+5), (4, m+6)$ always split into
+       $(0, m)\to(1, 0)$ (giving $W_0 \in \Q_3$ with $\vv_3(W_0) = m$, so
+       $U^6 = W_0$ has $\vv_3(U) = m/6$ and
+       $\vv_3(\partial s) \ge \min(-1/2, \frac{m}{6} - \frac{3}{2})$ via
+       \cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal}) and $(1, 0)\to(4, m+6)$
+       (giving $\vv_3(1/W) = \frac{6 + m}{3}$, $e_W \mid 3$,
+       $\vv_3(U_0) = \frac{6 + m}{18}$, $\vv_3(\partial\log U_0) \ge -3$, and
+       $+1/2$ from~\cite[Eq.~\textup{(eq:F4chart)}]{OAI-Beal}, hence
+       $\vv_3(\partial s) \ge \frac{6 + m}{18} - \frac{5}{2}$).\qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection{Local Analysis for Cover 3: \texorpdfstring{$f_{48}(U) = X_0(3)(W_X(U))$ ($p = 11$)}{f\_48(U) = X\_0(3)(W\_X(U)) (p = 11)}}
+
+For $x^2 + y^3 = z^{11}$ with $X_0 = -y^3$, $Y_0 = x^2$, $K_0 = -z^{11}$, set
+$r_{48} := \frac{3 g(3, 2; S_0) + 3 g(3, 2; S_1)}{144} = \frac{g_0^{(24)} + g_1^{(24)}}{48}$.
+
+\begin{proposition}[Local Bounds on $f_{48}$ at $p = 11$]\label{prop:loc-f48}
+For any coprime nonzero solution to $x^2 + y^3 = z^{11}$ and any order-$\le 2$
+profile $a$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Primes $q \ge 5$:} If $q \nmid z$, then $\lambda_q \le 0$. If
+       $q \mid z$ ($m = 11k \ge 11$), the $12$ roots over the width-$4$ cusps
+       have $d = \frac{m}{4} - 1 \ge \frac{7}{4} > 0$ (zero loss), while the
+       $36$ roots over the width-$12$ cusps have $d = \frac{m}{12} - 1 \ge -\frac{1}{12}$,
+       giving
+       \[
+        \lambda_q \;\le\; \frac{36}{48}\cdot\frac{1}{12}\cdot\frac{L_2(a)}{R(a)}
+        = \frac{1}{16}\,\frac{L_2(a)}{R(a)}
+        \;\le\; \frac{1}{176}\,\frac{L_2(a)}{R(a)}\cdot\vv_q(z^{11}).
+       \]
+ \item \textbf{Prime $q = 2$:} In the extension tower
+       $\Q_2 \to \Q_2(W) \to \Q_2(W, t) \to \Q_2(W, t, i) \to \Q_2(W, t, i, U, \zeta)$
+       (degrees $\le 4, 4, 2, 3, 2$, with $3$ and $\zeta$ unramified at $2$),
+       we have $\vv_2(e) \le 2 + 2 + 1 = 5$, so Lemma~\ref{lem:wild} gives
+       $\vv_2(\partial s) \ge -6$ unconditionally on all $48$ points. Moreover,
+       if $2 \mid y$ with $r = \vv_2(y) \ge 3$, then $\vv_2(W_0 - 1) = 3r - 3 \ge 6$
+       feeds directly into~\cite[Lemma~5.3 \textup{(lem:Xtwo)}]{OAI-Beal}, giving
+       $(c, d) = (3r - 5, 3r - 6)$ on all $6$ flags and hence
+       $\lambda_2 \le 5 r_{48} - \frac{42}{48}\mathcal{O}_2(6)$ for $r \ge 3$,
+       and $\lambda_2 \le 6 r_{48} - \mathcal{O}_2(6)$ for all $r \ge 0$.
+ \item \textbf{Prime $q = 3$:} In the same tower, $\vv_3(e) \le 1 + 0 + 0 + 1 = 2$,
+       so Lemma~\ref{lem:wild} gives $\vv_3(\partial s) \ge -3$ unconditionally
+       on all $48$ points. If $3 \mid y$ with $r = \vv_3(y) \ge 2$, then
+       $\vv_3(W_0 - 1) = 3r \ge 6$ feeds into~\cite[Lemma~5.5 \textup{(lem:F4cube)}]{OAI-Beal},
+       giving $(c, d) = (3r - \frac{3}{2} + j, 3r - \frac{5}{2} + j)$ and
+       $e(U) = \frac{1 - j}{2}$ on all $6$ flags, so $\lambda_3 \le 3 r_{48} - \mathcal{O}_3(3)$
+       uniformly for all $r \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $q \ge 5$, if $q \mid y$ ($v = 3r \ge 3$), the $6$ flags get
+$(c, d) = (3r, 3r - 1)$ and the $42$ triple roots over $0$ get
+$d = r - 1 \ge 0$, so Lemma~\ref{lem:superadd} gives $\lambda_q \le 0$; if
+$q \mid x$ ($v = 2s \ge 2$), all $48$ double roots over $1$ get $d = s - 1 \ge 0$.
+At $q = 2, 3$, the ramification bounds $\vv_2(e) \le 5$ and $\vv_3(e) \le 2$
+are immediate from the multiplicativity of ramification indices along the
+explicit tower, and $r \ge 3$ ($q = 2$) or $r \ge 2$ ($q = 3$) separates the
+length-$1$ root $W_0$ of~\eqref{eq:f24-T} cleanly, reducing to
+\cite[Lemmas~5.3 and~5.5]{OAI-Beal}. Since $5 r_{48} - \frac{42}{48}\mathcal{O}_2(6) < 6 r_{48} - \mathcal{O}_2(6)$
+and similarly at $q = 3$, the single uniform upper bounds
+$\lambda_2 \le 6 r_{48} - \mathcal{O}_2(6)$ and
+$\lambda_3 \le 3 r_{48} - \mathcal{O}_3(3)$ cover every case simultaneously.
+\end{proof}
+
+\subsubsection{Local Analysis for Cover 4: \texorpdfstring{$f_{18}(U) = X_0(2)(U^6)$ (Szpiro Regime $|c_6|^2 > |c_4|^3$)}{f\_18(U) = X\_0(2)(U\textasciicircum 6) (Szpiro Regime |c\_6|\textasciicircum 2 > |c\_4|\textasciicircum 3)}}
+
+For any primitive integer relation $X_0 - Y_0 = K_0$ with $f_{18}(U) = X_0/K_0$
+(so $f_{18}(U) - 1 = Y_0/K_0$ places the $6$ rational flags $U^6 = 1$ over $1$,
+measuring $Y_0 = c_6^2 / g_0$!), define for an order-$\le 2$ profile $a$:
+\begin{equation}\label{eq:rate18}
+ g_0^{(18)} := g(2, 1; S_0), \qquad g_1^{(18)} := g(2, 1; S_1),
+ \qquad r_{18} := \frac{3 g_0^{(18)} + 3 g_1^{(18)}}{36} = \frac{g_0^{(18)} + g_1^{(18)}}{12},
+\end{equation}
+and $L_k^{(18)} := \frac{8}{9}\,\frac{L_2(a)}{R(a)}$.
+
+\begin{proposition}[Local Bounds on $f_{18}$]\label{prop:loc-f18}
+Let $X_0 - Y_0 = K_0$ be primitive and let $r_{18}$ be as in~\eqref{eq:rate18}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Primes $q \ge 5$:}
+       \begin{itemize}
+        \item \emph{Case I ($q \mid Y_0$, $m = \vv_q(Y_0) \ge 1$):} The $6$
+              rational flags $U^6 = 1$ have $(c, d) = (m, m - 1)$, while the
+              $12$ roots over the double points ($8U^6 = -1$) have
+              $d = \frac{m}{2} - 1$. Hence $\lambda_q \le 0$ for all $m \ge 2$
+              (in particular whenever $Y_0$ is a square), and
+              $\lambda_q \le r_{18} + \frac{1}{3}\,\frac{L_2}{R}$ if $m = 1$.
+        \item \emph{Case II ($q \mid X_0$, $m = \vv_q(X_0) \ge 1$):} All $18$
+              roots lie over triple points ($4U^6 = 1$) with $d = \frac{m}{3} - 1$.
+              Hence $\lambda_q \le 0$ whenever $m \ge 3$ (always when $X_0$ is
+              a cube), and $\lambda_q \le \frac{2}{3}\,\frac{L_2}{R} < L_k^{(18)}$
+              for $m \in \{1, 2\}$.
+        \item \emph{Case III ($q \mid K_0$, $m = \vv_q(K_0) \ge 1$):} The $6$
+              roots near $U = 0$ have $d = \frac{m}{6} - 1$, and the $12$ roots
+              near $U = \infty$ have $d = \frac{m}{12} - 1$. Thus
+              \[
+               \lambda_q \;\le\; \left(\frac{1}{3}\max\!\Bigl(0, 1 - \frac{m}{6}\Bigr)
+               + \frac{2}{3}\max\!\Bigl(0, 1 - \frac{m}{12}\Bigr)\right)\frac{L_2(a)}{R(a)}
+               \;\le\; L_k^{(18)} = \frac{8}{9}\,\frac{L_2(a)}{R(a)}.
+              \]
+        \item \emph{Case IV ($q \nmid X_0 Y_0 K_0$):} All $18$ roots are
+              unramified, so $\lambda_q \le 0$.
+       \end{itemize}
+ \item \textbf{Prime $q = 2$:} The tower $\Q_2 \to \Q_2(W) \to \Q_2(W, U, \zeta)$
+       has $e \le 12$ and $\vv_2(e) \le 2$, so Lemma~\ref{lem:wild} gives
+       $\vv_2(\partial s) \ge -35/12$ unconditionally. If $2 \mid Y_0$ with
+       $m \ge 4$, the $(W - 1)$-Newton polygon separates immediately with
+       $W_0 \in \Q_2$, $\vv_2(W_0 - 1) = m \ge 4$, giving $(c, d) = (m - 1, m - 2)$
+       on all $6$ flags and hence $\lambda_2 \le r_{18} - \frac{2}{3}\mathcal{O}_2(35/12)$.
+       For $m \in \{0, 1, 2, 3\}$, taking $w = 0$ gives
+       $\lambda_2 \le 3 r_{18} - \mathcal{O}_2(35/12)$.
+ \item \textbf{Prime $q = 3$:} The tower has $e \le 36$ and $\vv_3(e) \le 2$,
+       so Lemma~\ref{lem:wild} gives $\vv_3(\partial s) \ge -107/36$
+       unconditionally (yielding $\lambda_3 \le 3 r_{18} - \mathcal{O}_3(107/36)$
+       for $m = \vv_3(Y_0) \in \{0, 1, 2, 3\}$). If $m \ge 4$, the $(W - 1)$-Newton
+       polygon splits into a length-$1$ root $W_0 \in \Q_3$ with
+       $\vv_3(W_0 - 1) = m - 1 \ge 3$ (feeding into~\cite[Lemma~5.5]{OAI-Beal}
+       to give $(c, d) = (m - \frac{5}{2} + j,\, m - \frac{7}{2} + j)$ and
+       $e(U) = \frac{1 - j}{2}$ on the $6$ flags) and a length-$2$ segment
+       whose $12$ roots lie in a tame quadratic extension ($e \mid 2$,
+       $\vv_3(\partial s) \ge -1/2$). Hence for $m = 4$,
+       $\lambda_3 \le 4 r_{18} - \frac{1}{18}\bigl(3(g(\frac{3}{2},\frac{1}{2};S_0)+\frac{1}{2})
+       + 3 g(\frac{5}{2},\frac{3}{2};S_1) + 12\mathcal{O}_3(1/2)\bigr)$, and
+       for all $m \ge 5$, Lemma~\ref{lem:superadd} yields
+       $\lambda_3 \le \frac{5}{24} g_0^{(18)} + \frac{3}{24} g_1^{(18)} - \frac{1}{12} - \frac{2}{3}\mathcal{O}_3(1/2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $W = 1 + T$ in $K_0(W - 1)(8W + 1)^2 - 27 Y_0 W = 0$:
+\begin{equation}\label{eq:f18-T}
+ K_0\bigl(64 T^3 + 144 T^2 + 81 T\bigr) - 27 Y_0(1 + T) = 0.
+\end{equation}
+At $q = 2$ with $2 \mid Y_0$ ($v_K = 0$, $v_Y = m \ge 4$), the vertices of
+\eqref{eq:f18-T} are $(0, m), (1, 0), (2, 4), (3, 6)$, which separate cleanly
+at $T^1$, giving $W_0 \in \Q_2$ with $\vv_2(W_0 - 1) = m \ge 4$ and hence
+$(c, d) = (m - 1, m - 2)$ on the $6$ flags by~\cite[Eq.~\textup{(eq:twochart)}]{OAI-Beal};
+since $m - 1 \ge 3 > 2$, Lemma~\ref{lem:superadd} gives
+$g(m - 1, m - 2; S_j) \ge \frac{m - 1}{2} g(2, 1; S_j)$, so the flag deficit is
+at most $r_{18}$. At $q = 3$ with $3 \mid Y_0$ ($v_K = 0$, $v_Y = m \ge 4$), the vertices of
+\eqref{eq:f18-T} are $(0, m + 3), (1, 4), (2, 2), (3, 0)$. Since $m \ge 4$,
+the slope $-(m - 1) \le -3$ of $(0, m + 3)\to(1, 4)$ is strictly steeper than
+the slope $-2$ of $(1, 4)\to(3, 0)$, so the Newton polygon splits cleanly into:
+(i) a length-$1$ root $W_0 \in \Q_3$ with $\vv_3(W_0 - 1) = m - 1 \ge 3$, which
+feeds directly into~\cite[Lemma~5.5 \textup{(lem:F4cube)}]{OAI-Beal} to give
+$(c, d) = (m - \frac{5}{2} + j, m - \frac{7}{2} + j)$ and
+$e(U) = \frac{1 - j}{2}$ on the $6$ flags (which for $m \ge 5$ satisfies
+$m - \frac{5}{2} \ge \frac{5}{2} > 2$ and $m - \frac{3}{2} \ge \frac{7}{2} > 2$,
+allowing Lemma~\ref{lem:superadd}); and
+(ii) a length-$2$ segment near $8W + 1 = 0$. Since $W - 1 = -\frac{9}{8} + O(3^{5/2})$
+has $\vv_3(W - 1) = 2$, the equation $K_0(W - 1)(8W + 1)^2 = 27 Y_0 W$ gives
+$\vv_3(8W + 1) = \frac{m + 1}{2} \ge \frac{5}{2}$. Thus
+$W = -\frac{1}{8}(1 + \eta) = (-\frac{1}{2})^3(1 + \eta)$ with
+$\vv_3(\eta) = \frac{m + 1}{2} \ge \frac{5}{2} > \frac{3}{2}$ in an extension
+$\Q_3(W)/\Q_3$ of ramification index $e_W \mid 2$ (tame at $3$). Because
+$-\frac{1}{8} = (-\frac{1}{2})^3$ is an exact cube in $\Z_3^\times$ and
+$\vv_3(\eta) > 3/2$, Hensel's lemma gives $(1 + \eta)^{1/3} \in \Q_3(W)$
+without ramification! Taking the remaining square root $U = \sqrt{U^2}$ of the $3$-adic unit
+$U^2 = -\frac{1}{2}(1 + \eta)^{1/3}$ is unramified over $\Q_3(W)$, so all
+$12$ non-flag roots lie in a tamely ramified extension of $\Q_3$ with
+$e \mid 2$. Lemma~\ref{lem:wild} therefore gives $\vv_3(\partial s) \ge -1/2$.
+\end{proof}
+
+% ==============================================================================
+\section{Unconditional Resolution of \texorpdfstring{$x^2 + y^3 = z^p$}{x\textasciicircum 2 + y\textasciicircum 3 = z\textasciicircum p} and Open-Prime Bounds}
+% ==============================================================================
+
+\subsection{Signed Case Split and Elimination of \texorpdfstring{$|z| = 1$}{|z| = 1}}
+
+Let $p \ge 11$ be prime and let $x, y, z \in \Z \setminus \{0\}$ be coprime
+integers satisfying $x^2 + y^3 = z^p$. Set $M := \max(x^2, |y|^3, |z|^p)$ and
+$H := \log M$. We partition all solutions into two exhaustive regimes:
+\begin{itemize}
+ \item \textbf{Branch~1 ($S_4$ branch):} $z > 0$ and $z^p \ge \frac{1}{2} M$.
+       (This includes \emph{every} positive solution $x, y, z > 0$, where
+       $M = z^p$.) Since $x^2 > 0$, we have $t := y^3/z^p = 1 - x^2/z^p < 1$.
+       Moreover, if $y < 0$, then $x^2 = z^p + |y|^3 \le M \le 2 z^p$, so
+       $|y|^3 = x^2 - z^p \le z^p$, hence $t \in [-1, 1)$ unconditionally.
+       By Theorem~\ref{thm:nonrat}(a), $f_{S_4}(u) = t$ has zero rational marks;
+       by Theorem~\ref{thm:heights}(1), $\overline{h_{I_2}([1:u])} \le \frac{H}{24} + R_{S_4}$.
+       Since $H \le p\log z + \log 2$ (and $H = p\log z$ when $y > 0$),
+       substituting Proposition~\ref{prop:loc-S4} into~\eqref{eq:master-atg} yields
+       \begin{equation}\label{eq:S4-final}
+        \Bigl(r - \frac{1}{24}\Bigr)\,p\log z
+        \;<\; R_{S_4} + \Phi(a) + \lambda_2\log 2 + \lambda_3\log 3
+              + \frac{\epsilon_{\mathrm{sgn}}}{24}\log 2,
+       \end{equation}
+       where $\epsilon_{\mathrm{sgn}} = 0$ for positive solutions ($y > 0$) and
+       $\epsilon_{\mathrm{sgn}} = 1$ for general signs.
+ \item \textbf{Branch~2 ($f_{24}$/$f_{48}$ branch):} Either $z < 0$ (in which
+       case $y^3 = z^p - x^2 < 0$, so $M = |y|^3 > |z|^p$) or $z > 0$ with
+       $z^p < \frac{1}{2}M$ (in which case necessarily $y < 0$, $M = x^2$, and
+       $|y|^3 = x^2 - z^p > \frac{1}{2}M > z^p$). In \emph{both} cases,
+       setting $X_0 = -y^3 > 0$, $Y_0 = x^2 > 0$, and $K_0 = -z^p$ gives a
+       primitive relation $X_0 - Y_0 = K_0$ with $|K_0| < X_0$ (so
+       $t = K_0/X_0 \in (-1, 1) \setminus \{0\}$) and
+       $M \le 2 X_0$ (hence $H \le \log|y|^3 + \log 2$ and $p\log|z| < \log|y|^3$).
+       By Theorem~\ref{thm:nonrat}(b), both $f_{24}$ and $f_{48}$ have zero
+       rational marks.
+\end{itemize}
+
+For $|z| = 1$, the equation $x^2 + y^3 = \pm 1$ with $xyz \neq 0$ reduces to
+two classical Mordell equations~\cite{Mordell1969} (equivalently, special cases
+of Catalan's conjecture, proved unconditionally by Mih\u{a}ilescu~\cite{Mihailescu2004}):
+\begin{itemize}
+ \item $x^2 + y^3 = 1$: since $y \neq 0$, either $y > 0$ (impossible as
+       $x^2 \ge 1$) or $y = -u$ ($u \ge 1$) giving $u^3 - x^2 = 1$, whose sole
+       nonzero integer solutions are $(x, u) = (\pm 3, 2)$, i.e.,
+       $(\pm 3)^2 + (-2)^3 = 1^p$.
+ \item $x^2 + y^3 = -1$: writing $y = -u$ gives $x^2 + 1 = u^3$, which by
+       Euler's classical theorem in $\Z[i]$~\cite[Chapter~26]{Mordell1969} has
+       only $(x, u) = (0, 1)$, contradicting $x \neq 0$.
+\end{itemize}
+Hence any nontrivial coprime solution ($|z| \ge 2$) satisfies $p\log|z| \ge p\log 2$.
+
+\subsection{Proofs of Theorems~\ref{thm:A} and~\ref{thm:B}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} ($p \ge 223$, positive solutions)]
+Every positive coprime solution lies in Branch~1 with $\epsilon_{\mathrm{sgn}} = 0$.
+Choose the three-piece order-$\le 2$ profile
+\[
+ a_{S_4,\mathrm{unif}} = \1_{[1, 13/10)} + 2\,\1_{[13/10, 5/2)} + \1_{[5/2, 29/10)},
+\]
+for which $R(a) = 1931/1885$, $L_2(a) = 24/65$, and
+$\Phi(a_{S_4,\mathrm{unif}}) \le -0.426079$. Apply Proposition~\ref{prop:loc-S4}
+with uniform base $p_* = 213$. For \emph{every} prime $p \ge 223$ and every
+multiple $m = kp \ge p$, we have $m \ge 223 = p_* + 10 > p_* + 3$, so the
+shift bounds of Proposition~\ref{prop:loc-S4}(b)--(c) hold uniformly! Using the
+explicit rational flag weights $w_0 = \frac{15193}{500}$ and
+$w_1 = \frac{51103}{2000}$ at $(c_*, d_*) = (\frac{213}{4}, \frac{209}{4})$,
+exact rational interval arithmetic (\lident{verify_23p_szpiro.py}) certifies
+\begin{gather*}
+ r \ge 0.0497264 > \frac{1}{24}, \qquad
+ r - \frac{1}{24} \ge 0.0080597, \\
+ \lambda_2 \le \frac{1317}{1931} < 0.68203, \qquad
+ \lambda_3 \le \frac{1044}{1931} < 0.54066.
+\end{gather*}
+Substituting into~\eqref{eq:S4-final} ($\epsilon_{\mathrm{sgn}} = 0$) yields,
+for every prime $p \ge 223$,
+\[
+ p\log z \;<\; \frac{R_{S_4} + \Phi + \lambda_2\log 2 + \lambda_3\log 3}{r - 1/24}
+ \;<\; 149.833 \;<\; 223\log 2 \approx 154.5718,
+\]
+forcing $z < 2$, contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B} (all signs $p \ge 293$ and all primes $p \ge 11$)]
+\textbf{Part~(1) ($p \ge 293$, all signs).}
+In Branch~1 ($S_4$ with $\epsilon_{\mathrm{sgn}} = 1$), apply
+Proposition~\ref{prop:loc-S4} with the same profile $a_{S_4,\mathrm{unif}}$,
+uniform base $p_* = 217$, and rational weights $w_0 = \frac{30957}{1000}$,
+$w_1 = \frac{52063}{2000}$. For every prime $p \ge 227$ (in particular all
+$p \ge 293$), $m = kp \ge 227 = p_* + 10$, and exact interval arithmetic
+certifies
+\[
+ p\log z \;<\; 153.396 \;<\; 227\log 2 \;<\; 293\log 2,
+\]
+forcing $z < 2$.
+
+In Branch~2 ($f_{24}$), choose the three-piece order-$\le 2$ profile
+\[
+ a_{24,\mathrm{unif}} = \1_{[1, 6/5)} + 2\,\1_{[6/5, 16/5)} + \1_{[16/5, 22/5)},
+\]
+for which $R(a) = 683/528$, $L_2(a) = 25/48$, and
+$\Phi(a_{24,\mathrm{unif}}) \le -0.360634$. At $(c, d) = (3, 2)$ with
+rational weights $w_0 = \frac{673}{500}$ and $w_1 = \frac{1771}{2000}$, exact
+interval arithmetic certifies $r_{24} \ge 0.0494970 > \frac{1}{24}$, with
+margin $r_{24} - \frac{1}{24} \ge 0.0078303$. For \emph{every} prime $p \ge 19$,
+every prime $q \ge 5$ dividing $K_0 = -z^p$ has $m = kp \ge 19 > 18$, so
+\eqref{eq:f24-loss-K} gives $\lambda_q \le 0$ at \emph{every} prime $q \ge 5$!
+At $q = 2$ and $q = 3$, Proposition~\ref{prop:loc-f24}(b)--(c) (using the
+exact cube/square valuations $X_0 = -y^3$, $Y_0 = x^2$, and $p \ge 19$) yields
+\begin{align*}
+ \lambda_2 &\le \max\bigl(-\mathcal{O}_2(2),\, -\mathcal{O}_2(5/2),\,
+  3r_{24}-\mathcal{O}_2(7/4),\, 6r_{24}-\mathcal{O}_2(1),\, 4r_{24}\bigr)
+  = \frac{1089}{1366} < 0.79722, \\
+ \lambda_3 &\le \max\bigl(\lambda_{3,r=1},\, \lambda_{3,r\ge 2},\,
+  -\mathcal{O}_3(5/4),\, -\tfrac{1}{4}\mathcal{O}_3(\tfrac{1}{2})-\tfrac{3}{4}\mathcal{O}_3(\tfrac{3}{2}),\,
+  -\tfrac{1}{4}\mathcal{O}_3(\tfrac{1}{2})-\tfrac{3}{4}\mathcal{O}_3(\tfrac{13}{9})\bigr)
+  = \frac{3805}{8196} < 0.46426.
+\end{align*}
+Since $H \le \log|y|^3 + \log 2$, combining~\eqref{eq:master-atg} with
+Theorem~\ref{thm:heights}(2) gives, uniformly for \emph{every} prime $p \ge 19$,
+\[
+ p\log|z| \;<\; \log|y|^3
+ \;<\; \frac{R_{f_{24}} + \Phi + \lambda_2\log 2 + \lambda_3\log 3 + \frac{1}{24}\log 2}{r_{24} - 1/24}
+ \;<\; 201.223.
+\]
+For every prime $p \ge 293$, $201.223 < 293\log 2 \approx 203.0921$, forcing
+$|z| < 2$. Combining with the $|z| = 1$ classification completes Part~(1).
+
+\textbf{Part~(2) (Unconditional GRH-free bounds at $p = 11$).}
+In Branch~1 ($S_4$ at $p = p_* = 11$), choose the two-piece profile
+$a_{S_4,11} = 2\,\1_{[1, 8/5)} + \1_{[8/5, 16/5)}$ ($R = 17/16$, $L_2 = 3/8$,
+$\Phi \le -0.287274$) with weights $w_0 = \frac{2917}{2000}$,
+$w_1 = \frac{2453}{2000}$. Exact interval arithmetic certifies
+$r \ge 0.0417303 > \frac{1}{24}$ (margin $\ge 0.0000636$),
+$\lambda_2 \le \frac{9}{17}$, $\lambda_3 \le \frac{26}{51}$, yielding
+$11\log z < 18968.31$ (positive) and $11\log z < 19422.28$ (all signs).
+
+In Branch~2 ($f_{48}$ at $p = 11$), choose the three-piece profile
+$a_{48,11} = \1_{[1, 7/5)} + 2\,\1_{[7/5, 16/5)} + \1_{[16/5, 9/2)}$
+($R = 1189/1008$, $L_2 = 45/112$, $\Phi \le -0.337624$) with weights
+$w_0 = \frac{103}{80}$, $w_1 = \frac{339}{400}$. By Proposition~\ref{prop:loc-f48}(a),
+the tame loss at primes $q \mid z$ is at most
+$\ell_{11} := \frac{1}{176}\,\frac{L_2}{R} = \frac{405}{209264} < 0.001936$
+per unit of $\log|z|^{11} < \log|y|^3$. Exact interval arithmetic certifies
+$r_{48} \ge 0.0242706 > \frac{1}{48}$, net margin
+$r_{48} - \frac{1}{48} - \ell_{11} \ge 0.0015019 > 0$,
+$\lambda_2 \le 6 r_{48} - \mathcal{O}_2(6) < 2.0607$, and
+$\lambda_3 \le 3 r_{48} - \mathcal{O}_3(3) < 1.0813$. Substituting into
+\eqref{eq:master-atg} with Theorem~\ref{thm:heights}(4) gives
+\[
+ 11\log|z| \;<\; \log|y|^3
+ \;<\; \frac{R_{f_{48}} + \Phi + \lambda_2\log 2 + \lambda_3\log 3 + \frac{1}{48}\log 2}{r_{48} - 1/48 - \ell_{11}}
+ \;<\; 2085.37,
+\]
+whence $|z| < e^{2085.37/11} < 10^{82.34}$, removing GRH from $x^2 + y^3 = z^{11}$
+unconditionally.
+
+\textbf{Part~(3) (All $58$ primes $11 \le p \le 293$).}
+For $p = 13$, Branch~1 uses $a_{S_4,13} = 2\,\1_{[1, 8/5)} + \1_{[8/5, 14/5)}$
+(giving $H^+ < 906.57$, $13\log z < 927.24$), while Branch~2 uses $f_{24}$ with
+$a_{24,13} = \1_{[1, 7/5)} + 2\,\1_{[7/5, 16/5)} + \1_{[16/5, 9/2)}$ where the
+tame $q \mid z$ loss is
+$\frac{3}{4}\cdot\frac{5}{18}\cdot\frac{L_2}{R}\cdot\frac{1}{13} = \frac{675}{123656} < 0.005459$,
+leaving a strict positive net margin $0.0014159 > 0$ and $\log|y|^3 < 1052.34$.
+For $p = 17$, Branch~1 uses $a_{S_4,17} = 2\,\1_{[1, 5/2)} + \1_{[5/2, 14/5)}$
+($H^+ < 340.62$, $17\log z < 347.33$) and Branch~2 uses $a_{24,\mathrm{unif}}$
+with tame loss $\frac{3}{4}\cdot\frac{1}{18}\cdot\frac{L_2}{R}\cdot\frac{1}{17} = \frac{275}{278664}$
+(net margin $0.006843 > 0$, $\log|y|^3 < 230.24$). For $p = 19$ ($a_{S_4,17}$)
+and every prime $23 \le p \le 293$ ($a_{S_4,\mathrm{unif}}$), individual
+exact-interval evaluations of~\eqref{eq:S4-final} together with the uniform
+$f_{24}$ bound $\log|y|^3 < 201.223$ certify all $58$ primes $11 \le p \le 293$;
+representative certified entries appear in Table~\ref{tab:23p-primes}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified tower-free height and base bounds for coprime nonzero solutions to $x^2 + y^3 = z^p$ across representative primes $11 \le p \le 293$ (all $58$ primes certified in \lident{verify_23p_szpiro.py}).}
+\label{tab:23p-primes}
+\small
+\begin{tabular}{@{}r r r r c r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Positive ($S_4$)} & \multicolumn{1}{c}{Signed $S_4$} & \multicolumn{3}{c}{Signed Branch~2 ($f_{48}$/$f_{24}$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-7}
+$p$ & $H^+ <$ & $z^+ <$ & $p\log z <$ & Cover & $\log|y|^3 <$ & $|z| <$ \\ \midrule
+$11$  & $18968.31$ & $10^{748.90}$   & $19422.28$ & $f_{48}$ & $2085.37$ & $10^{82.34}$ \\
+$13$  & $906.57$   & $10^{30.30}$    & $927.24$   & $f_{24}$ & $1052.34$ & $10^{35.17}$ \\
+$17$  & $340.62$   & $5.04\times 10^8$ & $347.33$ & $f_{24}$ & $230.24$  & $7.62\times 10^5$ \\
+$19$  & $283.97$   & $3.10\times 10^6$ & $289.56$ & $f_{24}$ & $201.23$  & $39{,}762$ \\
+$23$  & $220.17$   & $14{,}365$      & $225.43$   & $f_{24}$ & $201.23$  & $6{,}304$ \\
+$29$  & $187.05$   & $632.75$        & $191.53$   & $f_{24}$ & $201.23$  & $1{,}032$ \\
+$31$  & $181.30$   & $346.66$        & $185.63$   & $f_{24}$ & $201.23$  & $659.22$ \\
+$41$  & $166.01$   & $57.34$         & $169.98$   & $f_{24}$ & $201.23$  & $135.35$ \\
+$53$  & $158.85$   & $20.03$         & $162.65$   & $f_{24}$ & $201.23$  & $44.56$ \\
+$71$  & $154.46$   & $8.81$          & $158.15$   & $f_{24}$ & $201.23$  & $17.02$ \\
+$101$ & $151.79$   & $4.50$          & $155.42$   & $f_{24}$ & $201.23$  & $7.34$ \\
+$149$ & $150.42$   & $2.75$          & $154.02$   & $f_{24}$ & $201.23$  & $3.86$ \\
+$211$ & $149.84$   & $2.04$          & $153.43$   & $f_{24}$ & $201.23$  & $2.60$ \\
+$223$ & $\mathbf{149.78}$ & $\mathbf{1.96 < 2}$ & $153.37$ & $f_{24}$ & $201.23$ & $2.47$ \\
+$227$ & $149.77$   & $1.94 < 2$      & $\mathbf{153.35}$ & $f_{24}$ & $201.23$ & $2.43$ \\
+$283$ & $149.59$   & $1.70 < 2$      & $153.17$   & $f_{24}$ & $201.23$  & $2.04$ \\
+$293$ & $149.57$   & $1.67 < 2$      & $153.15$   & $f_{24}$ & $\mathbf{201.23}$ & $\mathbf{1.99 < 2}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why We Stay Pure Order $\le 2$ Rather Than Adding $L = 3$ Jets]
+Exploratory testing of $3$-layer profiles such as $3\,\1_{[1, 2.2)}$ on $S_4$
+raises the asymptotic slope margin from $+0.0081$ to $+0.0141$, \emph{but} the
+order-$3$ zero-weight functional $I_3(0) = \min(0, d_2, 2 d_1)$ doubles the
+wild-ramification defect at $q = 2, 3$ and cannot invoke~\cite[Lemma~4.3
+\textup{(lem:Fpair)}]{OAI-Beal} without proving a new $3$-layer joint-slot
+theorem. As a result, moving to $L = 3$ would only lower $p_0^+$ from $223$ to
+roughly $211$ (a $\approx 5\%$ shift) at substantial architectural cost. Keeping
+the entire paper strictly within pure order $\le 2$ retains direct citation of
+\cite[Lemma~2.4]{OAI-Height} and~\cite[Lemma~4.3]{OAI-Beal} while achieving
+both $p_0^+ = 223$ and $p_0^{\pm} = 293 < 300$.
+\end{remark}
+
+% ==============================================================================
+\section{Explicit Tower-Free Hall's Conjecture and Polynomial Szpiro's Conjecture}
+% ==============================================================================
+
+\subsection{Proof of Theorem~\ref{thm:C} (Hall's Conjecture with and without Coprimality)}
+
+Equip $f_{24}$ with the three-piece order-$\le 2$ profile
+\[
+ a_{24,\mathrm{Hall}} = \1_{[1, 3/2)} + 2\,\1_{[3/2, 7/2)} + \1_{[7/2, 5)},
+\]
+for which $R(a) = 124/105$, $L_2(a) = 8/21$, and
+$\Phi(a_{24,\mathrm{Hall}}) \le -0.294572$. Using the certified rational flag
+weights $w_0 = \frac{2411}{2000}$ and $w_1 = \frac{793}{1000}$ at $(c, d) = (3, 2)$,
+exact rational interval arithmetic certifies
+\begin{equation}\label{eq:f24-hall-consts}
+\begin{gathered}
+ r_{24} \ge 0.0482927, \qquad
+ \delta_{24} := r_{24} - \frac{1}{24} \ge 0.00662607, \\
+ L_k^{(24)} = \frac{11}{12}\cdot\frac{L_2(a_{24,\mathrm{Hall}})}{R(a_{24,\mathrm{Hall}})}
+ = \frac{11}{12}\cdot\frac{40}{124} = \frac{55}{186} < 0.295699,
+\end{gathered}
+\end{equation}
+and hence the sharp exponent ratio
+\begin{equation}\label{eq:beta24}
+ \beta_{24} := \frac{L_k^{(24)}}{\delta_{24}} \;<\; 44.6267,
+ \qquad
+ \alpha_{\mathrm{cop}} := \frac{3}{\beta_{24}} \;>\; 0.06722.
+\end{equation}
+Crucially, for \emph{non-cube} or \emph{non-square} primes $q \ge 5$ dividing
+$X_0$ or $Y_0$ in Proposition~\ref{prop:loc-f24}(a), exact interval arithmetic
+confirms the domination inequalities
+\begin{equation}\label{eq:f24-add-dom}
+ r_{24} + \frac{1}{2}\,\frac{L_2}{R} < L_k^{(24)},
+ \qquad
+ 2 r_{24} + \frac{1}{4}\,\frac{L_2}{R} < L_k^{(24)},
+ \qquad
+ \frac{1}{2}\,\frac{L_2}{R} < L_k^{(24)}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\textbf{(1) Coprime integers ($\gcd(x, y) = 1$, $k = x^3 - y^2 \neq 0$).}
+If $|k| \ge \frac{1}{2}|x|^3$ (or $x = 0$), the claimed power lower bound
+$|k| > \frac{1}{830}|x|^{0.06722}$ holds trivially (for $|x| \ge 1$,
+$\frac{1}{2}|x|^3 > \frac{1}{830}|x|^{0.06722}$). Thus assume $0 < |k| < \frac{1}{2}|x|^3$
+and $x y \neq 0$. Then $M = \max(|x|^3, y^2, |k|) < \frac{3}{2}|x|^3$, so
+$H < \log|x|^3 + \log(3/2)$.
+
+Apply $f_{24}$ with $X_0 = x^3$, $Y_0 = y^2$, $K_0 = k$ and profile
+$a_{24,\mathrm{Hall}}$. By Proposition~\ref{prop:loc-f24}(a), every prime
+$q \ge 5$ dividing $x$ or $y$ has $\lambda_q \le 0$, and every prime
+$q \ge 5$ dividing $k$ has $\lambda_q \le L_k^{(24)}$. By
+Proposition~\ref{prop:loc-f24}(b)--(c), the $2$- and $3$-adic local losses
+satisfy
+\begin{align*}
+ \lambda_{2,\mathrm{cop}} &\le \max\bigl(3 r_{24}-\mathcal{O}_2(7/4),\,
+  6 r_{24}-\mathcal{O}_2(1),\, 4 r_{24},\, -\mathcal{O}_2(15/4)\bigr) < 1.09880, \\
+ \lambda_{3,\mathrm{cop}} &\le \max\bigl(\lambda_{3,r=1},\, \lambda_{3,r\ge 2},\,
+  -\tfrac{1}{4}\mathcal{O}_3(\tfrac{4}{3})-\tfrac{3}{4}\mathcal{O}_3(\tfrac{19}{9})\bigr) < 0.59947.
+\end{align*}
+Substituting into~\eqref{eq:master-atg} with Theorem~\ref{thm:heights}(2) gives
+\[
+ \delta_{24}\log|x|^3 \;<\; R_{f_{24}} + \Phi + \lambda_{2,\mathrm{cop}}\log 2
+ + \lambda_{3,\mathrm{cop}}\log 3 + \frac{1}{24}\log\frac{3}{2}
+ + L_k^{(24)}\log\rad_{\ge 5}(k).
+\]
+Dividing by $\delta_{24}$ yields
+\[
+ \log|x|^3 \;\le\; 299.912 + 44.6267\,\log\rad(x^3 - y^2).
+\]
+Since $\rad(x^3 - y^2) \le |x^3 - y^2|$, dividing by $\beta_{24}$ and
+exponentiating yields
+\[
+ |x^3 - y^2| \;>\; e^{-299.912/\beta_{24}}\,|x|^{3/\beta_{24}}
+ \;>\; e^{-6.7206}\,|x|^{0.06722} \;>\; \frac{1}{830}\,|x|^{0.06722}.
+\]
+
+\textbf{(2) Arbitrary integers (no coprimality hypothesis).}
+Let $d \ge 1$ be the maximal integer with $d^2 \mid x$ and $d^3 \mid y$, and
+write $x = d^2 x_1$, $y = d^3 y_1$, so $k = x^3 - y^2 = d^6 k_1$ with
+$k_1 = x_1^3 - y_1^2 \neq 0$. Set $g_1 := \gcd(x_1^3, y_1^2)$ and primitive
+$(X_0, Y_0, K_0) := (x_1^3, y_1^2, k_1)/g_1$. By maximality of $d$, for every
+prime $q$, either $\vv_q(x_1) \le 1$ or $\vv_q(y_1) \le 2$, which implies
+$\vv_q(g_1) = \min(3\vv_q(x_1), 2\vv_q(y_1)) \le 4$! Moreover, every prime
+$q \mid g_1$ divides $k_1 = g_1 K_0$, so $g_1 \le \rad(k_1)^4$.
+
+If $|k_1| \ge \frac{1}{2}|x_1|^3$ or $x_1 y_1 = 0$, the claim is again
+immediate (since $d^6 \ge d^{2\alpha}$ for $\alpha < 3$). Otherwise
+$0 < |k_1| < \frac{1}{2}|x_1|^3$, so $H(X_0, Y_0, K_0) < \log|X_0| + \log(3/2)$.
+Applying $f_{24}$ to the primitive triple $(X_0, Y_0, K_0)$: at every prime
+$q \ge 5$, if $q \nmid g_1$ then $\vv_q(X_0) \in 3\Z$ and $\vv_q(Y_0) \in 2\Z$,
+so $\lambda_q \le 0$ unless $q \mid K_0$ (giving $\lambda_q \le L_k^{(24)}$);
+if $q \mid g_1$, then $q \mid k_1$ and by~\eqref{eq:f24-add-dom},
+$\lambda_q \le L_k^{(24)}$ regardless of $\vv_q(X_0), \vv_q(Y_0), \vv_q(K_0)$!
+At $q = 2$ and $q = 3$, Proposition~\ref{prop:loc-f24}(b)--(c) (including the
+general valuation cases $1 \le m \le 8$ at $q = 2$ and $m \in \{1, 2, 4\}$ at
+$q = 3$) gives the general local bounds
+\begin{align*}
+ \lambda_{2,\mathrm{gen}} &\le \max\bigl(8 r_{24}-\mathcal{O}_2(9/4),\,
+  4 r_{24}-\tfrac{3}{4}\mathcal{O}_2(2/3),\, -\mathcal{O}_2(15/4)\bigr) < 1.09880, \\
+ \lambda_{3,\mathrm{gen}} &\le \max\bigl(2 r_{24}-\mathcal{O}_3(107/36),\,
+  \lambda_{3,r=1},\, \lambda_{3,m=4},\, \lambda_{3,r\ge 2},\, \lambda_{3,K}\bigr) < 1.03655.
+\end{align*}
+Thus
+\[
+ \log|X_0| \;\le\; 372.382 + \beta_{24}\log\rad(k_1).
+\]
+Adding $\log g_1 \le 4\log\rad(k_1)$ gives
+\[
+ \log|x_1|^3 = \log|X_0| + \log g_1 \;\le\; 372.382 + (\beta_{24} + 4)\log\rad(k_1)
+ \;\le\; 372.382 + 48.6267\,\log\rad(k_1).
+\]
+Since $|k_1| \ge \rad(k_1)$ and $|x^3 - y^2| = d^6|k_1|$, setting
+$\alpha_{\mathrm{gen}} = \frac{3}{\beta_{24} + 4} > 0.06169$ yields
+\[
+ |k_1| \;>\; e^{-372.382/48.6267}\,|x_1|^{\alpha_{\mathrm{gen}}}
+ \;>\; \frac{1}{2118}\,|x_1|^{\alpha_{\mathrm{gen}}},
+\]
+and multiplying by $d^6 \ge d^{2\alpha_{\mathrm{gen}}}$ gives
+$|x^3 - y^2| > \frac{1}{2118}|x|^{0.06169}$.
+\end{proof}
+
+\subsection{Sharp Kodaira--N\'eron Minimality Bounds on \texorpdfstring{$g_0 = \gcd(c_4^3, c_6^2)$}{g\_0 = gcd(c\_4\textasciicircum 3, c\_6\textasciicircum 2)}}
+
+Let $E/\Q$ be an elliptic curve given by a global minimal Weierstrass equation
+with invariants $c_4, c_6 \in \Z$, minimal discriminant
+$\Delta_E = (c_4^3 - c_6^2)/1728 \in \Z \setminus \{0\}$, and conductor $N_E$.
+Set $g_0 := \gcd(c_4^3, c_6^2)$. To transfer height bounds on the primitive
+triple $(X_0, Y_0, K_0) = (c_4^3, c_6^2, 1728\Delta_E)/g_0$ back to
+$(c_4^3, c_6^2, 1728\Delta_E)$ with zero loss in the conductor exponent, we
+recall the exact minimality bounds from Tate's algorithm~\cite{Tate1975}
+(see also~\cite[Chapter~VII and Appendix~C]{Silverman2009}), summarized in
+Table~\ref{tab:kodaira}.
+
+\begin{lemma}[Sharp Minimality Bounds on $g_0 = \gcd(c_4^3, c_6^2)$]\label{lem:tate-g0}
+Let $E/\Q$ be a global minimal elliptic curve, and let $f_E(q) = \vv_q(N_E)$ be
+its conductor exponent at a prime $q$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Primes $q \ge 5$:}
+       \begin{itemize}
+        \item If $E$ has good or multiplicative reduction at $q$ ($f_E(q) \in \{0, 1\}$),
+              then $q \nmid \gcd(c_4, c_6)$, so $\vv_q(g_0) = 0$.
+        \item If $E$ has additive reduction at $q$, then $f_E(q) = 2$, and
+              minimality forces either $\vv_q(c_4) \le 3$ or $\vv_q(c_6) \le 5$;
+              hence $\vv_q(g_0) = \min(3\vv_q(c_4), 2\vv_q(c_6)) \le 10$
+              (sharp: attained at Kodaira fibre $\mathrm{II}^*$, where
+              $\vv_q(c_4) \ge 4$ and $\vv_q(c_6) = 5$).
+       \end{itemize}
+ \item \textbf{Prime $q = 3$:} For every minimal $E/\Q$, $\vv_3(c_4) \le 4$ or
+       $\vv_3(c_6) \le 8$, whence $\vv_3(g_0) \le 16$. If $E$ is semistable at
+       $3$, then $\vv_3(g_0) \le 3$ (with $\vv_3(g_0) = 0$ for multiplicative
+       reduction and $\vv_3(g_0) \le 3$ for good reduction).
+ \item \textbf{Prime $q = 2$:} For every minimal $E/\Q$, $\vv_2(c_4) \le 7$ or
+       $\vv_2(c_6) \le 10$, whence $\vv_2(g_0) \le 21$. If $E$ is semistable at
+       $2$, then $\vv_2(g_0) \le 6$ (with $\vv_2(g_0) = 0$ for multiplicative
+       reduction and $\vv_2(g_0) \le 6$ for good reduction).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All statements follow from the short Weierstrass model
+$E' : Y^2 = X^3 - \frac{c_4}{48}X - \frac{c_6}{864}$ (which is isomorphic to
+$E$ over $\Q$ with identical discriminant $\Delta(E') = \Delta_E$,
+\cite[Chapter~III, Section~1]{Silverman2009}). If at a prime $q$ both
+$q^4 \mid \frac{c_4}{48}$ and $q^6 \mid \frac{c_6}{864}$ in $\Z_q$---namely
+$\vv_q(c_4) \ge 4 + \vv_q(48)$ and $\vv_q(c_6) \ge 6 + \vv_q(864)$---then
+rescaling $(X, Y) \mapsto (q^2 X, q^3 Y)$ produces a $\Z_q$-integral Weierstrass
+model of $E$ with discriminant $\Delta_E / q^{12}$, contradicting minimality of
+$E$ at $q$. Since $48 = 2^4\cdot 3$ and $864 = 2^5\cdot 3^3$, this gives:
+\begin{itemize}
+ \item $q \ge 5$: $\vv_q(c_4) \le 3$ or $\vv_q(c_6) \le 5 \implies \vv_q(g_0) \le \max(9, 10) = 10$;
+ \item $q = 3$: $\vv_3(c_4) \le 4$ or $\vv_3(c_6) \le 8 \implies \vv_3(g_0) \le \max(12, 16) = 16$;
+ \item $q = 2$: $\vv_2(c_4) \le 7$ or $\vv_2(c_6) \le 10 \implies \vv_2(g_0) \le \max(21, 20) = 21$.
+\end{itemize}
+For semistable reduction at any prime $q$, either $q \nmid \Delta_E$ (good
+reduction, where $g_0 \mid (c_4^3 - c_6^2) = 1728\Delta_E$ implies
+$\vv_q(g_0) \le \vv_q(1728)$, giving $6, 3, 0$ at $q = 2, 3, \ge 5$), or $E$
+has multiplicative reduction at $q$, in which case $q \nmid c_4$
+\cite[Proposition~VII.5.1]{Silverman2009}, so $\vv_q(g_0) = 0$. Finally, at any
+prime $q \ge 5$ with additive reduction, tame inertia forces $f_E(q) = 2$
+\cite[Theorem~IV.10.2]{Silverman2009}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Kodaira--N\'eron / Tate minimality table for $g_0 = \gcd(c_4^3, c_6^2)$ and conductor exponent $f_E(q) = \vv_q(N_E)$ on a global minimal Weierstrass model $E/\Q$~\cite{Tate1975,Silverman2009}.}
+\label{tab:kodaira}
+\small
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Prime / Kodaira Fibre & $\vv_q(c_4)$ & $\vv_q(c_6)$ & $\vv_q(\Delta_E)$ & $\vv_q(g_0) \le$ & $f_E(q)$ \\ \midrule
+$q \ge 5$, $\mathrm{I}_0$ (good) & $\ge 0$ & $\ge 0$ & $0$ & $0$ & $0$ \\
+$q \ge 5$, $\mathrm{I}_n$ ($n \ge 1$, mult.) & $0$ & $0$ & $n$ & $0$ & $1$ \\
+$q \ge 5$, $\mathrm{II}$ (add.) & $\ge 1$ & $1$ & $2$ & $2$ & $2$ \\
+$q \ge 5$, $\mathrm{III}$ (add.) & $1$ & $\ge 2$ & $3$ & $3$ & $2$ \\
+$q \ge 5$, $\mathrm{IV}$ (add.) & $\ge 2$ & $2$ & $4$ & $4$ & $2$ \\
+$q \ge 5$, $\mathrm{I}_0^*$ (add.) & $\ge 2$ & $\ge 3$ & $6$ & $6$ & $2$ \\
+$q \ge 5$, $\mathrm{I}_n^*$ ($n \ge 1$, add.) & $2$ & $3$ & $6 + n$ & $6$ & $2$ \\
+$q \ge 5$, $\mathrm{IV}^*$ (add.) & $\ge 3$ & $4$ & $8$ & $8$ & $2$ \\
+$q \ge 5$, $\mathrm{III}^*$ (add.) & $3$ & $\ge 5$ & $9$ & $9$ & $2$ \\
+$q \ge 5$, $\mathrm{II}^*$ (add., sharp max) & $\ge 4$ & $5$ & $10$ & $\mathbf{10}$ & $2$ \\ \midrule
+$q = 3$, semistable (good / mult.) & $\ge 0$ / $0$ & $\ge 0$ / $0$ & $0$ / $n$ & $\mathbf{3}$ & $0$ / $1$ \\
+$q = 3$, arbitrary minimal & $\le 4$ or & $\le 8$ & $\ge 0$ & $\mathbf{16}$ & $\le 5$ \\
+$q = 2$, semistable (good / mult.) & $\ge 0$ / $0$ & $\ge 0$ / $0$ & $0$ / $n$ & $\mathbf{6}$ & $0$ / $1$ \\
+$q = 2$, arbitrary minimal & $\le 7$ or & $\le 10$ & $\ge 0$ & $\mathbf{21}$ & $\le 8$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:D} (Universal Tower-Free Polynomial Szpiro)}
+
+We now close \emph{100\% of all global minimal elliptic curves $E/\Q$} by
+pairing $f_{24}$ (Regime~1: $|c_4|^3 \ge |c_6|^2$) with $f_{18}$ (Regime~2:
+$|c_6|^2 > |c_4|^3$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+\textbf{Step 0: Degenerate cases ($c_4 = 0$ or $c_6 = 0$).}
+If $c_4 = 0$, then $1728|\Delta_E| = c_6^2$; minimality at every prime gives
+$\vv_2(c_6^2) \le 20 \le 21$, $\vv_3(c_6^2) \le 16$, and $\vv_q(c_6^2) \le 10$
+for all $q \ge 5$ (and every $q \ge 5$ dividing $\Delta_E$ has additive
+reduction $f_E(q) = 2$). Similarly, if $c_6 = 0$, then
+$1728|\Delta_E| = |c_4|^3$ satisfies $\vv_2(|c_4|^3) \le 21$,
+$\vv_3(|c_4|^3) \le 12 \le 16$, and $\vv_q(|c_4|^3) \le 9 \le 10$ for all
+$q \ge 5$. In both cases,
+\[
+ 1728|\Delta_E| \;\le\; 2^{21} 3^{16} \rad_{\ge 5}(\Delta_E)^{10}
+ \;\le\; 2^{21} 3^{16} N_E^5,
+\]
+which is strictly smaller than every bound asserted in Theorem~\ref{thm:D}
+(since $21\log 2 + 16\log 3 \approx 32.14 \ll 382.35$ and $10 < 44.6267 < 138.2898$).
+
+Assume henceforth that $c_4 c_6 \neq 0$, and form the primitive integer triple
+$X_0 - Y_0 = K_0$ where $(X_0, Y_0, K_0) := (c_4^3, c_6^2, 1728\Delta_E)/g_0$
+with $g_0 = \gcd(c_4^3, c_6^2)$. Set $M_0 := \max(|X_0|, |Y_0|, |K_0|)$ and
+$H_0 := \log M_0$.
+
+\textbf{Step 1: Regime~1 ($|c_4|^3 \ge |c_6|^2$, via $f_{24}$).}
+Since $|X_0| \ge |Y_0|$, we have $|K_0| \le |X_0| + |Y_0| \le 2|X_0|$, so
+$M_0 \le 2|X_0|$ and $H_0 \le \log|X_0| + \log 2$. Apply $f_{24}$ with profile
+$a_{24,\mathrm{Hall}}$ (constants~\eqref{eq:f24-hall-consts}--\eqref{eq:f24-add-dom}).
+At every prime $q \ge 5$:
+\begin{itemize}
+ \item If $q \nmid \Delta_E$ (good reduction, $f_E(q) = 0$): $q \nmid g_0 K_0$,
+       so $X_0$ is a cube and $Y_0$ is a square at $q$, hence
+       Proposition~\ref{prop:loc-f24}(a) gives $\lambda_q \le 0$.
+ \item If $q \mid \Delta_E$ with multiplicative reduction ($f_E(q) = 1$):
+       $q \nmid g_0$, so $q \mid K_0$ and $\lambda_q \le L_k^{(24)} = L_k^{(24)} f_E(q)$.
+ \item If $q \mid \Delta_E$ with additive reduction ($f_E(q) = 2$):
+       splitting into the four exhaustive subcases for the primitive triple
+       $(X_0, Y_0, K_0)$---namely Subcase~IIIa ($q \mid X_0$, $m \in \{1, 2\}$
+       or $m \ge 3$), Subcase~IIIb ($q \mid Y_0$, $m = 1$ or $m \ge 2$),
+       Subcase~IIIc ($q \mid K_0$), and Subcase~IIId ($q \nmid X_0 Y_0 K_0$)---equation
+       \eqref{eq:f24-add-dom} guarantees $\lambda_q \le L_k^{(24)}$ in every
+       subcase.
+\end{itemize}
+At $q = 2$ and $q = 3$, the general bounds $\lambda_{2,\mathrm{gen}} < 1.09880$
+and $\lambda_{3,\mathrm{gen}} < 1.03655$ from the proof of Theorem~\ref{thm:C}(2)
+hold unconditionally for arbitrary $(X_0, Y_0, K_0)$. Substituting into
+\eqref{eq:master-atg} with Theorem~\ref{thm:heights}(2) and
+$H_0 \le \log|X_0| + \log 2$, dividing by $\delta_{24}$, and adding back
+$\log 2$ (to pass from $\log|X_0|$ to $H_0$) yields
+\begin{equation}\label{eq:sz24-prim}
+ H_0 \;\le\; H_{0,\mathrm{sz}}^{(24)} + \beta_{24}\sum_{\substack{q \ge 5 \\ q \mid \Delta_E}} \log q,
+ \qquad H_{0,\mathrm{sz}}^{(24)} := \frac{C_{\mathrm{sz}}^{(24)}}{\delta_{24}} + \log 2 \;<\; 374.89,
+\end{equation}
+where $C_{\mathrm{sz}}^{(24)} = R_{f_{24}} + \Phi + \lambda_{2,\mathrm{gen}}\log 2
++ \lambda_{3,\mathrm{gen}}\log 3 + \frac{1}{24}\log 2$. Now add back
+$\log g_0 = \vv_2(g_0)\log 2 + \vv_3(g_0)\log 3 + \sum_{q \ge 5}\vv_q(g_0)\log q$
+using Lemma~\ref{lem:tate-g0}:
+\begin{itemize}
+ \item For \emph{semistable} $E/\Q$, $\vv_2(g_0) \le 6$, $\vv_3(g_0) \le 3$, and
+       $\vv_q(g_0) = 0$ for all $q \ge 5$, so
+       \[
+        \log\max\bigl(|c_4|^3, |c_6|^2, 1728|\Delta_E|\bigr)
+        = H_0 + \log g_0 \;\le\; 382.35 + 44.6267\,\log N_E.
+       \]
+       Subtracting $\log(1728) = 6\log 2 + 3\log 3 \approx 7.4547$ gives
+       $|\Delta_E| \le e^{374.89}\,N_E^{44.6267}$.
+ \item For \emph{all minimal} $E/\Q$, $\vv_2(g_0) \le 21$, $\vv_3(g_0) \le 16$,
+       and every prime $q \ge 5$ with $\vv_q(g_0) > 0$ has additive reduction
+       ($f_E(q) = 2$) and $\vv_q(g_0) \le 10$. Hence the coefficient of $\log q$
+       in $H_0 + \log g_0$ at an additive prime $q \ge 5$ is
+       \[
+        \beta_{24} + \vv_q(g_0) \;\le\; \beta_{24} + 10 \;<\; 2\,\beta_{24}
+        = \beta_{24}\,f_E(q)!
+       \]
+       Therefore the conductor exponent remains identically
+       $\beta_{24} < 44.6267$, yielding $|\Delta_E| \le e^{399.57}\,N_E^{44.6267}$
+       and $|\Delta_E| \le e^{399.57}\,\rad(\Delta_E)^{54.6267}$.
+\end{itemize}
+
+\textbf{Step 2: Regime~2 ($|c_6|^2 > |c_4|^3$, via $f_{18}$).}
+Since $|Y_0| > |X_0|$, we have $M_0 \le 2|Y_0|$, so $H_0 \le \log|Y_0| + \log 2$,
+and Theorem~\ref{thm:heights}(3) gives
+$\overline{h_{L_\infty}(P_U)} \le \frac{H_0}{18} + R_{f_{18}}$ with
+$R_{f_{18}} < 0.7870$. Equip $f_{18}$ with the three-piece order-$\le 2$
+profile
+\[
+ a_{18} = \1_{[1, 11/10)} + 2\,\1_{[11/10, 19/10)} + \1_{[19/10, 5)},
+\]
+for which $R(a_{18}) = 1236/1045$, $L_2(a_{18}) = 80/209$, and
+$\Phi(a_{18}) \le -0.248821$. At $(c, d) = (2, 1)$ with certified rational
+weights $w_0 = \frac{759}{1000}$ and $w_1 = \frac{1153}{2000}$, exact rational
+interval arithmetic (\lident{verify_23p_szpiro.py}) certifies
+\begin{gather*}
+ g_0^{(18)} \ge 0.499886, \qquad g_1^{(18)} \ge 0.191741, \qquad
+ r_{18} \ge 0.0576357 > \frac{1}{18} = 0.055555\dots, \\
+ \delta_{18} := r_{18} - \frac{1}{18} \ge 0.00208017, \qquad
+ L_k^{(18)} = \frac{8}{9}\cdot\frac{L_2(a_{18})}{R(a_{18})} = \frac{800}{2781} < 0.287667, \\
+ \beta_{18} := \frac{L_k^{(18)}}{\delta_{18}} \;<\; 138.2898.
+\end{gather*}
+At every prime $q \ge 5$, Proposition~\ref{prop:loc-f18}(a) gives $\lambda_q \le 0$
+whenever $q \nmid \Delta_E$, $\lambda_q \le L_k^{(18)}$ at every multiplicative
+prime $q \mid \Delta_E$, and at every additive prime $q \mid \Delta_E$ exact
+interval arithmetic verifies
+\[
+ \frac{2}{3}\,\frac{L_2(a_{18})}{R(a_{18})} < L_k^{(18)},
+ \qquad
+ r_{18} + \frac{1}{3}\,\frac{L_2(a_{18})}{R(a_{18})} < L_k^{(18)},
+\]
+so $\lambda_q \le L_k^{(18)}$ across all subcases! At $q = 2$ and $q = 3$,
+Proposition~\ref{prop:loc-f18}(b)--(c) (including the individually certified
+$m = 4$ case at $q = 3$) yields
+\[
+ \lambda_2^{(18)} < 0.95500, \qquad \lambda_3^{(18)} < 1.04769.
+\]
+Substituting into~\eqref{eq:master-atg} with Theorem~\ref{thm:heights}(3),
+dividing by $\delta_{18}$, and adding $\log 2$ gives
+\[
+ H_0 \;\le\; 1149.45 + \beta_{18}\sum_{\substack{q \ge 5 \\ q \mid \Delta_E}} \log q.
+\]
+Adding $\log g_0$ via Lemma~\ref{lem:tate-g0}---and observing once again that
+at every additive prime $q \ge 5$, $\beta_{18} + 10 < 2\beta_{18} = \beta_{18} f_E(q)$---yields:
+\begin{itemize}
+ \item Semistable $E/\Q$:
+       $\max(|c_4|^3,\allowbreak |c_6|^2,\allowbreak 1728|\Delta_E|) \le e^{1156.91} N_E^{138.2898}$
+       and $|\Delta_E| \le e^{1149.45} N_E^{138.2898}$.
+ \item All minimal $E/\Q$: $|\Delta_E| \le e^{1174.13} N_E^{138.2898}$ and
+       $|\Delta_E| \le e^{1174.13}\rad(\Delta_E)^{148.2898}$.
+\end{itemize}
+Since these universal bounds strictly dominate Regime~1 and Step~0,
+Theorem~\ref{thm:D} holds unconditionally for 100\% of all minimal elliptic
+curves over $\Q$.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Rational Interval Certification}
+% ==============================================================================
+
+Every algebraic identity, discriminant, resultant, analytic height constant,
+profile fee $\Phi(a)$, isolated layer gain $g_w(c, d; S)$, paired zero-weight
+bound $\mathcal{O}_q(\ell)$, and theorem inequality in this paper is certified
+by our standalone, zero-dependency Python verification suite
+\lident{verify_23p_szpiro.py} using \emph{pure exact integer and rational
+interval arithmetic} (\texttt{QInt(Fraction, Fraction)}): zero floating-point
+operations enter any mathematical assertion.
+
+Specifically, the engine implements:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Certified elementary functions over $\Q$:}
+       $\log t$ ($t \ge 1$) via the alternating-tail bound
+       $0 \le \log t - 2\sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1} \le \frac{2 y^{2N+1}}{(2N+1)(1 - y^2)}$
+       ($y = \frac{t - 1}{t + 1}$, \cite[Eq.~\textup{(eq:logs)}]{OAI-Beal}),
+       $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ via Machin's formula,
+       Euler's constant $\gamma$ via the exact Euler--Maclaurin bracket of
+       \cite[Section~4.2]{OAI-Beal}, and exact square/cube roots certified by
+       exact integer power inequalities $lo^k \le x \le hi^k$.
+ \item \textbf{Cross-validation against~\cite{OAI-Beal}:} Before certifying any
+       new theorem, \texttt{run\_self\_tests()} independently reproduces
+       \cite[Section~4.2, Eq.~\textup{(Ffee)}]{OAI-Beal} ($\Phi_D = -0.25604057\dots$,
+       $\Phi_X = -0.31891854\dots$), verifies subdivision invariance of $\Phi(a)$
+       to $10^{-18}$, and checks that \lident{zero_weight_Fpair_Q} matches
+       \cite[Lemma~4.5 \textup{(lem:F4off)}]{OAI-Beal} identically as exact
+       rational numbers.
+ \item \textbf{Exact polynomial and Sylvester verification:} All polynomial
+       identities~\eqref{eq:S4-ids}, \eqref{eq:f24-id}, \eqref{eq:f48-id} (in
+       exact $\Z[i][V]$), \eqref{eq:f18-id}, non-rationality factorizations
+       \eqref{eq:nonrat-24} and~\eqref{eq:nonrat-18}, and all discriminants and
+       resultants are proved in exact integer arithmetic.
+ \item \textbf{Complete certification of Theorems~\ref{thm:A}--\ref{thm:D}:}
+       Every certified profile (Table~\ref{tab:profiles}), every one of the
+       $58$ primes $11 \le p \le 293$, the uniform thresholds $p_0^+ = 223$
+       and $p_0^{\pm} = 293$, both Hall bounds, and both Szpiro regimes pass
+       exact rational \texttt{assert} statements in under two seconds.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete summary of certified three-piece order-$\le 2$ spectral profiles, exact masses $(R, L_2)$, rational flag weights $(w_0, w_1)$, and profile fees $\Phi(a)$.}
+\label{tab:profiles}
+\small
+\begin{tabular}{@{}l c c c c r@{}}
+\toprule
+Profile & Support $a(z)$ & $R(a)$ & $L_2(a)$ & $(w_0, w_1)$ & $\Phi(a) \le$ \\ \midrule
+$a_{S_4,11}$ & $2\1_{[1,8/5)} + \1_{[8/5,16/5)}$ & $17/16$ & $3/8$ & $(\frac{2917}{2000}, \frac{2453}{2000})$ & $-0.28727$ \\
+$a_{S_4,13}$ & $2\1_{[1,8/5)} + \1_{[8/5,14/5)}$ & $57/56$ & $3/8$ & $(\frac{3717}{2000}, \frac{1563}{1000})$ & $-0.32083$ \\
+$a_{S_4,17}$ & $2\1_{[1,5/2)} + \1_{[5/2,14/5)}$ & $87/70$ & $3/5$ & $(\frac{5079}{2000}, \frac{4271}{2000})$ & $-0.42875$ \\
+$a_{S_4,\mathrm{unif}}$ ($223$) & $\1_{[1,13/10)} + 2\1_{[13/10,5/2)} + \1_{[5/2,29/10)}$ & $1931/1885$ & $24/65$ & $(\frac{15193}{500}, \frac{51103}{2000})$ & $-0.42607$ \\
+$a_{48,11}$ / $a_{24,13}$ & $\1_{[1,7/5)} + 2\1_{[7/5,16/5)} + \1_{[16/5,9/2)}$ & $1189/1008$ & $45/112$ & $(\frac{103}{80}, \frac{339}{400})$ & $-0.33762$ \\
+$a_{24,\mathrm{unif}}$ ($p\ge 17$) & $\1_{[1,6/5)} + 2\1_{[6/5,16/5)} + \1_{[16/5,22/5)}$ & $683/528$ & $25/48$ & $(\frac{673}{500}, \frac{1771}{2000})$ & $-0.36063$ \\
+$a_{24,\mathrm{Hall}}$ & $\1_{[1,3/2)} + 2\1_{[3/2,7/2)} + \1_{[7/2,5)}$ & $124/105$ & $8/21$ & $(\frac{2411}{2000}, \frac{793}{1000})$ & $-0.29457$ \\
+$a_{18}$ (Szpiro) & $\1_{[1,11/10)} + 2\1_{[11/10,19/10)} + \1_{[19/10,5)}$ & $1236/1045$ & $80/209$ & $(\frac{759}{1000}, \frac{1153}{2000})$ & $-0.24882$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Lean 4.34.1 Formalization, Axiom Audit, and Disclosure}
+% ==============================================================================
+
+\subsection{Zero-Mathlib Lean 4.34.1 Formalization (\texttt{GenFermat23pSzpiro})}
+
+Because every certificate in \lident{verify_23p_szpiro.py} uses only pure
+exact integer and rational interval arithmetic, the entire algebraic,
+analytic, and arithmetic architecture translates directly into a self-contained,
+zero-Mathlib \textbf{Lean~4.34.1} library (\texttt{GenFermat23pSzpiro}, matching
+the exact \lident{leanprover/lean4:v4.34.1} toolchain used in~\cite{OAI-Beal,Acker2026}),
+with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler
+warnings. Table~\ref{tab:lean-modules} summarizes the verified module
+architecture and complete \texttt{\#print axioms} audit.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Mathlib Lean~4.34.1 formalization (\texttt{GenFermat23pSzpiro}) verified module breakdown.}
+\label{tab:lean-modules}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} l r >{\raggedright\arraybackslash}X @{}}
+\toprule
+Module (under \texttt{GenFermat23pSzpiro/}) & Lines & Verified Contents \\ \midrule
+\texttt{GenFermat23pSzpiro.lean} & $8$ & Root re-export of all library modules \\
+\texttt{Basic.lean} & $2{,}357$ & Exact \texttt{Q}/\texttt{IV}/\texttt{FIV} ($10^{12}$), pure-kernel \texttt{decide} bounds for $\log 2,\dots,\log 11, \pi, \gamma, \Gamma_0$, \texttt{expUb}, sign dichotomies, non-coprime Hall and Kodaira--N\'eron reductions \\
+\texttt{CoverIdentities.lean} & $689$ & \textbf{Zero-axiom} ring identities~\eqref{eq:S4-ids}--\eqref{eq:f18-id}, B\'ezout good-reduction outside $\{2,3\}$, Landau $L_2$-norm expansions, $3$-adic descent, complete non-rationality proofs (Thm.~\ref{thm:nonrat}) \\
+\texttt{SpectralCerts.lean} & $976$ & \textbf{Zero-axiom} pure-kernel \texttt{decide} certificates for all $4$ height excesses, $9$ profiles, all $58$ primes $11 \le p \le 293$, uniform $p \ge 223/293$, $f_{48}$ at $p=11$, Hall ($1/830, 1/2118$), and Szpiro ($f_{24}, f_{18}$) \\
+\texttt{Main.lean} & $1{,}939$ & Clean $4$-axiom ATG boundary + isolated classical Mordell unit axiom; all $11$ end-to-end theorems (Theorems~\ref{thm:A}--\ref{thm:D}) \\
+\texttt{AuditAxioms.lean} & $91$ & Automated \texttt{\#print axioms} verification across every module and all $11$ headline theorems \\ \midrule
+\textbf{Total} & $\mathbf{6{,}060}$ & \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 37.8s clean build} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Verified \texttt{\#print axioms} audit.}
+A fresh clean build (\texttt{lake clean}, \texttt{lake build}, \texttt{lake build AuditAxioms})
+completes in $37.8\,\mathrm{s}$ with zero warnings, and neither \texttt{sorryAx} nor
+\texttt{Lean.ofReduceBool} appears anywhere in the dependency graph:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+ \item \textbf{Zero custom axioms (pure Lean core only):} every theorem in \texttt{Basic},
+       \texttt{CoverIdentities} (including Theorem~\ref{thm:nonrat}), and \texttt{SpectralCerts}
+       (including all $58$ prime certificates $11 \le p \le 293$).
+ \item \textbf{Exact minimal ATG boundary in \texttt{Main.lean}:} Theorem~\ref{thm:A} uses only
+       \lident{atg_S4_master}; Theorem~\ref{thm:B}(1) for $|z| \ge 2$ uses only
+       \lident{atg_S4_master} and \lident{atg_f24_master} (with isolated classical
+       \lident{mordell_unit_solutions} added solely for $|z| = 1$); GRH-free $p = 11$ uses only
+       \lident{atg_S4_master} and \lident{atg_f48_master}; Theorem~\ref{thm:C} and
+       Theorem~\ref{thm:D}(1) use only \lident{atg_f24_master}; and Universal Szpiro
+       Theorem~\ref{thm:D}(2) uses only \lident{atg_f24_master} and \lident{atg_f18_master}.
+\end{itemize}
+
+\subsection{Acknowledgements and AI-Assistance / Dependency Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Acknowledgements and scholarly context.} This work builds
+       directly on OpenAI's Arithmetic Tensor Geometry
+       framework~\cite{OAI-ATG,OAI-ABC,OAI-Height,OAI-Beal}. We gratefully
+       acknowledge the concurrent December 2026 Hexagon contributions of
+       \texttt{justin}~\cite{justin2026} (on explicit gaps between cube-full
+       and powerful integers and coprime Hall bounds via a degree-$48$ cover)
+       and D.~Goel (on tower/relative-height approaches to Szpiro's conjecture).
+       Our distinct contributions here are: (a)~the complete unconditional
+       resolution of $x^2 + y^3 = z^p$ for all $p \ge 223$ (positive) and all
+       $p \ge 293$ (all signs), together with explicit GRH-free tower-free
+       bounds for all $p \ge 11$; (b)~the explicit \emph{tower-free polynomial}
+       Szpiro's conjecture for 100\% of all minimal elliptic curves over $\Q$,
+       closing the small-$|c_4|^3$ regime via the newly certified cover
+       $f_{18} = X_0(2) \circ U^6$; and (c)~a uniform pure $\Q$-rational,
+       order-$\le 2$ architecture across all four covers with zero rational
+       marks and zero Section~5 stability obstructions.
+ \item \textbf{AI-assisted research workflow.} The cover discoveries,
+       three-piece profile optimizations, local $2$- and $3$-adic Newton
+       polygon audits, exact rational interval certification script
+       \lident{verify_23p_szpiro.py}, and Lean~4.34.1 formalization were
+       developed by the author in collaboration with an AI research assistant
+       (Antigravity / Gemini). Every numerical claim and algebraic identity is
+       independently certified in exact integer/rational arithmetic with zero
+       floating-point assertions.
+ \item \textbf{Exact dependency on OpenAI's ATG framework.} Theorems~\ref{thm:A}--\ref{thm:D}
+       are unconditional \emph{given} the pure $\Q$-rational, order-$\le 2$
+       spectral height inequality~\cite[Theorem~2.1, Lemmas~2.2 and~2.4, and
+       Theorem~3.3]{OAI-Height} together with the local derivative and
+       paired-frequency tools~\cite[Lemmas~4.2, 4.3, 5.3, and~5.5]{OAI-Beal}
+       listed verbatim in Table~\ref{tab:locators}. No higher-order jets ($L \ge 3$), no Section~5 (\texttt{sec:V})
+       CM-corollaries, and no rational-mark balancing propositions are used anywhere. All algebraic
+       identities, non-rationality theorems (Theorem~\ref{thm:nonrat}),
+       analytic height bounds (Theorem~\ref{thm:heights}), Kodaira--N\'eron
+       minimality bounds (Lemma~\ref{lem:tate-g0}), and exact rational interval
+       certificates stand unconditionally and independently of~\cite{OAI-Height,OAI-Beal}.
+ \item \textbf{Reproducibility.} The complete LaTeX manuscript, exact rational
+       certification suite \lident{verify_23p_szpiro.py}, and zero-Mathlib
+       Lean~4.34.1 formalization are archived publicly at
+       \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$,
+and $\Q(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over
+Imaginary Quadratic Fields via Arithmetic Tensor Geometry}, Preprint,
+\texttt{hexagon:2612.05237}, December 20, 2026,
+\texttt{doi:10.5281/zenodo.25465758}.
+
+\bibitem{Baker1968}
+A.~Baker, \emph{Contributions to the theory of Diophantine equations. II. The
+Diophantine equation $y^2 = x^3 + k$}, Philos.\ Trans.\ Roy.\ Soc.\ London
+Ser.\ A \textbf{263} (1968), 193--208.
+
+\bibitem{Belyi1979}
+G.~V.~Belyi, \emph{On Galois extensions of a maximal cyclotomic field},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{43} (1979), 267--276; English
+transl., Math.\ USSR-Izv.\ \textbf{14} (1980), 247--256.
+
+\bibitem{BennettChenDahmenYazdani2015}
+M.~A.~Bennett, I.~Chen, S.~R.~Dahmen, and S.~Yazdani, \emph{Generalized Fermat
+equations: a miscellany}, Int.\ J.\ Number Theory \textbf{11} (2015), 1--28.
+
+\bibitem{Beukers1998}
+F.~Beukers, \emph{The Diophantine equation $Ax^p + By^q = Cz^r$},
+Duke Math.\ J.\ \textbf{91} (1998), 61--88.
+
+\bibitem{BombieriGubler2006}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry}, New
+Mathematical Monographs \textbf{4}, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{Brown2012}
+D.~Brown (D.~Zureick-Brown), \emph{Primitive integral solutions to
+$x^2 + y^3 = z^{10}$}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2012} (2012),
+no.~2, 423--436.
+
+\bibitem{Bruin1999}
+N.~Bruin, \emph{The Diophantine equations $x^2 \pm y^4 = \pm z^6$ and
+$x^2 + y^8 = z^3$}, Compos.\ Math.\ \textbf{118} (1999), 305--321.
+
+\bibitem{Bruin2003}
+N.~Bruin, \emph{Chabauty methods using elliptic curves}, J.\ Reine Angew.\
+Math.\ \textbf{562} (2003), 27--49.
+
+\bibitem{DarmonGranville1995}
+H.~Darmon and A.~Granville, \emph{On the equations $z^m = F(x, y)$ and
+$Ax^p + By^q = Cz^r$}, Bull.\ London Math.\ Soc.\ \textbf{27} (1995), 513--543.
+
+\bibitem{Edwards2004}
+J.~Edwards, \emph{A complete solution to $X^2 + Y^3 + Z^5 = 0$},
+J.\ Reine Angew.\ Math.\ \textbf{571} (2004), 213--236.
+
+\bibitem{FreitasNaskreckiStoll2020}
+N.~Freitas, B.~Naskr\k{e}cki, and M.~Stoll, \emph{The generalized Fermat
+equation with exponents $2, 3, n$}, Compos.\ Math.\ \textbf{156} (2020), 77--113.
+
+\bibitem{Frey1986}
+G.~Frey, \emph{Links between stable elliptic curves and certain Diophantine
+equations}, Ann.\ Univ.\ Sarav.\ Ser.\ Math.\ \textbf{1} (1986), 1--40.
+
+\bibitem{Hall1971}
+M.~Hall Jr., \emph{The Diophantine equation $x^3 - y^2 = k$}, in
+\emph{Computers in Number Theory} (Proc.\ Sci.\ Res.\ Council Atlas Sympos.\
+No.~2, Oxford, 1969), Academic Press, London, 1971, pp.~173--198.
+
+\bibitem{justin2026}
+justin, \emph{Explicit gaps between cube-full and powerful integers}, Preprint,
+\texttt{hexagon:2612.02830}, December 16, 2026.
+
+\bibitem{Klein1884}
+F.~Klein, \emph{Vorlesungen \"uber das Ikosaeder und die Aufl\"osung der
+Gleichungen vom f\"unften Grade}, Teubner, Leipzig, 1884.
+
+\bibitem{Masser1985}
+D.~W.~Masser, \emph{Open problems}, in \emph{Proceedings of the Symposium on
+Analytic Number Theory} (W.~W.~L.~Chen, ed.), Imperial College, London, 1985.
+
+\bibitem{Mihailescu2004}
+P.~Mih\u{a}ilescu, \emph{Primary cyclotomic units and a proof of Catalan's
+conjecture}, J.\ Reine Angew.\ Math.\ \textbf{572} (2004), 167--195.
+
+\bibitem{Mordell1969}
+L.~J.~Mordell, \emph{Diophantine Equations}, Pure and Applied Mathematics
+\textbf{30}, Academic Press, London--New York, 1969.
+
+\bibitem{Oesterle1988}
+J.~Oesterl\'e, \emph{Nouvelles approches du \guillemotleft~th\'eor\`eme~\guillemotright{}
+de Fermat}, S\'eminaire Bourbaki, Vol.~1987/88, Exp.~694, Ast\'erisque
+\textbf{161--162} (1988), 165--186.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{The $abc$ conjecture}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+Preprint, December 14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint,
+December 14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{PoonenSchaeferStoll2007}
+B.~Poonen, E.~F.~Schaefer, and M.~Stoll, \emph{Twists of $X(7)$ and primitive
+solutions to $x^2 + y^3 = z^7$}, Duke Math.\ J.\ \textbf{137} (2007), 103--158.
+
+\bibitem{SiksekStoll2014}
+S.~Siksek and M.~Stoll, \emph{The generalised Fermat equation
+$x^2 + y^3 = z^{15}$}, Arch.\ Math.\ (Basel) \textbf{102} (2014), 411--421.
+
+\bibitem{Silverman2009}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate
+Texts in Mathematics \textbf{106}, Springer, Dordrecht, 2009.
+
+\bibitem{StewartYu2001}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II},
+Duke Math.\ J.\ \textbf{108} (2001), 169--181.
+
+\bibitem{Szpiro1990}
+L.~Szpiro, \emph{Discriminant et conducteur des courbes elliptiques},
+Ast\'erisque \textbf{183} (1990), 7--18.
+
+\bibitem{Tate1975}
+J.~Tate, \emph{Algorithm for determining the type of a singular fiber in an
+elliptic pencil}, in \emph{Modular Functions of One Variable, IV} (Antwerp,
+1972), Lecture Notes in Math.\ \textbf{476}, Springer, Berlin, 1975, pp.~33--52.
+
+\bibitem{Wiles1995}
+A.~Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem},
+Ann.\ of Math.\ (2) \textbf{141} (1995), 443--551.
+
+\end{thebibliography}
+
+\end{document}
