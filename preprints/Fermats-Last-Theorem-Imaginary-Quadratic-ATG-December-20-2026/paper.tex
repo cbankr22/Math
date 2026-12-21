@@ -77,18 +77,24 @@ height bound derived from OpenAI's ATG framework~\cite{OAI-Height,OAI-Beal}.
 \section{Introduction and Main Results}
 % ==============================================================================
 
-While Wiles's proof of Fermat's Last Theorem over $\Q$~\cite{Wiles1995} revolutionized the modular
+While Wiles's proof of Fermat's Last Theorem over $\Q$~\cite{Wiles1995,TaylorWiles1995} revolutionized the modular
 method, extending unconditional Fermat's Last Theorem to imaginary quadratic fields $K = \Q(\sqrt{-d})$
-has remained a notorious open barrier. Over real quadratic fields, Freitas and Siksek~\cite{FreitasSiksek2015}
-established asymptotic FLT for five-sixths of real quadratic fields using Hilbert modularity (and
-subsequently resolved specific small real quadratic fields~\cite{FreitasSiksek2015b}), while
-\c{S}eng\"un and Siksek~\cite{SengunSiksek2018} obtained asymptotic FLT over imaginary quadratic fields
-\emph{only conditionally} on Serre's modularity conjecture for Bianchi modular forms and the
-non-existence of torsion in Bianchi cohomology. Over $\Q(i)$, the strongest prior unconditional
-results were limited to isolated small exponents---Hilbert (1897) for $n = 4$, Fueter (1913) and
-Aigner (1934) for $n = 3$, and Jarvis--Meekin / Turcas for conditional or restricted prime sets---leaving
-even Fermat's Last Theorem over $\Q(i)$ unconditionally open for general $n \ge 5$ prior to the
-advent of Arithmetic Tensor Geometry.
+has remained a notorious open barrier. Over real quadratic fields, Jarvis and Meekin~\cite{JarvisMeekin2004}
+resolved $\Q(\sqrt{2})$, and Freitas and Siksek~\cite{FreitasSiksek2015,FreitasSiksek2015b}
+established asymptotic FLT for five-sixths of real quadratic fields and resolved several small real
+quadratic fields via Hilbert modularity. Over imaginary quadratic fields, \c{S}eng\"un and
+Siksek~\cite{SengunSiksek2018} obtained asymptotic FLT and \c{T}urca\c{s}~\cite{Turcas2018,Turcas2020}
+treated $\Q(i)$, $\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$ \emph{only conditionally} on Serre's modularity
+conjecture for Bianchi modular forms and the non-existence of torsion in Bianchi cohomology.
+Unconditionally over $\Q(i)$, prior results were limited to isolated small exponents---Hilbert~\cite{Hilbert1897}
+for $n = 4$, Fueter~\cite{Fueter1913} for $n = 3$, Aigner~\cite{Aigner1934} and Mordell~\cite{Mordell1968}
+for $n = 4$ over general quadratic fields, and Gross--Rohrlich~\cite{GrossRohrlich1978} and
+Klassen--Tzermias~\cite{KlassenTzermias1997} for small prime degrees via Jacobians of Fermat
+curves---together with restricted regular-prime criteria such as Hao--Parry~\cite{HaoParry1984},
+leaving Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$ unconditionally open
+for general exponents prior to the advent of Arithmetic Tensor Geometry. Likewise, for the generalized
+Fermat--Beal equation~\cite{DarmonGranville1995,Mauldin1997}, no uniform unconditional exclusion over
+$\Z[i]$ was previously known.
 
 In December 2026, OpenAI introduced \emph{Arithmetic Tensor Geometry} (ATG)~\cite{OAI-ATG,OAI-Height},
 establishing unconditional explicit spectral height inequalities on $\PP^1$ via simultaneous adelic
@@ -120,7 +126,7 @@ $x, y, z \in \Q(\sqrt{-2})^\times$. The bound $n \ge 4$ is sharp:
 
 \begin{theorem}[Sharp Unconditional Fermat's Last Theorem over $\Q(\sqrt{-7})$]\label{thm:flt-z7}
 For every integer $n \ge 5$, the equation $x^n + y^n = z^n$ has no solutions with
-$x, y, z \in \Q(\sqrt{-7})^\times$. The bound $n \ge 5$ is sharp (Aigner 1934):
+$x, y, z \in \Q(\sqrt{-7})^\times$. The bound $n \ge 5$ is sharp (Aigner~\cite{Aigner1934}):
 \[
  \left(\frac{1 + \sqrt{-7}}{2}\right)^4 + \left(\frac{1 - \sqrt{-7}}{2}\right)^4 = 1^4.
 \]
@@ -728,7 +734,7 @@ independent cross-check without mod-$8$ bucketing, all $17{,}572{,}848$ pairs fo
 % ==============================================================================
 
 To guarantee machine-checked rigor, we formalized the complete proofs of Theorems~\ref{thm:flt-zi},
-\ref{thm:flt-z2}, and~\ref{thm:flt-z7} from first principles in \textbf{Lean~4.34.1}---the exact
+\ref{thm:flt-z2}, and~\ref{thm:flt-z7} from first principles in \textbf{Lean~4.34.1}~\cite{MouraUllrich2021}---the exact
 toolchain used by OpenAI's \texttt{openai/math} repository~\cite{OAI-Beal}---with \emph{zero external
 dependencies} (not even Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler
 warnings:
@@ -807,7 +813,19 @@ Running \texttt{lake env lean AuditAxioms.lean} (\texttt{\#print axioms}) confir
        (permanent Zenodo archive: \url{https://doi.org/10.5281/zenodo.25465758}).
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{Aigner1934}
+A.~Aigner, \emph{\"Uber die M\"oglichkeit von $x^4 + y^4 = z^4$ in quadratischen K\"orpern},
+Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{43} (1934), 226--229.
+
+\bibitem{DarmonGranville1995}
+H.~Darmon and A.~Granville, \emph{On the equations $z^m = F(x, y)$ and $Ax^p + By^q = Cz^r$},
+Bull.\ London Math.\ Soc.\ \textbf{27} (1995), no.~6, 513--543.
+
+\bibitem{MouraUllrich2021}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci., vol.~12699, Springer, Cham, 2021, pp.~625--635.
 
 \bibitem{FreitasSiksek2015}
 N.~Freitas and S.~Siksek, \emph{The asymptotic Fermat's Last Theorem for five-sixths of real quadratic fields},
@@ -817,22 +835,69 @@ Compos.\ Math.\ \textbf{151} (2015), 1395--1415.
 N.~Freitas and S.~Siksek, \emph{Fermat's Last Theorem over some small real quadratic fields},
 Algebra Number Theory \textbf{9} (2015), 875--895.
 
+\bibitem{Fueter1913}
+R.~Fueter, \emph{Die diophantische Gleichung $\xi^3 + \eta^3 + \zeta^3 = 0$},
+Sitzungsber.\ Heidelb.\ Akad.\ Wiss.\ Math.-Natur.\ Kl.\ Abt.\ A (1913), 25.~Abh., 25~pp.
+
+\bibitem{GrossRohrlich1978}
+B.~H.~Gross and D.~E.~Rohrlich, \emph{Some results on the Mordell--Weil group of the Jacobian of the Fermat curve},
+Invent.\ Math.\ \textbf{44} (1978), 201--224.
+
+\bibitem{HaoParry1984}
+F.~H.~Hao and C.~J.~Parry, \emph{The Fermat equation over quadratic fields},
+J.\ Number Theory \textbf{19} (1984), no.~1, 115--130.
+
+\bibitem{Hilbert1897}
+D.~Hilbert, \emph{Die Theorie der algebraischen Zahlk\"orper},
+Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{4} (1897), 175--546.
+
+\bibitem{JarvisMeekin2004}
+F.~Jarvis and P.~Meekin, \emph{The Fermat equation over $\Q(\sqrt{2})$},
+J.\ Number Theory \textbf{109} (2004), no.~1, 182--196.
+
+\bibitem{KlassenTzermias1997}
+M.~Klassen and P.~Tzermias, \emph{Algebraic points of low degree on the Fermat quintic},
+Acta Arith.\ \textbf{82} (1997), no.~4, 393--401.
+
+\bibitem{Mauldin1997}
+R.~D.~Mauldin, \emph{A generalization of Fermat's Last Theorem: The Beal conjecture and prize problem},
+Notices Amer.\ Math.\ Soc.\ \textbf{44} (1997), no.~11, 1436--1439.
+
+\bibitem{Mordell1968}
+L.~J.~Mordell, \emph{The Diophantine equation $x^4 + y^4 = 1$ in algebraic number fields},
+Acta Arith.\ \textbf{14} (1968), no.~4, 347--355.
+
 \bibitem{OAI-ATG}
-OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026.
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
 
 \bibitem{OAI-Height}
-OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint, December 14, 2026.
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint, December 14, 2026,
+\url{https://github.com/openai/math}.
 
 \bibitem{OAI-Beal}
-OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December 14, 2026.
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December 14, 2026,
+\url{https://github.com/openai/math}.
 
 \bibitem{SengunSiksek2018}
 M.~H.~\c{S}eng\"un and S.~Siksek, \emph{On the asymptotic Fermat's Last Theorem over number fields},
 Comment.\ Math.\ Helv.\ \textbf{93} (2018), 359--375.
 
+\bibitem{TaylorWiles1995}
+R.~Taylor and A.~Wiles, \emph{Ring-theoretic properties of certain Hecke algebras},
+Ann.\ of Math.\ (2) \textbf{141} (1995), no.~3, 553--572.
+
+\bibitem{Turcas2018}
+G.~C.~\c{T}urca\c{s}, \emph{On Fermat's equation over some quadratic imaginary number fields},
+Res.\ Number Theory \textbf{4} (2018), Paper No.~24, 16~pp.
+
+\bibitem{Turcas2020}
+G.~C.~\c{T}urca\c{s}, \emph{On Serre's modularity conjecture and Fermat's equation over quadratic imaginary fields of class number one},
+J.\ Number Theory \textbf{209} (2020), 516--530.
+
 \bibitem{Wiles1995}
 A.~Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem},
-Ann.\ of Math.\ (2) \textbf{141} (1995), 443--551.
+Ann.\ of Math.\ (2) \textbf{141} (1995), no.~3, 443--551.
 
 \end{thebibliography}
 

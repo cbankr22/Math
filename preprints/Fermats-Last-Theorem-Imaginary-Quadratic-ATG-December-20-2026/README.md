@@ -16,7 +16,7 @@ This manuscript establishes five theorems extending OpenAI's December 2026 Cover
 
 ## Files
 
-- [`paper.pdf`](paper.pdf) — Compiled 17-page manuscript (pdfLaTeX).
+- [`paper.pdf`](paper.pdf) — Compiled 18-page manuscript (pdfLaTeX).
 - [`paper.tex`](paper.tex) — LaTeX source.
 - [`scripts/`](scripts/) — Portable Python 3 standard-library verification suite (exact rational interval arithmetic, independent Abel/UFD cross-checks, and exhaustive Gaussian Beal verifiers).
 
