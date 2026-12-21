@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Comment-stripped static audit across all 4 Lean libraries
+      - name: Comment-stripped static audit across all 8 Lean libraries
         run: |
           python3 - <<'PY'
           import pathlib, re, sys
@@ -72,6 +72,24 @@ jobs:
               "BinomialIrrThue": {
                   "atg_dihedral226_master", "atg_coverX_master", "atg_coverD_master",
               },
+              "QuantumGateATG": {
+                  "oai_fX08_master_spectral_bound",
+              },
+              "ArithDynamicsATG": {
+                  "oai_cover_f24_master_bound",
+                  "oai_cover_fX08_master_bound",
+                  "oai_cover_f18_master_bound",
+                  "oai_beal_theorem",
+                  "oai_catalan_euler_1738",
+              },
+              "DiophantineCombATG": {
+                  "oai_cover_D_master_bound",
+                  "oai_cover_X_master_bound",
+              },
+              "WallSunSunATG": {
+                  "oai_emw_thm_A_progression_bstar",
+                  "oai_emw_cor_A_wieferich",
+              },
           }
           for lib, exp_set in expected.items():
               got = {a for _, a in axioms_by_lib.get(lib, [])}
@@ -85,7 +103,7 @@ jobs:
               print(f"ERROR: UniversalFLT custom axioms outside Main.lean: {uflt_bad}")
               sys.exit(1)
 
-          print("Static Lean audit PASSED across all 4 libraries.")
+          print("Static Lean audit PASSED across all 8 libraries.")
           PY
 
   lean-verify:
@@ -104,6 +122,14 @@ jobs:
             audit: AuditAxiomsBinomialIrrThue.lean
           - lib: UniversalFLT
             audit: AuditAxiomsUniversalFLT.lean
+          - lib: QuantumGateATG
+            audit: AuditAxiomsQuantumGate.lean
+          - lib: ArithDynamicsATG
+            audit: AuditAxiomsArithDyn.lean
+          - lib: DiophantineCombATG
+            audit: AuditAxiomsDiophComb.lean
+          - lib: WallSunSunATG
+            audit: AuditAxiomsWallSunSun.lean
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -129,7 +155,7 @@ jobs:
           fi
 
   python-verify:
-    name: Independent Python Verification Suites (Families 001-004)
+    name: Independent Python Verification Suites (Families 001-008)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -167,3 +193,19 @@ jobs:
         run: |
           python3 scripts/verify_univ_flt.py
           python3 scripts/verify_zeta5_low_exp.py
+
+      - name: Run Family 005 exact rational verifier (Quantum Gates & f_X0(8))
+        working-directory: preprints/Quantum-Gate-Separation-and-Flattening-ATG-December-21-2026
+        run: python3 scripts/verify_quantum_gates.py
+
+      - name: Run Family 006 exact rational verifier (Arithmetic Dynamics & Arboreal Galois)
+        working-directory: preprints/Arithmetic-Dynamics-Arboreal-Galois-and-S-Integral-Orbits-ATG-December-21-2026
+        run: python3 scripts/verify_arith_dynamics.py
+
+      - name: Run Family 007 exact rational verifier (Diophantine Tuples & 4-Full Combinatorics)
+        working-directory: preprints/Kth-Power-Diophantine-Tuples-and-4Full-Additive-Combinatorics-ATG-December-21-2026
+        run: python3 scripts/verify_dioph_comb.py
+
+      - name: Run Family 008 exact rational verifier (Wall-Sun-Sun, Lucas-Wieferich & Graves-Murty)
+        working-directory: preprints/Non-Wall-Sun-Sun-Lucas-Wieferich-and-Graves-Murty-Primes-ATG-December-21-2026
+        run: python3 scripts/verify_wall_sun_sun.py

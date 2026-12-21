@@ -2,7 +2,29 @@
 
 This log records new result families, manuscripts, formalization upgrades, and any errata or retractions.
 
-## December 21, 2026
+## December 21, 2026 (v3.0.0 — Cross-Field ATG Expansion)
+
+**Four New Cross-Field ATG Flagship Families Added — Families 005, 006, 007, and 008 (`+41,081` Lines of Lean 4.34.1, `+110` Pages)**
+
+- **Family 005 — Quantum Computation, Quantum Chaos & Non-Commutative Diophantine Separation via $f_{X_0(8)}$** ([Family 005](CONTENTS.md#family-005)):
+  - Expands ATG into **mathematical physics, quantum computation, and quantum chaos** via the pure-$\mathbb{Q}$ degree-$12$ modular Belyi cover $f_{X_0(8)}(u) = \frac{4(u^4-u^2+1)^3}{27 u^4(u^2-1)^2}$ (strictly Part I of `OAI-Height`, zero Section 10 / `cor:V-CM` / $L \ge 3$ jets).
+  - Proves **Unitarity Annihilates the $r_1 + r_2 = 2$ Signature Wall** over arbitrary totally real degree-$d$ fields ($\Delta_\infty \equiv 0$, $\delta_A \ge 0.072968$, zero $\log d$ via $\tau_3 = 23/12$), sub-Liouville separation and Bourgain–Gamburd flattening lifts ($1.0000 \to 1.07871$) for LPS/Clifford+$V$ ($\Gamma_p$), single-qubit Clifford+$T$ in maximal order $\mathcal{O}_{2O}$, arbitrary $m$-qubit Clifford+$T$+CNOT in $U(2^m)$, all 5 Parzanchevski–Sarnak Super-Golden Gates, Evra–Parzanchevski $PU(3)$, degree-$3$ totally real cubic $m$-qutrit Clifford+$T$+CSUM over $\mathbb{Q}(2\cos\frac{2\pi}{9})$, and target-gate synthesis depth lower bounds ($2.15742\log(1/\varepsilon) - O(\log q)$).
+  - Manuscript: [`paper.pdf`](preprints/Quantum-Gate-Separation-and-Flattening-ATG-December-21-2026/paper.pdf) (31 pages, 26 verified citations); Python exact rational verifier: [`verify_quantum_gates.py`](preprints/Quantum-Gate-Separation-and-Flattening-ATG-December-21-2026/scripts/verify_quantum_gates.py); Lean 4.34.1 library: [`lean/QuantumGateATG/`](lean/QuantumGateATG/) (`12,653` lines, **strictly 1 published ATG axiom** across 25 flagship theorems, 0 warnings, 0 `sorry`, 0 `native_decide`).
+- **Family 006 — Arithmetic Dynamics, Uniform Strong Dynamical Zsigmondy, Arboreal Galois & Silverman $S$-Integral Orbits** ([Family 006](CONTENTS.md#family-006)):
+  - Expands ATG into **arithmetic dynamics and arboreal Galois theory** via $f_{24}$, $f_{X_0(8)}$, and $f_{18}$ (strictly Part I of `OAI-Height` + `OAI-Beal`).
+  - Proves an 8-line exact $K = 1$ universal growth trichotomy over all non-PCF $c \in \mathbb{Q}$ and all $d \ge 2$, slashing Mandelbrot Strong Dynamical Zsigmondy to $N_0(2) = 11$ ($\max\mathcal{Z}^{(3)} \le 10$) and proving $N_0^{\mathrm{gal}}(d) = 3, N_0^{\mathrm{ATG}}(d) = 4$ for all $d \ge 20$ to infinity ($N_0(d) = 4$ for all $d \ge 18$); proves unconditional stability, uniform finite-index arboreal Galois ($\le d^{d-1}$ for every odd prime $d \ge 23$), and the exact prime-divisor density dichotomy ($0$ on $p \equiv 1 \pmod d$ over $\mathbb{Q}(\zeta_d)$ vs. exact density $\frac{d-2}{d-1}$ for $\{f_c^n(0)\}$ over $\mathbb{Q}$); proves tower-free $|S|$-independent polynomial Silverman $S$-integral orbit bounds for all quadratic and unicritical maps, plus universal Szpiro ratio $\sigma_E \le 627.95 < 628$ and Mordell powerful EDS bounds.
+  - Manuscript: [`paper.pdf`](preprints/Arithmetic-Dynamics-Arboreal-Galois-and-S-Integral-Orbits-ATG-December-21-2026/paper.pdf) (31 pages, 30 verified citations); Python exact rational verifier: [`verify_arith_dynamics.py`](preprints/Arithmetic-Dynamics-Arboreal-Galois-and-S-Integral-Orbits-ATG-December-21-2026/scripts/verify_arith_dynamics.py); Lean 4.34.1 library: [`lean/ArithDynamicsATG/`](lean/ArithDynamicsATG/) (`12,814` lines, 52 zero-axiom core theorems + 5 ATG axioms, 0 warnings, 0 `sorry`, 0 `native_decide`).
+- **Family 007 — $k$-th Power Diophantine Tuples ($k \ge 12$), $k$-Full Extensions & $4$-Full Additive Combinatorics** ([Family 007](CONTENTS.md#family-007)):
+  - Expands ATG into **Diophantine and additive combinatorics** via Covers $D$ and $X$ with zero computer search and zero Baker linear forms.
+  - Crushes the 23-year-old Bugeaud–Dujella record for $k$-th power Diophantine quadruples from $k \ge 177 \to k \ge 12$ ($C_k \le 3$, zero search), kills quintuples for all $k \ge 6$ ($C_k \le 4$, zero Baker, zero search), proves explicit tower-free polynomial bounds for all $k$-full Diophantine extensions ($k \ge 4$), and proves $Y - X \ge 0.022411\,Y^{0.065353}$ for all $X < Y \in \mathcal{P}_4$, settling Ostmann additive indecomposability and ruling out infinite Dietmann–Elsholtz Hilbert cubes in $\mathcal{P}_4$.
+  - Manuscript: [`paper.pdf`](preprints/Kth-Power-Diophantine-Tuples-and-4Full-Additive-Combinatorics-ATG-December-21-2026/paper.pdf) (27 pages, 28 verified citations); Python exact rational verifier: [`verify_dioph_comb.py`](preprints/Kth-Power-Diophantine-Tuples-and-4Full-Additive-Combinatorics-ATG-December-21-2026/scripts/verify_dioph_comb.py); Lean 4.34.1 library: [`lean/DiophantineCombATG/`](lean/DiophantineCombATG/) (`7,014` lines, 2 published ATG axioms, 0 warnings, 0 `sorry`, 0 `native_decide`).
+- **Family 008 — Non-Wall–Sun–Sun Primes, Real-Quadratic Non-Lucas–Wieferich Primes & Graves–Murty in APs** ([Family 008](CONTENTS.md#family-008)):
+  - Expands ATG into **computational number theory and cryptographic primality testing** (Baillie–PSW resistance) via a single published progression theorem (`OAI-EMW` Theorem 15.3; zero new covers, zero search, zero tower).
+  - Proves the first unconditional tower-free $\gg \log X$ lower bound for non-Wall–Sun–Sun primes ($\mathcal{W}_{\mathrm{Fib}}(X) > 0.106081\log X - 22.15$ for all $X \ge 2$), universal real-quadratic non-Lucas–Wieferich primes for every fundamental unit $\varepsilon_d$, and quantitative tower-free Graves–Murty $\gg \log X$ lower bounds in arithmetic progressions (base-$a$ $q^m, q \ge 11$; Lucas/Wall–Sun–Sun $q^m, q \ge 5$, incl. Fibonacci $k = 5^m$).
+  - Manuscript: [`paper.pdf`](preprints/Non-Wall-Sun-Sun-Lucas-Wieferich-and-Graves-Murty-Primes-ATG-December-21-2026/paper.pdf) (21 pages, 23 verified citations); Python exact rational verifier: [`verify_wall_sun_sun.py`](preprints/Non-Wall-Sun-Sun-Lucas-Wieferich-and-Graves-Murty-Primes-ATG-December-21-2026/scripts/verify_wall_sun_sun.py); Lean 4.34.1 library: [`lean/WallSunSunATG/`](lean/WallSunSunATG/) (`8,600` lines, strictly 2 `OAI-EMW` axioms, 0 warnings, 0 `sorry`, 0 `native_decide`).
+- Expanded GitHub Actions CI (`.github/workflows/ci.yml`) to statically audit, build, and `#print axioms`-verify all **8 Lean 4.34.1 libraries (`79,762` total lines across `65` files)** in parallel matrix jobs alongside all **17 Python verification suites**.
+
+## December 21, 2026 (v2.0.0)
 
 **Three New ATG-Expansion Result Families Added — Families 002, 003, and 004 (`+25,492` Lines of Lean 4.34.1)**
 
@@ -31,7 +53,7 @@ This log records new result families, manuscripts, formalization upgrades, and a
 
 **Family 001 Adversarial Audit Completed (Bulletproofing Pass)**
 
-- Audited Family 001 line-by-line against OpenAI's published `Beal` and `Height` LaTeX sources (`build/main.tex`) and Lean 4.34.1 modules (`openai/math`); corrected 7 exact lemma/equation numbers, filled in $k \in \{8, 9, 10\}$ in Proposition 2.3, and expanded `CoverX.lean` (`527` lines, `32` pure-kernel `decide` certificates; total `13,115` lines).
+- Audited Family 001 line-by-line against OpenAI's published `Beal` and `Height` LaTeX sources (`build/main.tex`) and Lean 4.34.1 modules (`openai/math`); corrected 7 exact lemma/equation numbers, filled in $k \in \{8, 9, 10\}$ in Proposition 2.3, and expanded `CoverX.lean` (`527` lines, `32` pure-kernel `decide` certificates; total `13,189` lines).
 
 **Repository Reorganized into Multi-Family Collection Layout**
 

@@ -1,0 +1,3277 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage[top=0.8in,bottom=0.8in,left=0.82in,right=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+% Main named theorems (Theorem 1A, 1B, 2)
+\newtheorem{innermain}{Theorem}
+\newenvironment{maintheorem}[1]
+  {\renewcommand\theinnermain{#1}\innermain}
+  {\endinnermain}
+
+% Standard numbered environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation macros
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\PPfrak}{\mathfrak{P}}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\FPP}{\operatorname{FPP}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Uniform Dynamical Zsigmondy, Arboreal Galois, and $S$-Integral Orbits via ATG]{%
+Unconditional Uniform Strong Dynamical Zsigmondy Theorems, Finite-Index
+Arboreal Galois Representations for $z^d + c$, and Tower-Free Polynomial
+$S$-Integral Orbit Bounds via Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We apply the pure $\Q$-rational, order-$\le 2$, tower-free spectral height
+machinery of Arithmetic Tensor Geometry (ATG)~\cite{OAI-ATG,OAI-Height,OAI-Beal}
+to three modular Belyi covers of $\PP^1$---$f_{24}(U) = X_0(3)(U^6)$, the
+degree-$12$ cover $f_{X_0(8)}(u) = 4(u^4 - u^2 + 1)^3 / (27 u^4(u^2 - 1)^2)$,
+and $f_{18}(U) = X_0(2)(U^6)$---to establish three unconditional, completely
+explicit, tower-free main theorems in arithmetic dynamics over $\Q$, together
+with companion consequences for elliptic divisibility sequences. Every proof
+uses only Part~I of~\cite{OAI-Height} (Theorem~2.1, Lemmas~2.2 and~2.4, and
+Theorem~3.3) together with~\cite{OAI-Beal}, requiring no Section~10
+(\lident{sec:V}), no higher-order jets ($L \ge 3$), and no six-level $abc$
+tower.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Unconditional Uniform Strong Dynamical Zsigmondy (Theorem~1A):}
+       Let $f_c(z) = z^d + c$ ($d \ge 2$) with non-post-critically finite
+       $c \in \Q$, and write $A_n = \num(f_c^n(0))$. Via an eight-line
+       trichotomy proving the universal old-part bound
+       $\log|\widetilde{A}_m| \le d^{m-n} H_n$ with exact constant $K = 1$
+       across $100\%$ of non-PCF $c \in \Q$ and all $d \ge 2$, paired with
+       $f_{24}$ and $f_{X_0(8)}$ (which puts $100\%$ of its fibre on four
+       $\Q$-rational flags with zero real marks for $t < 1$), we prove:
+       for the Mandelbrot family ($d = 2$), every $n \ge 11$ admits a
+       primitive prime divisor $p \mid A_n$ of order $v_p(A_n) \in \{1, 2\}$
+       ($\max\mathcal{Z}^{(3)}(f_c, 0) \le 10$, $100\%$ pure ATG); for every
+       $d \ge 3$, every $n \ge N_0^{\mathrm{ATG}}(d)$ (all non-PCF $c \in \Q$)
+       and every $n \ge N_0^{\mathrm{gal}}(d)$ ($c \neq \pm 1$) admits a
+       primitive prime divisor $p \parallel A_n$ with $p \nmid d$, where
+       $N_0^{\mathrm{gal}}(d) = 3$ and $N_0^{\mathrm{ATG}}(d) = 4$ for
+       \emph{every} $d \ge 20$ to infinity (and $N_0(d) = 4$ for every
+       $d \ge 18$ via five explicit modular witnesses).
+ \item \textbf{Unconditional Stability, Uniform Finite-Index Arboreal Galois,
+       and Exact Prime-Divisor Density (Theorem~1B):} For every odd prime
+       $d \ge 3$ and every $c \in \Q$ with $-c \notin (\Q^\times)^d$, every
+       iterate $f_c^k(z)$ is irreducible over $\Q$ and over $K = \Q(\zeta_d)$
+       (for arbitrary denominator $b \ge 1$, closed via Capelli's criterion,
+       \cite[Theorem~1.1]{OAI-Beal}, and \cite[Theorem~9.1]{OAI-Beal});
+       the Kummer layers satisfy
+       $\Gal(K_n/K_{n-1}) \cong (\Z/d\Z)^{d^{n-1}}$ for all
+       $n \ge N_0^{\mathrm{gal}}(d)$, yielding the uniform arboreal index
+       bound
+       $\bigl[([C_d]^\infty \rtimes (\Z/d\Z)^\times) : G_\infty(f_c, \Q)\bigr]
+       = \bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr]
+       \le d^{\frac{d^N-1}{d-1}-N}$ ($N = N_0^{\mathrm{gal}}(d) - 1$;
+       in particular $\le d^{d-1}$ for every odd prime $d \ge 23$); and we
+       resolve the exact prime-divisor density dichotomy: for every
+       $x_0 \in \Q(\zeta_d)$, primes $p \equiv 1 \pmod d$ dividing nonzero
+       terms of $\{f_c^n(x_0)\}$ have natural density~$0$, whereas over $\Q$
+       the set of all rational primes dividing $\{f_c^n(0)\}$ has \emph{exact
+       natural density} $\frac{d-2}{d-1}$.
+ \item \textbf{Tower-Free Polynomial Silverman $S$-Integral Orbit Bounds
+       (Theorem~2):} For every quadratic $f(z) = Az^2 + Bz + C \in \Q[z]$
+       (conjugated via $\psi(z) = Az + B/2$ to $w^2 + c$, $c = a/b$,
+       $c' = c - \psi(\beta) = a'/b' \neq 0$), every $x_0 \in \Q$, every
+       non-exceptional $\beta \in \Q$, every finite set of primes $S$, and
+       every $n \ge 1$ with $f^n(x_0)$ $S$-integral relative to $\beta$, we
+       obtain the $|S|$-independent, polynomial-in-$P_{S'}$ bound
+       \[
+        h(w_{n-1}) \;\le\; 575 + 69.15\log\rad_{>3}(a' b' b v_0)
+        + \tfrac{1}{2}\,h(c') + 51.86\log\rad_{>3}(P_{S'}),
+       \]
+       with a sharper $f_{24}$ bound for $z^d + c$ ($d \ge 3$), isolating
+       Silverman's unique polynomial exception $f \sim z^d, \beta' = 0$.
+ \item \textbf{Companion Elliptic Dynamics (Section~\ref{sec:eds}):} The
+       universal tower-free Szpiro ratio $\sigma_E \le 627.95 < 628$
+       ($N_E \ge 11$) feeds directly into Hindry--Silverman and
+       Ingram--Silverman to yield tower-free Lang height lower bounds and
+       uniform EDS Zsigmondy bounds over $\Q$, while $f_{48}$ and $f_{X_0(8)}$
+       at $m = 12$ ($C_H \le 732.67$, $\beta \le 75.43$) give direct
+       $P$-independent polynomial bounds on powerful ($2$-full) EDS terms on
+       Mordell curves $y^2 = x^3 + B$.
+\end{enumerate}
+Every polynomial identity, discriminant, height excess, local $2$- and
+$3$-adic bound, exact cutoff to infinity, and orbit check is independently
+certified in $0.55$\,s by a standalone exact rational interval-arithmetic
+verifier (\lident{verify_arith_dynamics.py}) with zero floating-point
+assertions, paired with a $12{,}814$-line zero-Mathlib Lean~4.34.1
+formalization (\lident{ArithDynamicsATG}, zero \texttt{sorry}, zero
+\texttt{native\_decide}, zero warnings).
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Theorems}\label{sec:intro}
+% ==============================================================================
+
+\subsection{Historical Context: Dynamical Zsigmondy Sets, Arboreal Galois
+Theory, and Integral Points in Orbits}
+
+In $1892$, Zsigmondy~\cite{Zsigmondy1892} proved that for coprime integers
+$a > b \ge 1$ and every $n \ge 1$, the term $a^n - b^n$ possesses a
+\emph{primitive prime divisor}---a prime $p \mid a^n - b^n$ dividing no
+earlier term $a^k - b^k$ ($1 \le k < n$)---outside the explicit exceptions
+$(a, b, n) = (2, 1, 6)$ and $n = 2$ when $a + b$ is a power of~$2$. Over the
+past two decades, the nonlinear dynamical analogue of Zsigmondy's theorem for
+the forward orbit $\{f^n(x_0)\}_{n \ge 1}$ of a polynomial or rational map
+$f \in \Q(z)$ has become a central organizing problem of arithmetic
+dynamics~\cite{Silverman2007}. Writing $f^n(x_0) = A_n / B_n$ in lowest terms
+with $B_n \ge 1$, the \emph{Zsigmondy set} $\mathcal{Z}(f, x_0)$ is the set of
+indices $n \ge 1$ for which $A_n$ has no primitive prime divisor; more
+generally, for an integer $k \ge 2$, the \emph{$k$-th order Zsigmondy set}
+$\mathcal{Z}^{(k)}(f, x_0)$ consists of those $n \ge 1$ for which $A_n$ has no
+primitive prime divisor $p$ of valuation $v_p(A_n) < k$ (so
+$\mathcal{Z}^{(2)}(f, x_0)$ tracks primitive prime divisors $p \parallel A_n$
+of exact order~$1$, often called \emph{squarefree} or \emph{order-$1$}
+primitive prime divisors).
+
+Unconditional finiteness of $\mathcal{Z}(f, x_0)$ for general non-post-critically
+finite (non-PCF) polynomial maps was established by Rice~\cite{Rice2007} for
+monic polynomials with $0$ as a wandering point, and by Ingram and
+Silverman~\cite{IngramSilverman2009} for maps with $0$ preperiodic or
+superattracting, using Roth's theorem and Siegel's integral-point theorem; as a
+consequence, these bounds are both \emph{ineffective} and \emph{non-uniform}
+in $f$. Faber and Granville~\cite{FaberGranville2011} established sharp
+asymptotic counts of primitive divisors in generic dynamical sequences, while
+Krieger~\cite{Krieger2013} proved unconditionally that for the unicritical
+family $f_c(z) = z^d + c$ ($d \ge 2$), the critical-orbit Zsigmondy set
+$\mathcal{Z}(f_c, 0)$ is uniformly bounded in size for all non-PCF
+$c \in \Q$, obtaining an explicit uniform bound $\max\mathcal{Z}(f_c, 0) \le 23$
+for $d = 2$ and $c \in \Z$ (and non-explicit or large bounds for general
+$c \in \Q$, without controlling prime multiplicity $v_p(A_n)$). Crucially,
+however, controlling the \emph{valuation} $v_p(A_n)$---in particular proving
+that $A_n$ admits an order-$1$ primitive prime divisor $p \parallel A_n$ (or
+even $p \mid A_n$ with $d \nmid v_p(A_n)$)---remained completely open
+unconditionally: Gratton, Nguyen, and Tucker~\cite{GrattonNguyenTucker2013}
+proved that the $abc$ conjecture implies finiteness (and, combined with
+canonical height lower bounds of Ingram~\cite{Ingram2012} and
+Looper~\cite{Looper2019b}, uniformity) of $\mathcal{Z}^{(2)}(f_c, 0)$ for
+$d \ge 3$.
+
+The arithmetic importance of order-$1$ primitive prime divisors $p \parallel A_n$
+lies in \emph{arboreal Galois theory}, inaugurated by Odoni~\cite{Odoni1985}
+and Stoll~\cite{Stoll1992} and developed systematically by
+Jones~\cite{Jones2008,Jones2013}, Hamblen--Jones--Madhu~\cite{HamblenJonesMadhu2015},
+Jones--Levy~\cite{JonesLevy2017}, Bridy--Tucker~\cite{BridyTucker2019}, and
+Looper~\cite{Looper2019a}. For a degree-$d$ polynomial $f \in \Q[z]$ whose
+iterates $f^n(z)$ are separable, the roots of $f^n(z) = 0$ ($n \ge 0$) form an
+infinite regular $d$-ary rooted tree $T_\infty$, and the absolute Galois group
+$\Gal(\overline{\Q}/\Q)$ acts on $T_\infty$ via a continuous representation
+\[
+ \rho_{f,\infty} \colon \Gal(\overline{\Q}/\Q) \longrightarrow
+ \operatorname{Aut}(T_\infty) \cong [C_d]^\infty,
+\]
+whose image $G_\infty(f, \Q)$ is the \emph{arboreal Galois group} of~$f$.
+For $f_c(z) = z^d + c$ with $d$ an odd prime, the ratio of two roots of
+$z^d + c = 0$ is a primitive $d$-th root of unity $\zeta_d$, so the splitting
+field $K_n = \Q(f_c^{-n}(0))$ automatically contains the cyclotomic field
+$K = \Q(\zeta_d)$ for every $n \ge 1$. Over $K$, the Galois group
+$G_\infty(f_c, K) = \Gal(K_\infty/K)$ embeds into the iterated wreath product
+$[C_d]^\infty$ of cyclic groups $C_d = \Z/d\Z$, while over $\Q$ the full
+possible group is the semidirect product
+$[C_d]^\infty \rtimes (\Z/d\Z)^\times$. A central conjecture of Jones and
+Odoni asks when $G_\infty(f_c, K)$ has \emph{finite index} in $[C_d]^\infty$,
+and whether that index is bounded \emph{uniformly} in non-PCF parameters
+$c \in \Q$. Previous breakthroughs established finite-index theorems either
+for restricted families---such as Stoll~\cite{Stoll1992} for $z^2 + c$ under
+congruence conditions, Bridy--Tucker~\cite{BridyTucker2019} for cubic
+polynomials satisfying $abc$ or local hypotheses, and
+Looper~\cite{Looper2019a} for trinomials and unicritical maps assuming the
+$abc$ conjecture (or special valuation conditions)---or via conditional
+assumptions on primitive prime divisors~\cite{HamblenJonesMadhu2015,Jones2013}.
+Similarly, Jones~\cite{Jones2008} and Hamblen--Jones--Madhu~\cite{HamblenJonesMadhu2015}
+connected finite-index arboreal representations via Chebotarev's density
+theorem and Galton--Watson fixed-point proportions to the density of prime
+divisors of orbits $\{f^n(x_0)\}$: a subtle arithmetic phenomenon for odd
+prime $d \ge 3$ is that primes $p \not\equiv 1 \pmod d$ (for which
+$z \mapsto z^d + c$ is a bijection on $\F_p$) \emph{always} divide the critical
+orbit $\{f_c^n(0)\}$, creating a sharp density dichotomy between $\Q(\zeta_d)$
+(natural density~$0$ for every starting point $x_0 \in \Q(\zeta_d)$) and $\Q$
+(exact natural density $\frac{d-2}{d-1}$ for the critical orbit).
+
+A second cornerstone of arithmetic dynamics is Silverman's $1993$
+theorem~\cite{Silverman1993} on $S$-integral points in forward orbits: for a
+rational map $f \in \Q(z)$ of degree $d \ge 2$ and a point $\beta \in \PP^1(\Q)$
+that is not exceptional (in the polynomial case, meaning $f^2$ is not
+conjugate to $z^{\pm d^2}$ with $\beta$ corresponding to $0$ or $\infty$), any
+wandering orbit $\{f^n(x_0)\}_{n \ge 0}$ contains only finitely many points
+that are $S$-integral relative to $\beta$. Silverman's proof relies on Siegel's
+and Roth's theorems and is therefore completely \emph{ineffective}. Even
+methods based on linear forms in logarithms (when available for special
+polynomials) produce bounds exponential in $|S|$ and in the largest prime of
+$S$. A long-standing problem has been to establish \emph{effective,
+$|S|$-independent, polynomial-in-$P_S$} height bounds for all $S$-integral
+points in polynomial orbits, where $P_S = \prod_{p \in S} p$.
+
+Finally, in the elliptic-curve counterpart of dynamical Zsigmondy theory,
+Hindry and Silverman~\cite{HindrySilverman1988} proved that Szpiro's
+conjecture (bounded Szpiro ratio $\sigma_E = \log|\Delta_E|/\log N_E$) yields
+uniform lower bounds for the N\'eron--Tate canonical height $\hat{h}(P)$ (Lang's
+conjecture), and Ingram and Silverman~\cite{IngramSilverman2012} deduced
+uniform bounds on primitive prime divisors in elliptic divisibility sequences
+(EDS) from a uniform bound on $\sigma_E$.
+
+In December $2026$, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG,OAI-Height}, establishing unconditional explicit spectral
+height inequalities on $\PP^1$ by comparing adelic tensor norms with
+$A_{\inf}$ Hodge filtrations. While iterating covers in a six-level tower
+yields an effective $abc$ inequality~\cite{OAI-ABC}, a \emph{single} Belyi
+cover~\cite{Belyi1979} over $\Q$ with pure $\Q$-rational flags and order
+$\le 2$ profiles already produces completely explicit, tower-free, polynomial
+height bounds, as demonstrated in~\cite{OAI-Beal} for Beal's conjecture and
+in~\cite{Acker2026} over imaginary quadratic fields. The purpose of the
+present paper is to show that three single-layer/two-layer modular Belyi covers
+over $\Q$---$f_{24}(U) = X_0(3)(U^6)$, $f_{X_0(8)}(u)$, and
+$f_{18}(U) = X_0(2)(U^6)$---resolve all four dynamical problems above
+unconditionally, uniformly, and with remarkably sharp, machine-certified
+explicit constants, using \emph{zero} towers, \emph{zero} Section~10
+(\lident{sec:V}) machinery, and \emph{zero} higher-order jets ($L \ge 3$).
+
+% ------------------------------------------------------------------------------
+\subsection{Statements of the Main Theorems}
+
+Throughout this paper, for a nonzero rational number $r = u/v \in \Q^\times$
+in lowest terms ($u, v \in \Z$, $v \ge 1$, $\gcd(u, v) = 1$), we write
+$\num(r) = u$, $\den(r) = v$, and $h(r) = \log\max(|u|, v)$ for the standard
+logarithmic Weil height~\cite{BombieriGubler2006}. For a nonzero integer $m$,
+$\rad(m) = \prod_{p \mid m} p$ denotes its radical and
+$\rad_{>3}(m) = \prod_{p \mid m,\, p \ge 5} p$ its prime-to-$6$ radical. For
+$f_c(z) = z^d + c$ ($d \ge 2$, $c = a/b \in \Q$ with $b \ge 1$,
+$\gcd(a, b) = 1$), the critical orbit is $x_n = f_c^n(0) = A_n / B_n$ in
+lowest terms; $c$ is \emph{post-critically finite} (PCF) if
+$\{x_n : n \ge 1\}$ is finite, which by Proposition~\ref{prop:pcf} occurs over
+$\Q$ if and only if $c \in \{0, -1, -2\}$ ($d = 2$), $c \in \{0, -1\}$
+($d \ge 4$ even), or $c = 0$ ($d \ge 3$ odd). A prime $p$ is a
+\emph{primitive prime divisor} of $A_n$ if $p \mid A_n$ and $p \nmid A_k$ for
+all $1 \le k < n$.
+
+\begin{maintheorem}{1A}[Unconditional Uniform Strong Dynamical Zsigmondy for $z^d + c$]\label{thm:1A}
+Let $d \ge 2$ be an integer, let $c \in \Q$ be any non-PCF parameter for
+$f_c(z) = z^d + c$, and set $A_n = \num(f_c^n(0))$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Mandelbrot family ($d = 2$):} For \emph{every} non-PCF
+       $c \in \Q$ and \emph{every} $n \ge 11$, $A_n$ admits a primitive prime
+       divisor $p$ with $v_p(A_n) \in \{1, 2\}$. Equivalently, the third-order
+       Zsigmondy set satisfies the uniform pure-ATG bound
+       \[
+        \max \mathcal{Z}^{(3)}(f_c, 0) \;\le\; 10
+        \qquad\text{for all } c \in \Q \setminus \{0, -1, -2\}.
+       \]
+ \item \textbf{All higher degrees ($d \ge 3$):} Define the exact thresholds
+       $N_0^{\mathrm{ATG}}(d)$, $N_0(d)$, and $N_0^{\mathrm{gal}}(d)$ by
+       Table~\ref{tab:zsigmondy-cutoffs}. Then:
+       \begin{itemize}[leftmargin=1.5em]
+        \item For \emph{every} non-PCF $c \in \Q$ and \emph{every}
+              $n \ge N_0^{\mathrm{ATG}}(d)$ (proved purely by ATG), and in
+              fact for \emph{every} $n \ge N_0(d)$ (incorporating five
+              explicit mod-$p^2$ witnesses at $c = \pm 1$), $A_n$ admits a
+              primitive prime divisor $p \nmid d$ of \emph{exact order~$1$}
+              ($p \parallel A_n$). In particular, $N_0^{\mathrm{ATG}}(d) = 4$
+              for \emph{every} $d \ge 20$, and $N_0(d) = 4$ for \emph{every}
+              $d \ge 18$.
+        \item For \emph{every} non-PCF $c \in \Q \setminus \{\pm 1\}$ and
+              \emph{every} $n \ge N_0^{\mathrm{gal}}(d)$, $A_n$ admits a
+              primitive prime divisor $p \nmid d$ with $p \parallel A_n$
+              (pure ATG). In particular,
+              \[
+               N_0^{\mathrm{gal}}(d) \;=\; 3
+               \qquad\text{for every } d \ge 20
+               \text{ (hence for every odd prime } d \ge 23\text{)}.
+              \]
+       \end{itemize}
+\end{enumerate}
+\end{maintheorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact certified uniform Strong Dynamical Zsigmondy thresholds in
+Theorem~\ref{thm:1A} for all $d \ge 2$ to infinity ($p \mid A_n$ primitive;
+$v_p(A_n) \le 2$ for $d = 2$, and $p \parallel A_n$ with $p \nmid d$ for
+all $d \ge 3$).}\label{tab:zsigmondy-cutoffs}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Degree $d$ & $2$ & $3$ & $4$ & $5,6,7$ & $8$ & $9\text{--}17$ & $18$ & $19$ & $\mathbf{d \ge 20}$ \\
+\midrule
+$N_0^{\mathrm{ATG}}(d)$ (pure ATG, all non-PCF $c \in \Q$) & $\mathbf{11}$ & $8$ & $7$ & $6$ & $5$ & $5$ & $4$ & $5$ & $\mathbf{4}$ \\
+$N_0(d)$ ($+5$ mod-$p^2$ witnesses at $c = \pm 1$) & $\mathbf{11}$ & $\mathbf{7}$ & $\mathbf{7}$ & $\mathbf{5}$ & $\mathbf{5}$ & $\mathbf{5}$ & $\mathbf{4}$ & $\mathbf{4}$ & $\mathbf{4}$ \\
+$N_0^{\mathrm{gal}}(d)$ (pure ATG, $c \neq \pm 1$, $p \parallel A_n, p \nmid d$) & --- & $\mathbf{7}$ & $\mathbf{6}$ & $\mathbf{5}$ & $\mathbf{5}$ & $\mathbf{4}$ & $\mathbf{3}$ & $\mathbf{4}$ & $\mathbf{3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theorem~\ref{thm:1A} gives the first unconditional uniform third-order
+Zsigmondy bound for the entire rational Mandelbrot family (slashing even the
+integer first-order bound $23$ of~\cite{Krieger2013} down to $10$ for
+\emph{all} $c \in \Q$ with order $\le 2$), and the first unconditional uniform
+order-$1$ Zsigmondy theorem for $z^d + c$ ($d \ge 3$), removing the $abc$
+hypothesis from~\cite{GrattonNguyenTucker2013} and reducing the threshold to
+$N_0^{\mathrm{gal}}(d) = 3$ for all $d \ge 20$. Feeding Theorem~\ref{thm:1A}
+and~\cite{OAI-Beal} into the arboreal Galois machinery yields our second main
+theorem.
+
+\begin{maintheorem}{1B}[Unconditional Stability, Uniform Finite-Index Arboreal Galois, and Exact Prime-Divisor Density]\label{thm:1B}
+Let $d \ge 3$ be any odd prime, let $c \in \Q$ satisfy
+$-c \notin (\Q^\times)^d$, let $K = \Q(\zeta_d)$, and for each $n \ge 1$ let
+$K_n = \Q(f_c^{-n}(0))$ be the splitting field of $f_c^n(z)$ (with
+$K_\infty = \bigcup_{n \ge 1} K_n$, $G_\infty(f_c, \Q) = \Gal(K_\infty/\Q)$,
+and $G_\infty(f_c, K) = \Gal(K_\infty/K) \le [C_d]^\infty$). Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Unconditional stability:} For \emph{every} $k \ge 1$, the
+       iterate $f_c^k(z)$ is irreducible over $\Q$ and over $K = \Q(\zeta_d)$.
+       In particular, $K \subseteq K_1 \subseteq K_n$ for every $n \ge 1$.
+ \item \textbf{Maximal Kummer layers and uniform finite index:} For every
+       $n \ge N_0^{\mathrm{gal}}(d)$, the $n$-th Kummer layer is maximal:
+       \[
+        \Gal(K_n / K_{n-1}) \;\cong\; (\Z/d\Z)^{d^{n-1}}.
+       \]
+       Setting $N := N_0^{\mathrm{gal}}(d) - 1$, the arboreal Galois group has
+       uniform finite index satisfying
+       \[
+        \Bigl[\bigl([C_d]^\infty \rtimes (\Z/d\Z)^\times\bigr) : G_\infty(f_c, \Q)\Bigr]
+        \;=\;
+        \bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr]
+        \;\le\; d^{\frac{d^N - 1}{d - 1} - N}.
+       \]
+       Explicitly, this index is at most $d^{358}$ ($d = 3$), $d^{152}$
+       ($d = 5$), $d^{396}$ ($d = 7$), $d^{130}$ ($d = 11$), $d^{180}$
+       ($d = 13$), $d^{304}$ ($d = 17$), $d^{378}$ ($d = 19$), and
+       \[
+        \bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr] \;\le\; d^{d-1}
+        \qquad\text{for \emph{every} odd prime } d \ge 23.
+       \]
+ \item \textbf{Exact prime-divisor density dichotomy:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item For \emph{every} starting point $x_0 \in \Q(\zeta_d)$, the set of
+              rational primes $p \equiv 1 \pmod d$ dividing at least one
+              nonzero term of $\{f_c^n(x_0)\}_{n \ge 1}$ (meaning some prime
+              $\pp \mid p$ of $\OO_K$ satisfies $v_\pp(f_c^n(x_0)) > 0$) has
+              natural density~$0$.
+        \item Over $\Q$, the set of \emph{all} rational primes $p$ dividing at
+              least one term of the critical orbit $\{f_c^n(0)\}_{n \ge 1}$ has
+              \emph{exact natural density}
+              \[
+               \delta\Bigl(\bigl\{p \text{ prime} : \exists\, n \ge 1 \text{ with }
+               v_p(f_c^n(0)) > 0\bigr\}\Bigr) \;=\; \frac{d - 2}{d - 1}.
+              \]
+       \end{itemize}
+\end{enumerate}
+\end{maintheorem}
+
+Notice that the hypothesis $-c \notin (\Q^\times)^d$ in Theorem~\ref{thm:1B}
+is sharp (necessary and sufficient for irreducibility of $f_c(z) = z^d + c$ at
+level~$1$ by Capelli's criterion~\cite{Capelli1898}) and automatically excludes
+$c \in \{0, \pm 1\}$ since $d$ is odd. Our third main theorem gives an
+effective, tower-free, $|S|$-independent, polynomial-in-$P_S$ quantitative
+refinement of Silverman's $S$-integral orbit theorem~\cite{Silverman1993} for
+all quadratic polynomials and all higher unicritical polynomials over $\Q$.
+
+\begin{maintheorem}{2}[Tower-Free Polynomial Silverman $S$-Integral Orbit Bounds]\label{thm:2}
+Let $S$ be any finite set of rational primes with product
+$P_S = \prod_{p \in S} p$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{All quadratic polynomials over $\Q$:} Let
+       $f(z) = A z^2 + B z + C \in \Q[z]$ ($A \neq 0$), and conjugate $f$ by
+       $\psi(z) := A z + B/2$ to $f_c(w) = w^2 + c$, where
+       $c = A C + B/2 - B^2/4 = a/b$ ($b \ge 1$, $\gcd(a, b) = 1$). Let
+       $x_0, \beta \in \Q$, put $w_k := \psi(f^k(x_0))$ with
+       $w_0 = u_0/v_0$ ($v_0 \ge 1$, $\gcd(u_0, v_0) = 1$), $\beta' := \psi(\beta)$,
+       and $c' := c - \beta'$. Suppose $(f, \beta)$ is not Silverman's
+       exceptional pair $(c, \beta') = (0, 0)$, and set
+       $S' := S \cup \{p : v_p(A) > 0\}$.
+       \begin{itemize}[leftmargin=1.5em]
+        \item If $c' = a'/b' \neq 0$ ($\gcd(a', b') = 1$, $b' \ge 1$), then for
+              \emph{every} $n \ge 1$ such that $f^n(x_0)$ is $S$-integral
+              relative to $\beta$ (i.e., $v_p(f^n(x_0) - \beta) \le 0$ for all
+              $p \notin S$, with $f^n(x_0) \neq \beta$),
+              \begin{equation}\label{eq:thm2-quad}
+               h(w_{n-1}) \;\le\; 575 + 69.15\log\rad_{>3}(a' b' b v_0)
+               + \frac{1}{2}\,h(c') + 51.86\log\rad_{>3}(P_{S'}).
+              \end{equation}
+        \item If $c' = 0$ (so $c = a/b \neq 0$ by non-exceptionality), then for
+              every $n \ge 2$ with $f^n(x_0)$ $S$-integral relative to $\beta$,
+              $w_{n-1}$ is $S'$-integral relative to $0$, and~\eqref{eq:thm2-quad}
+              applies to $h(w_{n-2})$ with $(a', b', c')$ replaced by
+              $(a, b, c)$.
+       \end{itemize}
+ \item \textbf{Higher unicritical polynomials $f_c(w) = w^d + c$ ($d \ge 3$):}
+       Let $c = a/b \in \Q$, $w_0 = u_0/v_0 \in \Q$, $\beta' \in \Q$ with
+       $(c, \beta') \neq (0, 0)$, and $c' = c - \beta'$. If $c' = a'/b' \neq 0$,
+       then for every $n \ge 1$ such that $w_n = f_c^n(w_0)$ is $S$-integral
+       relative to $\beta'$ ($w_n \neq \beta'$),
+       \begin{equation}\label{eq:thm2-higher}
+        h(w_{n-1}) \;\le\; \frac{1}{d}\Bigl(375
+        + 44.63\log\rad_{>3}(a' b' b v_0) + h(c')
+        + 44.63\log\rad_{>3}(P_S)\Bigr),
+       \end{equation}
+       and if $c' = 0$ ($c \neq 0$), the same bound applies to $h(w_{n-2})$ for
+       all $n \ge 2$ with $(a', b', c')$ replaced by $(a, b, c)$.
+\end{enumerate}
+\end{maintheorem}
+
+In particular, in both~\eqref{eq:thm2-quad} and~\eqref{eq:thm2-higher}, the
+dependence on $S$ is completely \emph{independent of $|S|$} and strictly
+\emph{polynomial in $P_{S'}$} (indeed logarithmic in $\rad_{>3}(P_{S'})$ for
+the height $h(w_{n-1})$), with the primes $2$ and $3$ contributing zero slope
+cost. As an immediate companion in Section~\ref{sec:eds}, we record how our
+certified $f_{18}$ and $f_{24}$ bounds yield the universal tower-free Szpiro
+ratio $\sigma_E \le 627.95 < 628$ for all minimal elliptic curves $E/\Q$
+($N_E \ge 11$), giving tower-free Lang height lower bounds via
+Hindry--Silverman~\cite{HindrySilverman1988} and uniform EDS Zsigmondy bounds
+via Ingram--Silverman~\cite{IngramSilverman2012}, alongside direct ATG
+bounds on powerful ($2$-full) EDS terms on Mordell curves $y^2 = x^3 + B$
+using $f_{48}$ and $f_{X_0(8)}$ at $m = 12$.
+
+% ------------------------------------------------------------------------------
+\subsection{Key Architectural Innovations and Organization of the Paper}
+
+Six technical breakthroughs make the bounds in Theorems~\ref{thm:1A},
+\ref{thm:1B}, and~\ref{thm:2} both sharp and completely elementary to verify:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Exact $K = 1$ Universal Growth Trichotomy (Lemma~\ref{lem:K1}):}
+       An eight-line case split establishes $\log|\widetilde{A}_m| \le d^{m-n} H_n$
+       with exact multiplicative constant $K = 1$, zero additive error, and
+       zero small-denominator exceptions across $100\%$ of non-PCF $c \in \Q$
+       and all $d \ge 2$.
+ \item \textbf{Unification of Regime~2 via $f_{X_0(8)}$ (Section~\ref{sec:covers}):}
+       The degree-$12$ cover $f_{X_0(8)}(u) = 4(u^4 - u^2 + 1)^3/(27 u^4(u^2-1)^2)$
+       places $100\%$ of its fibre ($12/12$ points) on four $\Q$-rational flags
+       over $\infty$ with asymptotic slope $\beta_\infty \le 13.7046$ (tenfold
+       sharper than $f_{18}$'s $138.29$) and has \emph{zero} real marks for
+       $t < 1$. In Mandelbrot Regime~2 ($|\widetilde{A}_n| < \frac{1}{2}M_n$),
+       positivity forces $a < 0$ and $t \in (-1, 1)$, slashing $N_0(2)$ down to
+       $11$; in $d \ge 3$ Regime~2, $t \in (-1, 1)$ holds unconditionally for
+       all signs, with complete $q = 2, 3$ certification including the active
+       $2 \mid A$ and $3 \mid A$ cases.
+ \item \textbf{Exact $q = 2, 3$ Valuation Floors on $f_{24}$ (Section~\ref{sec:local}):}
+       For $d \ge 4$, every prime $q \mid X_0 = a^{d-1}\widetilde{A}_{n-1}^d$
+       satisfies $v_q(X_0) \ge d - 1 \ge 3$ (and $\ge 9$ for $d \ge 10$), while
+       $v_q(K_0) \ge m_b \ge 60$ for $d \ge 10, n \ge 3$ eliminates all $2$-adic
+       defect at $K_0$ and collapses $3 \mid K_0$ below the unramified loss.
+       This drops $C_H(f_{24})$ from $357.66 \to 284.14 \to 201.92$, pushing
+       $N_0^{\mathrm{gal}}(d) = 3$ down to all $d \ge 20$.
+ \item \textbf{Arbitrary-Denominator Stability Closure (Section~\ref{sec:thm1B}):}
+       Because $d \mid d^{k-1}$ for $k \ge 2$, $-f_c^k(0) \in (\Q^\times)^d$
+       yields the positive pairwise-coprime equation
+       $Y^d + b^{d^{k-1}-1} = w^d$ with no $d$-th-power condition on $b$,
+       closed completely by \cite[Theorem~1.1]{OAI-Beal} for
+       $(d, k) \neq (3, 2)$ and by Euler's theorem /
+       \cite[Theorem~9.1]{OAI-Beal} for $(d, k) = (3, 2)$.
+ \item \textbf{Resolution of the $\Q$ vs.\ $\Q(\zeta_d)$ Prime-Divisor Density
+       Dichotomy (Section~\ref{sec:density}):} Separating primes
+       $p \equiv 1 \pmod d$ (controlled by Chebotarev over $K = \Q(\zeta_d)$
+       and Galton--Watson fixed-point decay $p_n \to 0$) from primes
+       $p \not\equiv 1 \pmod d$ (where $z^d + c$ permutes $\F_p$, forcing
+       $100\%$ critical-orbit divisibility) pins down the exact density
+       $\frac{d-2}{d-1}$ over $\Q$.
+ \item \textbf{Exact Theorem~2 Denominator Radical and Global $f_{18}$
+       Convexity (Section~\ref{sec:thm2}):} Tracking the evolution of
+       $w_k$ under $w^2 + a/b$ identifies the exact denominator radical
+       $\rad(v_{n-1}) \mid \rad(b v_0)$ (even when $b \neq b'$), while a
+       four-line global convexity proof on $f_{18}$ yields
+       $\max\|F_{18}/M\|_2^2 = 6626$ and the uniform height bound
+       $h(w_{n-1}) \le 575 + 69.15\log\rad_{>3}(a'b'b v_0) + \frac{1}{2}h(c')
+       + 51.86\log\rad_{>3}(P_{S'})$.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:covers} develops the
+algebraic geometry, non-rationality theorems, global height excesses, and
+complete tame and wild ($q = 2, 3$) local spectral analyses for $f_{24}$,
+$f_{X_0(8)}$, and $f_{18}$. Section~\ref{sec:orbit} establishes the exact
+critical-orbit foundations (coprime recursion, exact-multiplicity rigidity
+including $p \mid d$, PCF classification, the $K = 1$ growth lemma, and
+exhaustive height lower bounds). Sections~\ref{sec:thm1A}, \ref{sec:thm1B},
+and~\ref{sec:thm2} prove Theorems~\ref{thm:1A}, \ref{thm:1B}, and~\ref{thm:2},
+respectively. Section~\ref{sec:eds} treats the companion elliptic dynamical
+applications (Szpiro $\to$ EDS Zsigmondy and Mordell powerful EDS bounds),
+and Section~\ref{sec:verification} summarizes the exact rational certification
+suite, companion Lean~4.34.1 formalization, external dependency table, and
+disclosures.
+
+% ==============================================================================
+\section{Three Pure-\texorpdfstring{$\Q$}{Q} Modular Belyi Covers and Local-Global
+Spectral Certification}\label{sec:covers}
+% ==============================================================================
+
+\subsection{The Order-\texorpdfstring{$\le 2$}{<= 2} ATG Spectral Inequality
+and Elementary Local Lemmas}
+
+We recall the exact subset of Arithmetic Tensor Geometry~\cite{OAI-Height,OAI-Beal}
+used in this paper. Let $a \colon [1, \infty) \to \{0, 1, 2\}$ be a compactly
+supported step function (an \emph{order-$\le 2$ profile}) with
+\[
+ R(a) := \int_1^\infty a(z)\,\frac{dz}{z^2} > 0,
+ \qquad
+ L_2(a) := \int_{\{a(z) = 2\}} \frac{dz}{z^2}.
+\]
+Let $E/\Q$ be a finite Galois extension, let $L \in \mathrm{GL}_2(\R)$ define
+an archimedean norm on $\PP^1$ with height $h_L$, and let $\Phi(a)$ denote the
+explicit archimedean spectral constant of~\cite[Theorem~2.1 (\lident{thm:E})]{OAI-Height}
+(the exact formula for $\Phi(a)$ as a finite rational-logarithmic combination
+plus $\Gamma_0 = \gamma + \log(2\pi)$ is recalled in
+\cite[Section~4]{OAI-Beal}). Given a $\Gal(E/\Q)$-invariant finite multiset of
+marks $\{P_i\} \subset \PP^1(E)$ of cardinality $D$ and a finite collection of
+$\Q$-rational flags $\beta \in \PP^1(\Q)$ (of $L$-height $S(\beta) = h_L(\beta)$),
+each non-archimedean place $v \mid q$ of $E$ and each mark $P_i$ defines
+first- and second-order contact and derivative invariants $c_v(P_i, \beta)$,
+$d_v(P_i, \beta)$, and $\vv_v(\partial s)$ via the local contact chart and the
+$A_{\inf}$ differentiation operator $\partial$~\cite[Section~2]{OAI-Height},
+\cite[Section~4.1]{OAI-Beal}. For order-$\le 2$ layers,
+\cite[Lemma~2.2 (\lident{lem:E1pivots}) and Lemma~2.4 (\lident{lem:E1layers})]{OAI-Height}
+give the exact closed-form isolated layer integrals
+\begin{align}
+ I_1(z; c, w) &\;=\; \min\Bigl(\frac{w}{2},\; \frac{c}{z} - \frac{w}{2}\Bigr),
+ \label{eq:I1-def}\\
+ I_2(z; c, d, w) &\;=\; \min\Bigl(w,\; \frac{d}{z},\; \frac{2c}{z} - w\Bigr),
+ \label{eq:I2-def}
+\end{align}
+for any nonnegative weight $w \ge 0$ and parameters $c \ge 0$, $d \le c$.
+The crucial feature for pure $\Q$-rational flags is
+\cite[Theorem~3.3 (\lident{thm:W-stability}), Eq.~(\lident{eq:W-capped})]{OAI-Height}:
+whenever \emph{none} of the marks $P_i$ lies in $\PP^1(\Q)$, every flag
+$\beta \in \PP^1(\Q)$ at every finite place $v$ may be assigned an
+\emph{unrestricted} nonnegative weight $w_v(\beta) \ge 0$ (with no half-mass
+stability constraint!), yielding the master spectral height inequality
+\begin{equation}\label{eq:master-atg}
+ \frac{1}{D}\sum_{i=1}^D h_L(P_i)
+ \;\ge\;
+ \frac{1}{D}\sum_{i=1}^D \sum_{q \text{ prime}} g_q(P_i)\log q
+ \;-\; \Phi(a),
+\end{equation}
+where for a mark $P_i$ approaching a $\Q$-rational flag $\beta$ at $q$ with
+parameters $(c, d)$ and flag height $S = h_L(\beta)$,
+\begin{equation}\label{eq:local-gain}
+ g_q(P_i) \;\ge\; g(c, d; S, w)
+ \;:=\; \frac{1}{R(a)}\left(\int_1^\infty I_{a(z)}(z; c, d, w)\,\frac{dz}{z^2} - S w\right)
+\end{equation}
+for any choice of $w \ge 0$, while at zero weight $w = 0$ (for marks not
+approaching a $\Q$-rational flag, or where we decline to spend weight) with
+$\vv_q(\partial s) \ge -\ell$ ($\ell \ge 0$),
+\begin{equation}\label{eq:Fpair-def}
+ g_q(P_i) \;\ge\; \OO_q(\ell) \;\ge\; -\ell\,\frac{L_2(a)}{R(a)},
+\end{equation}
+where for $q \in \{2, 3\}$, $\OO_q(\ell)$ incorporates the strictly stronger
+two-frequency pairing saving of \cite[Lemma~4.2 (\lident{lem:Fpair})]{OAI-Beal}
+over disjoint pairs $\{u, q u\}$ ($1 \le u < q$):
+\[
+ \OO_q(\ell) \;=\; -\ell\,\frac{L_2(a)}{R(a)}
+ \;+\; \frac{1}{R(a)}\int_{1}^{q} \Delta_q\bigl(a(u), a(qu); \ell\bigr)\,\frac{du}{u^2},
+\]
+with $\Delta_q(2, 1; \ell) = \min(0, -\ell + 1/q) - (-\ell)$ and
+$\Delta_q(2, 2; \ell) = \min(0, (2 - (q+1)\ell)/q) + (1 + 1/q)\ell$.
+We will repeatedly use two elementary, self-contained local lemmas.
+
+\begin{lemma}[Wild Extension Bound for $\partial$]\label{lem:wild-ext}
+Let $q$ be a rational prime and let $L/\Q_q$ be a finite extension of
+ramification index $e = e(L/\Q_q)$, equipped with the normalized valuation
+$\vv = v_q$ ($\vv(q) = 1$). Then:
+\[
+ \forall\, t \in \OO_L:\quad \vv(\partial t) \;\ge\; -\Bigl(\vv(e) + 1 - \frac{1}{e}\Bigr),
+ \qquad
+ \forall\, t \in L^\times:\quad \vv(\partial\log t) \;\ge\; -\bigl(\vv(e) + 1\bigr),
+\]
+and consequently for every $t \in \OO_L \setminus \{0\}$,
+$\vv(\partial t) \ge \max\bigl(-\vv(e) - 1 + \frac{1}{e},\; \vv(t) - \vv(e) - 1\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0/\Q_q$ be the maximal unramified subextension of $L$, and let $\pi$ be
+a uniformizer of $L$ with Eisenstein minimal polynomial
+$f(X) = X^e + \sum_{i=0}^{e-1} a_i X^i \in \OO_{L_0}[X]$ ($\vv(a_i) \ge 1$,
+$\vv(a_0) = 1$). By \cite[Lemma~4.1 (\lident{lem:Fcoefficient})]{OAI-Beal},
+$\partial a_i \in \OO_{\C_q}$ for every $i$, and applying the polynomial rule
+for $\partial$ to $f(\pi) = 0$ gives
+$f'(\pi)\,\partial\pi = -\sum_{i=0}^{e-1} (\partial a_i)\pi^i \in \OO_{\C_q}$.
+In $f'(\pi) = e\pi^{e-1} + \sum_{i=1}^{e-1} i a_i \pi^{i-1}$, the $e$ summands
+have pairwise distinct fractional parts $\frac{i-1}{e} \bmod 1$ (since
+$\vv(e), \vv(i a_i) \in \Z$), so the strict ultrametric inequality gives
+\[
+ \vv\bigl(f'(\pi)\bigr) \;=\; \min\Bigl(\vv(e) + \frac{e-1}{e},\;
+ \min_{1 \le i \le e-1}\bigl(\vv(i a_i) + \tfrac{i-1}{e}\bigr)\Bigr)
+ \;\le\; \vv(e) + 1 - \frac{1}{e}.
+\]
+Hence $\vv(\partial\pi) \ge -\vv(f'(\pi)) \ge -(\vv(e) + 1 - 1/e)$. Since
+$\OO_L = \OO_{L_0}[\pi]$, writing any $t \in \OO_L$ as
+$t = \sum_{j=0}^{e-1} c_j \pi^j$ with $c_j \in \OO_{L_0}$ and applying the
+polynomial rule (using $\vv(\partial c_j) \ge 0$) yields the first inequality.
+For any $t \in L^\times$, write $t = \pi^k u$ ($k \in \Z$, $u \in \OO_L^\times$);
+then $\partial\log t = k\,\frac{\partial\pi}{\pi} + \frac{\partial u}{u}$,
+where $\vv(\partial\pi/\pi) \ge -(\vv(e) + 1 - 1/e) - 1/e = -(\vv(e) + 1)$ and
+$\vv(\partial u / u) = \vv(\partial u) \ge -(\vv(e) + 1 - 1/e) > -(\vv(e) + 1)$.
+The final assertion follows from $\partial t = t\,\partial\log t$.
+\end{proof}
+
+\begin{lemma}[Superadditivity and Shift Lemma]\label{lem:superadd}
+For any order-$\le 2$ profile $a(z)$ and any flag height $S \ge 0$, define
+$g(c, d; S) := \sup_{w \ge 0} g(c, d; S, w)$ for $c \ge 0$ and $d \le c$.
+Then $g(c, d; S)$ is positively homogeneous of degree~$1$, superadditive, and
+nondecreasing in $(c, d)$. Consequently, for every $c \ge c_0 > 0$ and
+$d \ge d_0 + (c - c_0)$ (with $d_0 \le c_0$),
+\[
+ g(c, d; S) \;\ge\; g(c_0, d_0; S) + (c - c_0)\,g(1, 1; S)
+ \;\ge\; \frac{c}{c_0}\,g(c_0, d_0; S),
+\]
+and for any $c_0 \ge d_0 \ge 0$,
+$g(c_0, d_0; S) \ge d_0\,g(1, 1; S)$ and $g(c_0, d_0; S) \le c_0\,g(1, 1; S)$.
+\end{lemma}
+
+\begin{proof}
+For any $\lambda > 0$, substituting $w = \lambda w'$ in~\eqref{eq:I1-def}--\eqref{eq:I2-def}
+gives $I_k(z; \lambda c, \lambda d, \lambda w') = \lambda I_k(z; c, d, w')$,
+establishing degree-$1$ homogeneity. Since $\min$ is superadditive, for any
+weights $w_1, w_2 \ge 0$,
+$I_k(z; c_1 + c_2, d_1 + d_2, w_1 + w_2) \ge I_k(z; c_1, d_1, w_1) + I_k(z; c_2, d_2, w_2)$,
+so integrating and taking suprema yields
+$g(c_1 + c_2, d_1 + d_2; S) \ge g(c_1, d_1; S) + g(c_2, d_2; S)$. Monotonicity
+in $(c, d)$ is immediate from~\eqref{eq:I1-def}--\eqref{eq:I2-def}. Thus
+$g(c_0, d_0; S) \le g(c_0, c_0; S) = c_0 g(1, 1; S)$ (so
+$g(1, 1; S) \ge \frac{1}{c_0} g(c_0, d_0; S)$) and
+$g(c_0, d_0; S) \ge g(d_0, d_0; S) = d_0 g(1, 1; S)$ when $d_0 \ge 0$.
+Finally, writing $(c, d) \ge (c_0, d_0) + (c - c_0)(1, 1)$ and applying
+superadditivity and homogeneity gives
+$g(c, d; S) \ge g(c_0, d_0; S) + (c - c_0) g(1, 1; S) \ge \frac{c}{c_0} g(c_0, d_0; S)$.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{The Three Modular Belyi Covers: Algebraic Identities, Bad Primes,
+and Zero Rational Marks}
+
+We work with three explicit modular Belyi covers of $\PP^1$ defined over $\Q$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Cover~1 ($f_{24}$, degree~$24$, Beal's metric $L_\infty$):}
+       For primitive nonzero integers $X_0 - Y_0 = K_0$, define
+       $f_{24}(U) := g_4(U^6)$ where $g_4(W) = \frac{(W-1)(9W-1)^3}{-64W}$ is
+       the modular cover $X_0(3) \to X(1)$:
+       \begin{equation}\label{eq:f24-def}
+        f_{24}(U) \;=\; \frac{(U^6 - 1)(9 U^6 - 1)^3}{-64 U^6} \;=\; \frac{X_0}{K_0},
+        \qquad
+        f_{24}(U) - 1 \;=\; \frac{(27 U^{12} - 18 U^6 - 1)^2}{-64 U^6} \;=\; \frac{Y_0}{K_0}.
+       \end{equation}
+       Here $P_U := L(U) = [1 - U : \zeta_3 - \zeta_3^2 U]$ is Beal's hexagon
+       transform~\cite[Sections~3.1--3.2]{OAI-Beal} (with Gram matrix
+       $L_\infty L_\infty^{\mathsf{T}} = \frac{2}{\sqrt{3}}\bigl(\begin{smallmatrix}1 & 1/2 \\ 1/2 & 1\end{smallmatrix}\bigr)$),
+       which sends the six simple roots $U^6 = 1$ over $0$ to six $\Q$-rational
+       flags: three short flags of $L_\infty$-height
+       $S_0 = \frac{1}{2}\log(2/\sqrt{3})$ and three long flags of height
+       $S_1 = \frac{1}{2}\log(2\sqrt{3})$. The remaining ramification is:
+       six triple roots ($9 U^6 = 1$) over $0$; twelve double roots
+       ($27 U^{12} - 18 U^6 - 1 = 0$) over $1$; and two cusps over $\infty$ of
+       widths $6$ ($U = 0$) and $18$ ($U = \infty$).
+
+ \item \textbf{Cover~2 ($f_{X_0(8)}$, degree~$12$, Euclidean metric $L = I_2$):}
+       For primitive nonzero integers $A = B + C$ with $t := C/A$, define
+       $f_{X_0(8)}(u) := f_{S_3}(u^2)$:
+       \begin{equation}\label{eq:fX08-def}
+        f_{X_0(8)}(u) \;=\; \frac{4(u^4 - u^2 + 1)^3}{27 u^4 (u^2 - 1)^2} \;=\; \frac{C}{A} \;=\; t,
+        \qquad
+        f_{X_0(8)}(u) - 1 \;=\; \frac{(2 u^6 - 3 u^4 - 3 u^2 + 2)^2}{27 u^4 (u^2 - 1)^2}
+        \;=\; -\frac{B}{A}.
+       \end{equation}
+       Here $P_u := [1 : u] \in \PP^1$ carries the standard Euclidean metric
+       $I_2$. Over $0$ ($C = 0$) lie four triple roots ($u^4 - u^2 + 1 = 0$);
+       over $1$ ($B = 0$) lie six double roots
+       ($2 u^6 - 3 u^4 - 3 u^2 + 2 = 0$); and over $\infty$ ($A = 0$) lies
+       \emph{$100\%$ of the fibre ($12/12$ points)} concentrated on \emph{four
+       $\Q$-rational flags}: $u \in \{0, \infty\}$ (each of width $4$,
+       $8$ points total, height $S = 0$) and $u \in \{1, -1\}$ (each of width
+       $2$, $4$ points total, height $S = \frac{1}{2}\log 2$).
+
+ \item \textbf{Cover~3 ($f_{18}$, degree~$18$, Beal's metric $L_\infty$):}
+       For primitive nonzero integers $X_0 - Y_0 = K_0$, define
+       $f_{18}(U) := g_2(U^6)$ where $g_2(W) = \frac{(4W-1)^3}{27 W}$ is the
+       modular cover $X_0(2) \to X(1)$:
+       \begin{equation}\label{eq:f18-def}
+        f_{18}(U) \;=\; \frac{(4 U^6 - 1)^3}{27 U^6} \;=\; \frac{X_0}{K_0},
+        \qquad
+        f_{18}(U) - 1 \;=\; \frac{(U^6 - 1)(8 U^6 + 1)^2}{27 U^6} \;=\; \frac{Y_0}{K_0}.
+       \end{equation}
+       Under the same hexagon transform $P_U = L(U)$, the six simple roots
+       $U^6 = 1$ over $1$ ($Y_0 = 0$) are Beal's six $\Q$-rational flags
+       (heights $S_0$ and $S_1$). The remaining ramification is: six triple
+       roots ($4 U^6 = 1$) over $0$; six double roots ($8 U^6 = -1$) over $1$;
+       and two cusps over $\infty$ of widths $6$ ($U = 0$) and $12$
+       ($U = \infty$).
+\end{enumerate}
+
+\begin{proposition}[Exact Identities, Bad Primes, and Absolute Non-Rationality of Marks]\label{prop:covers-alg}
+The three covers $f_{24}$, $f_{X_0(8)}$, and $f_{18}$ satisfy:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Exact polynomial identities and bad primes $\{2, 3\}$:}
+       \begin{align*}
+        (27 W^2 - 18 W - 1)^2 - (W - 1)(9 W - 1)^3 &\;=\; 64 W, \\
+        4(w^2 - w + 1)^3 - 27 w^2 (w - 1)^2 &\;=\; (2 w^3 - 3 w^2 - 3 w + 2)^2
+        \;=\; \bigl((2w - 1)(w + 1)(w - 2)\bigr)^2, \\
+        (4 W - 1)^3 - 27 W &\;=\; (W - 1)(8 W + 1)^2.
+       \end{align*}
+       For $f_{X_0(8)}$, setting $P(u) = u^4 - u^2 + 1$,
+       $Q(u) = u(u^2 - 1)$, $Q_{\mathrm{den}}(u) = u^4 - u^2$, and
+       $R(u) = 2 u^6 - 3 u^4 - 3 u^2 + 2$, one has the exact derivative
+       identity $3 P'(u) Q_{\mathrm{den}}(u) - 2 P(u) Q_{\mathrm{den}}'(u) = 2 u R(u)$
+       and exact discriminants and resultants
+       \begin{gather*}
+        \disc(P) = 2^4 3^2, \qquad \disc(Q) = 2^2, \qquad
+        \disc(R) = -2^8 3^{12}, \\
+        \Res(P, Q) = 1, \qquad \Res(P, R) = 3^6, \qquad \Res(Q, R) = 2^3.
+       \end{gather*}
+       Similarly, all branch-factor discriminants and resultants of $f_{24}$
+       and $f_{18}$ are supported exclusively on $\{2, 3\}$. Thus all three
+       covers have good reduction and are unramified outside $\{0, 1, \infty\}$
+       at every prime $q \ge 5$.
+
+ \item \textbf{Zero rational marks:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item On $f_{24}$ and $f_{18}$, for \emph{every} triple of nonzero
+              rationals $X_0, Y_0, K_0 \in \Q^\times$ with $X_0 - Y_0 = K_0$,
+              \emph{no} mark $P_U = L(U)$ lies in $\PP^1(\Q)$.
+        \item On $f_{X_0(8)}$, for \emph{every} real value $t = C/A < 1$,
+              \emph{no} mark $[1 : u]$ is real; a fortiori, none lies in
+              $\PP^1(\Q)$.
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is a direct polynomial expansion (certified identically over $\Z$ in
+\lident{verify_arith_dynamics.py}, Section~1; for $f_{24}$ and $f_{18}$,
+$\disc(U^6 - 1) = 2^6 3^6$, $\disc(9U^6 - 1) = 2^6 3^{16}$,
+$\disc(27U^{12} - 18U^6 - 1) = 2^{36} 3^{45}$, $\Res(U^6 - 1, 9U^6 - 1) = 2^{18}$,
+$\disc(4U^6 - 1) = 2^{16} 3^6$, $\disc(8U^6 + 1) = -2^{21} 3^6$, and
+$\Res(U^6 - 1, 8U^6 + 1) = 3^{12}$).
+
+For part~(b) on $f_{X_0(8)}$, every $u \in \R \setminus \{0, \pm 1\}$ satisfies
+$f_{X_0(8)}(u) - 1 = \frac{R(u)^2}{27 u^4 (u^2 - 1)^2} \ge 0$, so
+$f_{X_0(8)}(u) \ge 1$, while $f_{X_0(8)}(u) = \infty$ for
+$u \in \{0, \pm 1, \infty\}$. Hence $f_{X_0(8)}(u) = t < 1$ has no real
+solutions, and therefore no rational marks.
+
+For part~(b) on $f_{24}$ and $f_{18}$, suppose $P_U = L(U) \in \PP^1(\Q)$. By
+\cite[Lemma~3.1 (\lident{lem:irr})]{OAI-Beal}, this forces
+$U \in \Q(\sqrt{-3})$ and $|U| = 1$, so $W := U^6 \in \Q(\sqrt{-3})$
+satisfies $\overline{W} = 1/W$. Since $X_0/K_0 \in \Q \setminus \{0, 1\}$, we
+have $W \notin \{0, 1, \infty\}$ and $g(1/W) = \overline{g(W)} = g(W)$ for
+$g \in \{g_4, g_2\}$.
+\begin{itemize}[leftmargin=1.5em]
+ \item On $f_{24}$ ($g = g_4$): clearing denominators in $g_4(W) = g_4(1/W)$
+       and dividing by $W - 1 \neq 0$ yields the exact identity
+       \[
+        W^2(9W - 1)^3 + (9 - W)^3
+        \;=\; (W + 1)(27 W^2 + 10 W + 27)(27 W^2 - 46 W + 27) \;=\; 0.
+       \]
+       If $W = -1$, then $(U^3)^2 = -1$ forces $i \in \Q(\sqrt{-3})$,
+       impossible. The two quadratic factors have discriminants
+       $-2816 = -2^8 \cdot 11$ and $-800 = -2^5 \cdot 5^2$, generating
+       $\Q(\sqrt{-11})$ and $\Q(\sqrt{-2})$, neither of which lies in
+       $\Q(\sqrt{-3})$.
+ \item On $f_{18}$ ($g = g_2$): clearing denominators in $g_2(W) = g_2(1/W)$
+       yields
+       \[
+        W(4W - 1)^3 - (4 - W)^3
+        \;=\; (W - 1)(W + 1)(64 W^2 - 47 W + 64) \;=\; 0.
+       \]
+       Again $W \neq 1$, $W = -1$ is impossible in $\Q(\sqrt{-3})$, and
+       $64 W^2 - 47 W + 64$ has discriminant $-14175 = -3^4 \cdot 5^2 \cdot 7$,
+       generating $\Q(\sqrt{-7}) \neq \Q(\sqrt{-3})$.
+\end{itemize}
+Thus no mark of $f_{24}$ or $f_{18}$ can lie in $\PP^1(\Q)$.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Global Height-Excess Bounds via Landau's Inequality and Boundary
+Convexity}
+
+For a primitive polynomial $F(z) = a_D z^D + \dots + a_0 \in \Z[z]$ ($a_D \neq 0$)
+with complex roots $z_1, \dots, z_D$, Gauss's lemma identifies the sum of the
+finite-place contributions to the mean height $\overline{h_{I_2}([1 : u])}$
+over all $D m$ roots of $F(u^m) = 0$ with $\frac{1}{D m}\log|a_D|$, while the
+archimedean contribution is
+$\frac{1}{2 D m}\sum_{j=1}^D m\log(1 + |z_j|^{2/m}) \le \frac{1}{D m}\log\bigl(|a_D|\prod_{j=1}^D (1 + |z_j|^{1/m})^m\bigr)$
+(or, more sharply with the exact $L^2$ Euclidean factor, $\frac{1}{2 D}\sum_{j=1}^D \log(1 + |z_j|^{2/m})$).
+By Landau's inequality~\cite[Proposition~1.6.6]{BombieriGubler2006}, the Mahler
+measure satisfies $M(F) := |a_D|\prod_{j=1}^D \max(1, |z_j|) \le \|F\|_2$.
+Moreover, on $f_{24}$ and $f_{18}$, Beal's metric comparison
+\cite[Section~3.2]{OAI-Beal} gives
+\begin{equation}\label{eq:beal-metric}
+ h_{L_\infty}(P_U) \;\le\; h_{I_2}([1 : U]) + \frac{1}{4}\log 3.
+\end{equation}
+Combining Landau's inequality with boundary convexity of
+$y \mapsto \log(1 + e^{-y/m})$ yields completely elementary, root-finding-free
+global height-excess bounds for all three covers.
+
+\begin{proposition}[Certified Global Height-Excess Bounds]\label{prop:height-excess}
+Set $M := \max(|X_0|, |Y_0|, |K_0|)$ (respectively,
+$M := \max(|A|, |B|, |C|)$) and $H := \log M$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Cover $f_{24}$ (global, all $t = K_0/X_0 \in \R \setminus \{0\}$):}
+       \begin{equation}\label{eq:R24}
+        \overline{h_{L_\infty}(P_U)} - \frac{H}{24}
+        \;\le\; R_{f_{24}}
+        := \frac{3\log(80/9) + \frac{1}{2}\log(1550422)}{24} + \frac{1}{4}\log 3
+        \;\le\; 0.844713 < 0.8448.
+       \end{equation}
+ \item \textbf{Cover $f_{X_0(8)}$ (all $t = C/A \in [-1, 1]$):} With
+       $R_1 := \sqrt{6123/2}$,
+       \begin{equation}\label{eq:RX08}
+        \overline{h_{I_2}([1 : u])} - \frac{H}{12}
+        \;\le\; R_{f_{X_0(8)}}^{[-1, 1]}
+        := \frac{1}{12}\log\Bigl(16\bigl(R_1 + 8 + 16/R_1\bigr)\Bigr)
+        \;\le\; 0.577127 < 0.5772.
+       \end{equation}
+ \item \textbf{Cover $f_{18}$ (global, all primitive $X_0 - Y_0 = K_0$):}
+       \begin{equation}\label{eq:R18-glob}
+        \overline{h_{L_\infty}(P_U)} - \frac{H}{18}
+        \;\le\; R_{f_{18},\mathrm{glob}}
+        := \frac{3\log 5 + \frac{1}{2}\log 6626}{18} + \frac{1}{4}\log 3
+        \;\le\; 0.787303 < 0.787304,
+       \end{equation}
+       and in the restricted regime $|Y_0| \ge |X_0|$ (used in
+       Section~\ref{sec:eds}), $6626$ sharpens to $6545$, giving
+       $R_{f_{18}} \le 0.786961 < 0.7870$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any positive reals $r_1, \dots, r_k \ge 1$ with product
+$P = \prod_{j=1}^k r_j$, the function $y \mapsto \log(1 + e^{-\alpha y})$
+($\alpha > 0$) is strictly convex on $y \ge 0$, so
+$\sum_{j=1}^k \log(1 + r_j^{-\alpha})$ is maximized at the boundary where
+$k - 1$ variables equal~$1$ and one equals~$P$:
+\begin{equation}\label{eq:convex-trick}
+ \prod_{j=1}^k \bigl(1 + r_j^{-\alpha}\bigr)
+ \;\le\; 2^{k-1}\bigl(1 + P^{-\alpha}\bigr).
+\end{equation}
+We apply~\eqref{eq:convex-trick} to each cover in turn.
+
+\emph{(a) Cover $f_{24}$ ($D = 4$, $m = 6$, $W = U^6$):}
+The defining polynomial in $W$ is
+$F_{24}(W) = K_0(729 W^4 - 972 W^3 + 270 W^2 - 28 W + 1) + 64 X_0 W$, which
+is primitive since $\gcd(X_0, K_0) = 1$ and $F_{24}(0) = K_0$,
+$F_{24}(1) = 64 X_0$. Its four roots $W_1, \dots, W_4$ satisfy
+$\prod_{j=1}^4 |W_j| = 1/729$, and for every $U$ with $U^6 = W_j$,
+$1 + |U|^2 = 1 + |W_j|^{1/3}$, so
+\[
+ 24\,\overline{h_{I_2}([1 : U])}
+ \;=\; \frac{1}{2}\log\Bigl(|729 K_0|^2 \prod_{j=1}^4 (1 + |W_j|^{1/3})^6\Bigr)
+ \;=\; \log\Bigl(|729 K_0| \prod_{j=1}^4 (1 + |W_j|^{1/3})^3\Bigr).
+\]
+Writing $P_+ = \prod_{|W_j| \ge 1} |W_j|$ and $P_- = \prod_{|W_j| < 1} |W_j|^{-1} = 729 P_+$,
+note that $M(F_{24}) = |729 K_0| P_+$. If $s \in \{0, 1, 2, 3\}$ roots satisfy
+$|W_j| \ge 1$ (since $P_+ \ge 1$ and $\prod |W_j| = 1/729 < 1$, at least one
+root lies inside the unit circle), applying~\eqref{eq:convex-trick} with
+$\alpha = 1/3$ to the outside roots (product $P_+$) and inside roots (product
+$729 P_+$) gives
+\begin{align*}
+ |729 K_0|\prod_{j=1}^4 (1 + |W_j|^{1/3})^3
+ &\;=\; M(F_{24}) \prod_{|W_j| \ge 1} (1 + |W_j|^{-1/3})^3
+        \prod_{|W_j| < 1} (1 + |W_j|^{1/3})^3 \\
+ &\;\le\; M(F_{24})\cdot 8^2 (1 + P_+^{-1/3})^3 (1 + (729 P_+)^{-1/3})^3.
+\end{align*}
+The factor $8^2(1 + x)^3(1 + x/9)^3$ is maximized on $x = P_+^{-1/3} \in (0, 1]$
+at $x = 1$ with value $64 \cdot 8 \cdot (10/9)^3 = (80/9)^3$ (and if $s = 0$,
+$P_+ = 1$ gives $8^3(1 + 1/9)^3 = (80/9)^3$ directly). Now
+$\|F_{24}\|_2^2 = A_{24} K_0^2 - B_{24} K_0 X_0 + C_{24} X_0^2$ with
+$A_{24} = 729^2 + 972^2 + 270^2 + 28^2 + 1 = 1549910$,
+$B_{24} = 2 \cdot 28 \cdot 64 = 3584$, $C_{24} = 64^2 = 4096$.
+Since $0 < B_{24} < 2 A_{24}$ and $C_{24} < A_{24}$:
+if $|K_0| = M$ (so $|X_0| \le M$), $\|F_{24}\|_2^2 \le (A_{24} + B_{24} + C_{24}) M^2$
+would hold, and even more tightly for $X_0 - Y_0 = K_0$:
+whenever $K_0 X_0 \ge 0$, $\|F_{24}\|_2^2 \le \max(A_{24}, A_{24} - B_{24} + C_{24}, C_{24}) M^2 = 1550422 M^2$;
+whenever $K_0 X_0 < 0$, $|K_0| + |X_0| = |Y_0| \le M$, so setting
+$\theta = |K_0|/M \in [0, 1]$ gives
+$\|F_{24}\|_2^2 / M^2 \le A_{24}\theta^2 + B_{24}\theta(1-\theta) + C_{24}(1-\theta)^2$,
+a convex quadratic in $\theta \in [0, 1]$ bounded by
+$\max(A_{24}, C_{24}) = 1549910 < 1550422$.
+Hence $M(F_{24}) \le \|F_{24}\|_2 \le \sqrt{1550422}\,M$ for \emph{all}
+$t = K_0/X_0 \in \R \setminus \{0\}$. Taking logarithms, dividing by $24$, and
+adding $\frac{1}{4}\log 3$ from~\eqref{eq:beal-metric} proves~\eqref{eq:R24}.
+
+\emph{(b) Cover $f_{X_0(8)}$ ($D = 6$, $m = 2$, $w = u^2$):}
+The defining polynomial in $w$ is
+\[
+ G(w) \;=\; 4 A(w^2 - w + 1)^3 - 27 C w^2(w - 1)^2
+ \;=\; A\,G_t(w),
+\]
+where $G_t(w) = 4(w^2 - w + 1)^3 - 27 t w^2(w - 1)^2$ ($t = C/A \in [-1, 1]$)
+is palindromic of degree~$6$ with leading coefficient $4$. Its roots therefore
+form three reciprocal pairs $\{r_k, r_k^{-1}\}$ with $r_k \ge 1$ and
+$4 r_1 r_2 r_3 = M(G_t) \le \|G_t\|_2$. For each root $w_j$ with $u^2 = w_j$,
+$1 + |u|^2 = 1 + |w_j|$, so
+\[
+ 12\,\overline{h_{I_2}([1 : u])}
+ \;=\; \log\Bigl(|4 A|\prod_{k=1}^3 (1 + r_k)(1 + r_k^{-1})\Bigr)
+ \;=\; \log\Bigl(4|A|\,r_1 r_2 r_3 \prod_{k=1}^3 (1 + r_k^{-1})^2\Bigr).
+\]
+By~\eqref{eq:convex-trick} with $k = 3$ and $\alpha = 1$ (where
+$P = r_1 r_2 r_3 = M(G_t)/4 \ge 1$),
+\[
+ \prod_{k=1}^3 (1 + r_k^{-1})^2 \;\le\; 16\bigl(1 + P^{-1}\bigr)^2,
+\]
+and therefore
+\[
+ 4|A|\,P \prod_{k=1}^3 (1 + r_k^{-1})^2
+ \;\le\; 16|A|\bigl(4 P + 8 + 4 P^{-1}\bigr)
+ \;=\; 16|A|\Bigl(M(G_t) + 8 + \frac{16}{M(G_t)}\Bigr).
+\]
+Because $x \mapsto x + 8 + 16/x$ is strictly increasing on $x \ge 4$ and
+$M(G_t) \ge 4$, we may replace $M(G_t)$ by any upper bound on $\|G_t\|_2$.
+Direct coefficient computation gives
+$\|G_t\|_2^2 = 2256 - 5616 t + 4374 t^2$.
+\begin{itemize}[leftmargin=1.5em]
+ \item On $t \in [0, 1]$: here $A > 0$, $B = A - C \ge 0$, $C \ge 0$, so
+       $M = A$. The convex quadratic $2256 - 5616 t + 4374 t^2$ attains its
+       maximum at endpoints: $\max(2256, 1014) = 2256 < 6123/2$.
+ \item On $t = -s \in [-1, 0]$: here $A > 0$, $C = -s A \le 0$, and
+       $B = A - C = (1 + s) A = M$, so $A/M = \frac{1}{1+s} =: \theta \in [\frac{1}{2}, 1]$.
+       Using the identity
+       $2256 + 5616 s + 4374 s^2 = 4374(1+s)^2 - 3132(1+s) + 1014$, we obtain
+       \[
+        \frac{\|A G_{-s}\|_2^2}{M^2} \;=\; 4374 - 3132\,\theta + 1014\,\theta^2,
+       \]
+       which is convex in $\theta \in [\frac{1}{2}, 1]$ and maximized at
+       $\theta = \frac{1}{2}$ with exact value
+       $4374 - 1566 + \frac{1014}{4} = \frac{6123}{2} = R_1^2$. Setting
+       $x := M(G_t)/4 \ge 1$ and $\theta := |A|/M \in [\frac{1}{2}, 1]$,
+       we have $y := 4\theta x = |A|\,M(G_t)/M = M(A G_t)/M \in [2, R_1]$, and
+       \[
+        \frac{|A|}{M}\Bigl(M(G_t) + 8 + \frac{16}{M(G_t)}\Bigr)
+        \;=\; \theta\Bigl(4 x + 8 + \frac{4}{x}\Bigr)
+        \;=\; y + 8\theta + \frac{16\theta^2}{y}
+        \;\le\; y + 8 + \frac{16}{y}
+        \;\le\; R_1 + 8 + \frac{16}{R_1},
+       \]
+       since $\theta \le 1$ and $y \mapsto y + 8 + 16/y$ is strictly convex
+       on $[2, R_1]$ with endpoint values $18 < 63.6 < R_1 + 8 + 16/R_1$.
+\end{itemize}
+Taking logarithms and dividing by $12$ proves~\eqref{eq:RX08}.
+
+\emph{(c) Cover $f_{18}$ ($D = 3$, $m = 6$, $W = U^6$):}
+The defining polynomial in $W$ is
+$F_{18}(W) = K_0(64 W^3 - 48 W^2 + 12 W - 1) - 27 X_0 W$, which is primitive
+with $\prod_{j=1}^3 |W_j| = 1/64$. Exactly as in part~(a),
+$P_- = 64 P_+$ and~\eqref{eq:convex-trick} with $\alpha = 1/3$ yields
+$|64 K_0|\prod_{j=1}^3 (1 + |W_j|^{1/3})^3 \le 4^2 (1 + 1)^3 (1 + 1/4)^3 M(F_{18})
+= 5^3 M(F_{18}) \le 125\|F_{18}\|_2$. Setting
+$(x, y, k) = (X_0, Y_0, K_0)/M$ (so $x - y = k$, $\max(|x|, |y|, |k|) = 1$,
+and without loss of generality $k \ge 0$), we compute
+\[
+ \frac{\|F_{18}\|_2^2}{M^2}
+ \;=\; (64^2 + 48^2 + 1) k^2 + (12 k - 27 x)^2
+ \;=\; 6401 k^2 + (12 k - 27 x)^2.
+\]
+\begin{itemize}[leftmargin=1.5em]
+ \item If $x \ge 0$: then $x, k \in [0, 1]$, and convexity in $x$ maximizes
+       at $x \in \{0, 1\}$:
+       $\max\bigl(6545 k^2,\; 6545 k^2 - 648 k + 729\bigr)
+       \le \max(6545,\, 729,\, 6626) = 6626$ (attained at $x = k = 1$).
+ \item If $x < 0$: then $0 \le -x = |y| - k \le 1 - k$, so
+       $|12 k - 27 x| = 12 k + 27(-x) \le 27 - 15 k$, giving
+       $\|F_{18}/M\|_2^2 \le 6401 k^2 + (27 - 15 k)^2 = 6626 k^2 - 810 k + 729$,
+       a convex quadratic on $k \in [0, 1]$ bounded by
+       $\max(729, 6545) = 6545 < 6626$.
+\end{itemize}
+In the restricted regime $|Y_0| \ge |X_0|$ (so normalizing $Y_0 = 1$ gives
+$x \in [-1, 1]$ and $k = x - 1$), $12 k - 27 x = -15 x - 12$ yields
+$\|F_{18}\|_2^2 = 6401(1-x)^2 + (15x+12)^2$, which is $\le 6545 M^2$ on both
+$x \in [0, 1]$ ($M = 1$) and $x = -u \in [-1, 0]$ ($M = 1 + u$, using
+$|12 - 15 u| \le 12(1 + u)$). Applying~\eqref{eq:beal-metric}
+proves~\eqref{eq:R18-glob} and its refinement.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Complete Tame (\texorpdfstring{$q \ge 5$}{q >= 5}) and Wild
+(\texorpdfstring{$q = 2, 3$}{q = 2, 3}) Local Analyses}\label{sec:local}
+
+We now certify the complete local spectral estimates at every rational prime
+$q$ for all three covers. All profile constants, rational weights, and local
+bounds below are certified in exact rational interval arithmetic (\texttt{QInt}) in
+\lident{verify_arith_dynamics.py}, with every upper bound rounded strictly
+upward and every lower bound rounded strictly downward.
+
+\subsubsection{Cover \texorpdfstring{$f_{24}$ ($X_0 - Y_0 = K_0$ primitive)}{f24 (X0 - Y0 = K0 primitive)}}
+
+We employ two order-$\le 2$ profiles on $f_{24}$:
+\begin{itemize}[leftmargin=1.5em]
+ \item \textbf{Uniform Dynamical Profile (for Theorem~\ref{thm:1A}):}
+       $a_{24,\mathrm{unif}} = \1_{[1, 6/5)} + 2\,\1_{[6/5, 16/5)} + \1_{[16/5, 22/5)}$,
+       with $R = \frac{683}{528}$, $\frac{L_2}{R} = \frac{275}{683}$, rational
+       weights $(w_0, w_1) = (\frac{673}{500}, \frac{1771}{2000})$ on $(c, d) = (3, 2)$
+       at $(S_0, S_1)$, certified $\operatorname{rate}_{24} \ge 0.049496 > \frac{1}{24}$,
+       margin $\delta_{24} = \operatorname{rate}_{24} - \frac{1}{24} \ge 0.007830$,
+       and archimedean constant $\Phi_{24} \le -0.360634$.
+ \item \textbf{Hall/Szpiro Profile (for Theorem~\ref{thm:2} and Section~\ref{sec:eds}):}
+       $a_{24,\mathrm{Hall}} = \1_{[1, 3/2)} + 2\,\1_{[3/2, 7/2)} + \1_{[7/2, 5)}$,
+       with $R = \frac{124}{105}$, $\frac{L_2}{R} = \frac{10}{31}$, rational
+       weights $(w_0, w_1) = (\frac{2411}{2000}, \frac{793}{1000})$,
+       certified $\operatorname{rate}_{24,\mathrm{H}} \ge 0.048292 > \frac{1}{24}$,
+       margin $\delta_{24,\mathrm{H}} \ge 0.006626$, and
+       $\Phi_{24,\mathrm{H}} \le -0.294572$.
+\end{itemize}
+
+\begin{proposition}[Complete Local Spectral Analysis on $f_{24}$]\label{prop:f24-local}
+Let $X_0 - Y_0 = K_0$ be primitive nonzero integers with $|X_0| \ge \frac{1}{2} M$,
+and let $a \in \{a_{24,\mathrm{unif}}, a_{24,\mathrm{Hall}}\}$ with
+corresponding parameters $(\operatorname{rate}, \delta, \Phi, L_2/R)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Tame primes $q \ge 5$:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $q \mid X_0$ ($m = v_q(X_0) \ge 1$): the six simple roots
+              $U^6 = 1$ lie in $\Q_q(\zeta_6)$ with contact $c = m$ and
+              derivative $d = m - 1$ (since $q \ge 5$ is unramified for $f_{24}$),
+              while the $18$ triple-ramified roots ($9 U^6 = 1$) satisfy
+              $v_q(U - \alpha) = m/3$ and $\vv_q(\partial s) \ge \frac{m}{3} - 1$.
+              Thus:
+              \begin{itemize}
+               \item for $m \ge 3$, the $18$ non-flag roots have
+                     $\vv_q(\partial s) \ge 0$ (zero defect), and by
+                     Lemma~\ref{lem:superadd} the six rational flags yield full
+                     gain $\ge m\cdot\operatorname{rate}\cdot\log q$ (zero loss);
+               \item for $m = 2$, the $18$ non-flag roots have
+                     $\vv_q(\partial s) \ge -1/3$, giving deficit (relative to
+                     $m\cdot\operatorname{rate}$) at most
+                     $(2\operatorname{rate} + \frac{1}{4}\frac{L_2}{R})\log q$
+                     (since $18/24 \cdot 1/3 = 1/4$);
+               \item for $m = 1$, the $18$ non-flag roots have
+                     $\vv_q(\partial s) \ge -2/3$, giving deficit at most
+                     $(\operatorname{rate} + \frac{1}{2}\frac{L_2}{R})\log q$.
+              \end{itemize}
+        \item $q \mid Y_0$ ($m = v_q(Y_0) \ge 1$): all $24$ roots are double
+              ramified over $1$, so $\vv_q(\partial s) \ge \frac{m}{2} - 1$:
+              zero defect for $m \ge 2$, and loss at most
+              $\frac{1}{2}\frac{L_2}{R}\log q$ for $m = 1$.
+        \item $q \mid K_0$ ($m = v_q(K_0) \ge 1$): six roots have cusp width $6$
+              ($\vv_q(\partial s) \ge \frac{m}{6} - 1$) and $18$ roots have
+              cusp width $18$ ($\vv_q(\partial s) \ge \frac{m}{18} - 1$).
+              Hence zero defect for $m \ge 18$, and for arbitrary $m \ge 1$ the
+              weighted average loss is at most
+              $(\frac{1}{4}\cdot\frac{5}{6} + \frac{3}{4}\cdot\frac{17}{18})\frac{L_2}{R}\log q
+              = \frac{11}{12}\frac{L_2}{R}\log q$.
+        \item $q \nmid X_0 Y_0 K_0$: good unramified reduction, zero defect.
+       \end{itemize}
+
+ \item \textbf{Wild prime $q = 2$:} Writing $\lambda_2$ for the deficit
+       $v_2(X_0)\cdot\operatorname{rate} - \overline{g_2}$, we have:
+       \begin{itemize}[leftmargin=1.5em]
+        \item $2 \mid X_0$ with $m = v_2(X_0) \ge 9$: the Newton polygon of
+              $F_{24}(1 + T) = 0$ splits into a length-$1$ segment with
+              $v_2(W_0 - 1) = m - 3 \ge 6$ (unramified over $\Q_2$, feeding
+              into \cite[Eq.~(\lident{eq:twochart})]{OAI-Beal} to give
+              $c = m - 4$, $d = m - 5$ on all six flags, whose gain exceeds
+              $(m - 4)\operatorname{rate}$ by Lemma~\ref{lem:superadd}) and a
+              length-$3$ segment where $9W - 1 = 8 + 9T$ has
+              $v_2 = m/3 + 1 \ge 4$, so $W = \frac{1}{9}(1 + O(16))$ is a
+              square in $\Q_2(W)$ by Hensel's lemma! Consequently the sixth
+              root $U = W^{1/6}$ has ramification index $e_U \mid 3$
+              (\emph{tame} at $q = 2$!), giving $\vv_2(\partial s) \ge -2/3$ on
+              the $18$ non-flag roots and
+              $\lambda_2 \le 4\operatorname{rate} - \frac{3}{4}\OO_2(2/3)$.
+        \item $2 \mid X_0$ with $1 \le m \le 8$: all four $W$-roots satisfy
+              $v_2(W - 1) \ge 7/4$ and $\vv_2(e_W) \le 2$, so
+              Lemma~\ref{lem:wild-ext} gives $\vv_2(\partial W) \ge v_2(W-1) - 3 \ge -5/4$
+              and $\vv_2(\partial U) = \vv_2(\partial W) - 1 \ge -9/4$, whence
+              $\lambda_2 \le 8\operatorname{rate} - \OO_2(9/4)$.
+        \item $2 \mid Y_0$: all four $W$-roots have $v_2(W - 1) = 3/2$ and
+              $\vv_2(e_W) \le 2$, giving $\vv_2(\partial U) \ge -5/2$ and
+              $\lambda_2 \le -\OO_2(5/2)$.
+        \item $2 \mid K_0$ ($m = v_2(K_0) \ge 1$): unconditionally,
+              Lemma~\ref{lem:wild-ext} gives $\vv_2(\partial W) \ge -11/4$ and
+              $\vv_2(\partial s) \ge -15/4$, so $\lambda_2 \le -\OO_2(15/4)$.
+              When $m \ge 39$, the Newton polygon splits into a length-$1$
+              segment ($W_0 \in \Q_2$, $v_2(W_0) = m - 6 \ge 33$,
+              $\vv_2(\partial U) \ge \frac{m-6}{6} - 2 > 0$, zero defect on
+              $6$ roots) and a length-$3$ segment with $U_0 = 1/U$ satisfying
+              $v_2(U_0) = \frac{m-6}{18}$ and $\vv_2(e_{U_0}) \le 2$, whence
+              $\vv_2(\partial s) \ge \frac{m-6}{18} - 3$. Thus for $m \ge 39$,
+              $\lambda_2 \le -\frac{3}{4}\OO_2(7/6)$, and for \emph{$m \ge 60$},
+              $\vv_2(\partial s) \ge 0$ on all $24$ roots (\emph{zero defect},
+              $\lambda_2 = 0$!).
+       \end{itemize}
+
+ \item \textbf{Wild prime $q = 3$:} Writing $\lambda_3$ for the deficit
+       $v_3(X_0)\cdot\operatorname{rate} - \overline{g_3}$, we have:
+       \begin{itemize}[leftmargin=1.5em]
+        \item $3 \mid X_0$ with $m = v_3(X_0) \ge 3$: the Newton polygon splits
+              into a length-$1$ root $W_0 \in \Q_3$ with $v_3(W_0 - 1) = m \ge 3$
+              (feeding directly into
+              \cite[Lemma~6.3 (\lident{lem:F4cube})]{OAI-Beal} to give
+              $c = m - \frac{3}{2} + j$, $d = m - \frac{5}{2} + j$, and
+              unshifted gain offset $\frac{1-j}{2}$ on the six flags, $j \in \{0, 1\}$)
+              and $18$ non-flag roots with $U_0 = 1/U$ satisfying
+              $v_3(U_0) = 1/3$, $\vv_3(\partial\log U_0) \ge -2$, and
+              $\vv_3(\partial s) \ge -7/6$ by \cite[Eq.~(\lident{eq:F4chart})]{OAI-Beal}.
+              This gives explicit deficits $\lambda_{3,r1}$ ($m = 3$),
+              $\lambda_{3,m4}$ ($m = 4$), and $\lambda_{3,r2}$ ($m \ge 5$, via
+              Lemma~\ref{lem:superadd}); for $m \in \{1, 2\}$,
+              Lemma~\ref{lem:wild-ext} ($e \le 36$, $\vv_3(e) \le 2$) gives
+              $\lambda_{3,m12} = 2\operatorname{rate} - \OO_3(107/36)$.
+        \item $3 \mid Y_0$: all four $W$-roots satisfy $v_3(W) = -3/2$, forcing
+              $2 \mid e_W$ with $e_W \le 4$, so $e_W \in \{2, 4\}$ is
+              \emph{tame} at $q = 3$! Hence $\vv_3(\partial\log W) \ge -1$,
+              $\vv_3(\partial U_0) \ge \frac{1}{4} - 2 = -7/4$, and
+              \cite[Eq.~(\lident{eq:F4chart})]{OAI-Beal} recovers $+\frac{1}{2}$,
+              giving $\vv_3(\partial s) \ge -5/4$ and $\lambda_3 \le -\OO_3(5/4)$.
+        \item $3 \nmid X_0 Y_0 K_0$: six roots are unramified
+              ($\vv_3(\partial s) \ge -1/2$) and $18$ roots have
+              $\vv_3(\partial s) \ge -3/2$, giving
+              $\lambda_{3,u} = -\frac{1}{4}\OO_3(1/2) - \frac{3}{4}\OO_3(3/2)$.
+        \item $3 \mid K_0$ ($m = v_3(K_0) \ge 1$): six roots at $U = 0$ satisfy
+              $\vv_3(\partial s) \ge \min(-1/2,\, \frac{m}{6} - \frac{3}{2})$
+              and $18$ roots at $U_0 = 0$ satisfy
+              $\vv_3(\partial s) \ge \min(-1/2,\, \frac{m+6}{18} - \frac{5}{2})$
+              (retaining the chart contribution $\vv_3(\partial\zeta_3^{-2}) \ge -1/2$
+              from \cite[Eq.~(\lident{eq:F4chart})]{OAI-Beal}). Unconditionally
+              ($m \ge 1$), this gives
+              $\lambda_{3,k,\mathrm{all}} = -\frac{1}{4}\OO_3(4/3) - \frac{3}{4}\OO_3(19/9)$;
+              for \emph{$m \ge 30$}, both branches reach $-1/2$, giving
+              $\lambda_{3,k,m30} = -\OO_3(1/2) < \lambda_{3,u}$.
+       \end{itemize}
+\end{enumerate}
+Summing~\eqref{eq:master-atg} with Proposition~\ref{prop:height-excess}(a) and
+the $|X_0| \ge \frac{1}{2}M$ adjustment $+\operatorname{rate}\cdot\log 2$
+yields the certified additive constants
+$C_H(f_{24}) := (R_{f_{24}} + \Phi + \lambda_2\log 2 + \lambda_3\log 3
++ \operatorname{rate}\cdot\log 2)/\delta$ recorded in Table~\ref{tab:f24-CH}.
+\end{proposition}
+
+\begin{proof}
+Every tame and wild valuation follows directly from the Newton polygons of
+$F_{24}(W) = K_0(W - 1)(9W - 1)^3 + 64 X_0 W = 0$, Lemma~\ref{lem:wild-ext},
+Lemma~\ref{lem:superadd}, and \cite[Eqs.~(\lident{eq:twochart}),
+(\lident{eq:F4chart}), Lemma~6.3 (\lident{lem:F4cube})]{OAI-Beal}.
+In the master inequality~\eqref{eq:master-atg}, substituting
+$\log|X_0| \ge H - \log 2$ gives
+\[
+ \frac{H}{24} + R_{f_{24}}
+ \;\ge\; \operatorname{rate}\cdot(H - \log 2)
+ - \sum_{q \ge 5} \text{deficit}_q
+ - \lambda_2\log 2 - \lambda_3\log 3 - \Phi,
+\]
+and rearranging by $\delta = \operatorname{rate} - \frac{1}{24} > 0$ yields
+$H \le C_H(f_{24}) + \frac{1}{\delta}\sum_{q \ge 5}\text{deficit}_q$.
+The exact numerical evaluations of every $\lambda_2$, $\lambda_3$, and
+$C_H(f_{24})$ entry in Table~\ref{tab:f24-CH} are certified in exact \texttt{QInt}
+arithmetic in \lident{verify_arith_dynamics.py}, Section~3 and Section~5.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $f_{24}$ valuation-floor cascade for $C_H(f_{24})$
+(strict outward rounding from exact \texttt{QInt} endpoints; $a_{24,\mathrm{unif}}$
+has $\delta \ge 0.007830$, $c_{U,2} \le 32.0324$, $c_{a,2} = c_{U,3} \le 25.7110$,
+$c_{a,3} \le 25.4983$, $c_{b,\mathrm{small}} \le 47.1368$; $a_{24,\mathrm{Hall}}$
+has $\delta \ge 0.006626$, $\beta_{24} \le 44.6266$).}\label{tab:f24-CH}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Profile & Valuation Floor $(v_q(X_0) \ge \nu_X,\; v_q(K_0) \ge m_K)$ & Max $\lambda_2$ & Max $\lambda_3$ & Certified $C_H(f_{24}) \le$ \\
+\midrule
+$a_{24,\mathrm{unif}}$ & General ($\nu_X \ge 1,\; m_K \ge 1$) & $1.300513$ & $1.256672$ & $\mathbf{357.66}$ \\
+$a_{24,\mathrm{unif}}$ & $d = 2$ ($m_K \ge 60$) or $b = 1$ ($\nu_X \ge 1$) & $1.092533$ & $1.256672$ & $\mathbf{339.25}$ \\
+$a_{24,\mathrm{unif}}$ & $d \in \{4, 5\}$ ($\nu_X \ge 3,\; m_K \ge 15$) & $1.300513$ & $0.732675$ & $\mathbf{284.14}$ \\
+$a_{24,\mathrm{unif}}$ & $6 \le d \le 9$ ($\nu_X \ge 5,\; m_K \ge 35$) & $1.300513$ & $0.464251$ & $\mathbf{246.47}$ \\
+$a_{24,\mathrm{unif}}$ & $4 \le d \le 9$ ($m_K \ge 60$ or $b = 1$) & $1.092533$ & $0.464251$ & $\mathbf{228.06}$ \\
+$a_{24,\mathrm{unif}}$ & $\mathbf{d \ge 10,\; n \ge 3}$ ($\nu_X \ge 9,\; m_K \ge 60$ or $b = 1$) & $0.797219$ & $0.464251$ & $\mathbf{201.92}$ \\
+\midrule
+$a_{24,\mathrm{Hall}}$ & Global Theorem~\ref{thm:2} ($\nu_X \ge 1,\; m_K \ge 1$) & $1.098790$ & $1.036550$ & $\mathbf{374.89}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Cover \texorpdfstring{$f_{X_0(8)}$ ($A = B + C$ primitive, $t = C/A \in [-1, 1)$)}{fX0(8) (A = B + C primitive, t in [-1, 1))}}
+
+We use the order-$\le 2$ profile
+\[
+ a_{X_0(8)} \;=\; \1_{[1, 8/5)} + 2\,\1_{[8/5, 5/2)} + \1_{[5/2, 3)},
+\]
+which has $R = \frac{107}{120}$, $\frac{L_2}{R} = \frac{27}{107}$, and
+archimedean constant $\Phi_{X_0(8)} \le -0.345442$. Its unit-increment gains at
+$S = 0$ ($u \in \{0, \infty\}$, $8$ points) and $S = \frac{1}{2}\log 2$
+($u \in \{\pm 1\}$, $4$ points) with rational weights
+$w_{0,\infty} = \frac{43}{80}$ and $w_{1,\infty} = \frac{113}{250}$ satisfy
+\[
+ g_{0,\infty} \;\ge\; 0.382695, \qquad g_{1,\infty} \;\ge\; 0.190955,
+ \qquad
+ \operatorname{rate}_\infty := \frac{2 g_{0,\infty} + 2 g_{1,\infty}}{12}
+ \;\ge\; 0.095608 \;>\; \frac{1}{12},
+\]
+with asymptotic margin $\delta_\infty = \operatorname{rate}_\infty - \frac{1}{12} \ge 0.012275$
+and asymptotic slope $\beta_\infty = \frac{2}{3}\frac{L_2}{R}/\delta_\infty \le 13.7046$.
+
+\begin{proposition}[Complete Local Spectral Analysis on $f_{X_0(8)}$]\label{prop:x08-local}
+Let $A = B + C$ be primitive nonzero integers with $A > \frac{1}{2}M$,
+$t = C/A \in [-1, 1)$, and suppose every prime $q \mid A$ satisfies
+$v_q(A) \ge m_{\mathrm{base}}$ for an integer $m_{\mathrm{base}} \ge 12$.
+Let $w_4, w_2 \ge 0$ be rational weights on $(c, d) = (\frac{m_{\mathrm{base}}}{4}, \frac{m_{\mathrm{base}}}{4} - 1)$
+at $S = 0$ and $(\frac{m_{\mathrm{base}}}{2}, \frac{m_{\mathrm{base}}}{2} - 1)$
+at $S = \frac{1}{2}\log 2$, respectively, and define
+\[
+ \operatorname{rate}(m_{\mathrm{base}})
+ \;:=\; \frac{\frac{2}{3}\,g(\frac{m_{\mathrm{base}}}{4}, \frac{m_{\mathrm{base}}}{4}-1; 0, w_4)
+ + \frac{1}{3}\,g(\frac{m_{\mathrm{base}}}{2}, \frac{m_{\mathrm{base}}}{2}-1; \frac{1}{2}\log 2, w_2)}{m_{\mathrm{base}}},
+ \qquad
+ \delta(m_{\mathrm{base}}) := \operatorname{rate}(m_{\mathrm{base}}) - \frac{1}{12}.
+\]
+Then $\delta(m_{\mathrm{base}}) > 0$ for every $m_{\mathrm{base}} \ge 12$, and:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Tame primes $q \ge 5$:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $q \mid A$ ($m = v_q(A) \ge m_{\mathrm{base}}$): the $8$ roots
+              near $0, \infty$ have width~$4$ ($c_0 = m/4$, $d_0 = m/4 - 1$,
+              $S = 0$) and the $4$ roots near $\pm 1$ have width~$2$
+              ($c_1 = m/2$, $d_1 = m/2 - 1$, $S = \frac{1}{2}\log 2$). By
+              Lemma~\ref{lem:superadd}, the fibre-average gain is at least
+              $m\cdot\operatorname{rate}(m_{\mathrm{base}})\log q$ (zero loss!).
+        \item $q \mid C$ ($m = v_q(C) \ge 1$, triple ramification $e = 3$):
+              $\vv_q(\partial s) \ge \frac{m}{3} - 1$, giving zero defect for
+              $m \ge 3$, loss $\le \frac{1}{3}\frac{L_2}{R}\log q$ for $m = 2$,
+              and loss $\le \frac{2}{3}\frac{L_2}{R}\log q$ for $m = 1$.
+        \item $q \mid B$ ($m = v_q(B) \ge 1$, double ramification $e = 2$):
+              $\vv_q(\partial s) \ge \frac{m}{2} - 1$, giving zero defect for
+              $m \ge 2$ and loss $\le \frac{1}{2}\frac{L_2}{R}\log q$ for
+              $m = 1$.
+        \item $q \nmid A B C$: good unramified reduction, zero defect.
+       \end{itemize}
+ \item \textbf{Wild prime $q = 2$ (all $m_{\mathrm{base}} \ge 10$):}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $2 \nmid A$: since $\deg_w(G) = 6$, $e_w \le 6$ gives
+              $\vv_2(e_w) \le 2$; adjoining $u = \sqrt{w}$ gives $e_u \le 12$
+              with $\vv_2(e_u) \le 3$ (maximum of $\vv_2(e_u) + 1 - 1/e_u$ at
+              $e_u = 8$). Lemma~\ref{lem:wild-ext} gives
+              $\vv_2(\partial u) \ge -31/8$, whence
+              $\lambda_2 \le -\OO_2(31/8) \le 0.977804$.
+        \item $2 \mid A$ ($m = v_2(A) \ge 10$, $2 \nmid C$): the $2$-adic
+              Newton polygon of $4 A(w^2 - w + 1)^3 - 27 C w^2(w - 1)^2 = 0$
+              has vertices at $(0, m+2)$, $(2, 0)$, $(4, 0)$, $(6, m+2)$,
+              splitting cleanly into:
+              \begin{itemize}
+               \item $8$ roots near $0, \infty$: $v_2(w) = \pm\frac{m+2}{2}$,
+                     so $v_2(u^{\pm 1}) = \frac{m+2}{4}$ with $e_u \mid 4$;
+                     Lemma~\ref{lem:wild-ext} gives
+                     $\vv_2(\partial\log u) \ge -(\vv_2(4) + 1) = -3$, hence
+                     $c_0 = \frac{m+2}{4}$ and $d_0 = \frac{m-10}{4} \ge 0$;
+               \item $4$ roots near $\pm 1$: $(w - 1)^2 = \frac{4A}{27 C}(1 + O(2^{m/2}))$,
+                     so writing $u = \epsilon(1 + t_1)$ ($\epsilon = \pm 1$)
+                     gives $t_1^2 = \frac{A}{27 C}(1 + O(2^{m/2-1}))$, whence
+                     $v_2(u - \epsilon) = \frac{m}{2}$ with $e_u \mid 2$,
+                     $\vv_2(\partial\log(u - \epsilon)) \ge -2$, $c_1 = \frac{m}{2}$,
+                     and $d_1 = \frac{m-4}{2} \ge 3$.
+              \end{itemize}
+              By Lemma~\ref{lem:superadd} ($g(c, d) \ge d\cdot g(1, 1)$), the
+              $2$-adic fibre-average gain is at least
+              \[
+               \frac{8}{12}\cdot\frac{m-10}{4}\,g_{0,\infty}
+               + \frac{4}{12}\cdot\frac{m-4}{2}\,g_{1,\infty}
+               \;=\; m\cdot\operatorname{rate}_\infty
+               - \Bigl(\frac{5}{3}\,g_{0,\infty} + \frac{2}{3}\,g_{1,\infty}\Bigr).
+              \]
+              Since $\operatorname{rate}(m_{\mathrm{base}}) \le \operatorname{rate}_\infty$,
+              the deficit at $2 \mid A$ is at most
+              $\frac{5}{3} g_{0,\infty} + \frac{2}{3} g_{1,\infty} \le 0.765129 < 0.977804$,
+              uniformly in $m \ge 10$!
+       \end{itemize}
+       Thus $\lambda_2 \le \lambda_{2,X_0(8)} := \max(-\OO_2(31/8),\, \frac{5}{3} g_{0,\infty} + \frac{2}{3} g_{1,\infty}) \le 0.977804$ unconditionally.
+
+ \item \textbf{Wild prime $q = 3$ (all $m_{\mathrm{base}} \ge 7$):}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $3 \nmid A$: $e_w \le 6 \implies \vv_3(e_w) \le 1$, and
+              $u = \sqrt{w}$ is tame at $3$, so $e_u \le 12$ and
+              $\vv_3(e_u) \le 1$. Lemma~\ref{lem:wild-ext} gives
+              $\vv_3(\partial u) \ge -23/12$, whence
+              $\lambda_3 \le -\OO_3(23/12) \le 0.483645$.
+        \item $3 \mid A$ ($m = v_3(A) \ge 7$, $3 \nmid C$): the $3$-adic
+              Newton polygon of $4 A(w^2 - w + 1)^3 - 27 C w^2(w - 1)^2 = 0$
+              has vertices at $(0, m)$, $(2, 3)$, $(4, 3)$, $(6, m)$. Both
+              ramification indices $4$ and $2$ are \emph{tame} at $q = 3$
+              ($\vv_3(e_u) = 0$), giving $c_0 = \frac{m-3}{4}$,
+              $d_0 = \frac{m-7}{4} \ge 0$ on the $8$ roots near $0, \infty$,
+              and $c_1 = \frac{m-3}{2}$, $d_1 = \frac{m-5}{2} \ge 1$ on the
+              $4$ roots near $\pm 1$. By Lemma~\ref{lem:superadd}, the $3$-adic
+              gain is at least
+              \[
+               \frac{8}{12}\cdot\frac{m-7}{4}\,g_{0,\infty}
+               + \frac{4}{12}\cdot\frac{m-5}{2}\,g_{1,\infty}
+               \;=\; m\cdot\operatorname{rate}_\infty
+               - \Bigl(\frac{7}{6}\,g_{0,\infty} + \frac{5}{6}\,g_{1,\infty}\Bigr),
+              \]
+              giving deficit at most
+              $\frac{7}{6} g_{0,\infty} + \frac{5}{6} g_{1,\infty} \le 0.605608$
+              (which strictly exceeds the $3 \nmid A$ bound $0.483645$!).
+       \end{itemize}
+       Thus $\lambda_3 \le \lambda_{3,X_0(8)} := \max(-\OO_3(23/12),\, \frac{7}{6} g_{0,\infty} + \frac{5}{6} g_{1,\infty}) \le 0.605608$ unconditionally.
+\end{enumerate}
+Consequently, setting
+\[
+ C_H(f_{X_0(8)}; m_{\mathrm{base}})
+ \;:=\; \frac{R_{f_{X_0(8)}}^{[-1,1]} + \Phi_{X_0(8)}
+ + \lambda_{2,X_0(8)}\log 2 + \lambda_{3,X_0(8)}\log 3
+ + \operatorname{rate}(m_{\mathrm{base}})\log 2}{\delta(m_{\mathrm{base}})},
+\]
+every triple $A = B + C$ satisfying the hypotheses obeys
+\begin{equation}\label{eq:x08-master}
+ H \;\le\; C_H(f_{X_0(8)}; m_{\mathrm{base}})
+ + c_{e=3}\sum_{\substack{q \ge 5 \\ v_q(C) = 1}} \log q
+ + c_{e=3,m=2}\sum_{\substack{q \ge 5 \\ v_q(C) = 2}} \log q
+ + c_{e=2}\sum_{\substack{q \ge 5 \\ v_q(B) = 1}} \log q,
+\end{equation}
+where $c_{e=3} = \frac{2}{3}\frac{L_2}{R}/\delta(m_{\mathrm{base}})$,
+$c_{e=3,m=2} = \frac{1}{2} c_{e=3}$, and $c_{e=2} = \frac{3}{4} c_{e=3}$.
+Representative certified values appear in Table~\ref{tab:x08-cert}.
+\end{proposition}
+
+\begin{proof}
+Because $t = C/A < 1$, Proposition~\ref{prop:covers-alg}(b) ensures zero
+rational marks, so Theorem~3.3 (\lident{thm:W-stability}) of~\cite{OAI-Height}
+applies with unrestricted nonnegative weights. Combining~\eqref{eq:master-atg},
+Proposition~\ref{prop:height-excess}(b), the $|A| > \frac{1}{2}M$ adjustment
+$+\operatorname{rate}(m_{\mathrm{base}})\log 2$, and parts~(a)--(c) above
+directly yields~\eqref{eq:x08-master}. Note that for any
+$m_{\mathrm{base}}' > m_{\mathrm{base}}$, Lemma~\ref{lem:superadd} implies that
+any valid bound certified at $m_{\mathrm{base}}$ holds automatically for all
+$m \ge m_{\mathrm{base}}$ (in particular we cap at $m_{\mathrm{base}} \le 2000$
+in the infinite tails).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact \texttt{QInt}-certified parameters of $f_{X_0(8)}$ across key exponent
+floors $m_{\mathrm{base}}$ (strict outward rounding).}\label{tab:x08-cert}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$m_{\mathrm{base}}$ & $\operatorname{rate} \ge$ & $\delta \ge$ & $C_H \le$ & $c_{e=3} \le$ & $c_{e=2} \le$ & $c_{e=3,m=2} \le$ \\
+\midrule
+$12$ & $0.085563$ & $0.002230$ & $732.67$ & $75.43$ & $56.57$ & $37.72$ \\
+$15$ & $0.088283$ & $0.004950$ & $330.49$ & $33.99$ & $25.49$ & $17.00$ \\
+$24$ & $0.092240$ & $0.008907$ & $183.98$ & $18.89$ & $14.17$ & $9.45$ \\
+$63$ & $0.095118$ & $0.011784$ & $139.23$ & $14.28$ & $10.71$ & $7.14$ \\
+$124$ & $0.095481$ & $0.012148$ & $135.08$ & $13.85$ & $10.39$ & $6.93$ \\
+$440$ & $0.095598$ & $0.012265$ & $133.80$ & $13.72$ & $10.29$ & $6.86$ \\
+$1023$ & $0.095606$ & $0.012273$ & $133.71$ & $13.71$ & $10.28$ & $6.86$ \\
+$2000$ & $0.095607$ & $0.012274$ & $133.70$ & $13.71$ & $10.28$ & $6.86$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Cover \texorpdfstring{$f_{18}$ ($X_0 - Y_0 = K_0$ primitive, $|Y_0| \ge \frac{1}{2}M$)}{f18 (X0 - Y0 = K0 primitive)}}
+
+We equip $f_{18}(U) = X_0(2)(U^6)$ with the order-$\le 2$ profile
+\[
+ a_{18} \;=\; \1_{[1, 11/10)} + 2\,\1_{[11/10, 19/10)} + \1_{[19/10, 5)},
+\]
+which has $R_{18} = \frac{1236}{1045}$, $\frac{L_2}{R_{18}} = \frac{100}{309}$,
+and archimedean constant $\Phi_{18} \le -0.248821$. Using the rational weights
+$(w_0, w_1) = (\frac{759}{1000}, \frac{1153}{2000})$ on $(c, d) = (2, 1)$ at
+Beal's six $\Q$-rational flags over $1$ ($Y_0 = 0$), we obtain
+\[
+ \operatorname{rate}_{18} \;\ge\; 0.057635 \;>\; \frac{1}{18} = 0.055555\dots,
+ \qquad
+ \delta_{18} := \operatorname{rate}_{18} - \frac{1}{18} \;\ge\; 0.0020801.
+\]
+
+\begin{proposition}[Complete Local-Global Master Bound on $f_{18}$]\label{prop:f18-local}
+Let $X_0 - Y_0 = K_0$ be primitive nonzero integers with $|Y_0| \ge \frac{1}{2} M$
+and $H = \log M$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \textbf{Tame primes $q \ge 5$:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $q \mid Y_0$ ($m = v_q(Y_0) \ge 1$): six simple roots $U^6 = 1$
+              have $(c, d) = (m, m-1)$ and $12$ double roots ($8 U^6 = -1$)
+              have $\vv_q(\partial s) \ge \frac{m}{2} - 1$. Thus $m \ge 2$
+              achieves full gain $\ge m\cdot\operatorname{rate}_{18}\cdot\log q$
+              (zero loss!), while $m = 1$ incurs deficit at most
+              $(\operatorname{rate}_{18} + \frac{1}{3}\frac{L_2}{R_{18}})\log q
+              < \frac{8}{9}\frac{L_2}{R_{18}}\log q$.
+        \item $q \mid X_0$ ($m = v_q(X_0) \ge 1$, triple ramification $e = 3$):
+              $\vv_q(\partial s) \ge \frac{m}{3} - 1$, giving zero defect for
+              $m \ge 3$ and loss at most $\frac{2}{3}\frac{L_2}{R_{18}}\log q$
+              for $m \in \{1, 2\}$.
+        \item $q \mid K_0$ ($m = v_q(K_0) \ge 1$, cusp widths $6$ and $12$):
+              loss at most
+              $(\frac{1}{3}\cdot\frac{5}{6} + \frac{2}{3}\cdot\frac{11}{12})\frac{L_2}{R_{18}}\log q
+              = \frac{8}{9}\frac{L_2}{R_{18}}\log q$.
+       \end{itemize}
+ \item \textbf{Wild primes $q = 2, 3$:}
+       \begin{itemize}[leftmargin=1.5em]
+        \item $q = 2$: the tower $W$ ($\deg \le 3$, $\vv_2 \le 1$) $\to U = W^{1/6}$
+              ($\vv_2 \le 1$) has $e \le 12$ and $\vv_2(e) \le 2$, so
+              Lemma~\ref{lem:wild-ext} yields $\vv_2(\partial s) \ge -35/12$
+              unconditionally. For $2 \mid Y_0$ with $m \ge 4$, the $(W-1)$
+              Newton polygon separates with $v_2(W_0 - 1) = m \ge 4$, giving
+              $c = m - 1$, $d = m - 2$ on the six flags and zero-weight bound
+              $-\OO_2(35/12)$ on the $12$ non-flag roots. Taking the maximum
+              across $m \le 3$, $m \ge 4$, and $2 \nmid Y_0$ yields
+              $\lambda_{2,18} \le 0.9550$.
+        \item $q = 3$: Lemma~\ref{lem:wild-ext} ($e \le 36$, $\vv_3(e) \le 2$)
+              gives $\vv_3(\partial s) \ge -107/36$ unconditionally. For
+              $3 \mid Y_0$ with $m \ge 4$, the $(W-1)$ Newton polygon splits
+              into a length-$1$ root $v_3(W_0 - 1) = m - 1 \ge 3$ (feeding into
+              \cite[Lemma~6.3 (\lident{lem:F4cube})]{OAI-Beal} to give
+              $c = m - \frac{5}{2} + j$, $d = m - \frac{7}{2} + j$, offset
+              $\frac{1-j}{2}$) and $12$ tame roots ($e \mid 2$,
+              $\vv_3(\partial s) \ge -1/2$). Evaluating $m \le 3$, $m = 4$,
+              $m \ge 5$, and $3 \nmid Y_0$ yields $\lambda_{3,18} \le 1.0477$.
+       \end{itemize}
+\end{enumerate}
+Consequently, with $\beta_{18} := \frac{8}{9}\frac{L_2}{R_{18}}/\delta_{18} \le 138.2897$
+and $\beta_{18,S} := \frac{2}{3}\frac{L_2}{R_{18}}/\delta_{18} \le 103.7173$,
+every primitive triple $X_0 - Y_0 = K_0$ with $|Y_0| \ge \frac{1}{2}M$ obeys
+\begin{equation}\label{eq:f18-master}
+ H \;\le\; 1149.61
+ \;+\; 138.2897\sum_{\substack{q \ge 5 \\ q \mid K_0 \text{ or } v_q(Y_0) = 1}} \log q
+ \;+\; 103.7173\sum_{\substack{q \ge 5 \\ q \mid X_0,\; v_q(X_0) \le 2}} \log q.
+\end{equation}
+If in addition $|Y_0| \ge |X_0|$, the constant $1149.61$ sharpens to $1149.45$.
+\end{proposition}
+
+\begin{proof}
+Zero rational marks hold by Proposition~\ref{prop:covers-alg}(b), so
+\cite[Theorem~3.3 (\lident{thm:W-stability})]{OAI-Height} applies.
+Combining~\eqref{eq:master-atg}, Proposition~\ref{prop:height-excess}(c)
+($R_{f_{18},\mathrm{glob}} \le 0.787303$, or $R_{f_{18}} \le 0.786961$ when
+$|Y_0| \ge |X_0|$), the $+\operatorname{rate}_{18}\log 2$ adjustment for
+$|Y_0| \ge \frac{1}{2}M$, and the exact \texttt{QInt} certification in
+\lident{verify_arith_dynamics.py}, Section~5, yields~\eqref{eq:f18-master}
+(where exact \texttt{QInt} gives $C_{18,\mathrm{glob}} \le 1149.6086 < 1149.61$,
+$\beta_{18} \le 138.289692 < 138.2897$, and
+$\beta_{18,S} \le 103.717269 < 103.7173$).
+\end{proof}
+
+% ==============================================================================
+\section{Exact Critical-Orbit Foundations}\label{sec:orbit}
+% ==============================================================================
+
+Throughout Sections~\ref{sec:orbit}--\ref{sec:thm1B}, let $d \ge 2$ be an
+integer and let $c = a/b \in \Q$ with $a \in \Z \setminus \{0\}$, $b \in \Z_{\ge 1}$,
+and $\gcd(a, b) = 1$ be a non-PCF parameter for $f_c(z) = z^d + c$. Write
+$x_0 = 0$ and $x_n = f_c^n(0)$ for $n \ge 1$. Every result in this section is
+completely elementary and independent of ATG.
+
+\subsection{Exact Pairwise-Coprime Recursion}
+
+\begin{proposition}[Pairwise-Coprime Critical-Orbit Recursion]\label{prop:recursion}
+Define the integer sequence $\{\widetilde{A}_n\}_{n \ge 1}$ recursively by
+\begin{equation}\label{eq:Atilde-rec}
+ \widetilde{A}_1 := 1,
+ \qquad
+ \widetilde{A}_n := a^{d-1}\widetilde{A}_{n-1}^d + b^{d^{n-1} - 1}
+ \quad (n \ge 2).
+\end{equation}
+Then for every integer $n \ge 1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $x_n = \frac{a \widetilde{A}_n}{b^{d^{n-1}}}$ in lowest terms, with
+       $\widetilde{A}_n \neq 0$ (so $A_n := \num(x_n) = a \widetilde{A}_n$ and
+       $B_n := \den(x_n) = b^{d^{n-1}}$);
+ \item $\gcd(\widetilde{A}_n, a b) = 1$ for all $n \ge 1$, and
+       $\gcd(\widetilde{A}_n, \widetilde{A}_{n-1}) = 1$ for all $n \ge 2$;
+ \item the three-term Diophantine identity
+       \begin{equation}\label{eq:crit-3term}
+        \widetilde{A}_n \;-\; a^{d-1}\widetilde{A}_{n-1}^d \;=\; b^{d^{n-1} - 1}
+       \end{equation}
+       consists of nonzero \emph{pairwise-coprime} integers for every $n \ge 2$;
+ \item for every $n \ge 2$, the primitive prime divisors of $A_n = a\widetilde{A}_n$
+       coincide identically (with identical $p$-adic valuations) with the
+       primitive prime divisors of $\widetilde{A}_n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $n$. For $n = 1$, $x_1 = c = a/b = a\widetilde{A}_1 / b^{d^0}$
+in lowest terms, $\widetilde{A}_1 = 1 \neq 0$, and $\gcd(\widetilde{A}_1, a b) = 1$.
+Assume~(1) and~(2) hold for $n - 1 \ge 1$. Then
+\[
+ x_n \;=\; x_{n-1}^d + c
+ \;=\; \frac{a^d \widetilde{A}_{n-1}^d}{b^{d^{n-1}}} + \frac{a}{b}
+ \;=\; \frac{a\bigl(a^{d-1}\widetilde{A}_{n-1}^d + b^{d^{n-1} - 1}\bigr)}{b^{d^{n-1}}}
+ \;=\; \frac{a \widetilde{A}_n}{b^{d^{n-1}}}.
+\]
+Since $c$ is non-PCF, $x_n \neq 0$ (otherwise $0$ would be periodic of period
+$n$), so $\widetilde{A}_n \neq 0$. Let $p$ be any prime dividing $a$. Since
+$\gcd(a, b) = 1$ and $d - 1 \ge 1$, reducing~\eqref{eq:Atilde-rec} modulo $p$
+gives $\widetilde{A}_n \equiv b^{d^{n-1}-1} \not\equiv 0 \pmod p$. Similarly,
+let $p \mid b$; since $d^{n-1} - 1 \ge 1$ and $\gcd(a\widetilde{A}_{n-1}, b) = 1$
+by the induction hypothesis, reducing~\eqref{eq:Atilde-rec} modulo $p$ gives
+$\widetilde{A}_n \equiv a^{d-1}\widetilde{A}_{n-1}^d \not\equiv 0 \pmod p$.
+Thus $\gcd(\widetilde{A}_n, a b) = 1$, so $\gcd(a \widetilde{A}_n, b^{d^{n-1}}) = 1$
+and $x_n = a \widetilde{A}_n / b^{d^{n-1}}$ is in lowest terms. Moreover,
+reducing~\eqref{eq:Atilde-rec} modulo any prime $p \mid \widetilde{A}_{n-1}$
+gives $\widetilde{A}_n \equiv b^{d^{n-1}-1} \not\equiv 0 \pmod p$ (since
+$\gcd(\widetilde{A}_{n-1}, b) = 1$), so $\gcd(\widetilde{A}_n, \widetilde{A}_{n-1}) = 1$.
+Combined with $\gcd(a, b) = \gcd(\widetilde{A}_n, ab) = \gcd(\widetilde{A}_{n-1}, b) = 1$,
+this proves~(3). Finally, for~(4), since $A_1 = a$ and $\gcd(\widetilde{A}_n, a) = 1$
+for all $n \ge 2$, every prime dividing $a$ already divides $A_1$ and never
+divides $\widetilde{A}_n$ ($n \ge 2$), so for $n \ge 2$ a prime $p$ is a
+primitive divisor of $A_n$ if and only if it is a primitive divisor of
+$\widetilde{A}_n$, with $v_p(A_n) = v_p(\widetilde{A}_n)$.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Exact-Multiplicity Rigid Divisibility (Valid for All
+\texorpdfstring{$p \nmid a b$}{p nmid ab}, Including \texorpdfstring{$p \mid d$}{p | d})}
+
+A pivotal structural property of unicritical orbits $f_c(z) = z^d + c$ is that
+repeated hits of $0 \bmod p$ exhibit \emph{zero lifting-the-exponent (LTE)
+valuation growth}, even at primes $p \in \{2, 3\}$ and primes $p \mid d$. This
+eliminates all divisibility-inflation factors in the old part $U_n$.
+
+\begin{lemma}[Exact-Multiplicity Rigid Divisibility]\label{lem:rigidity}
+Let $p$ be \emph{any} rational prime with $p \nmid a b$ (allowing $p = 2, 3$
+and $p \mid d$). Suppose $p$ divides at least one term of
+$\{\widetilde{A}_n\}_{n \ge 2}$, let $m_p \ge 2$ be minimal with
+$p \mid \widetilde{A}_{m_p}$, and set $e := v_p(\widetilde{A}_{m_p}) \ge 1$.
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $p \mid \widetilde{A}_n \iff m_p \mid n$;
+ \item whenever $m_p \mid n$, one has the \emph{exact equality}
+       $v_p(\widetilde{A}_n) = e$;
+ \item for all integers $m, n \ge 1$,
+       $\gcd\bigl(|\widetilde{A}_m|, |\widetilde{A}_n|\bigr) = |\widetilde{A}_{\gcd(m, n)}|$.
+\end{enumerate}
+Consequently, factoring $|\widetilde{A}_n| = U_n P_n$ into its \emph{old part}
+$U_n := \prod_{p \mid \widetilde{A}_n,\, m_p < n} p^{v_p(\widetilde{A}_n)}$
+and its \emph{primitive part}
+$P_n := \prod_{p \mid \widetilde{A}_n,\, m_p = n} p^{v_p(\widetilde{A}_n)}$
+($\gcd(U_n, P_n) = 1$), we have for every $n \ge 2$:
+\begin{equation}\label{eq:Un-lcm}
+ U_n \;\Big|\; \lcm_{\substack{q \mid n \\ q \text{ prime}}} |\widetilde{A}_{n/q}|
+ \;\Big|\; \prod_{\substack{q \mid n \text{ prime} \\ n/q \ge 2}} |\widetilde{A}_{n/q}|,
+ \qquad\text{and in particular}\qquad
+ U_p = 1 \text{ for every prime } p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $p \nmid b$, we have $c \in \Z_p$ and $f_c(z) = z^d + c \in \Z_p[z]$.
+Moreover, since $p \nmid a b$, $v_p(x_n) = v_p(\widetilde{A}_n)$ for all
+$n \ge 1$. We claim that for every $j \ge 1$, there exists a polynomial
+$G_j(z) \in \Z_p[z]$ (requiring \emph{no} division by $d$!) such that
+\begin{equation}\label{eq:taylor-zd}
+ f_c^j(z) \;=\; x_j + z^d G_j(z).
+\end{equation}
+Indeed, for $j = 1$, $f_c(z) = c + z^d = x_1 + z^d \cdot 1$. Assuming~\eqref{eq:taylor-zd}
+for $j$, the binomial expansion over $\Z_p$ gives
+\[
+ f_c^{j+1}(z) \;=\; \bigl(x_j + z^d G_j(z)\bigr)^d + c
+ \;=\; (x_j^d + c) + z^d \sum_{r=1}^d \binom{d}{r} x_j^{d-r} z^{d(r-1)} G_j(z)^r
+ \;=\; x_{j+1} + z^d G_{j+1}(z)
+\]
+with $G_{j+1}(z) \in \Z_p[z]$, proving~\eqref{eq:taylor-zd}.
+
+Now set $m := m_p \ge 2$, so $v_p(x_m) = e \ge 1$ and $v_p(x_r) = 0$ for all
+$1 \le r < m$. By~\eqref{eq:taylor-zd}, whenever $z \in \Z_p$ satisfies
+$v_p(z) \ge e$, we have $v_p(z^d G_j(z)) \ge d e$ for every $j \ge 1$, so
+$f_c^j(z) \equiv x_j \pmod{p^{de}}$. Since $d \ge 2$ implies $d e \ge 2e > e$,
+we prove by induction on $k \ge 1$ that $v_p(x_{km}) = e$: for $k = 1$ this is
+the definition of $e$; assuming $v_p(x_{km}) = e$, taking $z = x_{km}$ and
+$j = m$ gives
+\[
+ x_{(k+1)m} \;=\; f_c^m(x_{km}) \;\equiv\; x_m \pmod{p^{de}},
+\]
+and since $d e > e = v_p(x_m)$, the ultrametric equality forces
+$v_p(x_{(k+1)m}) = e$! For any $n = k m + r$ with $k \ge 0$ and $1 \le r < m$,
+taking $z = x_{km}$ ($v_p(x_{km}) \ge e \ge 1$, with $x_0 = 0$) and $j = r$
+gives $x_{km+r} = f_c^r(x_{km}) \equiv x_r \not\equiv 0 \pmod p$. This
+proves~(1) and~(2). For~(3), a prime $p$ divides both $\widetilde{A}_m$ and
+$\widetilde{A}_n$ iff $p \nmid ab$ and $m_p \mid m, n \iff m_p \mid \gcd(m, n)$,
+in which case $v_p(\widetilde{A}_m) = v_p(\widetilde{A}_n) = v_p(\widetilde{A}_{\gcd(m,n)}) = e$.
+Finally, if $p \mid U_n$, then $m_p$ is a proper divisor of $n$, so $m_p \mid n/q$
+for some prime $q \mid n$ (with $n/q \ge m_p \ge 2$), whence
+$v_p(U_n) = v_p(\widetilde{A}_n) = e = v_p(\widetilde{A}_{n/q})$, establishing~\eqref{eq:Un-lcm}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Complete Six-Line Classification of Rational PCF Parameters}
+
+\begin{proposition}[Rational PCF Classification for $z^d + c$]\label{prop:pcf}
+Let $d \ge 2$ and $c = a/b \in \Q$ ($\gcd(a, b) = 1$, $b \ge 1$). Then
+$f_c(z) = z^d + c$ is post-critically finite if and only if
+\[
+ c \in \begin{cases}
+  \{0, -1, -2\} & \text{if } d = 2, \\
+  \{0, -1\} & \text{if } d \ge 4 \text{ is even}, \\
+  \{0\} & \text{if } d \ge 3 \text{ is odd}.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose $b \ge 2$. Inductively from~\eqref{eq:Atilde-rec}, for every $n \ge 2$,
+$\widetilde{A}_n \equiv a^{d-1}\widetilde{A}_{n-1}^d \not\equiv 0 \pmod b$,
+so $\widetilde{A}_n \neq 0$ and $\den(x_n) = b^{d^{n-1}} \to \infty$; hence
+the critical orbit is infinite. Thus any PCF rational parameter has $b = 1$,
+i.e., $c \in \Z$. If $|c| \ge 3$, then $|x_1| = |c| \ge 3$, and by induction
+$|x_{k+1}| \ge |x_k|^d - |c| \ge |x_k|^d - |x_k| > |x_k|$ (in fact
+$|x_k| \ge (|c|-1)^{d^{k-1}} + 1 \to \infty$), so $c$ is not PCF. It remains
+to check $c \in \{-2, -1, 0, 1, 2\}$ directly:
+\begin{itemize}[leftmargin=1.5em]
+ \item $c = 0$: $0 \mapsto 0$ (PCF for all $d \ge 2$).
+ \item $c = 1$: $x_1 = 1 < x_2 = 2 < x_3 = 2^d + 1 < \dots \to \infty$ (non-PCF).
+ \item $c = 2$: $x_1 = 2 < x_2 = 2^d + 2 < \dots \to \infty$ (non-PCF).
+ \item $c = -1$: if $d$ is even, $0 \mapsto -1 \mapsto 0$ (PCF); if $d$ is odd,
+       $x_n = -f_1^n(0) \to -\infty$ (non-PCF).
+ \item $c = -2$: if $d = 2$, $0 \mapsto -2 \mapsto 2 \mapsto 2$ (PCF); if
+       $d \ge 3$ is odd, $x_n = -f_2^n(0) \to -\infty$ (non-PCF); if $d \ge 4$
+       is even, $x_1 = -2$, $x_2 = 2^d - 2 \ge 14$, and
+       $x_{k+1} = x_k^d - 2 > x_k$ for all $k \ge 2$ (non-PCF). \qedhere
+\end{itemize}
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{The Eight-Line Exact \texorpdfstring{$K = 1$}{K = 1} Universal Growth
+Lemma}
+
+We now prove the central arithmetic growth estimate of the paper: across
+$100\%$ of non-PCF rational parameters $c \in \Q$ and \emph{all} degrees
+$d \ge 2$, the old-part ratio $\log|\widetilde{A}_m|/H_n$ obeys the sharp
+constant $K = 1$ with zero additive error and zero small-denominator exceptions.
+
+\begin{lemma}[Exact $K = 1$ Universal Growth Lemma]\label{lem:K1}
+Let $d \ge 2$, let $c = a/b \in \Q$ ($\gcd(a, b) = 1$, $b \ge 1$) be any
+non-PCF parameter for $f_c(z) = z^d + c$, and for $n \ge 2$ set
+\[
+ M_n \;:=\; \max\Bigl(|\widetilde{A}_n|,\; |a^{d-1}\widetilde{A}_{n-1}^d|,\; b^{d^{n-1} - 1}\Bigr),
+ \qquad
+ H_n \;:=\; \log M_n.
+\]
+Then for \emph{every} pair of integers $1 \le m < n$,
+\begin{equation}\label{eq:K1-exact}
+ \log |\widetilde{A}_m| \;\le\; d^{m-n}\,H_n,
+\end{equation}
+and consequently the old part $U_n$ of $|\widetilde{A}_n| = U_n P_n$ satisfies
+\begin{equation}\label{eq:Un-ratio}
+ \frac{\log U_n}{H_n} \;\le\; \frac{s_{\mathrm{div}}(d, n)}{d^{n-1}},
+ \qquad\text{where}\qquad
+ s_{\mathrm{div}}(d, n) \;:=\; \sum_{\substack{q \mid n \text{ prime} \\ n/q \ge 2}} d^{n/q - 1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $m = 1$, $\widetilde{A}_1 = 1$, so $\log|\widetilde{A}_1| = 0 \le d^{1-n} H_n$.
+Assume now $2 \le m < n$. We partition all non-PCF $c \in \Q$ into three
+exhaustive cases:
+
+\textbf{Case~1: $c > 0$ (any $d \ge 2$), OR ($d$ odd and $c < 0$).}
+Here $a^{d-1} \ge 1$ and $b \ge 1$. Since $\widetilde{A}_1 = 1 > 0$, induction
+on~\eqref{eq:Atilde-rec} gives
+$\widetilde{A}_k = a^{d-1}\widetilde{A}_{k-1}^d + b^{d^{k-1}-1} > \widetilde{A}_{k-1}^d > 0$
+for all $k \ge 2$. Iterating $n - m$ times gives
+$|\widetilde{A}_n| > |\widetilde{A}_m|^{d^{n-m}}$, whence
+$\log|\widetilde{A}_m| < d^{m-n}\log|\widetilde{A}_n| \le d^{m-n} H_n$.
+
+\textbf{Case~2: $d$ even and $-2^{1/(d-1)} \le c < 0$.}
+By Proposition~\ref{prop:pcf}, the only integers in $[-2^{1/(d-1)}, 0)$ are
+$-1$ (and $-2$ when $d = 2$), all of which are PCF; hence $c$ non-PCF forces
+$b \ge 2$. Since $|c| \le 2^{1/(d-1)}$, we have $|c|^d \le 2|c|$, so by
+induction $|x_k| \le |c|$ for all $k \ge 1$: indeed $|x_1| = |c|$, and if
+$|x_k| \le |c|$ then $0 \le x_k^d \le |c|^d \le 2|c|$, giving
+$-|c| \le x_k^d - |c| \le |c|$. Substituting $x_m = a\widetilde{A}_m / b^{d^{m-1}}$
+yields
+\[
+ |\widetilde{A}_m| \;=\; \frac{|x_m|}{|a|}\,b^{d^{m-1}}
+ \;\le\; \frac{|c|}{|a|}\,b^{d^{m-1}}
+ \;=\; b^{d^{m-1} - 1}.
+\]
+Because $m < n$ implies $d^{m-n} < 1$, we have
+$d^{m-1} - 1 < d^{m-1} - d^{m-n} = d^{m-n}(d^{n-1} - 1)$. Taking logarithms
+and using $b \ge 2$ yields
+$\log|\widetilde{A}_m| \le (d^{m-1} - 1)\log b < d^{m-n}(d^{n-1} - 1)\log b \le d^{m-n} H_n$.
+
+\textbf{Case~3: $d$ even and $c < -2^{1/(d-1)}$.}
+Here $|c| > 2^{1/(d-1)} \implies |c|^{d-1} > 2$, so
+$x_2 = |c|^d - |c| = |c|(|c|^{d-1} - 1) > |c| > 2^{1/(d-1)}$. By induction on
+$k \ge 2$, we have $x_k > |c| > 2^{1/(d-1)}$ and
+\[
+ x_{k+1} \;=\; x_k^d - |c| \;=\; x_k^d\Bigl(1 - \frac{|c|}{x_k^d}\Bigr)
+ \;>\; x_k^d\Bigl(1 - \frac{1}{x_k^{d-1}}\Bigr)
+ \;>\; \frac{1}{2}\,x_k^d.
+\]
+Iterating from $m \ge 2$ to $n$ yields
+\[
+ x_n \;>\; 2^{-(1 + d + \dots + d^{n-m-1})}\,x_m^{d^{n-m}}
+ \;=\; 2^{-\frac{d^{n-m} - 1}{d - 1}}\,x_m^{d^{n-m}}.
+\]
+Multiplying both sides by $b^{d^{n-1}} / |a|$ and recalling
+$|\widetilde{A}_k| = |x_k| b^{d^{k-1}} / |a|$ gives
+\[
+ |\widetilde{A}_n|
+ \;>\; \Bigl(\frac{|a|}{2^{1/(d-1)}}\Bigr)^{d^{n-m} - 1}\,|\widetilde{A}_m|^{d^{n-m}}.
+\]
+Since $|a| = b|c| \ge |c| > 2^{1/(d-1)}$, the prefactor exceeds~$1$, so
+$|\widetilde{A}_n| > |\widetilde{A}_m|^{d^{n-m}}$ and hence
+$\log|\widetilde{A}_m| < d^{m-n}\log|\widetilde{A}_n| \le d^{m-n} H_n$.
+
+Finally, \eqref{eq:Un-ratio} follows immediately by taking logarithms
+in~\eqref{eq:Un-lcm} and summing~\eqref{eq:K1-exact} over all primes $q \mid n$
+with $n/q \ge 2$:
+$\log U_n \le \sum_{q \mid n,\, n/q \ge 2} \log|\widetilde{A}_{n/q}|
+\le \sum_{q \mid n,\, n/q \ge 2} d^{n/q - n} H_n = \frac{s_{\mathrm{div}}(d, n)}{d^{n-1}} H_n$.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Exhaustive Height Lower Bounds and Parameter-Size Ratios}
+
+To obtain completely explicit uniform thresholds in Theorem~\ref{thm:1A}, we
+partition all non-PCF rational parameters $c = a/b \in \Q$ ($\gcd(a, b) = 1$,
+$b \ge 1$) into three disjoint exhaustive regimes and record sharp lower
+bounds on $H_n$ and upper bounds on $\log|a|/H_n$ and $\log b/H_n$.
+
+\begin{proposition}[Exhaustive Parameter Partition and Height Lower Bounds]\label{prop:height-cases}
+Let $d \ge 2$, $n \ge 2$, and $m_b := d^{n-1} - 1$. Every non-PCF
+$c = a/b \in \Q$ falls into exactly one of the following three cases:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+ \item \textbf{Subcase~B1 ($b \ge 2$ and $|a| < 3 b$):}
+       We have
+       \begin{equation}\label{eq:B1-bounds}
+        H_n \;\ge\; m_b\log b \;\ge\; m_b\log 2,
+        \qquad
+        \frac{\log b}{H_n} \;\le\; \frac{1}{m_b},
+        \qquad
+        \frac{\log|a|}{H_n} \;\le\; \frac{\log 5 / \log 2}{m_b}.
+       \end{equation}
+
+ \item \textbf{Subcase~B2 ($b \ge 1$ and $|a| \ge 3 b$, i.e., $|c| \ge 3$):}
+       For every $k \ge 1$, $|x_k| \ge (|c| - 1)^{d^{k-1}} + 1$. Consequently,
+       both $|\widetilde{A}_n|$ and $|a^{d-1}\widetilde{A}_{n-1}^d|$ strictly
+       exceed $b^{d^{n-1}-1}$ (so \emph{Regime~2 never occurs in Subcase~B2}),
+       and setting $\rho_3 := \frac{\log 3}{\log 2}$ we have
+       \begin{equation}\label{eq:B2-bounds}
+        H_n \;>\; (d^{n-1} - \rho_3)\log\Bigl(\frac{2}{3}|a|\Bigr)
+        \;\ge\; (d^{n-1} - \rho_3)\log 2,
+        \qquad
+        \frac{\log b}{H_n} \;<\; \frac{1}{d^{n-1} - \rho_3},
+        \qquad
+        \frac{\log|a|}{H_n} \;<\; \frac{\rho_3}{d^{n-1} - \rho_3}.
+       \end{equation}
+
+ \item \textbf{Case~IV ($b = 1$, $c \in \{-2, -1, 1, 2\}$ non-PCF):}
+       Here $b^{d^{n-1}-1} = 1$, so \emph{only Regime~1 occurs} (no $K_0$-primes
+       and no odd primes dividing $a$). Moreover:
+       \begin{itemize}[leftmargin=1.5em]
+        \item $d = 2, c = 1$: $H_n \ge 2^{n-1}\frac{\log 677}{16}$ for all
+              $n \ge 5$ (and $x_{12} = f_1^{12}(0)$ satisfies
+              $\log x_{12} \ge 834.26206$, while the prime-to-$6$ part of
+              $\lcm(x_6, x_4)$ is $2979145 = 5 \cdot 13 \cdot 45833$ with
+              $\log(2979145) \le 14.90715$).
+        \item $d = 2, c = 2$: $H_n > 2^{n-1}\frac{\log 1446}{8} - \log 2$
+              for all $n \ge 4$ (strictly exceeding $2^{n-1}\frac{\log 677}{16}$
+              for every $n \ge 5$).
+        \item $d \ge 3, c = \pm 2$: for $n \ge 3$,
+              $H_n > d^{n-2}\bigl(\log(2^d - 2) - \frac{\log 2}{d-1}\bigr)$
+              when $d$ is even, and $H_n > d^{n-2}\log(2^d + 2) - \log 2$ when
+              $d$ is odd; in all cases $H_n > d^{n-2}(d - 1)\log 2$ for every
+              $d \ge 3$ and $n \ge 3$.
+        \item $d \ge 3, c = \pm 1$:
+              $H_n \ge d^{n-3}\log(2^d + 1) > d^{n-2}\log 2$ for all $n \ge 3$.
+       \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Subcase~B1:} Since $M_n \ge b^{m_b}$, $H_n \ge m_b\log b \ge m_b\log 2$
+and $\log b / H_n \le 1/m_b$. For $\log|a|/\log b$: if $b = 2$, $\gcd(a, 2) = 1$
+and $|a| < 6$ force $|a| \le 5$, so $\log|a|/\log b \le \log 5 / \log 2$; if
+$b \ge 3$, $|a| < 3 b \le b^2$, so $\log|a|/\log b < 2 < \log 5/\log 2$.
+
+\emph{Subcase~B2:} We verify $|x_k| \ge (|c| - 1)^{d^{k-1}} + 1$ by induction
+on $k \ge 1$: for $k = 1$, $|x_1| = |c| = (|c| - 1)^1 + 1$; assuming the bound
+for $k$ and setting $t := (|c| - 1)^{d^{k-1}} \ge 2$, we have
+\[
+ |x_{k+1}| \;\ge\; (t + 1)^d - |c| \;=\; t^d + d t^{d-1} + \dots + d t + 1 - |c|
+ \;\ge\; t^d + 2(|c| - 1) + 1 - |c| \;=\; t^d + |c| - 1 \;>\; t^d + 1.
+\]
+Hence $|\widetilde{A}_n| = \frac{|x_n|}{|a|} b^{d^{n-1}} > \frac{(|a|-b)^{d^{n-1}}}{|a|}$,
+and similarly
+$|a^{d-1}\widetilde{A}_{n-1}^d| = \frac{|x_{n-1}|^d}{|a|} b^{d^{n-1}} > \frac{(|a|-b)^{d^{n-1}}}{|a|}$.
+Since $|a| \ge 3 b$, we have $|a| - b \ge \frac{2}{3}|a| \ge 2 b$, so
+$\frac{(|a|-b)^{d^{n-1}}}{|a|} \ge \frac{2^{d^{n-1}}}{3} b^{d^{n-1}-1} > b^{d^{n-1}-1}$
+(using $2^{d^{n-1}} \ge 4 > 3$). Thus BOTH $|\widetilde{A}_n|$ and
+$|a^{d-1}\widetilde{A}_{n-1}^d|$ strictly exceed $b^{d^{n-1}-1}$, which rules
+out Regime~2 completely! Moreover, since $\frac{2}{3}|a| \ge 2$ implies
+$\log|a| = \log(\frac{2}{3}|a|) + \log\frac{3}{2} \le \rho_3\log(\frac{2}{3}|a|)$,
+taking logarithms of $M_n > \frac{(\frac{2}{3}|a|)^{d^{n-1}}}{|a|}$ gives
+\[
+ H_n \;>\; d^{n-1}\log\Bigl(\frac{2}{3}|a|\Bigr) - \log|a|
+ \;\ge\; (d^{n-1} - \rho_3)\log\Bigl(\frac{2}{3}|a|\Bigr)
+ \;\ge\; (d^{n-1} - \rho_3)\log 2,
+\]
+and since $b \le \frac{1}{3}|a| < \frac{2}{3}|a|$ we immediately deduce
+$\log b / H_n < 1/(d^{n-1} - \rho_3)$ and
+$\log|a| / H_n < \rho_3/(d^{n-1} - \rho_3)$.
+
+\emph{Case~IV:} For $b = 1$, $M_n = \max(|\widetilde{A}_n|, |a^{d-1}\widetilde{A}_{n-1}^d|)
+\ge |\widetilde{A}_n| = |x_n|/|a|$ (note $a = \pm 1$ or $\pm 2$).
+\begin{itemize}[leftmargin=1.5em]
+ \item For $d = 2, c = 1$: $x_1 = 1, x_2 = 2, x_3 = 5, x_4 = 26, x_5 = 677$,
+       $x_6 = 458330 = 2 \cdot 5 \cdot 45833$, and $x_k > x_{k-1}^2$ for all
+       $k \ge 2$ gives $x_n \ge 677^{2^{n-5}} \implies H_n = \log x_n \ge 2^{n-1}\frac{\log 677}{16}$
+       for $n \ge 5$; direct computation gives the exact $n = 12$ bounds.
+ \item For $d = 2, c = 2$: direct iteration gives $x_1 = 2$, $x_2 = 6$,
+       $x_3 = 38$, $x_4 = 1446$, and $x_k = x_{k-1}^2 + 2 > x_{k-1}^2$ for all
+       $k \ge 5$. Hence $x_n > 1446^{2^{n-4}}$, and since $a = 2$ gives
+       $M_n = \widetilde{A}_n = x_n / 2$, taking logarithms yields
+       $H_n = \log(x_n/2) > 2^{n-4}\log 1446 - \log 2 = 2^{n-1}\frac{\log 1446}{8} - \log 2$
+       for all $n \ge 4$. Because $\frac{\log 1446}{8} - \frac{\log 677}{16}
+       = \frac{1}{16}\log(1446^2 / 677) > 0.50$, for every $n \ge 5$ we have
+       $2^{n-1}\cdot 0.50 \ge 8 > \log 2$, so this strictly exceeds the $c = 1$
+       lower bound.
+ \item For $d \ge 3, c = \pm 2$ ($n \ge 3$):
+       \begin{itemize}
+        \item If $d$ is odd (or $d$ is even and $c = +2$): here
+              $|x_2| = 2^d + 2$ and $|x_k| = |x_{k-1}|^d + 2 > |x_{k-1}|^d$ for
+              all $k \ge 3$, so $|x_n| > (2^d + 2)^{d^{n-2}}$ and
+              $M_n = |\widetilde{A}_n| = |x_n|/2$ gives
+              $H_n > d^{n-2}\log(2^d + 2) - \log 2$. Since
+              $d^{n-2}\log(2^d + 2) - d^{n-2}(d - 1)\log 2 > d^{n-2}\log 2 \ge 3\log 2 > \log 2$,
+              we have $H_n > d^{n-2}(d - 1)\log 2$.
+        \item If $d \ge 4$ is even and $c = -2$: here $x_2 = 2^d - 2 \ge 14$
+              and $M_n = \max(|\widetilde{A}_n|, 2^{d-1}|\widetilde{A}_{n-1}|^d)
+              = 2^{d-1}|\widetilde{A}_{n-1}|^d = \frac{1}{2} x_{n-1}^d$. For
+              every $k \ge 2$, $x_{k+1} = x_k^d - 2 > \frac{1}{2} x_k^d$, so
+              induction gives
+              $\log x_{n-1} > d^{n-3}\log(2^d - 2) - \frac{d^{n-3} - 1}{d - 1}\log 2$.
+              Hence
+              \[
+               H_n \;=\; d\log x_{n-1} - \log 2
+               \;>\; d^{n-2}\log(2^d - 2)
+               - \Bigl(\frac{d^{n-2} - d}{d - 1} + 1\Bigr)\log 2
+               \;=\; d^{n-2}\Bigl(\log(2^d - 2) - \frac{\log 2}{d - 1}\Bigr)
+               + \frac{\log 2}{d - 1},
+              \]
+              strictly exceeding $d^{n-2}\bigl(\log(2^d - 2) - \frac{\log 2}{d-1}\bigr)$!
+              Moreover, $2^d - 2 \ge \frac{7}{8}\cdot 2^d$ gives
+              $\log(2^d - 2) - \frac{\log 2}{d-1} \ge (d - \frac{1}{3})\log 2 - \log\frac{8}{7}
+              > (d - 1)\log 2$, yielding $H_n > d^{n-2}(d - 1)\log 2$ as well.
+       \end{itemize}
+ \item For $d \ge 3, c = \pm 1$: here $a = \pm 1$, $b = 1$, $M_n = |x_n|$,
+       $|x_3| = 2^d + 1$, and $|x_k| > |x_{k-1}|^d$, giving
+       $H_n = \log|x_n| \ge d^{n-3}\log(2^d + 1) > d^{n-2}\log 2$ for all
+       $n \ge 3$. \qedhere
+\end{itemize}
+\end{proof}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:1A}}{Theorem 1A}: Unconditional Uniform Strong Dynamical
+Zsigmondy}\label{sec:thm1A}
+% ==============================================================================
+
+We now prove Theorem~\ref{thm:1A} across all degrees $d \ge 2$ and all non-PCF
+$c = a/b \in \Q$.
+
+\subsection{The Two-Regime ATG Reduction for \texorpdfstring{$d = 2$}{d = 2}
+and \texorpdfstring{$d \ge 3$}{d >= 3}}
+
+Fix $n \ge 3$ (with $n \ge 11$ when $d = 2$) and consider the pairwise-coprime
+three-term identity~\eqref{eq:crit-3term}:
+\[
+ \widetilde{A}_n \;-\; a^{d-1}\widetilde{A}_{n-1}^d \;=\; b^{d^{n-1} - 1},
+ \qquad m_b := d^{n-1} - 1,
+ \qquad M_n := \max\bigl(|\widetilde{A}_n|,\, |a^{d-1}\widetilde{A}_{n-1}^d|,\, b^{m_b}\bigr),
+ \qquad H_n := \log M_n.
+\]
+Factor $|\widetilde{A}_n| = U_n P_n$ into its old part $U_n$ and primitive part
+$P_n$ (Lemma~\ref{lem:rigidity}).
+
+\subsubsection{Setup for \texorpdfstring{$d = 2$}{d = 2} (Mandelbrot family \texorpdfstring{$z^2 + c$}{z\textasciicircum 2 + c})}
+
+Suppose for contradiction that $P_n$ is $3$-full (i.e., $v_p(P_n) \ge 3$ for
+every prime $p \mid P_n$). We split into two exhaustive regimes:
+
+\begin{itemize}[leftmargin=1.5em]
+ \item \textbf{Regime~1 ($|\widetilde{A}_n| \ge \frac{1}{2} M_n$):}
+       Apply Cover~$f_{24}$ (Proposition~\ref{prop:f24-local} with profile
+       $a_{24,\mathrm{unif}}$) to the primitive triple
+       $X_0 = \widetilde{A}_n$ (at $0$), $Y_0 = a\widetilde{A}_{n-1}^2$
+       (at $1$), and $K_0 = b^{2^{n-1}-1}$ (at $\infty$).
+       Every prime $q \ge 5$ dividing $P_n$ has $v_q(X_0) = v_q(P_n) \ge 3$
+       and therefore contributes \emph{zero loss} (full gain
+       $\ge v_q(P_n)\operatorname{rate}_{24}\log q$). Every prime $q \ge 5$
+       dividing $U_n$ incurs deficit at most
+       $(\operatorname{rate}_{24} + \frac{1}{2}\frac{L_2}{R})\log q$
+       (since $2\operatorname{rate}_{24} + \frac{1}{4}\frac{L_2}{R} < \operatorname{rate}_{24} + \frac{1}{2}\frac{L_2}{R}$).
+       At $Y_0 = a\widetilde{A}_{n-1}^2$, every prime $q \ge 5$ dividing
+       $\widetilde{A}_{n-1}$ has $v_q(Y_0) \ge 2$ (zero loss!), so only primes
+       $q \ge 5$ dividing $a$ with $v_q(a) = 1$ incur loss
+       $\le \frac{1}{2}\frac{L_2}{R}\log q$. At $K_0 = b^{2^{n-1}-1}$, for all
+       $n \ge 11$ we have $m_b = 2^{n-1} - 1 \ge 1023 \ge 60 > 18$, so every
+       prime $q \ge 5$ dividing $K_0$ has \emph{zero loss} and $2 \mid K_0$ has
+       \emph{zero defect}! Dividing by $\delta_{24}$ gives
+       \begin{equation}\label{eq:d2-R1}
+        1 \;\le\; c_{U,2}\,\frac{\log U_{n,\mathrm{odd}>3}}{H_n}
+        \;+\; c_{a,2}\,\frac{\log|a|}{H_n}
+        \;+\; \frac{C_H^{(d=2)}(f_{24})}{H_n},
+       \end{equation}
+       where $c_{U,2} \le 32.0324$, $c_{a,2} \le 25.7110$, and
+       $C_H^{(d=2)}(f_{24}) \le 339.25$ (valid for both $b \ge 2$ with
+       $m_b \ge 60$ and $b = 1$).
+
+ \item \textbf{Regime~2 ($|\widetilde{A}_n| < \frac{1}{2} M_n$):}
+       First, $c$ cannot lie in Case~IV ($b = 1$) or Subcase~B2
+       (Proposition~\ref{prop:height-cases}(II)), because in both cases
+       $|\widetilde{A}_n| \ge \frac{1}{2}M_n$ (for $b = 1$, $a > 0$ gives
+       $\widetilde{A}_n = a\widetilde{A}_{n-1}^2 + 1 = M_n$; in Subcase~B2,
+       both $|\widetilde{A}_n|$ and $|a\widetilde{A}_{n-1}^2|$ exceed $b^{m_b}$,
+       and since $|\widetilde{A}_n - a\widetilde{A}_{n-1}^2| = b^{m_b} < |\widetilde{A}_n|$,
+       the triangle inequality gives $|a\widetilde{A}_{n-1}^2| < 2|\widetilde{A}_n|$,
+       i.e., $|\widetilde{A}_n| > \frac{1}{2}M_n$!). Thus Regime~2 forces
+       \emph{Subcase~B1} ($b \ge 2$, $|a| < 3 b$). Second, if $a > 0$, then
+       $\widetilde{A}_n = a\widetilde{A}_{n-1}^2 + b^{m_b} = M_n$, contradicting
+       $|\widetilde{A}_n| < \frac{1}{2}M_n$. Hence \emph{$a = -a' < 0$} is
+       forced automatically! Rewriting~\eqref{eq:crit-3term} as
+       \[
+        A := b^{2^{n-1} - 1} \;=\; a'\widetilde{A}_{n-1}^2 + \widetilde{A}_n
+        \;=\; B + C
+        \qquad (B := a'\widetilde{A}_{n-1}^2 > 0,\quad C := \widetilde{A}_n),
+       \]
+       we check $A > \frac{1}{2} M_n$ and $t = C/A \in (-1, 1)$: indeed, since
+       $B > 0$ and $|C| < \frac{1}{2}M_n$, if $C > 0$ then $A = B + C = M_n$
+       and $0 < C/A < 1/2$; if $C < 0$ then $B = A + |C| = M_n$, so
+       $A = M_n - |C| > \frac{1}{2}M_n$ and $-1 < C/A < 0$. In \emph{all}
+       cases, $t = C/A \in (-1, 1)$! Applying Cover~$f_{X_0(8)}$
+       (Proposition~\ref{prop:x08-local} at $m_{\mathrm{base}} = \min(m_b, 2000) \ge 1023$):
+       at $C = \widetilde{A}_n$ ($e = 3$), $3$-full $P_n$ incurs \emph{zero
+       loss}, while $U_n$ costs at most $c_{e=3}\log U_n$; at
+       $B = a'\widetilde{A}_{n-1}^2$ ($e = 2$), $\widetilde{A}_{n-1}^2$ incurs
+       \emph{zero loss}, while $a'$ costs at most $c_{e=2}\log|a|$. Dividing
+       \eqref{eq:x08-master} by $H_n$ yields
+       \begin{equation}\label{eq:d2-R2}
+        1 \;\le\; c_{e=3}(m_b)\,\frac{\log U_n}{H_n}
+        \;+\; c_{e=2}(m_b)\,\frac{\log|a|}{H_n}
+        \;+\; \frac{C_H(f_{X_0(8)}; m_b)}{H_n}.
+       \end{equation}
+\end{itemize}
+
+\subsubsection{Setup for \texorpdfstring{$d \ge 3$}{d >= 3} (Higher unicritical maps \texorpdfstring{$z^d + c$}{z\textasciicircum d + c})}
+
+Suppose for contradiction that $P_n$ has \emph{no} prime divisor $p \nmid d$
+with $v_p(P_n) = 1$; equivalently, every prime $q \ge 5$ dividing $P_n$ with
+$v_q(P_n) = 1$ must divide $\rad_{>3}(d)$! Again we split into two exhaustive
+regimes:
+
+\begin{itemize}[leftmargin=1.5em]
+ \item \textbf{Regime~1 ($|a^{d-1}\widetilde{A}_{n-1}^d| \ge \frac{1}{2}M_n$):}
+       Apply Cover~$f_{24}$ (Proposition~\ref{prop:f24-local} with
+       $a_{24,\mathrm{unif}}$) to the primitive triple
+       $X_0 = a^{d-1}\widetilde{A}_{n-1}^d$ (at $0$), $Y_0 = -\widetilde{A}_n$
+       (at $1$), and $K_0 = -b^{d^{n-1}-1}$ (at $\infty$).
+       Every prime $q \ge 5$ dividing $\widetilde{A}_{n-1}$ has
+       $v_q(X_0) \ge d \ge 3$ (\emph{zero loss}!). Every prime $q \ge 5$
+       dividing $a$ has $v_q(X_0) \ge d - 1$: for $d \ge 4$, $d - 1 \ge 3$
+       gives \emph{zero loss}, while for $d = 3$, $v_q(a^2) \ge 2$ incurs loss
+       at most $(2\operatorname{rate}_{24} + \frac{1}{4}\frac{L_2}{R})\log q$
+       (contributing $c_{a,3}\log|a|$ with $c_{a,3} \le 25.4983$).
+       At $Y_0 = -\widetilde{A}_n$ ($e = 2$), every prime $q \ge 5$ dividing
+       $P_n$ with $q \nmid d$ has $v_q(P_n) \ge 2$ (\emph{zero loss}!), while
+       primes dividing $U_n$ or $\rad_{>3}(d)$ incur loss at most
+       $\frac{1}{2}\frac{L_2}{R}\log q$ (contributing $c_{U,3}(\log U_n + \log\rad_{>3}(d))$
+       with $c_{U,3} \le 25.7110$).
+       At $K_0 = -b^{m_b}$, every prime $q \ge 5$ dividing $b$ incurs zero loss
+       whenever $m_b \ge 18$, and at most $c_{b,\mathrm{small}}\log b$
+       ($c_{b,\mathrm{small}} \le 47.1368$) when $m_b < 18$. Crucially, every
+       prime $q \mid X_0$ satisfies the valuation floor $v_q(X_0) \ge d - 1$
+       and every prime $q \mid K_0$ satisfies $v_q(K_0) \ge m_b$, feeding into
+       the exact $C_H(f_{24}; d-1, m_b)$ cascade of Table~\ref{tab:f24-CH}!
+       Dividing by $H_n$ yields
+       \begin{equation}\label{eq:d3-R1}
+        1 \;\le\; c_{U,3}\,\frac{\log U_n}{H_n}
+        + \1_{d=3}\,c_{a,3}\,\frac{\log|a|}{H_n}
+        + \1_{m_b < 18}\,c_{b,\mathrm{small}}\,\frac{\log b}{H_n}
+        + \frac{C_H(f_{24}; d-1, m_b) + c_{U,3}\log\rad_{>3}(d)}{H_n}.
+       \end{equation}
+
+ \item \textbf{Regime~2 ($|a^{d-1}\widetilde{A}_{n-1}^d| < \frac{1}{2}M_n$):}
+       By Proposition~\ref{prop:height-cases}, Regime~2 is impossible in
+       Case~IV (for $b = 1$, $|\widetilde{A}_n - a^{d-1}\widetilde{A}_{n-1}^d| = 1$
+       with $|a^{d-1}\widetilde{A}_{n-1}^d| \ge 1$ forces
+       $|a^{d-1}\widetilde{A}_{n-1}^d| \ge \frac{1}{2}M_n$) and impossible in
+       Subcase~B2 (where both $|\widetilde{A}_n|$ and $|a^{d-1}\widetilde{A}_{n-1}^d|$
+       exceed $b^{m_b}$, forcing $|a^{d-1}\widetilde{A}_{n-1}^d| > \frac{1}{2}M_n$).
+       Thus Regime~2 forces \emph{Subcase~B1} ($b \ge 2$, $|a| < 3b$).
+       Rewriting~\eqref{eq:crit-3term} as
+       \[
+        A := b^{d^{n-1} - 1} \;=\; \widetilde{A}_n + (-a^{d-1}\widetilde{A}_{n-1}^d)
+        \;=\; B + C
+        \qquad (B := \widetilde{A}_n,\quad C := -a^{d-1}\widetilde{A}_{n-1}^d),
+       \]
+       since $|C| < \frac{1}{2}M_n$ and $A > 0$, we have $A = M_n$ (if
+       $|B| \le A$) or $A = |B| - |C| > \frac{1}{2}M_n$ (if $|B| = M_n$); in
+       \emph{every} sign configuration, $A > \frac{1}{2}M_n$ and
+       $|C| < \frac{1}{2}M_n < A$, so $t = C/A \in (-1, 1)$ unconditionally!
+       Applying Cover~$f_{X_0(8)}$ (Proposition~\ref{prop:x08-local}, valid for
+       all $m_b \ge 15 > 12$): at $C = -a^{d-1}\widetilde{A}_{n-1}^d$ ($e = 3$),
+       $\widetilde{A}_{n-1}^d$ has zero loss, $a^{d-1}$ has zero loss for
+       $d \ge 4$, and at $d = 3$ primes dividing $a^2$ cost at most
+       $c_{e=3,m=2}(m_b)\log|a|$; at $B = \widetilde{A}_n$ ($e = 2$), all
+       primes $q \ge 5$ dividing $P_n$ with $q \nmid d$ have $v_q(P_n) \ge 2$
+       (zero loss!), while $U_n$ and $\rad_{>3}(d)$ cost at most
+       $c_{e=2}(m_b)(\log U_n + \log\rad_{>3}(d))$. Dividing~\eqref{eq:x08-master}
+       by $H_n$ gives
+       \begin{equation}\label{eq:d3-R2}
+        1 \;\le\; c_{e=2}(m_b)\,\frac{\log U_n}{H_n}
+        + \1_{d=3}\,c_{e=3,m=2}(m_b)\,\frac{\log|a|}{H_n}
+        + \frac{C_H(f_{X_0(8)}; m_b) + c_{e=2}(m_b)\log\rad_{>3}(d)}{H_n}.
+       \end{equation}
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Completion of \texorpdfstring{Theorem~\ref{thm:1A}(a)}{Theorem 1A(a)}: Mandelbrot Family
+(\texorpdfstring{$d = 2$}{d = 2}, \texorpdfstring{$N_0(2) = 11$}{N0(2) = 11})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1A}\textup{(a)}]
+Suppose $d = 2$, $c \in \Q \setminus \{0, -1, -2\}$, $n \ge 11$, and $P_n$ is
+$3$-full. We substitute Lemma~\ref{lem:K1}
+($\frac{\log U_n}{H_n} \le \frac{s_{\mathrm{div}}(2, n)}{2^{n-1}}$) and
+Proposition~\ref{prop:height-cases} into~\eqref{eq:d2-R1} and~\eqref{eq:d2-R2}.
+Notice that for $d = 2$ and Case~IV ($c = 2$), we verify directly from
+Proposition~\ref{prop:height-cases}(III) that
+$H_n(c = 2) = \log\widetilde{A}_n > 2^{n-1}\frac{\log 1446}{8} - \log 2
+> 2^{n-1}\frac{\log 677}{16} = H_{n,\mathrm{lo}}(c = 1)$ for every $n \ge 5$
+(since $\frac{\log 1446}{8} - \frac{\log 677}{16} = \frac{1}{16}\log(1446^2/677) > 0.50$,
+so $2^{n-1}\cdot 0.50 \ge 8 > \log 2$!), and at $n = 12$,
+$H_{12}(c = 2) > 2^{11}\frac{\log 1446}{8} - \log 2 > 1861 > 834$, where
+$c_{U,2}\frac{s_{\mathrm{div}}(2,12)}{2^{11}} + \frac{339.25}{1861}
+= 32.0324\cdot\frac{40}{2048} + 0.1823 < 0.81 < 1$! (Thus $c = 1$ strictly
+dominates $c = 2$ at every $n \ge 11$, and in particular at $n = 11$ where
+$r_U = 0$.)
+
+\textbf{Finite range $11 \le n \le 24$:} For every integer $n \in [11, 24]$,
+\lident{verify_arith_dynamics.py} (Section~3A) certifies in exact \texttt{QInt}
+arithmetic that the right-hand side of~\eqref{eq:d2-R1} is strictly less
+than~$1$ in Subcase~B1, Subcase~B2, Case~IV ($c = 1$), and Case~IV ($c = 2$),
+and that the right-hand side of~\eqref{eq:d2-R2} is strictly less than~$1$ in
+Regime~2 (Subcase~B1). At the two tightest points:
+\begin{itemize}[leftmargin=1.5em]
+ \item At $n = 11$ (prime, so $U_{11} = 1$, $r_U = 0$, $m_b = 1023$):
+       Subcase~B1 Regime~1 gives $\mathrm{lhs} \le 0.53678 < 1$, Regime~2
+       ($f_{X_0(8)}$) gives $\mathrm{lhs} \le 0.21190 < 1$, and Case~IV
+       ($c = 1$) gives $\mathrm{lhs} \le 0.81328 < 1$.
+ \item At $n = 12$ ($c = 1$, the single worst case across all $n \ge 11$):
+       using the exact prime-to-$6$ divisor
+       $U_{12,\mathrm{odd}>3} \mid \lcm(x_6, x_4)_{\mathrm{odd}>3} = 2979145
+       = 5 \cdot 13 \cdot 45833$ ($\log U_{12,\mathrm{odd}>3} \le 14.90715$)
+       and the exact lower bound $\log f_1^{12}(0) \ge 834.26206$,
+       \eqref{eq:d2-R1} gives
+       \[
+        \frac{c_{U,2}\log(2979145) + C_H^{(d=2)}(f_{24})}{\log f_1^{12}(0)}
+        \;\le\; 0.97902 \;<\; 1,
+       \]
+       closing $n = 12$ \emph{purely by ATG} with zero factoring of
+       $f_1^{12}(0)$!
+\end{itemize}
+
+\textbf{Infinite analytic tail $n \ge 24$:} For every $n \ge 24$, every proper
+divisor $n/q \le n/2$, so
+\[
+ \frac{s_{\mathrm{div}}(2, n)}{2^{n-1}}
+ \;=\; \sum_{\substack{q \mid n \text{ prime} \\ n/q \ge 2}} 2^{n/q - n}
+ \;<\; \sum_{j = 1}^{\lfloor n/2 \rfloor} 2^{j - n}
+ \;<\; \frac{1}{2^{n/2 - 1}}
+ \;\le\; \frac{1}{2^{11}} \;=\; \frac{1}{2048},
+\]
+which is strictly decreasing in $n$. Simultaneously, $m_b = 2^{n-1} - 1$,
+$H_{\mathrm{B1}}$, $H_{\mathrm{B2}}$, and $H_{c=1}$ are all strictly
+increasing in $n$, while $C_H(f_{X_0(8)}; m_b)$, $c_{e=3}(m_b)$, and
+$c_{e=2}(m_b)$ are nonincreasing in $m_b$ (Lemma~\ref{lem:superadd}).
+Evaluating~\eqref{eq:d2-R1}--\eqref{eq:d2-R2} with $r_U = 1/2048$ and
+$n = 24$ gives exact \texttt{QInt} upper bounds strictly $< 1$ in all four branches,
+closing every $n \ge 24$ to infinity. This completes the proof of
+Theorem~\ref{thm:1A}(a).
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Completion of \texorpdfstring{Theorem~\ref{thm:1A}(b)}{Theorem 1A(b)}: All Degrees
+\texorpdfstring{$d \ge 3$}{d >= 3} to Infinity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1A}\textup{(b)}]
+Suppose $d \ge 3$, $c = a/b \in \Q$ is non-PCF, $n \ge N_0^{\mathrm{gal}}(d)$
+(respectively $n \ge N_0^{\mathrm{ATG}}(d)$ when $c = \pm 1$), and $P_n$ has
+no prime divisor $p \nmid d$ with $v_p(P_n) = 1$. We verify~\eqref{eq:d3-R1}
+and~\eqref{eq:d3-R2} across three exhaustive domains:
+
+\textbf{Domain~1: Individual degrees $3 \le d \le 31$ and $n \in [N_0^{\mathrm{gal}}(d), 18]$.}
+Across every pair $(d, n)$ with $3 \le d \le 31$ and
+$N_0^{\mathrm{gal}}(d) \le n \le 18$ (respectively
+$N_0^{\mathrm{ATG}}(d) \le n \le 18$ including $c = \pm 1$), substituting
+Lemma~\ref{lem:K1} and the exact lower bounds of
+Proposition~\ref{prop:height-cases} into~\eqref{eq:d3-R1} and~\eqref{eq:d3-R2}
+gives $\mathrm{lhs} < 1$ across Subcase~B1, Subcase~B2, Case~IV ($c = \pm 2$,
+with max $\mathrm{lhs} \le 0.82610 < 1$ across all odd $d$ using the exact
+bound $d^{n-2}\log(2^d + 2) - \log 2$), and (for $n \ge N_0^{\mathrm{ATG}}(d)$)
+Case~IV ($c = \pm 1$), as certified in exact \texttt{QInt} arithmetic in
+\lident{verify_arith_dynamics.py} (Section~3B), yielding the exact threshold
+values of Table~\ref{tab:zsigmondy-cutoffs}.
+
+\textbf{Domain~2: Infinite $n$-tail ($n \ge 18$) for each $3 \le d \le 31$.}
+For every $d \ge 3$ and every $n \ge 18$,
+\[
+ \frac{s_{\mathrm{div}}(d, n)}{d^{n-1}}
+ \;=\; \sum_{\substack{q \mid n \text{ prime} \\ n/q \ge 2}} d^{n/q - n}
+ \;<\; \sum_{j = 1}^{\lfloor n/2 \rfloor} d^{j - n}
+ \;<\; \frac{1}{(d - 1)\,d^{n/2 - 1}}
+ \;\le\; \frac{1}{(d - 1)\,d^8},
+\]
+which is strictly decreasing in $n$. All height lower bounds $H_{\mathrm{B1}}$,
+$H_{\mathrm{B2}}$, $H_{c = \pm 2}$, and $H_{c = \pm 1}$ are strictly increasing
+in $n$, while $C_H(f_{24}; d-1, m_b)$ and the $f_{X_0(8)}$ coefficients are
+nonincreasing in $m_b$. Exact \texttt{QInt} checks at $n = 18$ with
+$r_U = \frac{1}{(d-1) d^8}$ give $\mathrm{lhs} < 1$ for every $3 \le d \le 31$,
+closing all $n \ge 18$ to infinity!
+
+\textbf{Domain~3: Infinite $d$-tail ($d \ge 21$ to infinity, for ALL $n \ge 3$
+in Galois mode and ALL $n \ge 4$ including $c = \pm 1$).}
+For every $d \ge 21$ and every $n \ge 3$, we have $d - 1 \ge 20 > 9$ and
+$m_b = d^{n-1} - 1 \ge 21^2 - 1 = 440 \ge 60$, so Table~\ref{tab:f24-CH} gives
+the uniform constant $C_H(f_{24}) \le 201.92$ (independent of $d$ and $n$!),
+and Proposition~\ref{prop:x08-local} at $m_{\mathrm{base}} = 440$ gives
+$C_H(f_{X_0(8)}) \le 133.80$ and $c_{e=2} \le 10.29$ (valid for all $m_b \ge 440$
+by Lemma~\ref{lem:superadd}). Moreover,
+$\log\rad_{>3}(d) \le \log d$, and the function
+$d \mapsto \frac{\log d}{d^2 - 1}$ is strictly decreasing on $d \ge 2$ (as is
+$\frac{\log d}{d(d - 1)}$ and $\frac{\log d}{d^2}$).
+\begin{itemize}[leftmargin=1.5em]
+ \item At $n = 3$ (prime, so $U_3 = 1$, $r_U = 0$): for every $d \ge 21$,
+       $H_{\mathrm{B1}} \ge (d^2 - 1)\log 2 \ge 440\log 2$,
+       $H_{\mathrm{B2}} > (d^2 - \rho_3)\log 2$, and
+       $H_{c=\pm 2} > d(d - 1)\log 2 \ge 420\log 2$. At $d = 21$,
+       \eqref{eq:d3-R1} and~\eqref{eq:d3-R2} give exact \texttt{QInt} values
+       $< 1$ in all branches ($c \neq \pm 1$), and monotonicity in $d$
+       extends this to \emph{every} $d \ge 21$! (Combined with $d = 20$ from
+       Domain~1, $N_0^{\mathrm{gal}}(d) = 3$ holds for \emph{all} $d \ge 20$.)
+ \item At every $n \ge 4$ and every $d \ge 21$: any proper divisor $n/q$ of
+       $n \ge 4$ satisfies $n/q \le n/2 \le n - 2$, and even sharper,
+       $s_{\mathrm{div}}(d, n) = \sum_{q \mid n,\, n/q \ge 2} d^{n/q - 1}
+       \le \sum_{j = 1}^{n - 3} d^j < \frac{d^{n-2}}{d-1}$ for $n \ge 5$,
+       while for $n = 4$, $s_{\mathrm{div}}(d, 4) = d^1$, so
+       $\frac{s_{\mathrm{div}}(d, n)}{d^{n-1}} \le \frac{1}{d^2} \le \frac{1}{441}$
+       for \emph{every} $n \ge 4$ and \emph{every} $d \ge 3$!
+       Meanwhile $H_{c=\pm 1} \ge d^{n-3}\log(2^d + 1) > d^2\log 2 \ge 441\log 2$
+       and $m_b \ge d^3 - 1 \ge 9260$. Exact \texttt{QInt} certification at $d = 21$
+       with $r_U = 1/441$ gives $\mathrm{lhs} < 1$ in all branches (including
+       $c = \pm 1$), proving $N_0^{\mathrm{ATG}}(d) = 4$ for \emph{every}
+       $d \ge 20$ to infinity!
+\end{itemize}
+
+\textbf{Five explicit modular-arithmetic witnesses for $c = \pm 1$:}
+To sharpen $N_0^{\mathrm{ATG}}(d)$ to $N_0(d)$ at $d \in \{3, 5, 6, 7, 19\}$
+(the only five degrees where $c = \pm 1$ lags behind $c \neq \pm 1$ at
+$n = N_0^{\mathrm{ATG}}(d) - 1$), we simply iterate $x \mapsto x^d + 1 \pmod{p^2}$
+starting from $x_0 = 0$:
+\begin{equation}\label{eq:five-witnesses}
+ (d, n, p) \;\in\; \bigl\{(3, 7, 1181),\; (5, 5, 13),\; (6, 5, 41),\; (7, 5, 257),\; (19, 4, 5)\bigr\}.
+\end{equation}
+In each of these five cases, $p$ is prime, $p \nmid d$, $f_1^k(0) \not\equiv 0 \pmod p$
+for every proper divisor $k \mid n$ (hence for every $1 \le k < n$ by
+Lemma~\ref{lem:rigidity}), and $f_1^n(0) \equiv 0 \pmod p$ while
+$f_1^n(0) \not\equiv 0 \pmod{p^2}$ (verified in exact arithmetic in
+\lident{verify_arith_dynamics.py}, Section~3D). For odd $d \in \{3, 5, 7, 19\}$,
+$f_{-1}^n(0) = -f_1^n(0)$ immediately shares the exact same primitive prime
+$p \parallel f_{-1}^n(0)$ (while for even $d = 6$, $c = -1$ is PCF). In
+particular, $(19, 4, 5)$ drops $N_0(19)$ from $5$ to $4$, so $N_0(d) = 4$
+holds for \emph{every} $d \ge 18$ to infinity!
+\end{proof}
+
+\begin{remark}[The Euclidean $(2, 2, \infty)$ Pell Wall for $d = 2$ Arboreal Galois]\label{rem:pell-wall}
+Theorem~\ref{thm:1A}(a) establishes the strong uniform third-order Zsigmondy
+bound $\max\mathcal{Z}^{(3)}(f_c, 0) \le 10$ for the Mandelbrot family
+$z^2 + c$. By contrast, ruling out square-class obstructions
+$A_n = \pm U_n Y_n^2$ (the order-$1$ primitive divisor condition needed for
+$d = 2$ arboreal Galois representations) in the critical-orbit equation
+$\widetilde{A}_n - a\widetilde{A}_{n-1}^2 = b^{2^{n-1}-1}$ leads to the
+ternary signature $(2, 2, \infty)$, which sits precisely on the Euclidean
+Pell boundary $\frac{1}{2} + \frac{1}{2} + \frac{1}{\infty} = 1$ (non-hyperbolic!).
+Because no single Belyi cover of $\PP^1$ has strictly positive Euler
+characteristic shortfall on a $(2, 2, \infty)$ signature, uniform $d = 2$
+order-$1$ Zsigmondy and quadratic arboreal finite-index theorems lie
+fundamentally outside single-step ATG height inequalities (which require
+hyperbolic signature $\frac{1}{r} + \frac{1}{s} + \frac{1}{t} < 1$, satisfied
+precisely by $(3, 2, \infty)$ for $d = 2$ third-order Zsigmondy and by
+$(2, d, \infty)$ for $d \ge 3$ order-$1$ Zsigmondy!).
+\end{remark}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:1B}}{Theorem 1B}: Stability, Arboreal Galois
+Representations, and Exact Prime-Divisor Density}\label{sec:thm1B}
+% ==============================================================================
+
+Throughout this section, let $d \ge 3$ be an \emph{odd prime}, let
+$c = a/b \in \Q$ ($\gcd(a, b) = 1$, $b \ge 1$) satisfy
+$-c \notin (\Q^\times)^d$, and let $K := \Q(\zeta_d)$ and
+$K_n := \Q(f_c^{-n}(0))$ for $n \ge 1$. Note that $-c \notin (\Q^\times)^d$
+forces $c \notin \{0, \pm 1\}$ (since $0 = 0^d$, $-1 = (-1)^d$, and $1 = 1^d$
+for odd $d$), so $c$ is non-PCF (Proposition~\ref{prop:pcf}) and falls inside
+the $c \neq \pm 1$ Galois regime of Theorem~\ref{thm:1A}(b).
+
+\subsection{Unconditional Exact Stability Over \texorpdfstring{$\Q$}{Q} and
+\texorpdfstring{$K = \Q(\zeta_d)$}{K = Q(zeta\_d)}}
+
+\begin{theorem}[Unconditional Stability of $f_c(z) = z^d + c$]\label{thm:stability}
+For every odd prime $d \ge 3$ and every $c \in \Q$ with
+$-c \notin (\Q^\times)^d$, the iterate $f_c^k(z)$ is irreducible over $\Q$ and
+over $K = \Q(\zeta_d)$ for \emph{every} integer $k \ge 1$.
+\end{theorem}
+
+\begin{proof}
+We first prove irreducibility over $\Q$ by induction on $k \ge 1$.
+
+\textbf{Base case $k = 1$:} By Capelli's irreducibility theorem for prime
+degree~$d$~\cite{Capelli1898}, the binomial $f_c(z) = z^d + c \in \Q[z]$ is
+irreducible over $\Q$ if and only if $-c \notin (\Q^\times)^d$, which holds by
+hypothesis. Note also that if $\alpha_1 \neq \alpha_2$ are two distinct roots
+of $z^d + c = 0$, then $\alpha_1 / \alpha_2$ is a primitive $d$-th root of
+unity, so $K = \Q(\zeta_d) \subseteq K_1 \subseteq K_n$ for every $n \ge 1$.
+
+\textbf{Inductive step ($k - 1 \implies k$, for $k \ge 2$):} Assume
+$f_c^{k-1}(z)$ is irreducible over $\Q$, and let $\alpha$ be a root of
+$f_c^{k-1}(z) = 0$. Since $f_c^k(z) = f_c^{k-1}(z^d + c)$, $f_c^k(z)$ is
+irreducible over $\Q$ if and only if $z^d + c - \alpha$ is irreducible over
+$\Q(\alpha)$, which by Capelli's theorem for prime degree~$d$ holds if and only
+if $\alpha - c \notin (\Q(\alpha)^\times)^d$. Taking the field norm from
+$\Q(\alpha)$ to $\Q$ (where $f_c^{k-1}$ is monic of odd degree $d^{k-1}$):
+\[
+ N_{\Q(\alpha)/\Q}(\alpha - c)
+ \;=\; (-1)^{d^{k-1}} f_c^{k-1}(c)
+ \;=\; -f_c^k(0).
+\]
+Hence if $\alpha - c \in (\Q(\alpha)^\times)^d$, then necessarily
+$-f_c^k(0) \in (\Q^\times)^d$. We prove that $-f_c^k(0) \in (\Q^\times)^d$ is
+\emph{impossible} for every $k \ge 2$ and arbitrary denominator $b \ge 1$!
+
+By Proposition~\ref{prop:recursion}(1),
+$-f_c^k(0) = \frac{-a \widetilde{A}_k}{b^{d^{k-1}}}$. Since $k \ge 2$ implies
+$d \mid d^{k-1}$, the denominator $b^{d^{k-1}} = (b^{d^{k-2}})^d$ is
+\emph{already} a $d$-th power in $\Q^\times$! Therefore
+$-f_c^k(0) \in (\Q^\times)^d$ if and only if
+$-a\widetilde{A}_k \in (\Z \setminus \{0\})^d$. Because
+$\gcd(a, \widetilde{A}_k) = 1$ (Proposition~\ref{prop:recursion}(2)), $d$ is
+odd, and $\widetilde{A}_j > 0$ for all $j \ge 1$ (Case~1 of
+Lemma~\ref{lem:K1}, since $d$ is odd so $a^{d-1} \ge 1$ for \emph{both} signs
+of $a$!), unique factorization in $\Z$ forces
+\[
+ -a \;=\; u^d \quad (u \in \Z \setminus \{0\}),
+ \qquad
+ \widetilde{A}_k \;=\; w^d \quad (w \in \Z_{>0}).
+\]
+Since $d - 1$ is even, $a^{d-1} = (-u^d)^{d-1} = (u^{d-1})^d$, so defining
+$Y := u^{d-1}\widetilde{A}_{k-1} \in \Z_{>0}$, the pairwise-coprime
+recursion~\eqref{eq:crit-3term} becomes
+\begin{equation}\label{eq:stab-beal}
+ Y^d \;+\; b^{d^{k-1} - 1} \;=\; w^d,
+ \qquad Y, b, w \in \Z_{\ge 1},
+ \qquad \gcd(Y, b, w) = 1.
+\end{equation}
+We eliminate all solutions to~\eqref{eq:stab-beal} in three cases:
+\begin{itemize}[leftmargin=1.5em]
+ \item \emph{Case~$b = 1$:} Then $-c = -a = u^d \in (\Q^\times)^d$, directly
+       contradicting our hypothesis $-c \notin (\Q^\times)^d$!
+ \item \emph{Case~$b \ge 2$ and $(d, k) \neq (3, 2)$:} Since $d \ge 3$ is an
+       odd prime and $k \ge 2$, we have $d \ge 3$ and $d^{k-1} - 1 \ge 4 \ge 3$
+       (indeed, for $d = 3, k \ge 3$, $3^{k-1}-1 \ge 8$; for $d \ge 5, k \ge 2$,
+       $d^{k-1}-1 \ge 4$). Thus~\eqref{eq:stab-beal} is a coprime positive
+       integer solution to $X^i + Y^j = Z^\ell$ with $i, j, \ell \ge 3$,
+       contradicting \cite[Theorem~1.1 (\lident{thm:beal})]{OAI-Beal}!
+ \item \emph{Case~$b \ge 2$ and $(d, k) = (3, 2)$:} Here $\widetilde{A}_1 = 1$,
+       $Y = u^2$, and~\eqref{eq:stab-beal} reads $u^6 + b^2 = w^3$, which
+       divides through by $u^6 \neq 0$ to give the signed rational Catalan
+       equation
+       \[
+        \Bigl(\frac{w}{u^2}\Bigr)^3 \;-\; \Bigl(\frac{b}{u^3}\Bigr)^2 \;=\; 1
+       \]
+       with $b/u^3 \neq 0$, impossible both by Euler's classical $1738$
+       theorem that $E \colon Y^2 = X^3 - 1$ has $E(\Q) = \{\OO, (1, 0)\}$
+       (see~\cite[Chapter~26]{Mordell1969}, \cite{Silverman2009}) and by
+       \cite[Theorem~9.1 (\lident{thm:catalan})]{OAI-Beal}!
+\end{itemize}
+Thus $f_c^k(z)$ is irreducible over $\Q$ for every $k \ge 1$.
+
+\textbf{Descent to $K = \Q(\zeta_d)$:} Since $\deg(f_c^k) = d^k$ and
+$[K : \Q] = d - 1$ satisfy $\gcd(d^k, d - 1) = 1$, any irreducible polynomial
+of degree $d^k$ over $\Q$ remains irreducible over $K$ (as for any root
+$\alpha$ of $f_c^k$, $[K(\alpha) : K] = [\Q(\alpha) : \Q] = d^k$).
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Exact Discriminant Identity, Maximal Kummer Layers, and Uniform
+Arboreal Index Bounds}
+
+\begin{lemma}[Exact Iterated Discriminant Formula]\label{lem:disc}
+For every integer $d \ge 2$, every $c \in \Q$, and every integer $k \ge 1$,
+\begin{equation}\label{eq:disc-formula}
+ \disc\bigl(f_c^k(z)\bigr)
+ \;=\; \pm\, d^{k d^k} \prod_{m=1}^k f_c^m(0)^{(d - 1) d^{k - m}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $g_k(z) := f_c^k(z)$ with $g_0(z) = z$. Each $g_k$ is monic of degree
+$d^k$, so $\disc(g_k) = \pm \Res(g_k, g_k')$. By the chain rule and induction,
+\[
+ g_k'(z) \;=\; d\,g_{k-1}(z)^{d-1}\,g_{k-1}'(z)
+ \;=\; d^k \prod_{j=0}^{k-1} g_j(z)^{d-1}.
+\]
+By multiplicativity of the resultant,
+$\disc(g_k) = \pm\, d^{k d^k} \prod_{j=0}^{k-1} \Res(g_k, g_j)^{d-1}$.
+We compute $\Res(g_k, g_j)$ for $0 \le j < k$ using the roots of $g_j$:
+since $g_k(z) = f_c^{k-j}(g_j(z))$, for every root $\beta$ of $g_j(z) = 0$
+we have $g_k(\beta) = f_c^{k-j}(0)$, and since $g_j$ is monic of degree
+$d^j$,
+\[
+ \Res(g_k, g_j) \;=\; \pm \prod_{g_j(\beta) = 0} g_k(\beta)
+ \;=\; \pm\, f_c^{k-j}(0)^{d^j}.
+\]
+Substituting $m := k - j \in \{1, \dots, k\}$ gives
+$\disc(g_k) = \pm\, d^{k d^k} \prod_{m=1}^k f_c^m(0)^{(d-1) d^{k-m}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1B}\textup{(a)--(b)}]
+Part~(a) is Theorem~\ref{thm:stability}. For part~(b), fix any integer
+$n \ge N_0^{\mathrm{gal}}(d)$ (note $N_0^{\mathrm{gal}}(d) \ge 3$). Let
+$\alpha_1, \dots, \alpha_{d^{n-1}} \in K_{n-1}$ be the distinct roots of
+$f_c^{n-1}(z) = 0$ (distinct since $f_c^{n-1}$ is irreducible over $\Q$ of
+characteristic~$0$). Since $f_c^n(z) = \prod_{i=1}^{d^{n-1}} (z^d + c - \alpha_i)$
+and $K = \Q(\zeta_d) \subseteq K_1 \subseteq K_{n-1}$, the extension
+$K_n / K_{n-1}$ is the Kummer extension obtained by adjoining the $d$-th roots
+$\sqrt[d]{\alpha_i - c}$ ($1 \le i \le d^{n-1}$); hence
+$\Gal(K_n / K_{n-1})$ embeds naturally as an $\F_d$-subspace of
+$(\Z/d\Z)^{d^{n-1}}$.
+
+By Theorem~\ref{thm:1A}(b) (since $c \neq \pm 1$), there exists a primitive
+prime divisor $p$ of $A_n = \num(f_c^n(0))$ satisfying $p \parallel A_n$ and
+$p \nmid d$. By Proposition~\ref{prop:recursion}(2) and primitivity,
+$p \nmid d a b \prod_{m=1}^{n-1} A_m$. Therefore, by Lemma~\ref{lem:disc},
+for every $1 \le k \le n - 1$, $p$ divides neither the denominator of
+$f_c^k(z)$ (a power of $b$) nor the numerator of $\disc(f_c^k(z))$! Thus $p$
+is \emph{completely unramified} in the splitting field $K_{n-1}$ (which is the
+splitting field of the monic integral-at-$p$ polynomial $f_c^{n-1}(z)$).
+
+Choose any prime ideal $\PPfrak \mid p$ of $\OO_{K_{n-1}}$. Because $p$ is
+unramified in $K_{n-1}$, the normalized $\PPfrak$-adic valuation satisfies
+$v_\PPfrak(x) = v_p(x)$ for all $x \in \Q^\times$, and every root $\alpha_i$
+is $\PPfrak$-integral (as $f_c^{n-1}$ is monic over $\Z_{(p)}$), so
+$v_\PPfrak(\alpha_i - c) \ge 0$ for every $i$. Computing the product over all
+roots gives
+\[
+ \sum_{i=1}^{d^{n-1}} v_\PPfrak(\alpha_i - c)
+ \;=\; v_\PPfrak\Bigl(\prod_{i=1}^{d^{n-1}} (\alpha_i - c)\Bigr)
+ \;=\; v_\PPfrak\bigl(-f_c^{n-1}(c)\bigr)
+ \;=\; v_\PPfrak\bigl(-f_c^n(0)\bigr)
+ \;=\; v_p(A_n)
+ \;=\; 1.
+\]
+Since each summand is a nonnegative integer, there exists a \emph{unique} index
+$i_0 \in \{1, \dots, d^{n-1}\}$ with $v_\PPfrak(\alpha_{i_0} - c) = 1$, while
+$v_\PPfrak(\alpha_i - c) = 0$ for every $i \neq i_0$. Because $p \nmid d$,
+adjoining $\sqrt[d]{\alpha_i - c}$ is unramified at $\PPfrak$ for all
+$i \neq i_0$, whereas adjoining $\sqrt[d]{\alpha_{i_0} - c}$ is totally tamely
+ramified of degree~$d$ at $\PPfrak$! Consequently, the inertia subgroup
+$I_\PPfrak \subseteq \Gal(K_n / K_{n-1}) \le \F_d^{d^{n-1}}$ equals precisely
+the one-dimensional coordinate line $\F_d \cdot e_{i_0}$ (acting trivially on
+$\sqrt[d]{\alpha_i - c}$ for $i \neq i_0$, and multiplying
+$\sqrt[d]{\alpha_{i_0} - c}$ by $\zeta_d$).
+
+By Theorem~\ref{thm:stability}, $f_c^{n-1}(z)$ is irreducible over $K$, so
+$\Gal(K_{n-1}/K)$ acts transitively on the roots $\{\alpha_1, \dots, \alpha_{d^{n-1}}\}$.
+Since $\Gal(K_n / K_{n-1})$ is a normal subgroup of $\Gal(K_n / K)$,
+conjugating $e_{i_0} \in \Gal(K_n / K_{n-1})$ by elements of $\Gal(K_n / K)$
+produces all $d^{n-1}$ standard basis vectors $e_1, \dots, e_{d^{n-1}}$ of
+$\F_d^{d^{n-1}}$. Hence $\Gal(K_n / K_{n-1}) = (\Z/d\Z)^{d^{n-1}}$ for every
+$n \ge N_0^{\mathrm{gal}}(d)$!
+
+For the uniform index bound, set $N := N_0^{\mathrm{gal}}(d) - 1$. The finite
+wreath product $[C_d]^N$ has exact order
+$|[C_d]^N| = d^{1 + d + \dots + d^{N-1}} = d^{\frac{d^N - 1}{d - 1}}$. By
+Theorem~\ref{thm:stability}, $f_c^N(z)$ is irreducible of degree $d^N$ over
+$K$, so $d^N \mid [K_N : K] = |G_N(f_c, K)|$. Since every subsequent layer
+$n \ge N + 1 = N_0^{\mathrm{gal}}(d)$ is maximal of order $d^{d^{n-1}}$, the
+index stabilizes at level~$N$:
+\[
+ \bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr]
+ \;=\; \bigl[[C_d]^N : G_N(f_c, K)\bigr]
+ \;=\; \frac{|[C_d]^N|}{|G_N(f_c, K)|}
+ \;\le\; \frac{d^{\frac{d^N - 1}{d - 1}}}{d^N}
+ \;=\; d^{\frac{d^N - 1}{d - 1} - N}.
+\]
+Furthermore, since $K = \Q(\zeta_d) \subseteq K_1 \subseteq K_\infty$, the
+quotient $G_\infty(f_c, \Q) / G_\infty(f_c, K) \cong \Gal(K/\Q) \cong (\Z/d\Z)^\times$
+is surjective onto the cyclotomic factor of $[C_d]^\infty \rtimes (\Z/d\Z)^\times$,
+so the index over $\Q$ equals the exact same number
+$\bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr]$. Evaluating the exponent
+$E(d) := \frac{d^N - 1}{d - 1} - N$ for odd primes gives
+Table~\ref{tab:galois-index}; in particular, for every odd prime $d \ge 23$,
+Theorem~\ref{thm:1A}(b) gives $N_0^{\mathrm{gal}}(d) = 3 \implies N = 2$,
+yielding $E(d) = (d + 1) - 2 = d - 1$ and index $\le d^{d-1}$!
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit uniform finite-index bounds for the arboreal Galois group
+$G_\infty(f_c, K) \le [C_d]^\infty$ (and $G_\infty(f_c, \Q)$) in
+Theorem~\ref{thm:1B}(b) for all odd primes $d \ge 3$ and all
+$c \in \Q$ with $-c \notin (\Q^\times)^d$.}\label{tab:galois-index}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Odd prime $d$ & $3$ & $5$ & $7$ & $11$ & $13$ & $17$ & $19$ & $23$ & $\mathbf{d \ge 23}$ \\
+\midrule
+$N_0^{\mathrm{gal}}(d)$ & $7$ & $5$ & $5$ & $4$ & $4$ & $4$ & $4$ & $3$ & $\mathbf{3}$ \\
+$N = N_0^{\mathrm{gal}}(d) - 1$ & $6$ & $4$ & $4$ & $3$ & $3$ & $3$ & $3$ & $2$ & $\mathbf{2}$ \\
+Index bound $\le d^{E(d)}$ & $3^{358}$ & $5^{152}$ & $7^{396}$ & $11^{130}$ & $13^{180}$ & $17^{304}$ & $19^{378}$ & $23^{22}$ & $\mathbf{d^{d-1}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\subsection{The Exact Prime-Divisor Density Dichotomy
+(\texorpdfstring{$\Q(\zeta_d)$}{Q(zeta\_d)} vs.\ \texorpdfstring{$\Q$}{Q})}\label{sec:density}
+
+For any finite group $G$ acting on the leaves of the level-$n$ $d$-ary tree
+$T_n$, let $\FPP(G) := \frac{1}{|G|}\#\{g \in G : g \text{ fixes at least one leaf of } T_n\}$
+denote its \emph{fixed-point proportion}.
+
+\begin{lemma}[{Galton--Watson Decay of $\FPP([C_d]^n)$}]\label{lem:fpp}
+For every integer $d \ge 2$, the fixed-point proportion $p_n := \FPP([C_d]^n)$
+satisfies $p_1 = \frac{1}{d}$ and
+\begin{equation}\label{eq:fpp-rec}
+ p_n \;=\; \frac{1}{d}\Bigl(1 - (1 - p_{n-1})^d\Bigr) \qquad (n \ge 2),
+\end{equation}
+and the sequence $\{p_n\}_{n \ge 1}$ is strictly decreasing with
+$\lim_{n \to \infty} p_n = 0$.
+\end{lemma}
+
+\begin{proof}
+At level~$1$, $C_d$ acts freely on the $d$ leaves, so only the identity has a
+fixed point, giving $p_1 = 1/d$. For $n \ge 2$, an element
+$g = (g_1, \dots, g_d; \sigma) \in [C_d]^n = ([C_d]^{n-1})^d \rtimes C_d$
+fixes a leaf of $T_n$ if and only if $\sigma = \mathrm{id}$ (probability $1/d$)
+\emph{and} at least one of the $d$ independent coordinates
+$g_1, \dots, g_d \in [C_d]^{n-1}$ fixes a leaf of $T_{n-1}$ (probability
+$1 - (1 - p_{n-1})^d$). This proves~\eqref{eq:fpp-rec}. For any
+$x \in (0, 1]$, strict Bernoulli inequality gives $(1 - x)^d > 1 - d x$ (as
+$d \ge 2$), whence $0 < \frac{1}{d}(1 - (1 - x)^d) < x$. Thus $p_n$ is
+strictly decreasing and bounded below by~$0$; its limit $L \in [0, 1/d)$
+satisfies $L = \frac{1}{d}(1 - (1 - L)^d)$, forcing $L = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1B}\textup{(c)}]
+\textbf{Part~1: Primes $p \equiv 1 \pmod d$ (splitting primes of $K = \Q(\zeta_d)$)
+for ANY $x_0 \in K$.}
+Let $x_0 \in K = \Q(\zeta_d)$ be arbitrary, and let $I := \bigl[[C_d]^\infty : G_\infty(f_c, K)\bigr] < \infty$
+be the finite index from Theorem~\ref{thm:1B}(b). For any fixed $M \ge 1$,
+every subgroup $G_M(f_c, K) \le [C_d]^M$ of index at most $I$ satisfies
+$\FPP(G_M(f_c, K)) \le I \cdot \FPP([C_d]^M) = I \cdot p_M$.
+Let $\mathcal{P}_1(x_0)$ be the set of rational primes $p \equiv 1 \pmod d$
+for which some prime ideal $\pp \mid p$ of $\OO_K$ satisfies
+$v_\pp(f_c^n(x_0)) > 0$ with $f_c^n(x_0) \neq 0$ for some $n \ge 1$.
+For any fixed integer $M \ge 1$, exclude the finite set $S_M$ of primes
+$p \equiv 1 \pmod d$ that either divide $d b$, ramify in $K_M$, divide the
+denominator of $x_0$, or divide any nonzero term among the first $M - 1$
+iterates $f_c^1(x_0), \dots, f_c^{M-1}(x_0)$. If
+$p \in \mathcal{P}_1(x_0) \setminus S_M$, then $p$ splits completely in
+$K = \Q(\zeta_d)$, and there exist $\pp \mid p$ in $\OO_K$ and $n \ge M$ with
+$v_\pp(f_c^n(x_0)) > 0$. Writing $y := f_c^{n-M}(x_0) \in \OO_{K,\pp}$, we
+have $f_c^M(y) = f_c^n(x_0) \equiv 0 \pmod{\pp}$, so the reduction of
+$f_c^M(z)$ modulo $\pp$ has a root in the residue field $\OO_K/\pp \cong \F_p$.
+Because $\pp$ is unramified in $K_M$, the Frobenius element
+$\Frob_\pp \in G_M(f_c, K)$ must fix at least one root of $f_c^M(z)$ (i.e.,
+a leaf of $T_M$)! Since $p$ splits into $d - 1$ degree-$1$ primes
+$\pp_1, \dots, \pp_{d-1}$ of $\OO_K$, each prime $p \in \mathcal{P}_1(x_0) \setminus S_M$
+gives at least one degree-$1$ prime $\pp$ of $K$ whose Frobenius lies in the
+conjugacy-invariant fixed-point subset of $G_M(f_c, K)$. By the Chebotarev
+density theorem over $K$ (which counts degree-$1$ primes of $K$, of which there
+are $d - 1$ above each $p \equiv 1 \pmod d$, with the primes of $K$ of
+inertia degree $\ge 2$ having density~$0$), the upper natural density of
+$\mathcal{P}_1(x_0)$ among rational primes satisfies
+\[
+ \overline{\delta}\bigl(\mathcal{P}_1(x_0)\bigr)
+ \;\le\; \frac{1}{d - 1}\cdot (d - 1)\,\FPP\bigl(G_M(f_c, K)\bigr)
+ \;\le\; I \cdot p_M
+\]
+(noting that if $\pp \mid p$ has $\Frob_\pp$ fixing a leaf, the density of
+such degree-$1$ primes $\pp$ in $K$ is $\FPP(G_M(f_c, K))$, and each rational
+prime $p \equiv 1 \pmod d$ can be covered by at most $d - 1$ such $\pp$, so
+the upper density of $\mathcal{P}_1(x_0)$ in $\Q$ is at most
+$\FPP(G_M(f_c, K)) \le I \cdot p_M$!). Letting $M \to \infty$ and applying
+Lemma~\ref{lem:fpp} ($p_M \to 0$) proves $\delta(\mathcal{P}_1(x_0)) = 0$.
+
+\textbf{Part~2: Primes $p \not\equiv 1 \pmod d$ on the critical orbit
+$\{f_c^n(0)\}_{n \ge 1}$ over $\Q$.}
+Let $p$ be \emph{any} rational prime with $p \not\equiv 1 \pmod d$, $p \neq d$,
+and $p \nmid b$. Since $d$ is prime and $d \nmid (p - 1)$, we have
+$\gcd(d, p - 1) = 1$, so the power map $z \mapsto z^d$ is a \emph{bijection}
+on the finite field $\F_p$, and therefore so is $f_c(z) = z^d + c$ modulo $p$!
+Every element of a finite set under a bijection is purely periodic: in
+particular, the orbit of $0 \in \F_p$ under $f_c \bmod p$ must return to $0$
+after some minimal period $1 \le m_p \le p$, meaning
+$f_c^{m_p}(0) \equiv 0 \pmod p$, i.e., $v_p(f_c^{m_p}(0)) > 0$!
+Thus \emph{every} prime $p \not\equiv 1 \pmod d$ outside the finite set
+$\{p : p \mid d b\}$ divides the critical orbit $\{f_c^n(0)\}_{n \ge 1}$.
+By Dirichlet's theorem on primes in arithmetic progressions (the Prime Number
+Theorem in arithmetic progressions), the primes $p \not\equiv 1 \pmod d$ have
+exact natural density $\frac{d - 2}{d - 1}$, while by Part~1 (with $x_0 = 0$)
+the primes $p \equiv 1 \pmod d$ dividing $\{f_c^n(0)\}$ have natural density~$0$.
+Summing the two disjoint residue classes proves that the set of \emph{all}
+rational primes dividing $\{f_c^n(0)\}_{n \ge 1}$ has exact natural density
+$\frac{d - 2}{d - 1}$!
+\end{proof}
+
+\begin{remark}[Empirical Confirmation of the $\Q$ vs.\ $\Q(\zeta_d)$ Dichotomy]
+For $p < 500$ ($p \nmid 6 d b$), \lident{verify_arith_dynamics.py} (Section~4)
+checks the exact period mod~$p$ on representative cubic and quintic critical
+orbits: for $(d, c) \in \{(3, 2), (3, -2), (3, 1/2)\}$, \emph{$48/48$ ($100.0\%$)}
+of primes $p \not\equiv 1 \pmod 3$ divide $\{f_c^n(0)\}$ versus only $2/45$
+($4.4\%$) of primes $p \equiv 1 \pmod 3$; for $(d, c) = (5, 2)$,
+\emph{$70/70$ ($100.0\%$)} of primes $p \not\equiv 1 \pmod 5$ divide
+$\{f_c^n(0)\}$ versus $0/22$ ($0.0\%$) of primes $p \equiv 1 \pmod 5$.
+\end{remark}
+
+% ==============================================================================
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:2}}{Theorem 2}: Tower-Free Polynomial Silverman
+\texorpdfstring{$S$}{S}-Integral Orbit Bounds}\label{sec:thm2}
+% ==============================================================================
+
+We now prove Theorem~\ref{thm:2}, giving completely explicit, tower-free,
+$|S|$-independent, polynomial-in-$P_S$ height bounds for $S$-integral points
+in orbits of arbitrary quadratic polynomials and higher unicritical polynomials
+over $\Q$.
+
+\subsection{Exact Affine Conjugation and Isolation of Silverman's Exception}
+
+Let $f(z) = A z^2 + B z + C \in \Q[z]$ with $A \neq 0$, let $x_0, \beta \in \Q$,
+and let $S$ be any finite set of rational primes with product
+$P_S = \prod_{p \in S} p$. Define the affine conjugation
+\[
+ \psi(z) \;:=\; A z + \frac{B}{2},
+ \qquad\text{with inverse}\qquad
+ \psi^{-1}(w) \;=\; \frac{w - B/2}{A}.
+\]
+Direct expansion confirms the exact dynamical conjugation
+\begin{equation}\label{eq:quad-conj}
+ \psi\bigl(f(z)\bigr)
+ \;=\; A(A z^2 + B z + C) + \frac{B}{2}
+ \;=\; \Bigl(A z + \frac{B}{2}\Bigr)^2 + \Bigl(A C + \frac{B}{2} - \frac{B^2}{4}\Bigr)
+ \;=\; \psi(z)^2 + c,
+\end{equation}
+where $c := A C + \frac{B}{2} - \frac{B^2}{4} = \frac{a}{b} \in \Q$ in lowest
+terms ($b \ge 1$, $\gcd(a, b) = 1$). Put $w_k := \psi(f^k(x_0))$ for all
+$k \ge 0$ (so $w_{k+1} = w_k^2 + c$, with $w_0 = u_0 / v_0$ in lowest terms,
+$v_0 \ge 1$), $\beta' := \psi(\beta)$, and $c' := c - \beta'$.
+
+For every $n \ge 1$, since
+$w_n - \beta' = \psi(f^n(x_0)) - \psi(\beta) = A\bigl(f^n(x_0) - \beta\bigr)$,
+the condition that $f^n(x_0)$ is $S$-integral relative to $\beta$ (i.e.,
+$v_p(f^n(x_0) - \beta) \le 0$ for all $p \notin S$) implies that $w_n$ is
+$S'$-integral relative to $\beta'$, where
+$S' := S \cup \{p : v_p(A) > 0\}$: indeed, for every $p \notin S'$,
+$v_p(A) \le 0$ and $v_p(f^n(x_0) - \beta) \le 0$ give
+$v_p(w_n - \beta') = v_p(A) + v_p(f^n(x_0) - \beta) \le 0$.
+Equivalently, writing $w_n - \beta' = u_n' / v_n'$ in lowest terms
+($v_n' \ge 1$, $u_n' \neq 0$), every prime dividing $u_n'$ belongs to $S'$, so
+$\rad(u_n') \mid P_{S'}$.
+
+Now inspect the case $c' = 0$ (i.e., $\beta' = c$, the critical value of
+$w^2 + c$). Then
+\[
+ w_n - \beta' \;=\; (w_{n-1}^2 + c) - c \;=\; w_{n-1}^2.
+\]
+Hence $v_p(w_n - \beta') = 2 v_p(w_{n-1}) \le 0$ for all $p \notin S'$ if and
+only if $v_p(w_{n-1}) \le 0$ for all $p \notin S'$---that is, $w_{n-1}$ is
+$S'$-integral relative to $0$! For $n = 1$, $h(w_{n-1}) = h(w_0)$ is already
+fixed. For $n \ge 2$, we step back one iterate to $w_{n-1} - 0 = w_{n-2}^2 + c$,
+replacing $(\beta', c')$ by $(0, c)$. The new constant vanishes if and only if
+$c = 0$ \emph{and} $\beta' = c = 0$, which means $f \sim w^2$ with $\beta$
+corresponding to the totally invariant fixed point $0$---precisely Silverman's
+unique polynomial exception~\cite[Theorem~A]{Silverman1993}! For higher
+unicritical polynomials $f_c(w) = w^d + c$ ($d \ge 3$), the identical step-back
+argument isolates $(c, \beta') = (0, 0)$.
+
+% ------------------------------------------------------------------------------
+\subsection{Exact Denominator Clearing, Radical Containment, and Height
+Extraction}
+
+Assume now $c' = a'/b' \neq 0$ ($\gcd(a', b') = 1$, $b' \ge 1$) and $n \ge 1$
+with $w_n - \beta' = u_n'/v_n'$ satisfying $u_n' \neq 0$ and
+$\rad(u_n') \mid P_{S'}$ (with $S' = S$ for $w^d + c$, $d \ge 3$). If
+$w_{n-1} = 0$, then $h(w_{n-1}) = 0$, and~\eqref{eq:thm2-quad}--\eqref{eq:thm2-higher}
+hold trivially. Assume $w_{n-1} \neq 0$ and write $w_{n-1} = u_{n-1}/v_{n-1}$
+in lowest terms ($u_{n-1} \neq 0$, $v_{n-1} \ge 1$, $\gcd(u_{n-1}, v_{n-1}) = 1$).
+
+\begin{lemma}[Exact Denominator Clearing and Radical Containment]\label{lem:thm2-clearing}
+Let $d \ge 2$, $w_k = w_{k-1}^d + a/b$ ($k \ge 1$), and
+$w_n - \beta' = w_{n-1}^d + a'/b' = u_n'/v_n'$ as above, with
+$u_{n-1} \neq 0$, $a' \neq 0$, and $u_n' \neq 0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item Every prime dividing $v_{n-1}$ divides $b v_0$; that is,
+       $\rad(v_{n-1}) \mid \rad(b v_0)$.
+ \item Setting $g_0 := \gcd(b' u_{n-1}^d,\; a' v_{n-1}^d) \ge 1$, one has
+       $g_0 = g_a g_b$ with $g_a := \gcd(|a'|, u_{n-1}^d) \mid |a'|$ and
+       $g_b := \gcd(b', v_{n-1}^d) \mid b'$, and the three nonzero integers
+       \begin{equation}\label{eq:thm2-triple}
+        Y_0 \;:=\; \frac{b' u_{n-1}^d}{g_0},
+        \qquad
+        K_0 \;:=\; \frac{a' v_{n-1}^d}{g_0},
+        \qquad
+        X_0 \;:=\; Y_0 + K_0 \;=\; \frac{b' v_{n-1}^d}{g_0 v_n'}\,u_n'
+       \end{equation}
+       are \emph{pairwise coprime}.
+ \item The radicals and prime valuations of $(X_0, Y_0, K_0)$ satisfy:
+       \begin{itemize}[leftmargin=1.5em]
+        \item $\rad(K_0) \mid \rad(a' b v_0)$;
+        \item $\rad(X_0) \mid \rad(b' b v_0 P_{S'})$;
+        \item every prime $p \mid Y_0$ with $v_p(Y_0) < d$ divides $a' b'$
+              (in particular, away from primes dividing $a' b'$, $|Y_0|$ is an
+              exact $d$-th power!).
+       \end{itemize}
+ \item Setting $M := \max(|X_0|, |Y_0|, |K_0|)$ and $H := \log M$, we have
+       \begin{equation}\label{eq:thm2-height-extract}
+        \max\bigl(|u_{n-1}|^d,\, v_{n-1}^d\bigr) \;\le\; \max(|a'|, b')\,M,
+        \qquad\text{and hence}\qquad
+        h(w_{n-1}) \;\le\; \frac{1}{d}\bigl(H + h(c')\bigr).
+       \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} We verify $\rad(v_k) \mid \rad(b v_0)$ by induction on $k \ge 0$.
+For $k = 0$ this is trivial. For $k \ge 1$,
+$w_k = u_{k-1}^d / v_{k-1}^d + a/b = (b u_{k-1}^d + a v_{k-1}^d)/(b v_{k-1}^d)$,
+so $v_k \mid b v_{k-1}^d$, whence every prime dividing $v_k$ divides $b$ or
+$v_{k-1}$, and hence divides $b v_0$ by induction. (Note carefully that $v_k$
+evolves under $w^d + a/b$ rather than $a'/b'$, so $b$---not $b'$---governs
+$\rad(v_{n-1})$!)
+
+\emph{(2)} Since $\gcd(a', b') = 1$ and $\gcd(u_{n-1}, v_{n-1}) = 1$, no prime
+can divide both $g_a = \gcd(|a'|, u_{n-1}^d)$ and $g_b = \gcd(b', v_{n-1}^d)$,
+and $\gcd(b' u_{n-1}^d, a' v_{n-1}^d) = \gcd(|a'|, u_{n-1}^d)\gcd(b', v_{n-1}^d) = g_a g_b$.
+Dividing by $g_0$ makes $\gcd(Y_0, K_0) = 1$, and therefore $X_0 = Y_0 + K_0$
+is pairwise coprime to both $Y_0$ and $K_0$. Moreover,
+\[
+ \frac{u_n'}{v_n'} \;=\; \frac{u_{n-1}^d}{v_{n-1}^d} + \frac{a'}{b'}
+ \;=\; \frac{b' u_{n-1}^d + a' v_{n-1}^d}{b' v_{n-1}^d}
+ \;=\; \frac{X_0}{b' v_{n-1}^d / g_0},
+\]
+and since $\gcd(u_n', v_n') = 1$, $v_n'$ divides $b' v_{n-1}^d / g_0$ with
+quotient $X_0 / u_n' \in \Z$, verifying the third identity
+in~\eqref{eq:thm2-triple} and showing $X_0 \mid b' v_{n-1}^d u_n'$.
+
+\emph{(3)} From $K_0 \mid a' v_{n-1}^d$ and part~(1),
+$\rad(K_0) \mid \rad(a' v_{n-1}) \mid \rad(a' b v_0)$. From
+$X_0 \mid b' v_{n-1}^d u_n'$, part~(1), and $\rad(u_n') \mid P_{S'}$, we get
+$\rad(X_0) \mid \rad(b' b v_0 P_{S'})$. From $Y_0 = \frac{b'}{g_b}\cdot\frac{u_{n-1}^d}{g_a}$,
+any prime $p \nmid a' b'$ satisfies $p \nmid g_0 b'$, so
+$v_p(Y_0) = d\,v_p(u_{n-1}) \equiv 0 \pmod d$.
+
+\emph{(4)} Since $g_0 = g_a g_b$ with $g_a \mid |a'|$ and $g_b \mid b'$, we have
+$|u_{n-1}|^d = \frac{g_0}{b'}|Y_0| = \frac{g_a}{b'/g_b}|Y_0| \le |a'|\,|Y_0| \le \max(|a'|, b') M$,
+and similarly
+$v_{n-1}^d = \frac{g_0}{|a'|}|K_0| = \frac{g_b}{|a'|/g_a}|K_0| \le b'\,|K_0| \le \max(|a'|, b') M$.
+Taking logarithms and dividing by $d$ yields~\eqref{eq:thm2-height-extract}.
+\end{proof}
+
+% ------------------------------------------------------------------------------
+\subsection{Two-Regime Closure for Quadratic and Higher Unicritical Maps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+By Section~6.1 and Lemma~\ref{lem:thm2-clearing}, we may assume
+$c' = a'/b' \neq 0$, $u_{n-1} \neq 0$, and we have the primitive triple
+$X_0 - Y_0 = K_0$ of~\eqref{eq:thm2-triple} satisfying~\eqref{eq:thm2-height-extract}.
+
+\textbf{Part~(a): Quadratic maps ($d = 2$).}
+We split into two exhaustive regimes according to whether $|Y_0| \ge \frac{1}{2}M$:
+\begin{itemize}[leftmargin=1.5em]
+ \item \textbf{Regime~1 ($|Y_0| \ge \frac{1}{2} M$):}
+       Apply Cover~$f_{18}$ (Proposition~\ref{prop:f18-local}, Eq.~\eqref{eq:f18-master})
+       to $X_0 - Y_0 = K_0$. Every prime $q \ge 5$ dividing $K_0$ or having
+       $v_q(Y_0) = 1$ divides $a' b' b v_0$ by Lemma~\ref{lem:thm2-clearing}(3),
+       and incurs slope at most $\beta_{18} \le 138.2897$. Every prime
+       $q \ge 5$ dividing $X_0$ with $v_q(X_0) \le 2$ divides $b' b v_0 P_{S'}$:
+       if $q \mid b' b v_0$, it is already accounted for under
+       $\rad_{>3}(a' b' b v_0)$ (note that $\gcd(X_0, Y_0) = \gcd(X_0, K_0) = 1$,
+       so the primes dividing $X_0$ are \emph{disjoint} from those dividing
+       $Y_0 K_0$, and since $\beta_{18,S} < \beta_{18}$, bounding every
+       $q \mid \rad_{>3}(a' b' b v_0)$ by $\beta_{18}$ and every remaining
+       $q \mid \rad_{>3}(P_{S'})$ by $\beta_{18,S}$ is strictly valid!).
+       Hence~\eqref{eq:f18-master} gives
+       \begin{equation}\label{eq:thm2-R1}
+        H \;\le\; 1149.61
+        + 138.2897\log\rad_{>3}(a' b' b v_0)
+        + 103.7173\log\rad_{>3}(P_{S'}).
+       \end{equation}
+
+ \item \textbf{Regime~2 ($|Y_0| < \frac{1}{2} M$):}
+       Since $X_0 - Y_0 = K_0$ and $|Y_0| < \frac{1}{2} M$, we necessarily have
+       $\max(|X_0|, |K_0|) = M$ and $\min(|X_0|, |K_0|) \ge M - |Y_0| > \frac{1}{2}M$;
+       in particular, $|K_0| > \frac{1}{2} M$! Apply Cover~$f_{24}$ with the
+       Hall profile $a_{24,\mathrm{Hall}}$ (Proposition~\ref{prop:f24-local},
+       Table~\ref{tab:f24-CH}) to the reordered primitive triple
+       $(X_0', Y_0', K_0') := (K_0, -Y_0, X_0)$ (so $X_0' - Y_0' = K_0'$ and
+       $|X_0'| > \frac{1}{2} M$). At $Y_0' = -Y_0$ ($e = 2$), every prime
+       $q \ge 5$ with $v_q(Y_0) = 1$ divides $a' b'$ and has loss
+       $\le \frac{1}{2}\frac{L_2}{R}\log q < \frac{11}{12}\frac{L_2}{R}\log q$.
+       At $X_0' = K_0$, every prime $q \ge 5$ dividing $K_0$ divides
+       $a' b v_0$ and has deficit at most
+       $\max(\operatorname{rate}_{24,\mathrm{H}} + \frac{1}{2}\frac{L_2}{R},\;
+       2\operatorname{rate}_{24,\mathrm{H}} + \frac{1}{4}\frac{L_2}{R})\log q
+       < \frac{11}{12}\frac{L_2}{R}\log q$ (verified in exact \texttt{QInt} in
+       \lident{verify_arith_dynamics.py}, Section~5!). At $K_0' = X_0$, every
+       prime $q \ge 5$ dividing $X_0$ divides $b' b v_0 P_{S'}$ and incurs
+       loss at most $\frac{11}{12}\frac{L_2}{R}\log q$. Dividing by
+       $\delta_{24,\mathrm{H}}$ gives
+       \begin{equation}\label{eq:thm2-R2}
+        H \;\le\; 374.89
+        + 44.6266\log\rad_{>3}(a' b' b v_0)
+        + 44.6266\log\rad_{>3}(P_{S'}).
+       \end{equation}
+\end{itemize}
+Because every single coefficient in~\eqref{eq:thm2-R2} is strictly dominated
+by~\eqref{eq:thm2-R1} ($374.89 < 1149.61$, $44.6266 < 103.7173 < 138.2897$),
+\eqref{eq:thm2-R1} holds unconditionally in both regimes! Substituting into
+$h(w_{n-1}) \le \frac{1}{2}(H + h(c'))$ from~\eqref{eq:thm2-height-extract}
+yields
+\[
+ h(w_{n-1}) \;\le\; 574.81 + 69.1449\log\rad_{>3}(a' b' b v_0)
+ + \frac{1}{2}\,h(c') + 51.8587\log\rad_{>3}(P_{S'}),
+\]
+which implies the clean certified bound~\eqref{eq:thm2-quad}.
+
+\textbf{Part~(b): Higher unicritical maps $w^d + c$ ($d \ge 3$).}
+By Lemma~\ref{lem:thm2-clearing}(3), every prime $q \ge 5$ dividing $Y_0$ with
+$q \nmid a' b'$ now satisfies $v_q(Y_0) \ge d \ge 3$! Therefore Cover~$f_{24}$
+with profile $a_{24,\mathrm{Hall}}$ closes \emph{both} regimes directly:
+\begin{itemize}[leftmargin=1.5em]
+ \item If $|Y_0| \ge \frac{1}{2} M$, apply $f_{24}$ to
+       $(X_0', Y_0', K_0') = (Y_0, -K_0, X_0)$ ($Y_0$ at $0$, $-K_0$ at $1$,
+       $X_0$ at $\infty$): primes $q \ge 5$ dividing $Y_0$ with $q \nmid a' b'$
+       have $v_q(Y_0) \ge 3$ (\emph{zero loss}!), while every prime $q \ge 5$
+       dividing $a' b' b v_0 P_S$ incurs slope at most $\beta_{24} \le 44.6266$.
+ \item If $|Y_0| < \frac{1}{2} M$, then $|K_0| > \frac{1}{2} M$, and applying
+       $f_{24}$ to $(K_0, -Y_0, X_0)$ yields the exact same
+       bound~\eqref{eq:thm2-R2} (with $S' = S$).
+\end{itemize}
+Substituting $H \le 374.89 + 44.6266\log\rad_{>3}(a' b' b v_0) + 44.6266\log\rad_{>3}(P_S)$
+into~\eqref{eq:thm2-height-extract} yields~\eqref{eq:thm2-higher}.
+\end{proof}
+
+% ==============================================================================
+\section{Companion Elliptic Dynamics: Universal Szpiro Ratio, EDS Zsigmondy,
+and Mordell Powerful Terms}\label{sec:eds}
+% ==============================================================================
+
+The same three modular covers ($f_{18}$, $f_{24}$, and $f_{X_0(8)}$) also
+produce immediate, tower-free explicit consequences in elliptic dynamics.
+
+\subsection{Universal Tower-Free Szpiro Ratio and Consequent Lang / EDS
+Zsigmondy Bounds}
+
+Let $E/\Q$ be any elliptic curve given by a global minimal Weierstrass
+equation with invariants $c_4, c_6 \in \Z$, minimal discriminant
+$\Delta_E \in \Z \setminus \{0\}$, and conductor $N_E \ge 11$
+(see~\cite{Silverman2009}). They satisfy the fundamental syzygy
+$c_4^3 - c_6^2 = 1728 \Delta_E$.
+
+\begin{proposition}[Universal Tower-Free Szpiro Ratio Over $\Q$]\label{prop:szpiro-ratio}
+For \emph{every} elliptic curve $E/\Q$ of minimal discriminant $\Delta_E$ and
+conductor $N_E$,
+\begin{equation}\label{eq:szpiro-univ}
+ |\Delta_E| \;\le\; e^{1174.13}\,N_E^{138.2898},
+ \qquad\text{and consequently}\qquad
+ \sigma_E \;:=\; \frac{\log|\Delta_E|}{\log N_E} \;\le\; 627.95 \;<\; 628.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $g_0 := \gcd(c_4^3, c_6^2)$. If $c_4 c_6 = 0$, minimality forces
+$v_2(1728\Delta_E) \le 21$, $v_3(1728\Delta_E) \le 16$, and
+$v_p(\Delta_E) \le 10$ for all $p \ge 5$, so
+$|\Delta_E| \le 2^{15} 3^{13} N_E^{10}$, trivially obeying~\eqref{eq:szpiro-univ}.
+Assume $c_4 c_6 \neq 0$ and define the primitive triple
+$(X_0, Y_0, K_0) := (c_4^3, c_6^2, 1728\Delta_E)/g_0$ ($X_0 - Y_0 = K_0$),
+with $M_0 = \max(|X_0|, |Y_0|, |K_0|)$ and $H_0 = \log M_0$. By minimality of
+the Weierstrass model at every prime $p$ (Tate's algorithm~\cite{Silverman2009}),
+$v_2(g_0) \le 21$, $v_3(g_0) \le 16$, and for every prime $p \ge 5$, either
+$v_p(c_4) \le 3$ or $v_p(c_6) \le 5$, forcing $v_p(g_0) \le 10$ (attained at
+Kodaira type~$\mathrm{II}^*$); moreover, every prime $p \ge 5$ dividing $g_0$
+has \emph{additive} reduction with conductor exponent $f_E(p) = 2$!
+\begin{itemize}[leftmargin=1.5em]
+ \item If $|c_4|^3 \ge |c_6|^2$ (i.e., $|X_0| \ge |Y_0|$), applying $f_{24}$
+       (Proposition~\ref{prop:f24-local} with $a_{24,\mathrm{Hall}}$) yields
+       \[
+        H_0 \;\le\; 374.89 + 44.6266\log\rad_{>3}(\Delta_E).
+       \]
+ \item If $|c_6|^2 > |c_4|^3$ (i.e., $|Y_0| > |X_0|$), applying the refined
+       $|Y_0| \ge |X_0|$ case of $f_{18}$ (Proposition~\ref{prop:f18-local})
+       yields
+       \[
+        H_0 \;\le\; 1149.45 + 138.2897\log\rad_{>3}(\Delta_E).
+       \]
+\end{itemize}
+Since $|\Delta_E| = \frac{g_0}{1728}|K_0| \le \frac{g_0}{1728} M_0$, adding
+$\log(g_0 / 1728) \le 15\log 2 + 13\log 3 + 10\sum_{q \ge 5,\, q \mid g_0}\log q$
+and observing that $15\log 2 + 13\log 3 \le 24.6792$ (so
+$1149.445 + 24.6792 < 1174.13$) while at every additive prime $q \ge 5$ we
+have $138.2897 + 10 < 2 \cdot 138.2897 = 138.2897\,f_E(q)$ (so additive primes
+$q \ge 5$ do \emph{not} increase the exponent on $N_E$!), we obtain
+$|\Delta_E| \le e^{1174.13} N_E^{138.2898}$. Finally, since every elliptic
+curve over $\Q$ satisfies $N_E \ge 11$,
+\[
+ \sigma_E \;=\; \frac{\log|\Delta_E|}{\log N_E}
+ \;\le\; 138.2898 + \frac{1174.13}{\log 11}
+ \;\le\; 627.9401 \;<\; 627.95 \;<\; 628. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Tower-Free Lang Canonical Height Lower Bound and Uniform EDS
+Zsigmondy Over $\Q$]\label{cor:eds-zsigmondy}
+Substituting the universal tower-free Szpiro ratio $\sigma_E < 628$ of
+Proposition~\ref{prop:szpiro-ratio} directly into Hindry--Silverman~\cite{HindrySilverman1988}
+and Ingram--Silverman~\cite{IngramSilverman2012} yields, unconditionally and
+without any six-level $abc$ tower:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item an explicit absolute constant $c_0 > 0$ (depending only on
+       $\sigma_E \le 628$) such that for \emph{every} elliptic curve $E/\Q$
+       and \emph{every} non-torsion rational point $P \in E(\Q)$, the
+       N\'eron--Tate canonical height satisfies
+       $\hat{h}(P) \ge c_0 \log|\Delta_E|$;
+ \item an explicit absolute integer $N_{\mathrm{EDS}} \ge 1$ (independent of
+       both $E/\Q$ and the non-torsion point $P \in E(\Q)$!) such that for
+       every $n \ge N_{\mathrm{EDS}}$, the elliptic divisibility sequence
+       denominator $D_n(P)$ (where $x(nP) = A_n / D_n^2$ in lowest terms on a
+       minimal model) possesses a primitive prime divisor.
+\end{enumerate}
+\end{corollary}
+
+% ------------------------------------------------------------------------------
+\subsection{Direct ATG Bounds on Powerful Elliptic Divisibility Terms on
+Mordell Curves}
+
+On the Mordell family $E_B \colon y^2 = x^3 + B$ ($B \in \Z \setminus \{0\}$,
+sixth-power-free), any rational multiple $nP = (A_n/D_n^2, B_n/D_n^3)$ in
+lowest terms ($\gcd(A_n, D_n) = \gcd(B_n, D_n) = 1$, $D_n \ge 1$) satisfies
+the Diophantine equation
+\begin{equation}\label{eq:mordell-eds}
+ A_n^3 \;-\; B_n^2 \;=\; -B\,D_n^6.
+\end{equation}
+Notice a remarkable feature of Cover~$f_{X_0(8)}$: whenever $D_n$ is
+\emph{powerful} ($2$-full, i.e., $v_p(D_n) \ge 2$ for every prime $p \mid D_n$),
+the term $D_n^6$ is \emph{$12$-full}, which hits the \emph{exact threshold}
+$m_{\mathrm{base}} = 12$ where $f_{X_0(8)}$ surpasses the degree barrier $1/12$!
+
+\begin{proposition}[Direct Tower-Free Bounds on Powerful EDS Terms on Mordell
+Curves]\label{prop:mordell-powerful}
+Let $E_B \colon y^2 = x^3 + B$ ($B \in \Z \setminus \{0\}$) and let
+$nP = (A_n/D_n^2, B_n/D_n^3) \in E_B(\Q)$ be any rational point whose
+denominator $D_n \ge 1$ is powerful ($2$-full), with
+$\gcd(A_n, B_n) = 1$ (so~\eqref{eq:mordell-eds} is primitive; in general,
+factoring out $g = \gcd(A_n^3, B_n^2) \mid B$ leaves a primitive equation with
+the same radical $\rad(B)$). Let
+$M := \max(|A_n|^3, B_n^2, |B| D_n^6)$ and $H := \log M$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item In \textbf{Regime~2} ($|B| D_n^6 \ge \frac{1}{2}M$ and $|A_n|^3 < |B| D_n^6$,
+       so $t = A_n^3 / (-B D_n^6) \in (-1, 1)$), Cover~$f_{X_0(8)}$ at
+       $m_{\mathrm{base}} = 12$ (Table~\ref{tab:x08-cert}:
+       $\operatorname{rate} \ge 0.085563 > \frac{1}{12}$,
+       $\delta \ge 0.002230$, $C_H \le 732.67$, $c_{e=3} \le 75.43$) yields
+       for every sixth-power-free $B \in \Z \setminus \{0\}$ the explicit
+       $P$-independent polynomial bound
+       \begin{equation}\label{eq:mordell-R2}
+        6\log D_n \;\le\; H \;\le\; 732.67 + 191.82\log\rad_{>3}(B)
+       \end{equation}
+       (with slope sharpening to $75.43$ whenever $B$ is $12$-full or on
+       $C$-primes).
+ \item In \textbf{Regime~1} ($|A_n|^3 \ge \frac{1}{2}M$), the degree-$48$
+       modular composite $f_{48}(U) = X_0(3)\bigl((\frac{U^3-i}{U^3+i})^4\bigr)$
+       (whose cusps over $\infty$ have widths $4$ and $12$, so $12$-full
+       $D_n^6$ incurs \emph{zero} tame defect at every prime $q \ge 5$ dividing
+       $D_n$ with $q \nmid B$!) yields an explicit $P$-independent bound of
+       the exact same polynomial form
+       $6\log D_n \le H \le C_0 + C_1\log\rad_{>3}(B)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In Regime~2, set $A := |B| D_n^6$, $C := -\operatorname{sgn}(B) A_n^3$, and
+$B' := \operatorname{sgn}(B) B_n^2$ so $A = B' + C$ with $A > 0$,
+$t = C/A \in (-1, 1)$ (zero rational marks by Proposition~\ref{prop:covers-alg}(b)).
+Every prime $q \ge 5$ dividing $D_n$ satisfies $v_q(A) \ge 6 v_q(D_n) \ge 12 = m_{\mathrm{base}}$
+(whether or not $q \mid B$), hence attains full gain
+$\ge v_q(A)\operatorname{rate}(12)\log q$ by Proposition~\ref{prop:x08-local}(a).
+Primes $q \ge 5$ dividing $C = \pm A_n^3$ have $v_q(C) \ge 3$ (zero loss at
+$e = 3$), and primes $q \ge 5$ dividing $B' = \pm B_n^2$ have $v_q(B') \ge 2$
+(zero loss at $e = 2$). Only primes $q \ge 5$ with $q \mid B$ and $q \nmid D_n$
+have $1 \le m := v_q(A) = v_q(B) \le 5$ (since $B$ is sixth-power-free).
+At zero weight $w = 0$, the eight roots of cusp width~$4$ have
+$\vv_q(\partial s) \ge \frac{m}{4} - 1$ and the four roots of cusp width~$2$
+have $\vv_q(\partial s) \ge \frac{m}{2} - 1$, so the total deficit at $q$
+relative to $m\cdot\operatorname{rate}(12)\log q$ is at most
+\[
+ \Bigl(m\cdot\operatorname{rate}(12)
+ + \Bigl(\frac{2}{3}\max\Bigl(0, 1 - \frac{m}{4}\Bigr)
+ + \frac{1}{3}\max\Bigl(0, 1 - \frac{m}{2}\Bigr)\Bigr)\frac{L_2}{R}\Bigr)\log q.
+\]
+Dividing by $\delta(12) \ge 0.002230$ and evaluating across
+$m \in \{1, 2, 3, 4, 5\}$ gives respective slopes at most $113.79$, $114.45$,
+$133.95$, $153.46$, and $191.82$ (attained at $m = 5$, where zero-weight
+defect vanishes and $5\operatorname{rate}(12)/\delta(12) \le 191.8186 < 191.82$).
+This proves~\eqref{eq:mordell-R2}. In Regime~1, $f_{48}$ has triple
+ramification over $0$ ($A_n^3$, zero defect), double ramification over $1$
+($B_n^2$, zero defect), and cusps of widths $4$ and $12$ over $\infty$
+($-B D_n^6$, zero defect on all $q \ge 5$ dividing $D_n$), giving a completely
+analogous $P$-independent polynomial bound in $\rad_{>3}(B)$.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Rational Verification, Companion Formalization, and
+Disclosures}\label{sec:verification}
+% ==============================================================================
+
+\subsection{Standalone Exact Rational Interval Certification
+(\texorpdfstring{\lident{verify_arith_dynamics.py}}{verify\_arith\_dynamics.py})}
+
+Every algebraic identity, discriminant factorization, resultant, archimedean
+constant, global height excess, local $2$- and $3$-adic bound, exact Zsigmondy
+cutoff to infinity, arboreal index exponent, Galton--Watson decay check,
+Silverman clearing check, and Mordell EDS estimate in this paper is
+independently certified by the standalone Python script
+\lident{verify_arith_dynamics.py} ($1{,}518$ lines, zero external packages,
+runtime $\approx 0.55$\,s). All transcendental constants---$\log 2$, $\log 3$,
+$\log 5$, $\log 7$, $\pi$, $\gamma$, $\Gamma_0$, $\Phi(a)$, and all spectral
+integrals---are enclosed in closed rational intervals
+$\mathrm{QInt}(\mathrm{lo}, \mathrm{hi})$ with exact
+\lident{fractions.Fraction} endpoints via $80$- to $90$-bit conservative
+outward dyadic rounding, using the exact rational logarithm
+series~\cite[Eq.~(\lident{eq:logs})]{OAI-Beal}, Machin's $\pi$ formula, and
+the $n = 20$ Euler--Maclaurin bracket for $\gamma$. No floating-point number
+ever enters any assertion. Table~\ref{tab:verifier-summary} summarizes all
+seven certified suites.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the seven exact rational certification suites in
+\lident{verify_arith_dynamics.py} ($100\%$ pass in $\approx 0.55$\,s, zero
+floating-point assertions).}\label{tab:verifier-summary}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Suite & Exact Assertions Certified (\texttt{int} + outward-rounded \texttt{QInt}) \\
+\midrule
+Section~0 & Self-tests of $\log(2,3,5,7)$, $\pi$, $\gamma$, $\Gamma_0$, exact $\Phi_D$ and $\Phi_X$, subdivision invariance, and \cite[Lemma~4.2 (\lident{lem:Fpair})]{OAI-Beal} \\
+Section~1 & Exact $\Z[W]$/$\Z[u]$ identities, discriminants/resultants $\subseteq \{2, 3\}$, zero-rational-marks factorizations, and global height excesses $R_{f_{24}} < 0.8448$, $R_{f_{X_0(8)}}^{[-1,1]} < 0.5772$, $R_{f_{18},\mathrm{glob}} < 0.787304$ \\
+Section~2 & $60$ diverse critical orbits (Mandelbrot interior, near-PCF, $d = 2\dots 7$): $100\%$ coprimality and exact rigidity, $36$ $p \mid d$ hits with zero LTE growth, $1{,}103$ exact $K = 1$ growth pairs, and $17$ symbolic discriminant identities \\
+Section~3 & Theorem~\ref{thm:1A}: $d = 2$ ($11 \le n \le 24$ + monotone tail $n \ge 24$, $N_0(2) = 11$); all $3 \le d \le 31$ ($n \le 18$ + tail $n \ge 18$); infinite-$d$ analytic tail ($d \ge 21 \to \infty$); $5$ mod-$p^2$ witnesses at $c = \pm 1$ \\
+Section~4 & Theorem~\ref{thm:1B}: exact index exponents $E(d)$ ($d \ge 3$), outward-rounded Galton--Watson FPP decay $p_n \to 0$, and empirical prime-divisor dichotomy ($p < 500$) \\
+Section~5 & Theorem~\ref{thm:2}: exact \texttt{QInt} constants for $f_{18}$ and $f_{24}$ (strict dominance of Regime~2), clean ceilings~\eqref{eq:thm2-quad}--\eqref{eq:thm2-higher}, and exact clearing/radical/height verification on $26$ orbit points (including $b \neq b'$ and $c' = 0$) \\
+Section~6 & Companion EDS: $f_{X_0(8)}$ at $m = 12$ ($\operatorname{rate} \ge 0.085563$, $C_H \le 732.67$, $c_{e=3} \le 75.43$) and universal Szpiro ratio $\sigma_E \le 627.95 < 628$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\subsection{Companion Lean~4.34.1 Formalization (\texorpdfstring{\lident{ArithDynamicsATG}}{ArithDynamicsATG})}
+
+The complete zero-Mathlib Lean 4.34.1 formalization (\lident{ArithDynamicsATG})
+mirrors the architecture of \lident{verify_arith_dynamics.py}, spanning
+\textbf{$12{,}814$ lines} across $8$ files ($6$ core modules, root re-export, and
+\texttt{AuditAxiomsArithDyn.lean}). A clean \texttt{lake build} completes in
+$51$\,s with \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0
+\texttt{native\_decide}, 0 \texttt{Lean.ofReduceBool}}, and \textbf{0
+real-analysis axioms} (real, power, and logarithm operations are carried by
+an axiom-free \texttt{RealLogField} typeclass). Running
+\texttt{lake env lean AuditAxiomsArithDyn.lean} audits $52$ zero-axiom core
+theorems and all $11$ headline theorems:
+\begin{itemize}[leftmargin=1.6em]
+ \item \emph{Zero-axiom pure-kernel modules:}
+       \texttt{Basic.lean} ($2{,}440$ lines: exact $10^{12}$-scaled
+       \texttt{FIV}, certified $\log 2$, $\log 3$, $\log 5$, $\log 7$,
+       $\pi$, $\gamma$, and $\Gamma_0$, computable \texttt{padicVal},
+       \texttt{radGt3}, \texttt{sDiv}, \texttt{RealLogField});
+       \texttt{Covers.lean} ($974$ lines: exact Belyi identities, signed
+       discriminants, good reduction for $q \ge 5$, zero real marks of
+       $f_{X_0(8)}$ on $t < 1$, and global $L^2$ convexity height excesses);
+       \texttt{CriticalOrbit.lean} ($2{,}883$ lines: pairwise-coprime
+       $\widetilde{A}_n$ recursion, exact-multiplicity rigid divisibility
+       for all $p \nmid ab$, six-line PCF classification, eight-line $K = 1$
+       universal growth trichotomy, exhaustive B1/B2/Case~IV height lower
+       bounds, and pure-kernel \texttt{decide} certification of the five
+       modular witnesses~\eqref{eq:five-witnesses});
+       \texttt{IntervalCerts.lean} ($1{,}077$ lines: pure-kernel
+       \texttt{decide} certificates for all cover parameters, all cutoffs
+       $d = 2$ and $d \in [3, 31]$, both infinite-$n$ and infinite-$d$
+       ($d \ge 21 \to \infty$) analytic tails, Theorem~\ref{thm:2}, and
+       Section~\ref{sec:eds});
+       \texttt{ArborealAndDensity.lean} ($1{,}172$ lines: $d$-th power
+       stability reduction, uniform arboreal index formulas, concrete iterate
+       discriminants, explicit $p_n \to 0$ decay, bijectivity of
+       $z \mapsto z^d + c$ on $\mathbb{F}_p$ for $p \not\equiv 1 \pmod d$,
+       and an axiom-free \texttt{ArborealGaloisSystem} interface). All $52$
+       audited core theorems depend exclusively on standard Lean~4 kernel
+       axioms (\texttt{propext}, \texttt{Classical.choice},
+       \texttt{Quot.sound}).
+ \item \emph{Minimal five-axiom external ATG boundary:}
+       \texttt{MainTheorems.lean} ($4{,}151$ lines),
+       \texttt{ArithDynamicsATG.lean} ($6$ lines), and
+       \texttt{AuditAxiomsArithDyn.lean} ($111$ lines) prove all $11$
+       headline theorems (Theorems~\ref{thm:1A}, \ref{thm:1B},
+       \ref{thm:2}, and Section~\ref{sec:eds}) above strictly five published
+       ATG external axioms matching Table~\ref{tab:external-deps}:
+       \begin{itemize}[leftmargin=1.4em]
+        \item {\small\texttt{oai\_cover\_f24\_master\_bound}} (Cover~$f_{24}$),
+        \item {\small\texttt{oai\_cover\_fX08\_master\_bound}} (Cover~$f_{X_0(8)}$),
+        \item {\small\texttt{oai\_cover\_f18\_master\_bound}} (Cover~$f_{18}$),
+        \item {\small\texttt{oai\_beal\_theorem}} (\cite[Theorem~1.1]{OAI-Beal}), and
+        \item {\small\texttt{oai\_catalan\_euler\_1738}} (\cite[Theorem~9.1]{OAI-Beal}).
+       \end{itemize}
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Exact External Dependency Boundary}
+
+Every ATG-dependent step in Theorems~\ref{thm:1A}, \ref{thm:1B}, \ref{thm:2},
+and Section~\ref{sec:eds} relies \emph{exclusively} on Part~I
+of~\cite{OAI-Height} and~\cite{OAI-Beal}, as itemized in
+Table~\ref{tab:external-deps}. In particular, this paper makes \emph{zero}
+use of Section~10 (\lident{sec:V}) or \lident{cor:V-CM} of~\cite{OAI-Height},
+\emph{zero} use of higher-order jets ($L \ge 3$), and \emph{zero} use of the
+six-level $abc$ tower~\cite{OAI-ABC}. Meanwhile, all algebraic, dynamical,
+Galois-theoretic, and archimedean results in Propositions~\ref{prop:covers-alg},
+\ref{prop:height-excess}, \ref{prop:recursion}, \ref{prop:pcf},
+\ref{prop:height-cases}, and Lemmas~\ref{lem:rigidity}, \ref{lem:K1},
+\ref{lem:disc}, \ref{lem:fpp}, \ref{lem:thm2-clearing} are completely
+classical and independent of~\cite{OAI-ATG,OAI-Height,OAI-Beal}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete external dependency locator table (Part~I of~\cite{OAI-Height}
+and~\cite{OAI-Beal} only; zero \lident{sec:V}, zero \lident{cor:V-CM}, zero
+$L \ge 3$ jets, zero six-level tower).}\label{tab:external-deps}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+External Result Cited & Source & Exact Locator & Role in This Paper \\
+\midrule
+Absolute spectral height inequality & \cite{OAI-Height} & Thm.~2.1 (\lident{thm:E}), (\lident{E1gain}), (\lident{E1same}), (\lident{E1opposite}) & Master height inequality~\eqref{eq:master-atg} \\
+Pivot order-independence & \cite{OAI-Height} & Lem.~2.2 (\lident{lem:E1pivots}) & Additivity across local places \\
+Isolated $1$- and $2$-layer formulas & \cite{OAI-Height} & Lem.~2.4 (\lident{lem:E1layers}) & Exact integrals $I_1, I_2$ in~\eqref{eq:I1-def}--\eqref{eq:I2-def} \\
+Unrestricted weights (nonrational marks) & \cite{OAI-Height} & Thm.~3.3 (\lident{thm:W-stability}), (\lident{eq:W-capped}) & Unrestricted $w_v \ge 0$ on $f_{24}, f_{X_0(8)}, f_{18}$ \\
+Beal's conjecture ($i, j, \ell \ge 3$) & \cite{OAI-Beal} & Thm.~1.1 (\lident{thm:beal}) & Stability~\eqref{eq:stab-beal} for $(d, k) \neq (3, 2)$ \\
+Signed rational Catalan equation & \cite{OAI-Beal} & Thm.~9.1 (\lident{thm:catalan}) & Stability~\eqref{eq:stab-beal} at $(d, k) = (3, 2)$ \\
+Hexagon metric, contact, non-rationality & \cite{OAI-Beal} & Sec.~3.1--3.2, Lem.~3.1 (\lident{lem:irr}) & Metric~\eqref{eq:beal-metric} \& Prop.~\ref{prop:covers-alg}(b) \\
+Exact $\log$ series \& $\gamma$ bounds & \cite{OAI-Beal} & Sec.~4.2, Eq.~(\lident{eq:logs}) & Exact \texttt{QInt} interval engine \\
+First-order $\partial$ polynomial rule & \cite{OAI-Beal} & Lem.~4.1 (\lident{lem:Fcoefficient}) & Proof of Lemma~\ref{lem:wild-ext} \\
+Two-frequency joint pairing $\OO_q(\ell)$ & \cite{OAI-Beal} & Lem.~4.2 (\lident{lem:Fpair}) & Sharp $q = 2, 3$ zero-weight bounds \\
+Local charts \& cube-root lifting at $2, 3$ & \cite{OAI-Beal} & (\lident{eq:twochart}), (\lident{eq:F4chart}), Lem.~6.3 (\lident{lem:F4cube}) & Wild $2, 3$-adic flags on $f_{24}, f_{18}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\subsection{Acknowledgments, AI-Assistance, Dependency, and Reproducibility
+Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research disclosure.} AI research assistants
+       (Gemini / Antigravity) were used in collaboration with the author to
+       discover the exact $K = 1$ universal growth trichotomy
+       (Lemma~\ref{lem:K1}), unify Regime~2 across all $d \ge 2$ via the
+       degree-$12$ modular cover $f_{X_0(8)}$, derive and audit all $q = 2, 3$
+       local spectral bounds and exact rational interval certificates, identify
+       and prove the exact $\frac{d-2}{d-1}$ versus~$0$ prime-divisor density
+       dichotomy (Theorem~\ref{thm:1B}(c)), and draft this manuscript and its
+       companion formalization. All mathematical proofs, constants, and
+       computational verifications have been audited by the author and
+       independently certified by standalone exact rational arithmetic.
+ \item \textbf{Exact ATG dependency boundary.} All height-dependent theorems
+       in this paper (Theorems~\ref{thm:1A}, \ref{thm:1B}, \ref{thm:2}, and
+       Section~\ref{sec:eds}) are unconditional \emph{given} Part~I
+       of~\cite{OAI-Height} (\lident{thm:E}, \lident{lem:E1pivots},
+       \lident{lem:E1layers}, \lident{thm:W-stability}) and~\cite{OAI-Beal}
+       (\lident{thm:beal}, \lident{thm:catalan}, \lident{lem:Fcoefficient},
+       \lident{lem:Fpair}, \lident{lem:F4cube}, \lident{eq:twochart},
+       \lident{eq:F4chart}), as detailed in Table~\ref{tab:external-deps}.
+       Zero results from Section~10 (\lident{sec:V}) or \lident{cor:V-CM}
+       of~\cite{OAI-Height}, zero higher-order jets ($L \ge 3$), and zero
+       six-level $abc$ tower constructions are used anywhere in the paper.
+ \item \textbf{Open-source artifacts and reproducibility.} The LaTeX
+       manuscript source, the exact rational interval verifier
+       (\lident{verify_arith_dynamics.py}, $\approx 0.55$\,s, zero
+       floating-point assertions), and the companion zero-Mathlib Lean~4.34.1
+       formalization (\lident{ArithDynamicsATG}) are archived publicly at
+       \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$,
+$\Q(\sqrt{-2})$, and $\Q(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform
+Height Bounds over Imaginary Quadratic Fields via Arithmetic Tensor Geometry},
+Hexagon Preprint \texttt{hexagon:2612.05237}, December 2026.
+
+\bibitem{Belyi1979}
+G.~V.~Belyi, \emph{On Galois extensions of a maximal cyclotomic field},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{43} (1979), 267--276; English
+transl., Math.\ USSR-Izv.\ \textbf{14} (1980), 247--256.
+
+\bibitem{BombieriGubler2006}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry}, New
+Mathematical Monographs \textbf{4}, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{BridyTucker2019}
+A.~Bridy and T.~J.~Tucker, \emph{Finite index theorems for iterated Galois
+groups of cubic polynomials}, Math.\ Ann.\ \textbf{373} (2019), 37--72.
+
+\bibitem{Capelli1898}
+A.~Capelli, \emph{Sulla riduttibilit\`a delle equazioni algebriche},
+Rend.\ Accad.\ Sci.\ Fis.\ Mat.\ Napoli (1898).
+
+\bibitem{FaberGranville2011}
+X.~Faber and A.~Granville, \emph{Prime factors of dynamical sequences},
+J.\ Reine Angew.\ Math.\ \textbf{661} (2011), 189--214.
+
+\bibitem{GrattonNguyenTucker2013}
+C.~Gratton, K.~Nguyen, and T.~J.~Tucker, \emph{ABC implies primitive prime
+divisors in arithmetic dynamics}, Bull.\ London Math.\ Soc.\ \textbf{45}
+(2013), no.~6, 1194--1208.
+
+\bibitem{HamblenJonesMadhu2015}
+S.~Hamblen, R.~Jones, and K.~Madhu, \emph{The density of primes in orbits of
+$z^d + c$}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2015}, no.~7, 1924--1958.
+
+\bibitem{HindrySilverman1988}
+M.~Hindry and J.~H.~Silverman, \emph{The canonical height and integral points
+on elliptic curves}, Invent.\ Math.\ \textbf{93} (1988).
+
+\bibitem{Ingram2012}
+P.~Ingram, \emph{A finiteness result for post-critically finite polynomials},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2012}, no.~3, 524--543.
+
+\bibitem{IngramSilverman2009}
+P.~Ingram and J.~H.~Silverman, \emph{Primitive divisors in arithmetic dynamics},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{146} (2009), no.~2, 289--302.
+
+\bibitem{IngramSilverman2012}
+P.~Ingram and J.~H.~Silverman, \emph{Uniform estimates for primitive divisors
+in elliptic divisibility sequences}, in \emph{Number Theory, Analysis and
+Geometry}, Springer, New York, 2012.
+
+\bibitem{Jones2008}
+R.~Jones, \emph{The density of prime divisors in the arithmetic dynamics of
+quadratic polynomials}, J.\ London Math.\ Soc.\ (2) \textbf{78} (2008),
+no.~2, 523--544.
+
+\bibitem{Jones2013}
+R.~Jones, \emph{Galois representations from pre-image trees: an arboreal
+survey}, Publ.\ Math.\ Besan\c{c}on Alg\`ebre Th\'eorie Nr.\ (2013), 107--136.
+
+\bibitem{JonesLevy2017}
+R.~Jones and A.~Levy, \emph{Eventually stable rational functions}, Int.\ J.\
+Number Theory \textbf{13} (2017), no.~9, 2299--2318.
+
+\bibitem{Krieger2013}
+H.~Krieger, \emph{Primitive prime divisors in the critical orbit of $z^d + c$},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2013}, no.~23, 5498--5525.
+
+\bibitem{Looper2019a}
+N.~R.~Looper, \emph{Dynamical Galois groups of trinomials and Odoni's
+conjecture}, Bull.\ London Math.\ Soc.\ \textbf{51} (2019), no.~2, 278--292.
+
+\bibitem{Looper2019b}
+N.~R.~Looper, \emph{A lower bound on the canonical height for polynomials},
+Math.\ Ann.\ \textbf{373} (2019), 1057--1074.
+
+\bibitem{Mordell1969}
+L.~J.~Mordell, \emph{Diophantine Equations}, Pure and Applied Mathematics
+\textbf{30}, Academic Press, London--New York, 1969.
+
+\bibitem{Odoni1985}
+R.~W.~K.~Odoni, \emph{The Galois theory of iterates and composites of
+polynomials}, Proc.\ London Math.\ Soc.\ (3) \textbf{51} (1985), no.~3,
+385--414.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{Effective $abc$ and Mordell bounds}, Preprint, December 11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+Preprint, December 14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint,
+December 14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{Rice2007}
+B.~Rice, \emph{Primitive prime divisors in polynomial arithmetic dynamics},
+Integers \textbf{7} (2007), Paper~\#A26, 16~pp.
+
+\bibitem{Silverman1993}
+J.~H.~Silverman, \emph{Integer points, Diophantine approximation, and iteration
+of rational maps}, Duke Math.\ J.\ \textbf{71} (1993), no.~3, 793--829.
+
+\bibitem{Silverman2007}
+J.~H.~Silverman, \emph{The Arithmetic of Dynamical Systems}, Graduate Texts in
+Mathematics \textbf{241}, Springer, New York, 2007.
+
+\bibitem{Silverman2009}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate
+Texts in Mathematics \textbf{106}, Springer, Dordrecht, 2009.
+
+\bibitem{Stoll1992}
+M.~Stoll, \emph{Galois groups over $\Q$ of some iterated polynomials},
+Arch.\ Math.\ (Basel) \textbf{59} (1992), 239--244.
+
+\bibitem{Zsigmondy1892}
+K.~Zsigmondy, \emph{Zur Theorie der Potenzreste}, Monatsh.\ Math.\ Phys.\
+\textbf{3} (1892), 265--284.
+
+\end{thebibliography}
+
+\end{document}

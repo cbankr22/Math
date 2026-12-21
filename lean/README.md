@@ -1,22 +1,26 @@
 # Lean 4 Formalizations
 
-This directory contains the self-contained Lean 4 formalizations accompanying all four manuscripts in [`../preprints/`](../preprints/). See [`formalization.yaml`](formalization.yaml) for the structured catalog mapping manuscripts to Lean declarations.
+This directory contains the self-contained Lean 4 formalizations accompanying all eight manuscripts in [`../preprints/`](../preprints/). See [`formalization.yaml`](formalization.yaml) for the structured catalog mapping manuscripts to Lean declarations.
 
 ## Toolchain & Dependencies
 
 - **Toolchain:** `leanprover/lean4:v4.34.1` (pinned in [`lean-toolchain`](lean-toolchain) — identical to OpenAI's `openai/math` repository).
-- **External dependencies:** None (zero Mathlib across all **38,681 lines** in 35 `.lean` files).
+- **External dependencies:** None (zero Mathlib across all **79,762 lines** in **65 `.lean` files**).
 - **Strict verification invariants:** `0` compiler errors, `0` compiler warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `Lean.ofReduceBool`.
 
 ## Building and Auditing
 
 ```bash
 cd lean
-lake build                              # Builds all 4 libraries
-lake env lean AuditAxioms.lean          # Family 001 (#print axioms)
-lake env lean AuditAxiomsGenFermat23pSzpiro.lean   # Family 002 (#print axioms)
-lake env lean AuditAxiomsBinomialIrrThue.lean      # Family 003 (#print axioms)
-lake env lean AuditAxiomsUniversalFLT.lean         # Family 004 (#print axioms)
+lake build                                        # Builds all 8 libraries
+lake env lean AuditAxioms.lean                    # Family 001 (#print axioms)
+lake env lean AuditAxiomsGenFermat23pSzpiro.lean  # Family 002 (#print axioms)
+lake env lean AuditAxiomsBinomialIrrThue.lean     # Family 003 (#print axioms)
+lake env lean AuditAxiomsUniversalFLT.lean        # Family 004 (#print axioms)
+lake env lean AuditAxiomsQuantumGate.lean         # Family 005 (#print axioms)
+lake env lean AuditAxiomsArithDyn.lean            # Family 006 (#print axioms)
+lake env lean AuditAxiomsDiophComb.lean           # Family 007 (#print axioms)
+lake env lean AuditAxiomsWallSunSun.lean          # Family 008 (#print axioms)
 ```
 
 Or build an individual library:
@@ -25,23 +29,31 @@ lake build GaussianFLT
 lake build GenFermat23pSzpiro
 lake build BinomialIrrThue
 lake build UniversalFLT
+lake build QuantumGateATG
+lake build ArithDynamicsATG
+lake build DiophantineCombATG
+lake build WallSunSunATG
 ```
 
 ---
 
 ## Libraries Overview
 
-| Library | Family | Lines | Modules | Clean Build | Custom Axiom Boundary |
+| Library | Family | Lines | Files | Clean Build | Custom Axiom Boundary |
 |---|---|---:|---:|---:|---|
-| **`GaussianFLT`** | [001](../CONTENTS.md#family-001) | 13,189 | 9 + audit | ~3m | 1 unified ATG axiom (`atg_coverX_height_bound`); all descents, non-rationality, 32 certs, Abel, 12 finite checks zero-axiom |
-| **`GenFermat23pSzpiro`** | [002](../CONTENTS.md#family-002) | 6,060 | 5 + audit | ~38s | 4 pure-$\mathbb{Q}$ ATG axioms (`S_4`, `f_24`, `f_48`, `f_18`) + isolated classical Mordell (`|z|=1` only); all cover identities, non-rationality, all 58 prime certs zero-axiom |
-| **`BinomialIrrThue`** | [003](../CONTENTS.md#family-003) | 8,508 | 6 + audit | ~28s | 3 ATG axioms (`Dihedral(2,2,6)`, `Cover X`, `Cover D`); Theorem 4 (`UnitThueObstruction`), all cover identities & `FIV` certs zero-axiom |
-| **`UniversalFLT`** | [004](../CONTENTS.md#family-004) | 10,924 | 11 + audit | ~4m26s | Isolated ATG (`Cover X_4`, `Cover X`) + classical/bridge boundary in `Main.lean`; 36 core theorems & Theorems 1–2 (incl. `Res=2^64`, `p=7` 36,916 triples, Kummer $n=5$, 34 primes in $\mathbb{Q}(\zeta_5)$) zero-axiom |
-| **Total** | **4 Families** | **38,681** | **35 files** | **~8.5m** | **Zero `sorry`, zero `native_decide`, zero external dependencies** |
+| **`GaussianFLT`** | [001](../CONTENTS.md#family-001) | 13,189 | 10 | ~3m | 1 unified ATG axiom (`atg_coverX_height_bound`); all descents, non-rationality, 32 certs, Abel, 12 finite checks zero-axiom |
+| **`GenFermat23pSzpiro`** | [002](../CONTENTS.md#family-002) | 6,060 | 6 | ~38s | 4 pure-$\mathbb{Q}$ ATG axioms (`S_4`, `f_24`, `f_48`, `f_18`) + isolated classical Mordell (`|z|=1` only); all cover identities, non-rationality, all 58 prime certs zero-axiom |
+| **`BinomialIrrThue`** | [003](../CONTENTS.md#family-003) | 8,508 | 7 | ~28s | 3 ATG axioms (`Dihedral(2,2,6)`, `Cover X`, `Cover D`); Theorem 4 (`UnitThueObstruction`), all cover identities & `FIV` certs zero-axiom |
+| **`UniversalFLT`** | [004](../CONTENTS.md#family-004) | 10,924 | 12 | ~4m26s | Isolated ATG (`Cover X_4`, `Cover X`) + classical/bridge boundary in `Main.lean`; 36 core theorems & Theorems 1–2 (incl. `Res=2^64`, `p=7` 36,916 triples, Kummer $n=5$, 34 primes in $\mathbb{Q}(\zeta_5)$) zero-axiom |
+| **`QuantumGateATG`** | [005](../CONTENTS.md#family-005) | 12,653 | 7 | ~22s | **Strictly 1 published ATG axiom** (`oai_fX08_master_spectral_bound`, Part I of `OAI-Height`) across all 25 flagship theorems; 64 core lemmas (Belyi identity, zero real marks, Landau convexity, $\tau_3 = 23/12$, $\Delta_\infty = 0$, $SU(3)\to PU(3)$ $\frac{2}{5}$) zero-axiom |
+| **`ArithDynamicsATG`** | [006](../CONTENTS.md#family-006) | 12,814 | 8 | ~51s | Strictly 5 published ATG axioms (`f_24`, `f_{X_0(8)}`, `f_18`, `OAI-Beal` `thm:beal`, `thm:catalan`); 52 core theorems (3 covers, exact-multiplicity rigidity, $K=1$ growth, 5 witnesses, FPP decay, $\mathbb{F}_p$ bijectivity, clearing) zero-axiom |
+| **`DiophantineCombATG`** | [007](../CONTENTS.md#family-007) | 7,014 | 7 | ~29s | Strictly 2 published ATG axioms (`oai_cover_D_master_bound`, `oai_cover_X_master_bound`); algebraic gap lemma, all `FIV` certs, prime-by-prime $\Lambda_p$ & $p=2,3$ accounting zero-axiom |
+| **`WallSunSunATG`** | [008](../CONTENTS.md#family-008) | 8,600 | 8 | ~20s | Strictly 2 published `OAI-EMW` axioms (`oai_emw_thm_A_progression_bstar`, `oai_emw_cor_A_wieferich`); Lucas arithmetic, mod-4 periodicity, quadratic-ring Frobenius/LTE, `FIV` certs, and counting lemma zero-axiom |
+| **Total** | **8 Families** | **79,762** | **65 files** | **~10.5m** | **Zero `sorry`, zero `native_decide`, zero external dependencies** |
 
 ---
 
-### 1. `GaussianFLT` — Family 001 (`13,115` lines)
+### 1. `GaussianFLT` — Family 001 (`13,189` lines)
 
 | Module | Lines | Verified Contents |
 |---|---:|---|
@@ -91,3 +103,49 @@ lake build UniversalFLT
 | [`UniversalFLT/Zeta5HighPrimes.lean`](UniversalFLT/Zeta5HighPrimes.lean) | 1,109 | **Zero-axiom** unramifiedness, Unit-Abel splitting, pure-kernel `decide` across all 34 primes $11\le p\le 163$ |
 | [`UniversalFLT/Main.lean`](UniversalFLT/Main.lean) | 1,013 | Minimal isolated ATG + classical/bridge axiom boundary; end-to-end proofs of Theorems 1–6 |
 | [`UniversalFLT.lean`](UniversalFLT.lean) / [`AuditAxiomsUniversalFLT.lean`](AuditAxiomsUniversalFLT.lean) | 10 / 75 | Root export & `#print axioms` audit |
+
+### 5. `QuantumGateATG` — Family 005 (`12,653` lines)
+
+| Module | Lines | Verified Contents |
+|---|---:|---|
+| [`QuantumGateATG/Basic.lean`](QuantumGateATG/Basic.lean) | 2,191 | Exact `Q`/`IV`/`FIV` ($10^{12}$), certified logs/$\pi$/$\gamma$/$\Gamma_0$, computable `padicVal`/`radGt3`/`rad3Star`, axiom-free `RealLogField` |
+| [`QuantumGateATG/CoverFX08.lean`](QuantumGateATG/CoverFX08.lean) | 1,246 | **Zero-axiom** $f_{X_0(8)}$ Belyi identity, involutions, resultants/discriminants, zero real marks on $t < 1$, Landau convexity (`0.566248`/`0.594254`), exact $\tau_3 = 23/12$ & $\tau_2 = 31/8$, cubic wall sign changes |
+| [`QuantumGateATG/IntervalCerts.lean`](QuantumGateATG/IntervalCerts.lean) | 593 | **Zero-axiom** pure-kernel `decide` `FIV` certs for Profiles A & B, all 11 uniform-in-$p$ rows, and every outward-rounded constant of Theorems 1–5 |
+| [`QuantumGateATG/LocalAndUnitarity.lean`](QuantumGateATG/LocalAndUnitarity.lean) | 1,661 | **Zero-axiom** universal local penalty, odd-gcd absorption, active $2,3$-adic flags ($\widetilde{m}=27/2, m_3'=28/3$), $\Delta_\infty = 0$, norm-to-distance, $SU(3)\to PU(3)$ $\frac{2}{5}$ lemma, Galois unitarity |
+| [`QuantumGateATG/MainTheorems.lean`](QuantumGateATG/MainTheorems.lean) | 6,812 | **Strictly 1 ATG axiom** (`oai_fX08_master_spectral_bound`); all 25 flagship theorems (Theorems 1–5, Profiles A & B) |
+| [`QuantumGateATG.lean`](QuantumGateATG.lean) / [`AuditAxiomsQuantumGate.lean`](AuditAxiomsQuantumGate.lean) | 14 / 136 | Root export & `#print axioms` audit across 64 core lemmas + 25 flagship theorems |
+
+### 6. `ArithDynamicsATG` — Family 006 (`12,814` lines)
+
+| Module | Lines | Verified Contents |
+|---|---:|---|
+| [`ArithDynamicsATG/Basic.lean`](ArithDynamicsATG/Basic.lean) | 2,440 | Exact `Q`/`IV`/`FIV` ($10^{12}$), certified transcendental bounds, computable `IsPrime`/`padicVal`/`radGt3`/`sDiv`, axiom-free `RealLogField` |
+| [`ArithDynamicsATG/Covers.lean`](ArithDynamicsATG/Covers.lean) | 974 | **Zero-axiom** Belyi identities, signed discriminants, good reduction $q \ge 5$, $f_{X_0(8)}$ zero real marks on $t < 1$, global $L^2$ convexity height excesses for $f_{24}, f_{X_0(8)}, f_{18}$ |
+| [`ArithDynamicsATG/CriticalOrbit.lean`](ArithDynamicsATG/CriticalOrbit.lean) | 2,883 | **Zero-axiom** pairwise-coprime $\widetilde{A}_n$ recursion, exact-multiplicity rigid divisibility ($p \mid d$ included), 6-line PCF classification, 8-line $K = 1$ universal growth trichotomy, B1/B2/Case IV bounds, 5 `decide`-verified modular witnesses |
+| [`ArithDynamicsATG/IntervalCerts.lean`](ArithDynamicsATG/IntervalCerts.lean) | 1,077 | **Zero-axiom** pure-kernel `decide` `FIV` certs for all Tables 1–3 constants, $d = 2$ ($n \ge 11$ to $\infty$), $d = 3..31$ & infinite-$d$ ($d \ge 21 \to \infty$) tail, Theorem 2, and Section 7 Szpiro/Mordell |
+| [`ArithDynamicsATG/ArborealAndDensity.lean`](ArithDynamicsATG/ArborealAndDensity.lean) | 1,172 | **Zero-axiom** $d$-th power stability reduction, uniform index formulas, iterate discriminants, $p_n \to 0$ decay, $\mathbb{F}_p$ bijectivity for $p \not\equiv 1 \pmod d$, axiom-free `ArborealGaloisSystem` |
+| [`ArithDynamicsATG/MainTheorems.lean`](ArithDynamicsATG/MainTheorems.lean) | 4,151 | Minimal 5-axiom external ATG boundary; all 11 headline theorems (Theorems 1A, 1B, 2, Section 7) |
+| [`ArithDynamicsATG.lean`](ArithDynamicsATG.lean) / [`AuditAxiomsArithDyn.lean`](AuditAxiomsArithDyn.lean) | 6 / 111 | Root export & `#print axioms` audit across 52 core theorems + 11 headline theorems |
+
+### 7. `DiophantineCombATG` — Family 007 (`7,014` lines)
+
+| Module | Lines | Verified Contents |
+|---|---:|---|
+| [`DiophantineCombATG/Basic.lean`](DiophantineCombATG/Basic.lean) | 1,756 | Exact `Q`/`IV`/`FIV` ($10^{12}$), certified transcendental bounds, `IsKFull`, `IsBipartiteKthQuad`, `IsBipartiteKthQuint`, `HilbertCube`, axiom-free `RealLogField` |
+| [`DiophantineCombATG/AlgebraicGap.lean`](DiophantineCombATG/AlgebraicGap.lean) | 470 | **Zero-axiom** telescoping, Bernoulli, and Lemma 2.1 quadruple ($d > k^k a^{k-1} b^{k-2}$) and quintuple ($e > k^{k^2} a^{k^2-k} b^{k^2-3k+1}$) gap proofs |
+| [`DiophantineCombATG/IntervalCerts.lean`](DiophantineCombATG/IntervalCerts.lean) | 731 | **Zero-axiom** pure-kernel `decide` `FIV` certs for Cover $D$ (`cfgD_quad12`, `cfgD_quint6`, `cfgD_ext5..12`) and Cover $X$ (`cfgX_sharp` + `OAI-Beal` cross-check) |
+| [`DiophantineCombATG/LocalAccounting.lean`](DiophantineCombATG/LocalAccounting.lean) | 1,846 | **Zero-axiom** prime-by-prime $\Lambda_p$ accounting on Cover $D$ (Cases 1–4c, $\lambda_2^{\mathrm{extra}} = 0$, $\lambda_3^{\mathrm{extra}} \le 7/29$) and Cover $X$ ($\nu \ge 4$ for $4$-full gaps) |
+| [`DiophantineCombATG/MainTheorems.lean`](DiophantineCombATG/MainTheorems.lean) | 2,118 | Minimal 2-axiom ATG boundary (`oai_cover_D_master_bound`, `oai_cover_X_master_bound`); all headline Theorems 1–4 |
+| [`DiophantineCombATG.lean`](DiophantineCombATG.lean) / [`AuditAxiomsDiophComb.lean`](AuditAxiomsDiophComb.lean) | 15 / 78 | Root export & `#print axioms` audit across 49 core & main theorems |
+
+### 8. `WallSunSunATG` — Family 008 (`8,600` lines)
+
+| Module | Lines | Verified Contents |
+|---|---:|---|
+| [`WallSunSunATG/Basic.lean`](WallSunSunATG/Basic.lean) | 1,970 | Exact `Q`/`IV`/`FIV` ($10^{12}$), certified logs, computable `IsPrime`/`padicExp`/`radOdd`/`unitaryPart`/`sigmaK`, axiom-free `RealLogField` |
+| [`WallSunSunATG/LucasArithmetic.lean`](WallSunSunATG/LucasArithmetic.lean) | 942 | **Zero-axiom** $V_{2k}^2 - 4 = \Delta U_{2k}^2$, $U_{4k} = U_{2k} V_{2k}$, exact mod-4 periodicity ($4 \nmid V_{2k}$), coprimality, $5 \mid k$ Fibonacci saving, Binet bounds |
+| [`WallSunSunATG/RankAndLTE.lean`](WallSunSunATG/RankAndLTE.lean) | 1,223 | **Zero-axiom** quadratic-ring arithmetic $(\mathbb{Z}/p\mathbb{Z})[X]/(X^2 - PX + Q)$, Frobenius theorem, geometric-sum lifting, rank of apparition, full non-Lucas–Wieferich & non-Wieferich criteria |
+| [`WallSunSunATG/IntervalCerts.lean`](WallSunSunATG/IntervalCerts.lean) | 716 | **Zero-axiom** pure-kernel `decide` `FIV` certs & exact algebraic proofs of $R_*, Y_*, A_*, A_*/Y_*, R_*/(2Y_*)$ at $b_* = 1 + \sqrt{5/8}$ and $\varphi^{-4} < \log\varphi$ |
+| [`WallSunSunATG/Counting.lean`](WallSunSunATG/Counting.lean) | 1,986 | **Zero-axiom** finite sums, double-sum swapping, odd-multiple bounds, primitive sieves, full repetition-bounded counting lemma (including $p = 3$ and $N = 0$) |
+| [`WallSunSunATG/MainTheorems.lean`](WallSunSunATG/MainTheorems.lean) | 1,705 | Minimal 2-axiom `OAI-EMW` boundary (`oai_emw_thm_A_progression_bstar`, `oai_emw_cor_A_wieferich`); all headline Theorems 1–3 |
+| [`WallSunSunATG.lean`](WallSunSunATG.lean) / [`AuditAxiomsWallSunSun.lean`](AuditAxiomsWallSunSun.lean) | 6 / 52 | Root export & `#print axioms` audit |

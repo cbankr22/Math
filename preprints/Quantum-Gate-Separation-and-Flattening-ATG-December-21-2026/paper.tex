@@ -1,0 +1,2822 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=0.8in,bottom=0.8in,left=0.82in,right=0.82in]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\DD}{\mathfrak{D}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\qq}{\mathfrak{q}}
+\newcommand{\ggid}{\mathfrak{g}}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\vtilde}{\widetilde{\mathrm{v}}}
+\newcommand{\nutilde}{\widetilde{\nu}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\Trd}{\operatorname{Trd}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sde}{\operatorname{sde}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\proj}{\mathrm{proj}}
+\newcommand{\rate}{\operatorname{rate}}
+\newcommand{\marg}{\operatorname{marg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title[Sub-Liouville Separation and Synthesis Lower Bounds for Quantum Gate Groups]{%
+Unconditional Tower-Free Sub-Liouville Non-Commutative Diophantine Separation,
+Bourgain--Gamburd Flattening Lifts, and Target-Gate Synthesis Lower Bounds for
+Arithmetic Quantum Gate Groups (\texorpdfstring{$\PU(2)$, $\PU(3)$, $\U(2^m)$, $\U(3^m)$}{PU(2), PU(3), U(2\textasciicircum m), U(3\textasciicircum m)}) via
+the Modular Belyi Cover \texorpdfstring{$f_{X_0(8)}$}{f\_X0(8)} in Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+A central quantitative barrier in quantum circuit compilation, arithmetic quantum chaos, and the
+Bourgain--Gamburd spectral-gap programme for finitely generated subgroups of $\SU(2)$ and $\PU(3)$
+is the \emph{non-commutative Diophantine separation} of short words from the identity: elementary
+integrality forces the Liouville lower bound $d_{\proj}(w, I) \gg N^{-1/2}$ (with word norm $N$),
+yet breaking the exponent $1/2$ effectively and uniformly across arithmetic gate groups has resisted
+both ineffective Schmidt--Ridout methods and fixed-prime hypergeometric approximations. We resolve
+this barrier unconditionally, effectively, and completely tower-free across all major arithmetic
+universal quantum gate families using the single degree-$12$ modular Belyi cover
+\[
+ f_{X_0(8)}(u) \;=\; \frac{4(u^4 - u^2 + 1)^3}{27\,u^4(u^2 - 1)^2}
+\]
+within Part~I of OpenAI's \emph{Arithmetic Tensor Geometry} (ATG)~\cite{OAI-Height,OAI-Beal}
+(requiring only order-$\le 2$ spectral profiles and zero Section~5 jet machinery).
+
+Our central conceptual discovery (Theorem~\ref{thm:unitarity}) is that \emph{quantum unitarity}
+($U^* U = I$, or total definiteness of quaternion algebras) forces $0 < \iota_j(X)^2 < \iota_j(A)$
+simultaneously at \emph{every} real embedding $\iota_j$ of an arbitrary totally real number field
+$K$ of \emph{any} degree $d \ge 1$. Consequently, the archimedean deficit $\Delta_\infty(A)$ vanishes
+identically, the $f_{X_0(8)}$-fibre has \emph{zero} real (hence zero $\Q$-rational) marks, and
+unitarity completely annihilates the $r_1 + r_2 = 2$ archimedean signature wall of general three-term
+Diophantine equations. Combining an exact Landau--convexity fibre-height bound
+($\mathcal{R}_{X_0(8)}^{[0,1]} < 0.566248$) with a degree-uniform wild local different analysis
+(sharpening the $q = 3$ relative different exponent to $23/12$ by excluding $e_{\mathrm{rel}} = 9$
+and eliminating $\log d$ entirely), we certify two order-$\le 2$ profiles: optimal Profile~A
+($\delta_A \ge 0.072968$, saving $7.2968\%$ of the Liouville exponent) and pure four-term Profile~B
+($\delta_B \ge 0.047131$, exact discriminant exponent $3/2$).
+
+From Theorem~\ref{thm:unitarity} we establish four flagship applications in quantum computation and
+quantum chaos: (i)~\emph{LPS and Clifford+$V$ gate groups $\Gamma_p \subset \PU(2)$} ($p \ge 5$,
+Theorem~\ref{thm:LPS}): $d_{\proj}(w, I) \ge 1.426 \times 10^{-2}\,p^{-0.9475}\,p^{-0.463516\,n}$
+for all $n \ge 1$ (and $p$-independent constants for all $n \ge 10$), lifting the full-ball
+Bourgain--Gamburd initial non-concentration exponent strictly above dimension~$1$ from $1.0000$ to
+$\kappa_0 \ge 1.07871$; (ii)~\emph{Clifford+$T$ in exact $T$-count and $m$-qubit Clifford+$T$+CNOT}
+(Theorem~\ref{thm:CliffordT}): via the maximal octahedral order $\OO_{2O}/\Q(\sqrt{2})$,
+$d_{\proj}(U, I) \ge 3.634 \times 10^{-5}\cdot 2^{-0.463516\,t}$ for all $t \ge 1$ (breaking the
+true quaternion Liouville barrier $\frac{1}{4}\cdot 2^{-t/2}$ and lifting Clifford+$T$'s
+Bourgain--Gamburd exponent to $1.07871$), and in $\U(2^m)$,
+$\|U - \zeta_8^r I\|_{\op} \ge 2.534 \times 10^{-4}\cdot 2^{-0.927032(s+2m+1)}$ for all $m \ge 1$,
+$s = \sde_{\sqrt{2}}(U) \ge 0$; (iii)~\emph{all five Parzanchevski--Sarnak Super-Golden-Gate
+families, Evra--Parzanchevski $\PU(3)$ golden gates, and degree-$3$ cubic $m$-qutrit
+Clifford+$T$+CSUM} (Theorem~\ref{thm:GoldenPU3}), breaking the cubic Liouville wall
+$3^{-3(k+m)}$ over the totally real cubic field $\Q(2\cos\frac{2\pi}{9})$ strictly past
+$r_1 + r_2 = 2$; and (iv)~\emph{target-gate cross-compilation depth lower bounds}
+(Theorem~\ref{thm:Synthesis}), proving that $\varepsilon$-approximating any norm-$q$ target gate
+$g \neq w$ requires depth $n \ge 2.15742\log_p(1/\varepsilon) - O_q(1)$ in $\Gamma_p$ and exact
+$T$-count $t \ge 2.15742\log_2(1/\varepsilon) - O_q(1)$ in Clifford+$T$, strictly surpassing the
+universal Liouville slope $2.0000$. Every identity, transcendental bound, and exact algebraic stress
+test across all gate families is certified in $0.21$\,s by a zero-floating-point exact rational
+interval verifier (\lident{verify_quantum_gates.py}) and paired with a $12{,}653$-line zero-Mathlib
+Lean~4.34.1 formalization (\texttt{QuantumGateATG}, zero \texttt{sorry}, zero \texttt{native\_decide},
+zero warnings, audited to a single published ATG axiom).
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction, Physical Context, and Main Results}\label{sec:intro}
+% ==============================================================================
+
+\subsection{Quantum Compilation, Spectral Gaps, and the Non-Commutative Diophantine Property}
+
+Two foundational programmes in mathematical physics and quantum information theory converge on the
+same arithmetic problem: how closely can a short word in a finitely generated dense subgroup
+$\Gamma \subset \PU(2)$ (or $\PU(3)$, $\U(2^m)$, $\U(3^m)$) approach the identity or a fixed
+target gate without equaling it?
+
+In \emph{quantum chaos and harmonic analysis on compact Lie groups}, Lubotzky, Phillips, and
+Sarnak~\cite{LPS1986,LPS1987} (see also Sarnak~\cite{Sarnak1990}) constructed optimal finite
+configurations on $S^2$ and $\SO(3)$ from quaternion groups $\Gamma_p \subset \PU(2)$ associated
+with the Hurwitz order of prime norm $p \equiv 1 \pmod 4$, proving that the corresponding Hecke
+averaging operator achieves the Ramanujan spectral gap $2\sqrt{p}/(p+1)$. In their landmark work
+on spectra of elements in the group ring of $\SU(2)$, Gamburd, Jakobson, and
+Sarnak~\cite{GJS1999} isolated the \emph{non-commutative Diophantine property} as the key arithmetic
+control governing the absence of near-relations among short words, linking spectral gaps directly
+to quantitative separation of words from the identity. Building on this philosophy, Bourgain and
+Gamburd~\cite{BourgainGamburd2008} proved a breakthrough spectral gap theorem for \emph{general}
+finitely generated subgroups $\Gamma = \langle g_1, \dots, g_k \rangle \subset \SU(2)$ whose matrix
+entries are algebraic numbers. The decisive arithmetic input in~\cite{BourgainGamburd2008} is the
+\emph{initial non-concentration} (or R\'enyi-$2$ flattening) estimate at small scales: for a
+symmetric probability measure $\nu$ supported on algebraic generators, the $m$-fold convolution
+$\nu^{*m}$ (or the uniform measure on the ball $B_m$ of words of length $\le m$) must place
+exponentially small mass in balls of radius $\delta$,
+\[
+ \mu\bigl(B(g, \delta)\bigr) \;\le\; C\,\delta^{\kappa_0},
+\]
+with a strictly positive exponent $\kappa_0 > 0$ before the Bourgain--Gamburd multiscale
+flattening machine amplifies $\kappa_0$ toward the full dimension $\dim \SU(2) = 3$. Elementary
+integrality in $\Gamma_p$ (or in single-qubit Clifford+$T$) yields only the \emph{Liouville
+barrier}: a non-identity word of reduced norm $N$ has projective distance
+$d_{\proj}(w, I) = \sqrt{(N - x^2)/N} \ge N^{-1/2}$ whenever $x^2 < N$, which translates directly
+to a baseline full-ball flattening exponent of $\kappa_0 = 1.0000$ (matching the critical
+codimension-$2$ threshold of $1$-parameter tori in $\PU(2)$). Breaking the Liouville exponent
+$1/2$ for $d_{\proj}(w, I)$ immediately lifts $\kappa_0$ strictly above $1$.
+
+In \emph{fault-tolerant quantum computation}, the Solovay--Kitaev theorem~\cite{Kitaev1997,DawsonNielsen2006}
+guarantees that any universal finite gate set approximates an arbitrary single-qubit gate to
+accuracy $\varepsilon$ in depth $O(\log^{c}(1/\varepsilon))$, while volume counting in $\PU(2)$
+forces the information-theoretic generic lower bound $\Omega(\log(1/\varepsilon))$ (with optimal
+constant $3\log_b(1/\varepsilon)$ for generic Haar-random targets, as emphasized by Harrow, Recht,
+and Chuang~\cite{HRC2002}). Over the last decade, exact algebraic synthesis algorithms have achieved
+asymptotically optimal $O(\log(1/\varepsilon))$ compilation for the canonical fault-tolerant gate
+sets: Kliuchnikov, Maslov, and Mosca~\cite{KMM2013} and Giles and Selinger~\cite{GilesSelinger2013}
+characterized exact synthesis over $\Z[\zeta_8, 1/\sqrt{2}]$ for single- and multi-qubit
+Clifford+$T$ circuits; Selinger~\cite{Selinger2015} and Ross and Selinger~\cite{RossSelinger2016}
+achieved optimal ancilla-free Clifford+$T$ approximation of $z$-rotations with $T$-count
+$3\log_2(1/\varepsilon) + O(\log\log(1/\varepsilon))$ (and $1\log_2(1/\varepsilon)$ with
+repeat-until-success circuits~\cite{BocharovRoettelerSvore2015}); and Kliuchnikov, Bocharov, and
+Svore~\cite{KBS2014} introduced the Clifford+$V$ ($p = 5$ LPS) architecture achieving optimal
+$V$-count $3\log_5(1/\varepsilon)$. Guided by Sarnak's 2015 letter on Golden
+Gates~\cite{Sarnak2015}, Parzanchevski and Sarnak~\cite{ParzanchevskiSarnak2018} classified all
+five \emph{Super-Golden-Gate} families in $\PU(2)$ (realizing Ramanujan covering efficiency over
+$\Q$, $\Q(\sqrt{2})$, $\Q(\sqrt{3})$, and $\Q(\sqrt{5})$), and Evra and
+Parzanchevski~\cite{EvraParzanchevski2022} extended the Golden-Gate theory to $\PU(3)$ via
+Ramanujan complexes over $\Z[\zeta_3]$.
+
+While volume counting establishes depth lower bounds for \emph{generic} Haar-random targets,
+proving \emph{pointwise} lower bounds for \emph{individual} algebraic or rational target gates
+(such as compiling a Clifford+$V$ gate $V_5$ or a Pythagorean $z$-rotation into Clifford+$T$, or
+separating short words from the identity) is a pure Diophantine approximation problem. Classically:
+\begin{itemize}
+ \item Ridout's $p$-adic extension of Roth's theorem~\cite{Ridout1957} shows that for a \emph{fixed}
+       prime $p$ and any $\varepsilon > 0$, $|p^n - x^2| \gg_{p, \varepsilon} p^{(1 - \varepsilon)n}$
+       for all odd $n$ and $p \nmid x$, which is \emph{completely ineffective} (yielding no explicit
+       constants and no uniformity in $p$ or over higher-degree number fields).
+ \item Hypergeometric Pad\'e methods of Beukers~\cite{Beukers1981} and Bauer and
+       Bennett~\cite{BauerBennett2002} produce effective sub-Liouville bounds for $|p^n - x^2|$ over
+       $\Z$ only for \emph{fixed} small primes (such as $p = 2, 3, 5$) or individual fixed binary
+       equations, breaking down as soon as $p$ varies, when multiple primes $S$ enter simultaneously,
+       or when the base ring is a totally real number field $K$ of degree $d \ge 2$ (such as
+       $\Q(\sqrt{2})$ for Clifford+$T$, $\Q(\sqrt{5})$ for Icosahedral $I_2$, or cubic
+       $\Q(2\cos\frac{2\pi}{9})$ for qutrit Clifford+$T$).
+\end{itemize}
+
+\subsection{Arithmetic Tensor Geometry and the Unitarity Phenomenon}
+
+In December~2026, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG,OAI-ABC,OAI-Height,OAI-Beal}, establishing unconditional explicit spectral
+height inequalities on $\PP^1$ by comparing global adelic tensor norms with local $A_{\inf}$ Hodge
+filtrations. While towers of covers yield effective $abc$ and Mordell bounds~\cite{OAI-ABC},
+\cite{OAI-Beal} demonstrated that a \emph{single} Belyi cover produces tower-free explicit height
+bounds for $4$-full sums over $\Z$ and $\Z[\zeta_3]$. In~\cite{Acker2026}, the author extended this
+tower-free framework to imaginary quadratic fields, and subsequent work on the degree-$8$ cover
+$X_4(4, 2)$ over general low-signature number fields exposed a fundamental obstruction: for general
+three-term equations $A + B + C = 0$ over a number field $K$ with signature $(r_1, r_2)$, the
+archimedean deficit $\Delta_\infty(A)$ incurs an unavoidable minimax penalty $\Lambda(r_1, r_2)$
+which jumps to $+\infty$ at $r_1 + r_2 = 3$ (witnessed by the explicit totally real cubic unit
+family $f_M(x) = x^3 - M x^2 + (M - 1)x + 1 = 0$, $M \ge 5$, whose roots force indefinite signs
+across embeddings).
+
+The central conceptual discovery of the present paper is that \emph{quantum unitarity annihilates
+this signature wall completely}. Whenever a three-term trace or reduced-norm identity
+\[
+ A \;=\; X^2 + K_{\mathrm{rem}} \qquad (A, X, K_{\mathrm{rem}} \in \OO_K \setminus \{0\})
+\]
+arises from a unitary matrix $U \in \U(N)$ whose Galois conjugates $\iota_j(U)$ remain unitary, or
+from an element $\alpha$ of a totally definite quaternion order over a totally real number field $K$
+of \emph{arbitrary degree} $d = [K : \Q] \ge 1$, unitarity forces the strict archimedean inequality
+\[
+ 0 \;<\; \iota_j(X)^2 \;<\; \iota_j(A) \qquad (\forall\, j = 1, \dots, d)
+\]
+at \emph{every} real embedding simultaneously! Three immediate miracles follow:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item The archimedean deficit vanishes identically: $\Delta_\infty(A) \equiv 0$, with zero
+       dependence on the signature $(d, 0)$ or unit regulator of $K$.
+ \item Pulling back the equation $A = X^2 + K_{\mathrm{rem}}$ along the degree-$12$ modular Belyi
+       cover $f_{X_0(8)}(u) = \frac{4(u^4 - u^2 + 1)^3}{27\,u^4(u^2 - 1)^2}$ puts the square $X^2$
+       over the double-ramified critical value $1$ (incurring \emph{zero} ramification loss at good
+       primes dividing $X^2$), puts the norm $A$ over the four $\Q$-rational cusps $\{0, \infty, \pm 1\}$
+       of widths $4, 4, 2, 2$, and forces the fibre $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A < 1$ to
+       contain \emph{zero real roots}, hence \emph{zero $\Q$-rational marks} in $\PP^1(\Q)$!
+ \item Because $0 < \iota_j(K_{\mathrm{rem}}) < \iota_j(A)$ at every conjugate $j \ge 2$, all
+       archimedean embedding imbalances cancel identically in the norm-to-distance step:
+       \[
+        \frac{\iota_1(K_{\mathrm{rem}})}{\iota_1(A)}
+        \;=\; \frac{\Nm_{K/\Q}(K_{\mathrm{rem}})}{\iota_1(A)\prod_{j=2}^d \iota_j(K_{\mathrm{rem}})}
+        \;>\; \frac{\Nm_{K/\Q}(K_{\mathrm{rem}})}{\iota_1(A)\prod_{j=2}^d \iota_j(A)}
+        \;=\; \frac{\Nm_{K/\Q}(K_{\mathrm{rem}})}{\Nm_{K/\Q}(A)}.
+       \]
+\end{enumerate}
+Moreover, the entire theory uses \emph{only} Part~I of~\cite{OAI-Height} (Theorem~2.1, Lemmas~2.2
+and~2.4, and Theorem~3.3) together with~\cite[Lemma~4.2]{OAI-Beal}: no Section~5 jet machinery, no
+rational-mark balancing, no $L \ge 3$ jets, and no towers of covers are invoked anywhere.
+
+\subsection{Statements of the Five Flagship Theorems}
+
+Throughout this paper, all transcendental constants are certified in exact outward-rounded rational
+interval arithmetic (\lident{verify_quantum_gates.py}) under two complementary order-$\le 2$
+spectral profiles on $f_{X_0(8)}$ (Section~\ref{sec:profiles}):
+\begin{itemize}
+ \item \textbf{Profile~A (optimal $3$-piece profile):}
+       $a_A = \mathbf{1}_{[1, 8/5)} + 2\,\mathbf{1}_{[8/5, 5/2)} + \mathbf{1}_{[5/2, 3)}$,
+       achieving certified savings exponent $\delta_A \ge 0.072968$ ($\beta_A \le 13.7046$),
+       $\PU(2)$ exponent $(1 - \delta_A)/2 \le 0.463516$, Bourgain--Gamburd flattening lift
+       $1/(1 - \delta_A) \ge 1.07871$, and synthesis depth slope $2/(1 - \delta_A) \ge 2.15742$.
+ \item \textbf{Profile~B (pure $2$-layer, $4$-term Lean profile):}
+       $a_B = 2\,\mathbf{1}_{[1, 3)}$, whose spectral constant admits the exact four-term closed
+       form $\Phi(a_B) = \frac{6\log 3 - 5\log 2 - 2\Gamma_0}{4}$, achieving
+       $\delta_B \ge 0.047131$ ($\beta_B \le 21.2174$), $\PU(2)$ exponent
+       $(1 - \delta_B)/2 \le 0.476435$, Bourgain--Gamburd lift $\ge 1.04946$, synthesis depth slope
+       $\ge 2.09892$, and the \emph{exact} discriminant and bad-prime penalty exponent $3/2$.
+\end{itemize}
+Table~\ref{tab:master-theorems} provides a bird's-eye summary of all five flagship theorems.
+
+\begin{table}[htbp]
+\centering
+\caption{Master summary of Flagship Theorems~\ref{thm:unitarity}--\ref{thm:Synthesis}. Every
+numerical constant is strictly outward-rounded from exact $96$-bit rational intervals in
+\lident{verify_quantum_gates.py}.}
+\label{tab:master-theorems}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Quantum Gate Family / Setting & True Liouville Barrier & Certified Bound (\textbf{Profile~A}, optimal) & Certified Bound (\textbf{Profile~B}, $4$-term) \\ \midrule
+\textbf{Thm.~\ref{thm:unitarity}} &
+Unitarity annihilates the $r_1+r_2=2$ wall (any totally real $K$, degree $d \ge 1$) &
+$\Delta_\infty = +\infty$ for indefinite $d \ge 3$ &
+$\Delta_\infty \equiv 0$, $0$ real marks for all $d \ge 1$; $\delta_A \ge \mathbf{0.072968}$; disc exp $\le \mathbf{1.8950}$ ($\frac{3}{2}$ if $S_A$ unram.); zero $\log d$ &
+$\Delta_\infty \equiv 0$, $\delta_B \ge \mathbf{0.047131}$; exact disc exp $\mathbf{3/2}$; zero $\log d$ \\[4pt]
+\textbf{Thm.~\ref{thm:LPS}} &
+LPS / Clifford+$V$ ($\Gamma_p \subset \PU(2)$, $p \ge 5$), $\Gamma_S$, and BG flattening &
+$p^{-0.50000\,n}$; BG full-ball $\kappa_0 = 1.0000$ &
+All $p \ge 5, n \ge 1$: $1.426\times 10^{-2}\,p^{-0.9475}\,p^{-\mathbf{0.463516}\,n}$; $p=5$: $3.104\times 10^{-3}\cdot 5^{-\mathbf{0.463516}\,n}$; unif.\ ($n \ge 50$): $p^{-\mathbf{0.46584}\,n}$; BG $\kappa_0 \ge \mathbf{1.07871}$ &
+All $p \ge 5, n \ge 1$: $2.228\times 10^{-2}\,p^{-0.75}\,p^{-\mathbf{0.476435}\,n}$; unif.\ ($n \ge 10$): $p^{-\mathbf{0.49819}\,n}$; ($n \ge 25$): $p^{-\mathbf{0.47981}\,n}$; BG $\kappa_0 \ge \mathbf{1.04946}$ \\[4pt]
+\textbf{Thm.~\ref{thm:CliffordT}A} &
+Single-qubit Clifford+$T$ ($\OO_{2O}/\Q(\sqrt{2})$, exact $T$-count $t \ge 1$) &
+$\frac{1}{4}\cdot 2^{-0.50000\,t}$; BG $\kappa_0 = 1.0000$ &
+$d_{\proj}(U,I) \ge 3.634\times 10^{-5}\cdot 2^{-\mathbf{0.463516}\,t}$ (all $t \ge 1$); BG $\kappa_0 \ge \mathbf{1.07871}$ &
+$d_{\proj}(U,I) \ge 7.843\times 10^{-4}\cdot 2^{-\mathbf{0.476435}\,t}$ (all $t \ge 1$); BG $\kappa_0 \ge \mathbf{1.04946}$ \\[4pt]
+\textbf{Thm.~\ref{thm:CliffordT}B} &
+$m$-qubit Clifford+$T$+CNOT in $\U(2^m)$ ($\sde_{\sqrt{2}}(U) = s \ge 0$) &
+$2^{-1.00000(s+2m+1)}$ &
+$\|U - \zeta_8^r I\|_{\op} \ge 2.534\times 10^{-4}\cdot 2^{-\mathbf{0.927032}(s+2m+1)}$ (all $m \ge 1, s \ge 0$) &
+$\|U - \zeta_8^r I\|_{\op} \ge 4.099\times 10^{-3}\cdot 2^{-\mathbf{0.952869}(s+2m+1)}$ (all $m \ge 1, s \ge 0$) \\[4pt]
+\textbf{Thm.~\ref{thm:GoldenPU3}} &
+All $5$ PS Super-Golden Gates; $\PU(3)$ ($p \ge 5$); cubic $m$-qutrit Clifford+$T$+CSUM ($d=3$) &
+$\Nm(\pp)^{-0.5 n}$; $p^{-0.5 n}$; $3^{-3.000(k+m)}$ &
+$A_4$: $3.397\times 10^{-3}\cdot 3^{-0.463516 n}$; $D_3$: $1.162\times 10^{-2}\cdot 2^{-0.463516 n}$; $S_4$: $3.634\times 10^{-5}\cdot 2^{-0.463516 n}$; $D_6$: $3.075\times 10^{-5}\cdot 2^{-0.463516 n}$; $I_2$: $4.043\times 10^{-5}\cdot 4^{-0.463516 n}$; $\PU(3)$: $3.914\times 10^{-4} p^{-0.9475} p^{-0.463516 n}$; cubic $m$-qutrit: $4.889\times 10^{-9}\cdot 3^{-\mathbf{2.78110}(k+m)}$ &
+$A_4$: $1.643\times 10^{-2}\cdot 3^{-0.476435 n}$; $D_3$: $3.906\times 10^{-2}\cdot 2^{-0.476435 n}$; $S_4$: $7.843\times 10^{-4}\cdot 2^{-0.476435 n}$; $D_6$: $4.799\times 10^{-4}\cdot 2^{-0.476435 n}$; $I_2$: $4.564\times 10^{-4}\cdot 4^{-0.476435 n}$; $\PU(3)$: $9.491\times 10^{-4} p^{-0.75} p^{-0.476435 n}$; cubic $m$-qutrit: $1.545\times 10^{-6}\cdot 3^{-\mathbf{2.85861}(k+m)}$ \\[4pt]
+\textbf{Thm.~\ref{thm:Synthesis}} &
+Cross-compilation of norm-$q$ target $g$ into $\Gamma_p$ or Clifford+$T$ &
+$n \ge 2.0000\log_p(1/\varepsilon)$; $t \ge 2.0000\log_2(1/\varepsilon)$ &
+$\Gamma_p$: $n \ge \mathbf{2.15742}\log_p(1/\varepsilon) - \log_p q - 2.0442\log_p\rad_{>3}(qp) - \frac{17.04}{\log p}$; Clifford+$T$: $t \ge \mathbf{2.15742}\log_2(1/\varepsilon) - 2\log_2 q - 4.0883\log_2\rad_{>3}(q) - 62.92$ &
+$\Gamma_p$: $n \ge \mathbf{2.09892}\log_p(1/\varepsilon) - \log_p q - 1.5742\log_p\rad_{>3}(qp) - \frac{11.99}{\log p}$; Clifford+$T$: $t \ge \mathbf{2.09892}\log_2(1/\varepsilon) - 2\log_2 q - 3.1484\log_2\rad_{>3}(q) - 45.80$ \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+We now state each of the five flagship theorems precisely. Throughout, for a nonzero integral ideal
+$\mathfrak{a} \subseteq \OO_K$ of a number field $K$, we write $\Nm(\mathfrak{a}) := \Nm_{K/\Q}(\mathfrak{a}) = [\OO_K : \mathfrak{a}]$
+and define the \emph{cube-free good radical}
+\[
+ \rad_3^*(\mathfrak{a}) \;:=\; \prod_{\substack{\pp \nmid 6 \\ 1 \le \vv_\pp(\mathfrak{a}) \le 2}} \Nm(\pp),
+\]
+so that $\rad_3^*(\mathfrak{a}) \mid \Nm(\mathfrak{a})$ and $\rad_3^*(\mathfrak{a}) \le \Nm(\mathfrak{a})$.
+For a positive integer $m$, $\rad_{>3}(m) := \prod_{q \ge 5,\, q \mid m} q$.
+
+\begin{theorem}[Unitarity Annihilates the $r_1 + r_2 = 2$ Signature Wall in ATG]\label{thm:unitarity}
+Let $K$ be \emph{any} totally real number field of arbitrary degree $d = [K : \Q] \ge 1$ and
+arbitrary class number $h_K \ge 1$, with real embeddings $\iota_1, \dots, \iota_d : K \hookrightarrow \R$.
+Let $A, X, K_{\mathrm{rem}} \in \OO_K \setminus \{0\}$ satisfy $A = X^2 + K_{\mathrm{rem}}$ together
+with the \emph{unitarity / total definiteness condition}
+\begin{equation}\label{eq:unitarity-cond}
+ 0 \;<\; \iota_j(X)^2 \;<\; \iota_j(A) \qquad (\forall\, j = 1, \dots, d).
+\end{equation}
+Let $\ggid := (A, X^2, K_{\mathrm{rem}}) \subseteq \OO_K$ denote the integral ideal greatest common
+divisor, and let $\widetilde{\vv}_\pp(T) := \vv_\pp(T) - \vv_\pp(\ggid) \ge 0$ for
+$T \in \{A, X^2, K_{\mathrm{rem}}\}$. Let $S_A := \{\pp \nmid 6 : \widetilde{\vv}_\pp(A) > 0\}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Exact vanishing of the archimedean deficit and ideal-gcd cancellation:}
+       The archimedean deficit $\Delta_\infty(A)$ vanishes identically, and the projective Weil
+       height satisfies
+       \[
+        h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr)
+        \;=\; \sum_{v \nmid \infty} n_v\,\nutilde_v(A)
+        \;=\; \frac{1}{d}\log \Nm(A) - \frac{1}{d}\log \Nm(\ggid),
+       \]
+       with non-principal ideal greatest common divisors $\ggid$ cancelling identically (requiring
+       no unique factorization assumption on $\OO_K$).
+ \item \textbf{Universal tower-free, degree-uniform sub-Liouville norm bound:}
+       Assume $\widetilde{\vv}_\pp(A) = 0$ for all $\pp \mid 6$ (when $\widetilde{\vv}_\pp(A) > 0$
+       for $\pp \mid 6$, the analogous active $2$- and $3$-adic flags of
+       Lemma~\ref{lem:local-universal}\textup{(4)--(5)} apply directly). Then
+       \begin{equation}\label{eq:thm1-norm}
+        \Nm(K_{\mathrm{rem}})
+        \;\ge\; \Nm(\ggid)\cdot \rad_3^*\bigl(K_{\mathrm{rem}}\ggid^{-1}\bigr)
+        \;\ge\; e^{-C_0\,d}\,|\Disc(K)|^{-\kappa_{\mathrm{disc}}}
+                \Bigl(\prod_{\pp \in S_A} \Nm(\pp)\Bigr)^{-\kappa_A / L_k} \Nm(A)^{\delta},
+       \end{equation}
+       with \emph{zero $\log d$ dependence}, where under Profile~A and Profile~B respectively:
+       \begin{itemize}
+        \item \emph{Profile~A:} $\delta = \delta_A \ge 0.072968$, $C_0 \le 8.5000$,
+              $\kappa_A / L_k \le 1.8950$, and $\kappa_{\mathrm{disc}} = \frac{3}{2}$ whenever every
+              $\pp \in S_A$ is unramified in $K/\Q$ (and unconditionally $\kappa_{\mathrm{disc}} \le 1.8950$);
+        \item \emph{Profile~B:} $\delta = \delta_B \ge 0.047131$, $C_0 \le 7.6080$,
+              $\kappa_A / L_k = \frac{3}{2}$ (exact), and $\kappa_{\mathrm{disc}} = \frac{3}{2}$ (exact).
+       \end{itemize}
+ \item \textbf{Exact norm-to-distance reduction:}
+       At the distinguished real embedding $\iota_1$ (and indeed at every $\iota_j$),
+       \begin{equation}\label{eq:norm-to-dist}
+        \frac{\iota_1(K_{\mathrm{rem}})}{\iota_1(A)}
+        \;=\; \frac{\Nm(K_{\mathrm{rem}})}{\iota_1(A)\prod_{j=2}^d \iota_j(K_{\mathrm{rem}})}
+        \;>\; \frac{\Nm(K_{\mathrm{rem}})}{\Nm(A)},
+       \end{equation}
+       cancelling all archimedean embedding imbalances identically and saving the fraction
+       $\delta \ge 7.2968\%$ of the Liouville exponent in \emph{every} degree $d \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+Next, we state our results for Lubotzky--Phillips--Sarnak (LPS) and Clifford+$V$ gate groups
+$\Gamma_p \subset \PU(2)$, multi-prime $S$-unit gate groups $\Gamma_S$, and the Bourgain--Gamburd
+flattening lift. For $U \in \SU(2)$ represented by a quaternion
+$q = \frac{1}{\sqrt{N}}(x + y\mathbf{i} + u\mathbf{j} + v\mathbf{k})$ with $c = |x|/\sqrt{N} \in [0, 1]$,
+we use the canonical projective metric
+\[
+ d_{\proj}(U, I) \;:=\; \sqrt{1 - \frac{|\Tr(U)|^2}{4}} \;=\; \sqrt{\frac{N - x^2}{N}} \;=\; \sin(\theta/2),
+\]
+which satisfies $d_{\proj}(U, I) \le d_{\op}(U, I) \le \frac{1}{\sqrt{2}}d_F(U, I) \le \sqrt{2}\,d_{\proj}(U, I)$
+and $\|R_U - I_3\|_{\op} = 2\,d_{\proj}(U, I)$ in $\SO(3)$ (Lemma~\ref{lem:pu2-metrics}).
+
+\begin{theorem}[LPS / Clifford+$V$ Gate Groups $\Gamma_p$, Multi-Prime $\Gamma_S$, and Bourgain--Gamburd Lift]\label{thm:LPS}
+Let $p \ge 5$ be any prime, and let $\Gamma_p \subset \PU(2)$ be the LPS / Hurwitz quaternion gate
+group generated by primitive norm-$p$ Hurwitz quaternions (in particular, $p = 5$ is the
+Clifford+$V$ gate group~\cite{KBS2014}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Sharp asymptotic separation for all $p \ge 5$ and all $n \ge 1$ (zero $n$-threshold, no coprimality):}
+       For every prime $p \ge 5$, every integer $n \ge 1$, and every integer $x$ with $0 \le x^2 < p^n$
+       (writing $p^r \parallel x$ if $x \neq 0$, so $2r < n$), equivalently for every non-identity
+       word $w \in \Gamma_p$ of reduced norm $p^n$:
+       \begin{align*}
+        \text{\emph{(Profile~A)}}\quad &
+         |p^n - x^2| \;\ge\; p^{2r}\rad_3^*\!\left(\frac{p^n - x^2}{p^{2r}}\right)
+         \;\ge\; 2.034 \times 10^{-4}\,p^{-1.8950}\,p^{\,0.072968\,n},\\
+        & d_{\proj}(w, I) \;\ge\; 1.426 \times 10^{-2}\,p^{-0.9475}\,p^{-0.463516\,n};\\
+        \text{\emph{(Profile~B)}}\quad &
+         |p^n - x^2| \;\ge\; p^{2r}\rad_3^*\!\left(\frac{p^n - x^2}{p^{2r}}\right)
+         \;\ge\; 4.964 \times 10^{-4}\,p^{-1.5000}\,p^{\,0.047131\,n},\\
+        & d_{\proj}(w, I) \;\ge\; 2.228 \times 10^{-2}\,p^{-0.7500}\,p^{-0.476435\,n}.
+       \end{align*}
+       In particular, for \textbf{Clifford+$V$ ($p = 5$, all $n \ge 1$)}:
+       \[
+        d_{\proj}(w, I) \;\ge\; 3.104 \times 10^{-3}\cdot 5^{-0.463516\,n} \quad \text{(Profile~A)},
+        \qquad
+        d_{\proj}(w, I) \;\ge\; 6.663 \times 10^{-3}\cdot 5^{-0.476435\,n} \quad \text{(Profile~B)}.
+       \]
+       Furthermore, replacing $2.034 \times 10^{-4}$ by $1.722 \times 10^{-4}$ (Profile~A) or
+       $4.964 \times 10^{-4}$ by $4.564 \times 10^{-4}$ (Profile~B) extends the $|p^n - x^2|$ lower
+       bound to \emph{both signs} $x^2 \neq p^n$ for all $x \in \Z_{\ge 1}$ and $n \ge 1$.
+ \item \textbf{Zero-$p$-dependence uniform bounds (no coprimality assumption):}
+       For \emph{every} prime $p \ge 5$ and every non-identity word $w \in \Gamma_p$ of length $n$,
+       the $p$-independent lower bounds
+       \[
+        d_{\proj}(w, I) \;\ge\; \begin{cases}
+         2.228 \times 10^{-2}\,p^{-0.49819\,n} & (n \ge 10,\ \text{Profile~B},\ \delta \ge 0.00362),\\
+         2.228 \times 10^{-2}\,p^{-0.49430\,n} & (n \ge 11,\ \text{Profile~B},\ \delta \ge 0.01141),\\
+         1.426 \times 10^{-2}\,p^{-0.48529\,n} & (n \ge 15,\ \text{Profile~A},\ \delta \ge 0.02942),\\
+         1.426 \times 10^{-2}\,p^{-0.47279\,n} & (n \ge 25,\ \text{Profile~A},\ \delta \ge 0.05442),\\
+         1.426 \times 10^{-2}\,p^{-0.46584\,n} & (n \ge 50,\ \text{Profile~A},\ \delta \ge 0.06833)
+        \end{cases}
+       \]
+       hold unconditionally with zero $p$-dependence in the prefactor.
+ \item \textbf{Multi-prime $S$-unit gate groups $\Gamma_S \subset \PU(2)$:}
+       For any finite set $S$ of primes $q \ge 5$ and any non-identity word $w \in \Gamma_S$ of
+       reduced norm $u_S = \prod_{q \in S} q^{e_q}$,
+       \[
+        d_{\proj}(w, I) \;\ge\; 1.426 \times 10^{-2}\Bigl(\prod_{q \in S} q\Bigr)^{-0.9475}\,u_S^{-0.463516}
+       \]
+       under Profile~A (and $2.228 \times 10^{-2}\bigl(\prod_{q \in S} q\bigr)^{-0.75}\,u_S^{-0.476435}$
+       under Profile~B), with zero dependence on $|S|$ or the exponents $e_q$.
+ \item \textbf{Bourgain--Gamburd initial non-concentration / R\'enyi-$2$ flattening lift:}
+       Let $B_m \subset \Gamma_p$ be the full ball of reduced words of length $\le m$ (both
+       parities, $|B_m| = 1 + \frac{p+1}{p-1}(p^m - 1) \asymp p^m$) equipped with its uniform
+       probability measure $\sigma_m$. Setting $\delta_m := \frac{1}{2} c_p\,p^{-0.927032\,m}$
+       (with $c_p := 1.426 \times 10^{-2}\,p^{-0.9475}$), every projective ball $B(g, \delta_m) \subset \PU(2)$
+       contains \emph{at most one} element of $B_m$, yielding
+       \[
+        \sup_{g \in \PU(2)} \sigma_m\bigl(B(g, \delta_m)\bigr) \;\le\; \frac{1}{|B_m|}
+        \;\le\; C_p\,\delta_m^{\,\mathbf{1.07871}} \qquad (C_p := (c_p / 2)^{-1.07872}),
+       \]
+       unconditionally lifting the initial non-concentration dimension strictly above the critical
+       codimension-$2$ threshold $1.0000$ to $\kappa_0 \ge \mathbf{1.07871}$ (Profile~A;
+       $\kappa_0 \ge \mathbf{1.04946}$ under Profile~B).
+\end{enumerate}
+\end{theorem}
+
+Our third flagship theorem treats the canonical universal fault-tolerant gate set of quantum
+computing: single-qubit Clifford+$T$ in \emph{exact $T$-count} $t$ (resolving the factor-of-$2$
+exponent loss of naive entrywise $\Z[\zeta_8]$ analysis via the maximal octahedral order
+$\OO_{2O}$ over $\Q(\sqrt{2})$), together with arbitrary $m$-qubit Clifford+$T$+CNOT circuits in
+$\U(2^m)$.
+
+\begin{theorem}[Single-Qubit Clifford+$T$ in Exact $T$-Count and $m$-Qubit Clifford+$T$+CNOT in $\U(2^m)$]\label{thm:CliffordT}
+\leavevmode
+\begin{enumerate}[label=\textup{(\textbf{3\Alph*})}]
+ \item \textbf{Single-qubit Clifford+$T$ via the maximal order $\OO_{2O} \subset (-1,-1)/\Q(\sqrt{2})$ (all $t \ge 1$, zero threshold):}
+       Let $U \in \langle H, S, T \rangle \subset \U(2)$ be any single-qubit Clifford+$T$ unitary
+       with $U \notin \U(1)\cdot I$ (equivalently $U \neq I$ in $\PU(2)$) of exact $T$-count
+       $t \ge 1$. Then
+       \[
+        d_{\proj}(U, I) \;\ge\; 3.634 \times 10^{-5}\cdot 2^{-\mathbf{0.463516}\,t} \quad \text{(Profile~A)},
+        \qquad
+        d_{\proj}(U, I) \;\ge\; 7.843 \times 10^{-4}\cdot 2^{-\mathbf{0.476435}\,t} \quad \text{(Profile~B)},
+       \]
+       strictly beating the true quaternion Liouville barrier $\frac{1}{4}\cdot 2^{-0.50000\,t}$ for
+       every $t \ge 1$. Moreover, because the single-qubit Clifford+$T$ Cayley graph is non-bipartite
+       and satisfies $|S_t| \asymp |B_t| \asymp 2^t$, every ball of radius
+       $\delta_t := 1.817 \times 10^{-5}\cdot 2^{-0.927032\,t}$ contains at most one gate of $B_t$,
+       lifting Clifford+$T$'s Bourgain--Gamburd initial non-concentration dimension strictly above
+       $1$ from $1.0000$ to $\kappa_0 \ge \mathbf{1.07871}$ on \emph{both} the sphere $S_t$ and the
+       ball $B_t$!
+ \item \textbf{Arbitrary $m$-qubit Clifford+$T$+CNOT circuits in $\U(2^m)$ (all $m \ge 1$, all $s \ge 0$, zero threshold):}
+       Let $U \in \U(2^m)$ be any $m$-qubit Clifford+$T$+CNOT circuit with smallest denominator
+       exponent $s = \sde_{\sqrt{2}}(U) := \min\{s \ge 0 : \sqrt{2}^s U \in M_{2^m}(\Z[\zeta_8])\}$
+       (for $m = 1$, $s = \lfloor t/2 \rfloor + 1$ by~\cite{KMM2013}). Then for every
+       $r \in \{0, \dots, 7\}$ with $U \neq \zeta_8^r I$,
+       \[
+        \|U - \zeta_8^r I\|_{\op} \;\ge\; 2.534 \times 10^{-4}\cdot 2^{-\mathbf{0.927032}(s + 2m + 1)} \quad \text{(Profile~A)},
+       \]
+       \[
+        \|U - \zeta_8^r I\|_{\op} \;\ge\; 4.099 \times 10^{-3}\cdot 2^{-\mathbf{0.952869}(s + 2m + 1)} \quad \text{(Profile~B)},
+       \]
+       and $\|U - \zeta_8^r I\|_F \ge 2^{m/2}\cdot (\text{same right-hand side})$, strictly breaking
+       the multi-qubit trace-Liouville barrier $2^{-1.00000(s + 2m + 1)}$ uniformly in $m$ and $s$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth flagship theorem extends sub-Liouville separation uniformly across \emph{all five}
+Parzanchevski--Sarnak Super-Golden-Gate families in $\PU(2)$~\cite{ParzanchevskiSarnak2018},
+arbitrary degree-$d$ totally definite quaternion gate groups, the $\PU(3)$ golden gates of Evra and
+Parzanchevski~\cite{EvraParzanchevski2022}, and (as a concrete demonstration that
+Theorem~\ref{thm:unitarity} shatters the $r_1 + r_2 = 2$ signature wall) multi-qutrit
+Clifford+$T$+CSUM circuits over the totally real \emph{cubic} field
+$K = \Q(2\cos\frac{2\pi}{9})$ ($r_1 = 3$, $r_2 = 0$).
+
+\begin{theorem}[All Five Parzanchevski--Sarnak Super-Golden Gates, Universal Degree-$d$ Gates, $\PU(3)$, and Cubic $m$-Qutrit Clifford+$T$+CSUM]\label{thm:GoldenPU3}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{All five Parzanchevski--Sarnak Super-Golden-Gate families in $\PU(2)$ (all $n \ge 1$, zero threshold):}
+       For every non-identity word $w$ of exact $T$-count $n \ge 1$ in the five canonical
+       Super-Golden-Gate groups of~\cite{ParzanchevskiSarnak2018}:
+       \begin{align*}
+        \text{Hurwitz } A_4/\Q\ (p = 3):\quad
+          & d_{\proj}(w, I) \;\ge\; 3.397 \times 10^{-3}\cdot 3^{-0.463516\,n} \ \text{(A)}
+            \quad / \quad 1.643 \times 10^{-2}\cdot 3^{-0.476435\,n} \ \text{(B)};\\
+        \text{Eisenstein } D_3/\Q\ (p = 2):\quad
+          & d_{\proj}(w, I) \;\ge\; 1.162 \times 10^{-2}\cdot 2^{-0.463516\,n} \ \text{(A)}
+            \quad / \quad 3.906 \times 10^{-2}\cdot 2^{-0.476435\,n} \ \text{(B)};\\
+        \text{Octahedral } S_4/\Q(\sqrt{2})\ (\pp_2):\quad
+          & d_{\proj}(w, I) \;\ge\; 3.634 \times 10^{-5}\cdot 2^{-0.463516\,n} \ \text{(A)}
+            \quad / \quad 7.843 \times 10^{-4}\cdot 2^{-0.476435\,n} \ \text{(B)};\\
+        \text{Dihedral } D_6/\Q(\sqrt{3})\ (\pp_2):\quad
+          & d_{\proj}(w, I) \;\ge\; 3.075 \times 10^{-5}\cdot 2^{-0.463516\,n} \ \text{(A)}
+            \quad / \quad 4.799 \times 10^{-4}\cdot 2^{-0.476435\,n} \ \text{(B)};\\
+        \text{Icosahedral } A_5/\Q(\sqrt{5})\ (I_2):\quad
+          & d_{\proj}(w, I) \;\ge\; 4.043 \times 10^{-5}\cdot 4^{-0.463516\,n} \ \text{(A)}
+            \quad / \quad 4.564 \times 10^{-4}\cdot 4^{-0.476435\,n} \ \text{(B)}.
+       \end{align*}
+       (The split-prime Super-Golden cases---$p = 5, 11$ for $A_4$; $q = 7, 23$ for $S_4$;
+       $q = 11, 19, 29, 59$ for $A_5$---follow directly from Part~\textup{(2)} below.)
+ \item \textbf{Universal degree-$d$ totally definite quaternion gate groups:}
+       Let $K$ be any totally real number field of degree $d \ge 1$, $B/K$ any totally definite
+       quaternion algebra, $\OO \subset B$ any order, and $\alpha \in \OO \setminus K$ any
+       non-scalar element whose reduced norm ideal $(\Nrd\alpha) = \prod_{\pp \in S} \pp^{n_\pp}$
+       is supported on a finite set $S$ of primes $\pp \nmid 6$. Then the associated gate
+       $w = [\alpha] \in \PU(2)$ satisfies
+       \[
+        d_{\proj}(w, I) \;\ge\;
+        c_{\mathrm{deg}}^d\,|\Disc(K)|^{-0.9475}\Bigl(\prod_{\pp \in S} \Nm(\pp)\Bigr)^{-0.9475}
+        \Nm(\Nrd\alpha)^{-0.463516}
+       \]
+       under Profile~A, where $c_{\mathrm{deg}} = 0.01426$ whenever $\Trd(\alpha) \in 2\OO_K$ (so
+       $2 \nmid \Nrd\alpha$ directly), and $c_{\mathrm{deg}} = 0.00505$ unconditionally for
+       arbitrary half-integer orders (accounting for both $4^{-(1-\delta)/2}$ and the $2$-adic
+       factor $2^{-\rate_\infty/L_k}$). Under Profile~B, the same bound holds with
+       $c_{\mathrm{deg}} = 0.02228$ (integral trace) or $c_{\mathrm{deg}} = 0.00936$ (arbitrary
+       order), both exponents $0.9475$ replaced by the exact rational $3/4$, and $0.463516$
+       replaced by $0.476435$.
+ \item \textbf{Evra--Parzanchevski $\PU(3)$ qutrit golden gates over $\Z[\zeta_3]$:}
+       Let $p \ge 5$ be prime, $n \ge 1$, and $U \in \SU(3) \setminus \langle \zeta_3 \rangle I_3$
+       satisfy $\sqrt{p^n}\,U \in M_3(\Z[\zeta_3])$. With the projective operator distance
+       $d_{\PU(3),\op}(U, I_3) := \min_{\phi \in \R} \|U - e^{i\phi} I_3\|_{\op}$, we have
+       $d_{\PU(3),\op}(U, I_3) \ge \frac{2}{5}\min_{r \in \{0,1,2\}} \|U - \zeta_3^r I_3\|_{\op}$
+       and
+       \[
+        d_{\PU(3),\op}(U, I_3) \;\ge\; 3.914 \times 10^{-4}\,p^{-0.9475}\,p^{-0.463516\,n} \ \text{(A)}
+        \quad / \quad 9.491 \times 10^{-4}\,p^{-0.7500}\,p^{-0.476435\,n} \ \text{(B)}.
+       \]
+ \item \textbf{Degree-$3$ totally real cubic $m$-qutrit Clifford+$T$+CSUM circuits in $\U(3^m)$:}
+       Let $U \in \U(3^m)$ be any $m$-qutrit circuit generated by
+       $\widetilde{H}_3 = \frac{1}{\sqrt{-3}}\bigl(\omega^{jk}\bigr)_{0 \le j,k \le 2}$
+       ($\omega = \zeta_3$), $S_3 = \operatorname{diag}(1, 1, \omega)$,
+       $T_3 = \operatorname{diag}(1, \zeta_9, \zeta_9^{-1})$, and $\mathrm{CSUM}$, with
+       $3^k U \in M_{3^m}(\Z[\zeta_9])$ ($k \ge 0$). Then for every $m \ge 1$, $k \ge 0$, and
+       $r \in \{0, \dots, 8\}$ with $U \neq \pm \zeta_9^r I$,
+       \[
+        \|U - \zeta_9^r I\|_{\op} \;\ge\; 4.889 \times 10^{-9}\cdot 3^{-\mathbf{2.78110}(k + m)} \ \text{(A)}
+        \quad / \quad 1.545 \times 10^{-6}\cdot 3^{-\mathbf{2.85861}(k + m)} \ \text{(B)},
+       \]
+       unconditionally breaking the cubic Liouville wall $3^{-3.00000(k+m)}$ over the totally real
+       cubic field $K = \Q(2\cos\frac{2\pi}{9})$ ($r_1 = 3, r_2 = 0$, $\Disc(K) = 3^4$).
+\end{enumerate}
+\end{theorem}
+
+Finally, applying Theorem~\ref{thm:unitarity} to the product $\gamma = \alpha\bar{\beta}$ of a
+compiled gate word $\alpha$ and an arbitrary rational or quaternion target gate $\beta$ yields the
+first unconditional, effective, tower-free synthesis and cross-compilation depth lower bounds
+strictly beating the universal Liouville slope $2.0000\log_b(1/\varepsilon)$ for \emph{every
+individual} algebraic target gate.
+
+\begin{theorem}[Explicit Target-Gate Cross-Compilation Depth Lower Bounds]\label{thm:Synthesis}
+Let $g \in \PU(2)$ be \emph{any} rational or quaternion target gate represented by a primitive
+integral quaternion $\beta \in \HH(\Z)$ of reduced norm $q = \Nrd(\beta) \ge 2$ (for example,
+$g = V_{q_0}$ for a distinct prime $q_0 \neq p$, or any Pythagorean $z$-rotation
+$R_z(2\arctan(b/a))$ with $q = a^2 + b^2$).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Cross-compiling $g$ into $\Gamma_p$ ($p \ge 5$, all depths $n \ge 1$, both parities):}
+       For every word $w \in \Gamma_p$ of length $n \ge 1$ with $w \neq g$,
+       \[
+        d_{\proj}(w, g) \;\ge\; 3.722 \times 10^{-4}\,\rad_{>3}(qp)^{-0.9475}\,(q p^n)^{-0.463516}
+       \]
+       under Profile~A (and $d_{\proj}(w, g) \ge 3.312 \times 10^{-3}\,\allowbreak \rad_{>3}(qp)^{-0.7500}\,\allowbreak (q p^n)^{-0.476435}$
+       under Profile~B). Consequently, any $\varepsilon$-approximation $d_{\proj}(w, g) \le \varepsilon$
+       ($w \neq g$, $\varepsilon \in (0, 1)$) requires gate depth
+       \begin{align*}
+        \text{\emph{(Profile~A)}}\qquad &
+         n \;\ge\; \mathbf{2.15742}\,\log_p(1/\varepsilon) - \log_p q - 2.0442\,\log_p\rad_{>3}(qp) - \frac{17.04}{\log p},\\
+        \text{\emph{(Profile~B)}}\qquad &
+         n \;\ge\; \mathbf{2.09892}\,\log_p(1/\varepsilon) - \log_p q - 1.5742\,\log_p\rad_{>3}(qp) - \frac{11.99}{\log p}.
+       \end{align*}
+ \item \textbf{Cross-compiling $g$ into single-qubit Clifford+$T$ ($\OO_{2O}$, exact $T$-count $t \ge 1$):}
+       Any $\varepsilon$-approximation $d_{\proj}(w, g) \le \varepsilon$ ($w \neq g$,
+       $\varepsilon \in (0, 1)$) by a single-qubit Clifford+$T$ circuit $w$ requires exact $T$-count
+       \begin{align*}
+        \text{\emph{(Profile~A)}}\qquad &
+         t \;\ge\; \mathbf{2.15742}\,\log_2(1/\varepsilon) - 2\log_2 q - 4.0883\,\log_2\rad_{>3}(q) - 62.92,\\
+        \text{\emph{(Profile~B)}}\qquad &
+         t \;\ge\; \mathbf{2.09892}\,\log_2(1/\varepsilon) - 2\log_2 q - 3.1484\,\log_2\rad_{>3}(q) - 45.80.
+       \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Organization of the Paper}
+
+Section~\ref{sec:cover} develops the exact algebraic geometry, involution symmetries,
+resultants/discriminants, one-line zero-real-marks proof, and Landau--convexity height-excess bound
+of the degree-$12$ modular Belyi cover $f_{X_0(8)}$. Section~\ref{sec:local} establishes the complete
+tame, wild, and active bad-prime local theory over arbitrary number fields $K$ (Lemma~\ref{lem:local-universal}),
+including the sharpened $q = 3$ relative different bound $23/12$ and exact $2$- and $3$-adic flags.
+Section~\ref{sec:profiles} certifies Profiles~A and~B within Part~I of~\cite{OAI-Height} and proves
+Theorem~\ref{thm:unitarity}, contrasting it explicitly with the indefinite cubic signature wall.
+Sections~\ref{sec:LPS}, \ref{sec:CliffordT}, \ref{sec:GoldenPU3}, and~\ref{sec:Synthesis} prove
+Theorems~\ref{thm:LPS}, \ref{thm:CliffordT}, \ref{thm:GoldenPU3}, and~\ref{thm:Synthesis},
+respectively. Finally, Section~\ref{sec:cert} documents the zero-floating-point exact rational
+certification script (\lident{verify_quantum_gates.py}), the seven concrete algebraic matrix and
+quaternion stress tests, the companion Lean~4.34.1 formalization (\texttt{QuantumGateATG}), and our
+explicit AI-assistance, dependency, and reproducibility disclosures.
+
+% ==============================================================================
+\section{The Degree-\texorpdfstring{$12$}{12} Modular Belyi Cover \texorpdfstring{$f_{X_0(8)}$}{f\_X0(8)}}\label{sec:cover}
+% ==============================================================================
+
+\subsection{Exact Algebraic Identity, Cusps, and Resultants}
+
+Define the degree-$12$ rational map $f_{X_0(8)} : \PP^1_\Q \to \PP^1_\Q$---which realizes the
+$j$-invariant quotient $j_{X_0(8)}(u)/1728 = f_{S_3}(u^2)$ on the genus-$0$ modular curve
+$X_0(8) \cong \PP^1$ (equivalently $\Gamma(2) \cap \Gamma_0(4)$)---by
+\begin{equation}\label{eq:fX08-def}
+ f_{X_0(8)}(u) \;:=\; \frac{4\,P(u)^3}{27\,Q_{\mathrm{den}}(u)},
+\end{equation}
+where
+\[
+ P(u) := u^4 - u^2 + 1, \qquad
+ Q_{\mathrm{den}}(u) := u^4(u^2 - 1)^2, \qquad
+ R(u) := (2u^2 - 1)(u^2 + 1)(u^2 - 2).
+\]
+Notice that $f_{X_0(8)}$ is an even rational function of $u$---it factors through the quadratic cover
+$w = u^2$ via the classical degree-$6$ $S_3$-cover $f_{S_3}(w) = \frac{4(w^2 - w + 1)^3}{27 w^2(w - 1)^2}$---and
+it is this quadratic twist $w = u^2$ that converts the single-ramified cusps $\{0, 1, \infty\}$ of
+widths $(2, 2, 2)$ into four $\Q$-rational cusps $\{0, \infty, 1, -1\}$ of widths $(4, 4, 2, 2)$
+whose two width-$4$ cusps have \emph{zero} flag height $S_0 = 0$!
+
+\begin{proposition}[Exact Algebraic Structure of $f_{X_0(8)}$]\label{prop:fX08-alg}
+The following identities hold identically in $\Z[u]$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Exact Belyi identity:}
+       \begin{equation}\label{eq:Belyi-id}
+        4(u^4 - u^2 + 1)^3 - 27\,u^4(u^2 - 1)^2
+        \;=\; \bigl((2u^2 - 1)(u^2 + 1)(u^2 - 2)\bigr)^2
+        \;=\; (2u^6 - 3u^4 - 3u^2 + 2)^2.
+       \end{equation}
+       Consequently, $f_{X_0(8)}(u) - 1 = \frac{R(u)^2}{27\,u^4(u^2 - 1)^2}$.
+ \item \textbf{Exact involution symmetries:}
+       $f_{X_0(8)}(1/u) = f_{X_0(8)}(u)$ and $f_{X_0(8)}(-u) = f_{X_0(8)}(u)$, because
+       $P(u)^3$, $Q_{\mathrm{den}}(u)$ (padded to degree~$12$), and $R(u)$ are all even palindromic
+       polynomials.
+ \item \textbf{Ramification profile and $100\%$ $\Q$-rational cuspidal flags:}
+       Under the standard Euclidean metric $L = I_2$ on $\PP^1$:
+       \begin{itemize}
+        \item Over $\infty$: \emph{four $\Q$-rational cusps} accounting for $100\%$ of the
+              degree-$12$ fibre: $u = 0$ and $u = \infty$ (flags $[1:0]$ and $[0:1]$) of width
+              $e = 4$ each ($8/12 = 2/3$ of the fibre) with flag height $S_0 = \frac{1}{2}\log(1^2 + 0^2) = 0$;
+              and $u = 1$ and $u = -1$ (flags $[1:1]$ and $[1:-1]$) of width $e = 2$ each
+              ($4/12 = 1/3$ of the fibre) with flag height $S_1 = \frac{1}{2}\log(1^2 + 1^2) = \frac{1}{2}\log 2$.
+              Their respective unimodular flag bases $\{(1,0),(0,1)\}$, $\{(0,1),(-1,0)\}$,
+              $\{(1,1),(0,1)\}$, and $\{(1,-1),(0,1)\}$ lie in $\SL_2(\Z)$.
+        \item Over $1$: \emph{six double roots} ($e = 2$, the six simple roots of $R(u) = 0$:
+              $\pm 1/\sqrt{2}$, $\pm i$, $\pm\sqrt{2}$).
+        \item Over $0$: \emph{four triple roots} ($e = 3$, the four primitive $12$-th roots of unity
+              satisfying $P(u) = u^4 - u^2 + 1 = 0$).
+       \end{itemize}
+ \item \textbf{Exact resultants and discriminants (good reduction outside $\{2, 3\}$):}
+       Writing $Q(u) := u(u^2 - 1)$,
+       \[
+        \Res(P, u) = 1,\qquad \Res(P, u^2 - 1) = 1,\qquad \Res(P, Q_{\mathrm{den}}) = 1,
+       \]
+       \[
+        \disc(P) = 2^4 \cdot 3^2 = 144,\qquad \disc(Q) = 2^2 = 4,\qquad
+        \disc(R) = -2^8 \cdot 3^{12},\qquad \Res(P, R) = 3^6 = 729.
+       \]
+       In particular, $f_{X_0(8)}$ has good reduction at every prime $q \ge 5$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} Writing $w = u^2$, direct expansion gives
+\begin{align*}
+ 4(w^2 - w + 1)^3 - 27 w^2(w - 1)^2
+ &= 4w^6 - 12w^5 + 24w^4 - 28w^3 + 24w^2 - 12w + 4 - (27w^4 - 54w^3 + 27w^2) \\
+ &= (2w^3 - 3w^2 - 3w + 2)^2,
+\end{align*}
+and factoring $2w^3 - 3w^2 - 3w + 2 = (2w - 1)(w + 1)(w - 2)$ yields~\eqref{eq:Belyi-id}.
+
+\textbf{(2)--(3)} Since $P(u^{-1}) = u^{-4} P(u)$ and $Q_{\mathrm{den}}(u^{-1}) = u^{-12} Q_{\mathrm{den}}(u)$,
+$f_{X_0(8)}(1/u) = f_{X_0(8)}(u)$; evenness in $u$ gives $f_{X_0(8)}(-u) = f_{X_0(8)}(u)$. The pole
+divisor of $f_{X_0(8)}$ is $4[0] + 4[\infty] + 2[1] + 2[-1]$ of total degree $12$. The four listed
+pairs of columns in $\Z^2$ have determinant $+1$, hence define $\SL_2(\Z)$ flag bases with Euclidean
+heights $S([a:b]) = \frac{1}{2}\log(a^2 + b^2)$ equal to $0$ at $\{[1:0], [0:1]\}$ and
+$\frac{1}{2}\log 2$ at $\{[1:1], [1:-1]\}$ (matching~\cite[Section~3]{OAI-Height}). The critical
+divisors over $0$ and $1$ follow immediately from~\eqref{eq:fX08-def} and~\eqref{eq:Belyi-id};
+Riemann--Hurwitz checks $2(0) - 2 = -24 + 4(2) + 6(1) + 2(3) + 2(1) = -2$, confirming no other
+ramification points exist.
+
+\textbf{(4)} Since $P(0) = 1$ and $P(\pm 1) = 1$, $\Res(P, u) = P(0) = 1$,
+$\Res(P, u^2 - 1) = P(1)P(-1) = 1$, and $\Res(P, Q_{\mathrm{den}}) = \Res(P, u)^4 \Res(P, u^2 - 1)^2 = 1$.
+For the discriminants, $P(u) = \Phi_{12}(u)$ is the $12$-th cyclotomic polynomial with
+$\disc(\Phi_{12}) = 144 = 2^4 \cdot 3^2$, and $Q(u) = u^3 - u$ has $\disc(Q) = 4$. For
+$R = R_1 R_2 R_3$ with $R_1(u) = 2u^2 - 1$, $R_2(u) = u^2 + 1$, $R_3(u) = u^2 - 2$, we have
+$\disc(R_1) = 8$, $\disc(R_2) = -4$, $\disc(R_3) = 8$, and
+$\Res(R_1, R_2) = \Res(R_1, R_3) = \Res(R_2, R_3) = 9$, whence
+\[
+ \disc(R) = \disc(R_1)\disc(R_2)\disc(R_3)\bigl(\Res(R_1, R_2)\Res(R_1, R_3)\Res(R_2, R_3)\bigr)^2
+ = -2^8 \cdot 3^{12}.
+\]
+Finally, $P(\pm i) = 3$, $P(\pm\sqrt{2}) = 3$, and $2^2 P(\pm 1/\sqrt{2}) = 3$, giving
+$\Res(P, R) = 3^6 = 729$. All identities are independently verified in exact integer Bareiss
+arithmetic in \lident{verify_quantum_gates.py} (Part~1).
+\end{proof}
+
+\subsection{The One-Line Zero-Real-Marks Theorem}
+
+The decisive structural advantage of $f_{X_0(8)}$ in the unitary regime is that \emph{every} real
+value of $f_{X_0(8)}(u)$ lies in $[1, +\infty]$, forcing all twelve fibre points strictly off the
+real projective line whenever $K_{\mathrm{rem}}/A < 1$ at even a single real embedding.
+
+\begin{proposition}[One-Line Zero-Real-Marks Theorem]\label{prop:zero-real-marks}
+Let $K$ be a totally real number field, and suppose $(A, X^2, K_{\mathrm{rem}}) \in (K^\times)^3$
+satisfies $A = X^2 + K_{\mathrm{rem}}$ with $\iota(K_{\mathrm{rem}})/\iota(A) < 1$ at some real embedding
+$\iota : K \hookrightarrow \R$ (in particular, whenever $0 < \iota(X)^2 < \iota(A)$). Then the
+degree-$12$ fibre $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$ contains \emph{zero} real roots under
+$\iota$, and hence \emph{zero} $\Q$-rational marks $[1 : u] \in \PP^1(\Q)$.
+\end{proposition}
+
+\begin{proof}
+For every $u \in \R \setminus \{0, \pm 1\}$, we have $27 u^4(u^2 - 1)^2 > 0$ and $R(u)^2 \ge 0$, so
+by~\eqref{eq:Belyi-id},
+\[
+ f_{X_0(8)}(u) \;=\; 1 + \frac{R(u)^2}{27\,u^4(u^2 - 1)^2} \;\ge\; 1,
+\]
+while for $u \in \{0, \pm 1, \infty\}$ we have $f_{X_0(8)}(u) = \infty$. Because
+$\iota(K_{\mathrm{rem}})/\iota(A) = 1 - \iota(X)^2/\iota(A) < 1$, no root $u$ of
+$f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$ satisfies $\iota(u) \in \PP^1(\R)$; a fortiori, no mark
+$[1 : u]$ lies in $\PP^1(\Q)$.
+\end{proof}
+
+\begin{remark}[Unconditional Applicability of \texttt{OAI-Height} Theorem~3.3]\label{rem:W-stab}
+Because the fibre contains zero $\Q$-rational marks, \cite[Theorem~3.3 (`thm:W-stability`), Equation~(`eq:W-capped`)]{OAI-Height}
+applies unconditionally with arbitrary nonnegative weights $w_v \ge 0$ at every finite place and
+with the \emph{unaltered} Euclidean flag heights $S_0 = 0$ and $S_1 = \frac{1}{2}\log 2$ (both
+nonnegative, hence automatically exceeding $-B(a)/2$). In particular, neither rational-mark
+balancing (\texttt{prop:W-balance}) nor the Section~5 jet framework of~\cite{OAI-Height} is ever
+needed.
+\end{remark}
+
+\subsection{Three-Line Analytic Fibre-Height Bound (Landau + Convexity)}
+
+For a totally real number field $K$ of degree $d = [K : \Q]$ and a triple
+$(A, X^2, K_{\mathrm{rem}}) \in (K^\times)^3$ with $A = X^2 + K_{\mathrm{rem}}$, recall the
+standard logarithmic projective Weil height~\cite{BombieriGubler2006}
+\[
+ h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr)
+ \;:=\; \frac{1}{d}\sum_{\sigma : K \hookrightarrow \R}
+        \log\max\bigl(|\sigma A|,\, |\sigma X^2|,\, |\sigma K_{\mathrm{rem}}|\bigr)
+        \;-\; \sum_{v \nmid \infty} n_v\,\min\bigl(\nu_v(A),\, \nu_v(X^2),\, \nu_v(K_{\mathrm{rem}})\bigr),
+\]
+where each finite place $v \mid \pp \mid q$ has normalized additive valuation
+$\nu_v(\alpha) := \vv_q(\alpha)\log q$ (nonnegative on $\OO_{K_\pp}$) and local weight
+$n_v := \frac{e(\pp \mid q) f(\pp \mid q)}{d}$, so that $\sum_{v \mid q} n_v = 1$ and the product
+formula reads $\sum_{v \nmid \infty} n_v \nu_v(\alpha) = \frac{1}{d}\sum_{\sigma : K \hookrightarrow \R} \log|\sigma\alpha|$
+for every $\alpha \in K^\times$.
+Similarly, for an algebraic point $[1 : u] \in \PP^1(\overline{\Q})$, its Euclidean height is
+\[
+ h_{I_2}([1 : u])
+ \;=\; \frac{1}{[E : \Q]}\sum_{\tau : E \hookrightarrow \C} \frac{1}{2}\log\bigl(1 + |\tau u|^2\bigr)
+       \;-\; \sum_{w \nmid \infty} n_w\,\min\bigl(0,\, \nu_w(u)\bigr)
+\]
+for any number field $E \ni u$.
+
+\begin{proposition}[Fibre-Average Euclidean Height Bound]\label{prop:fibre-height}
+Let $K$ be any totally real number field of degree $d \ge 1$, let $(A, X^2, K_{\mathrm{rem}}) \in (K^\times)^3$
+satisfy $A = X^2 + K_{\mathrm{rem}}$, and let $u_1, \dots, u_{12}$ be the twelve roots of
+\[
+ F(u) \;:=\; 4 A\,P(u)^3 - 27 K_{\mathrm{rem}}\,Q_{\mathrm{den}}(u) \;=\; 0.
+\]
+Define the fibre-average Euclidean height $\overline{h_{I_2}([1:u])} := \frac{1}{12}\sum_{j=1}^{12} h_{I_2}([1 : u_j])$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Unitary regime ($\sigma(K_{\mathrm{rem}})/\sigma(A) \in (0, 1)$ at every real embedding $\sigma$):}
+       \begin{equation}\label{eq:R-01}
+        \overline{h_{I_2}([1 : u])}
+        \;\le\; \frac{1}{12}\,h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr) + \mathcal{R}_{X_0(8)}^{[0,1]},
+        \qquad
+        \mathcal{R}_{X_0(8)}^{[0,1]}
+        \;:=\; \frac{1}{12}\log\!\left(16\Bigl(\sqrt{2256} + 8 + \frac{16}{\sqrt{2256}}\Bigr)\right)
+        \;<\; \mathbf{0.566248}.
+       \end{equation}
+ \item \textbf{All-signs real regime ($\sigma(K_{\mathrm{rem}})/\sigma(A) \in (-\infty, 1)$ at every real embedding $\sigma$):}
+       \begin{equation}\label{eq:R-all}
+        \overline{h_{I_2}([1 : u])}
+        \;\le\; \frac{1}{12}\,h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr) + \mathcal{R}_{X_0(8)}^{(-\infty,1]},
+        \qquad
+        \mathcal{R}_{X_0(8)}^{(-\infty,1]}
+        \;:=\; \frac{1}{12}\log\!\Bigl(16\bigl(\sqrt{4374} + 12\bigr)\Bigr)
+        \;<\; \mathbf{0.594254}.
+       \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $F(u) = 4 A \prod_{j=1}^{12}(u - u_j) = \sum_{k=0}^{12} F_k u^k$. Its nonzero coefficients
+are
+\[
+ F_{12} = F_0 = 4A,\qquad
+ F_{10} = F_2 = -12A,\qquad
+ F_8 = F_4 = 24A - 27 K_{\mathrm{rem}},\qquad
+ F_6 = -28A + 54 K_{\mathrm{rem}}.
+\]
+
+\textbf{Step~1 (Finite places via Gauss's lemma).}
+At every finite place $v$ of $K$, put
+$\mu_v := \min\bigl(\nu_v(A),\allowbreak \nu_v(X^2),\allowbreak \nu_v(K_{\mathrm{rem}})\bigr) = \min\bigl(\nu_v(A),\allowbreak \nu_v(K_{\mathrm{rem}})\bigr)$
+(since $A = X^2 + K_{\mathrm{rem}}$). Clearly $\min_k \nu_v(F_k) \ge \mu_v$ at every $v$ (with
+exact equality at all $v \nmid 6$). Applying Gauss's lemma~\cite[Lemma~1.6.3]{BombieriGubler2006}
+to the factorization $F(u) = 4 A \prod_{j=1}^{12}(u - u_j)$ and then using the product formula
+$\sum_{v\nmid\infty} n_v \nu_v(4A) = \log 4 + \frac{1}{d}\sum_\sigma \log|\sigma A|$ yields
+\begin{align}
+ -\frac{1}{12}\sum_{w \nmid \infty} n_w \sum_{j=1}^{12}\min\bigl(0,\, \nu_w(u_j)\bigr)
+ &= \frac{1}{12}\sum_{v \nmid \infty} n_v\Bigl(\nu_v(4A) - \min_k \nu_v(F_k)\Bigr) \nonumber\\
+ &\le \frac{1}{12}\log 4 + \frac{1}{12 d}\sum_{\sigma : K \hookrightarrow \R} \log|\sigma A|
+      - \frac{1}{12}\sum_{v \nmid \infty} n_v\,\mu_v. \label{eq:finite-height}
+\end{align}
+
+\textbf{Step~2 (Archimedean places via Landau's inequality and boundary convexity).}
+Fix a real embedding $\sigma : K \hookrightarrow \R$ and set $t := \sigma(K_{\mathrm{rem}})/\sigma(A) \in (-\infty, 1)$
+and $M_\sigma := \max(|\sigma A|, |\sigma X^2|, |\sigma K_{\mathrm{rem}}|) = |\sigma A|\max(1, 1 - t)$.
+Because $F(u) = \sigma(A)\,G_t(u^2)$, where
+\[
+ G_t(w) \;:=\; 4(w^2 - w + 1)^3 - 27 t\,w^2(w - 1)^2,
+\]
+the twelve roots $u_j$ come in six signed pairs $\pm\sqrt{w_k}$ ($k = 1, \dots, 6$), where
+$w_1, \dots, w_6$ are the roots of the palindromic degree-$6$ polynomial $G_t$. Therefore
+\[
+ \frac{1}{12}\sum_{j=1}^{12}\frac{1}{2}\log\bigl(1 + |u_j|^2\bigr)
+ \;=\; \frac{1}{12}\sum_{k=1}^{6}\log\bigl(1 + |w_k|\bigr).
+\]
+Since $G_t(w) = w^6 G_t(1/w)$ and $G_t(0) = 4 \neq 0$, the six roots of $G_t$ pair into three
+reciprocal pairs $\{w_m, w_m^{-1}\}$ with $|w_m| = r_m \ge 1$ ($m = 1, 2, 3$). Write
+$y_m := \log r_m \ge 0$ and $Y := y_1 + y_2 + y_3 \ge 0$. The Mahler measure of $G_t$ is
+$M(G_t) = 4 r_1 r_2 r_3 = 4 e^Y \ge 4$, and by Landau's inequality~\cite[Lemma~1.6.7]{BombieriGubler2006},
+$M(G_t) \le \|G_t\|_2$. For each pair,
+$(1 + r_m)(1 + r_m^{-1}) = r_m(1 + r_m^{-1})^2 = e^{y_m}(1 + e^{-y_m})^2$, whence
+\[
+ 4\prod_{k=1}^{6}(1 + |w_k|)
+ \;=\; 4 e^Y \prod_{m=1}^{3} (1 + e^{-y_m})^2
+ \;=\; M(G_t)\,\exp\!\Bigl(\sum_{m=1}^{3} \phi(y_m)\Bigr),
+\]
+where $\phi(y) := 2\log(1 + e^{-y})$ is strictly convex on $[0, \infty)$ since
+$\phi''(y) = 2 e^{-y}/(1 + e^{-y})^2 > 0$. A convex function on the simplex
+$\{y_m \ge 0 : y_1 + y_2 + y_3 = Y\}$ attains its maximum at a vertex $(Y, 0, 0)$, giving
+\[
+ \prod_{m=1}^{3}(1 + e^{-y_m})^2 \;\le\; (1 + e^{-Y})^2 \cdot 2^2 \cdot 2^2
+ \;=\; 16\Bigl(1 + \frac{4}{M(G_t)}\Bigr)^2,
+\]
+and therefore
+\begin{equation}\label{eq:landau-conv}
+ 4\prod_{k=1}^{6}(1 + |w_k|)
+ \;\le\; 16\Bigl(M(G_t) + 8 + \frac{16}{M(G_t)}\Bigr).
+\end{equation}
+Explicitly expanding the squared $\ell^2$-norm of the coefficient vector
+$(4, -12, 24 - 27t, -28 + 54t, 24 - 27t, -12, 4)$ of $G_t$ gives the exact quadratic polynomial
+\[
+ \|G_t\|_2^2 \;=\; 2256 - 5616 t + 4374 t^2.
+\]
+\begin{itemize}
+ \item \emph{Case $t \in [0, 1]$ (Unitary regime):} Here $M_\sigma = |\sigma A|$. Because
+       $\|G_t\|_2^2$ is convex in $t$ with endpoint values $\|G_0\|_2^2 = 2256$ and
+       $\|G_1\|_2^2 = 1014 < 2256$, we have $4 \le M(G_t) \le \sqrt{2256}$. Since
+       $M \mapsto M + 16/M$ is increasing on $[4, \infty)$, \eqref{eq:landau-conv} gives
+       $\log 4 + \sum_{k=1}^6 \log(1 + |w_k|) \le \log\bigl(16(\sqrt{2256} + 8 + 16/\sqrt{2256})\bigr)$.
+       Averaging over $\sigma$, dividing by $12$, and adding~\eqref{eq:finite-height} yields~\eqref{eq:R-01}.
+ \item \emph{Case $t = -u < 0$ (All-signs real regime):} Here $M_\sigma = (1 + u)|\sigma A|$ with
+       $u > 0$, and
+       $\|G_{-u}\|_2^2 = 2256 + 5616 u + 4374 u^2 \le 4374(1 + u)^2$ (since $2256 < 4374$ and
+       $5616 < 8748$), so $M(G_{-u}) \le \sqrt{4374}(1 + u)$. Using $M(G_{-u}) \ge 4$ (hence
+       $8 + 16/M(G_{-u}) \le 12$) and $1 + u > 1$ in~\eqref{eq:landau-conv} yields
+       \[
+        \frac{4}{1 + u}\prod_{k=1}^{6}(1 + |w_k|)
+        \;\le\; \frac{16}{1 + u}\bigl(\sqrt{4374}(1 + u) + 12\bigr)
+        \;<\; 16\bigl(\sqrt{4374} + 12\bigr).
+       \]
+       Comparing endpoints shows $\sqrt{2256} + 8 + 16/\sqrt{2256} < \sqrt{4374} + 12$, so the
+       bound holds on all of $t \in (-\infty, 1)$. Averaging over $\sigma$ and adding~\eqref{eq:finite-height}
+       yields~\eqref{eq:R-all}.
+\end{itemize}
+Exact $96$-bit rational interval evaluation in \lident{verify_quantum_gates.py} (Part~1) certifies
+\[
+ \mathcal{R}_{X_0(8)}^{[0,1]} \in [0.56624798,\, 0.56624799] < 0.566248, \qquad
+ \mathcal{R}_{X_0(8)}^{(-\infty,1]} \in [0.59425353,\, 0.59425354] < 0.594254. \qedhere
+\]
+\end{proof}
+
+% ==============================================================================
+\section{Complete Local Analysis Over Arbitrary Number Fields}\label{sec:local}
+% ==============================================================================
+
+\subsection{Local Different--Discriminant Lemma and Compatible Brackets}
+
+Let $K$ be any number field of degree $d = [K : \Q] \ge 1$. For each finite place $v \mid \pp \mid q$
+(where $q$ is the rational prime below $\pp$), denote by $e_0 := e(\pp \mid q)$ and
+$f_\pp := f(\pp \mid q)$ the ramification index and inertia degree, by
+$n_v := \frac{e_0 f_\pp}{d}$ the normalized local weight (satisfying $\sum_{v \mid q} n_v = 1$ and
+$\frac{1}{d}\log \Nm(\pp) = \frac{n_v}{e_0}\log q$), and by $\vv := \vv_q$ the $q$-adic valuation on
+$\C_q$ normalized by $\vv_q(q) = 1$. Let $\DD_{K_\pp/\Q_q}$ be the local different ideal of
+$K_\pp/\Q_q$, and set
+\[
+ \ell_K(v) \;:=\; \vv_q\bigl(\DD_{K_\pp/\Q_q}\bigr), \qquad
+ h_K(v) \;:=\; \ell_K(v) + \frac{1}{e_0}.
+\]
+Note that for unramified places ($e_0 = 1$), $\ell_K(v) = 0$ and $h_K(v) = 1$; for tamely ramified
+places ($q \nmid e_0$), $\ell_K(v) = 1 - \frac{1}{e_0}$ and $h_K(v) = 1$; and globally, the local
+differents assemble into the root discriminant $D_K := \frac{1}{d}\log|\Disc(K)|$ via
+\begin{equation}\label{eq:diff-disc-sum}
+ \sum_{v \nmid \infty} n_v\,\ell_K(v)\log p_v \;=\; \frac{1}{d}\log|\Disc(K)| \;=\; D_K.
+\end{equation}
+
+Let $\partial$ denote the $p$-adic Fontaine derivative on the $A_{\inf}$ Hodge filtration used in
+Part~I of~\cite{OAI-Height} and~\cite[Lemma~4.2]{OAI-Beal}, acting on $\OO_{\C_q}$ with values in
+$\C_q / \OO_{\C_q}$ and satisfying the Leibniz, polynomial, and logarithmic product rules:
+\begin{align*}
+ \partial(xy) &\equiv x\,\partial y + y\,\partial x \pmod{\OO_{\C_q}} \qquad (x, y \in \OO_{\C_q}),\\
+ \partial\log(xy) &\equiv \partial\log x + \partial\log y \pmod{\OO_{\C_q}} \qquad (x, y \in \C_q^\times),
+\end{align*}
+where $\partial\log x := x^{-1}\partial x$ for $x \in \OO_{\C_q} \setminus \{0\}$ extended
+homomorphically to $\C_q^\times$. We record the six-line local different bound for elements of
+$K_\pp$.
+
+\begin{lemma}[Wild Local Different Lemma]\label{lem:wild-diff}
+Let $L/\Q_q$ be any finite extension with ramification index $e_L := e(L/\Q_q)$ and local different
+valuation $\ell_L := \vv_q(\DD_{L/\Q_q})$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $\vv_q(\partial\alpha) \ge -\ell_L$ for every $\alpha \in \OO_L$;
+ \item $\vv_q(\partial\log\alpha) \ge -\ell_L - \frac{1}{e_L}$ for every $\alpha \in L^\times$,
+       and $\vv_q(\partial\log\alpha) \ge -\ell_L$ for every unit $\alpha \in \OO_L^\times$.
+\end{enumerate}
+In particular, for every place $v \mid \pp \mid q$ of $K$, $\vv_q(\partial\alpha) \ge -\ell_K(v)$
+for $\alpha \in \OO_{K_\pp}$ and $\vv_q(\partial\log\alpha) \ge -h_K(v)$ for $\alpha \in K_\pp^\times$.
+\end{lemma}
+
+\begin{proof}
+Let $L_0/\Q_q$ be the maximal unramified subextension of $L/\Q_q$ and let $\pi_L$ be a uniformizer
+of $\OO_L$ with Eisenstein minimal polynomial $E(T) \in \OO_{L_0}[T]$, so $\OO_L = \OO_{L_0}[\pi_L]$
+and $\vv_q(E'(\pi_L)) = \vv_q(\DD_{L/\Q_q}) = \ell_L$. For every $\beta \in \OO_{L_0}$, lifting its
+residue class via Teichm\"uller representatives shows $\partial\beta \in \OO_{\C_q}$ (since
+$\OO_{L_0}/\Z_q$ is unramified, the Teichm\"uller map kills $\partial$ on the residue field and
+$q$-adic completeness yields $\vv_q(\partial\beta) \ge 0$). Applying the polynomial rule to
+$E(\pi_L) = 0$ gives $E'(\pi_L)\,\partial\pi_L \in \OO_{\C_q}$, whence
+$\vv_q(\partial\pi_L) \ge -\vv_q(E'(\pi_L)) = -\ell_L$. Since $\OO_L = \OO_{L_0}[\pi_L]$, the
+Leibniz rule gives $\vv_q(\partial\alpha) \ge -\ell_L$ for all $\alpha \in \OO_L$, proving~(1).
+For~(2), write any $\alpha \in L^\times$ as $\alpha = u \pi_L^k$ with $u \in \OO_L^\times$ and
+$k \in \Z$; then $\partial\log\alpha \equiv u^{-1}\partial u + k \pi_L^{-1}\partial\pi_L \pmod{\OO_{\C_q}}$,
+where $\vv_q(u^{-1}\partial u) \ge -\ell_L$ and
+$\vv_q(\pi_L^{-1}\partial\pi_L) \ge -\ell_L - \frac{1}{e_L}$.
+\end{proof}
+
+\subsection{Universal Local Bounds at All Finite Places}
+
+Fix an order-$\le 2$ spectral profile $a$ with reciprocal mass $R = R(a)$, second-layer mass
+$L_2 = L_2(a)$, and $L_k := \frac{2}{3}\frac{L_2}{R}$, together with the unit-increment flag gains
+$g_0 := g(1, 1; 0)$ and $g_1 := g(1, 1; \frac{1}{2}\log 2)$ defined precisely in
+Section~\ref{sec:profiles}, and set
+\[
+ \rate_\infty \;:=\; \frac{2 g_0 + 2 g_1}{12} \;=\; \frac{g_0 + g_1}{6}, \qquad
+ \kappa_A \;:=\; \max\Bigl(\frac{2}{3}g_0 + \frac{1}{3}g_1,\; \frac{L_2}{R}\Bigr).
+\]
+At a finite place $v \mid \pp \mid q$ of $K$, let $\overline{g_v}$ denote the average local spectral
+gain of~\cite[Theorem~2.1 and Theorem~3.3]{OAI-Height} over the twelve fibre points $[1 : u_j]$
+lying above $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$. When the weight $w_v$ is set to $0$ on a fibre
+point with integral chart $t \in \{u, 1/u\} \cap \OO_{\C_q}$ (using $u \leftrightarrow 1/u$ symmetry),
+the local contribution of that point is $-\lambda_v(t) \ge \frac{L_2}{R}\min(0, \vv_q(\partial t))$
+(equivalently, local loss $\lambda_v(t) \le \frac{L_2}{R}\max(0, -\vv_q(\partial t))$); when a
+cuspidal flag of height $S \in \{S_0, S_1\}$ is activated with local distance $c = \vv_q(s) > 0$ and
+derivative margin $d = \vv_q(\partial s)$, its gain is at least $g(c, d; S)$ (with superadditivity
+$g(c, d; S) \ge d\cdot g(1, 1; S)$ whenever $c \ge d \ge 0$, by~\cite[Lemma~2.4]{OAI-Height} and
+monotonicity in $c$).
+
+Normalize $(A, X^2, K_{\mathrm{rem}})$ at $\pp$ by dividing by $\pi_\pp^{\vv_\pp(\ggid)}$ (where
+$\ggid = (A, X^2, K_{\mathrm{rem}})$), so that $\widetilde{\vv}_\pp(T) = \vv_\pp(T) - \vv_\pp(\ggid) \ge 0$
+and $\min(\widetilde{\vv}_\pp(A), \widetilde{\vv}_\pp(X^2), \widetilde{\vv}_\pp(K_{\mathrm{rem}})) = 0$.
+Note carefully that $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$ depends only on the ratio, and that
+$\vv_\pp(X^2) = 2\vv_\pp(X)$ is always even, so $\vv_\pp(\ggid)$ can be odd \emph{only} when
+$\vv_\pp(A) = \vv_\pp(K_{\mathrm{rem}}) = \vv_\pp(\ggid) < 2\vv_\pp(X)$ (whence
+$\widetilde{\vv}_\pp(A) = \widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$ and
+$\widetilde{\vv}_\pp(X^2) = 2\vv_\pp(X) - \vv_\pp(\ggid) \ge 1$ is odd). Our next lemma handles
+\emph{every} finite place---including this odd-gcd tame quadratic case---with complete rigor and zero
+$\log d$ loss.
+
+\begin{lemma}[Universal Local Bounds at All Finite Places, Arbitrary Degree $d$]\label{lem:local-universal}
+Let $v \mid \pp \mid q$ be any finite place of $K$, and set $m := \widetilde{\vv}_\pp(A)/e_0 = \nutilde_v(A)/\log q$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Good primes $q \ge 5$, $\widetilde{\vv}_\pp(A) = 0$:}
+       Set $w_v = 0$ on all twelve roots. Then the average local loss $\lambda_v := -\overline{g_v}$
+       satisfies:
+       \begin{enumerate}[label=\textup{(\alph*)}]
+        \item If $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$ and $\widetilde{\vv}_\pp(X^2)$ is
+              \emph{even} (in particular, whenever $\widetilde{\vv}_\pp(X^2) = 0$ or
+              $\vv_\pp(\ggid)$ is even): the splitting field $K_\pp(u)/K_\pp$ is \emph{unramified},
+              and
+              \[
+               \lambda_v \;\le\; \frac{L_2}{R}\,\ell_K(v) \qquad (\text{zero extra loss on } X^2!).
+              \]
+        \item If $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$ and $\widetilde{\vv}_\pp(X^2)$ is
+              \emph{odd} (which forces $\vv_\pp(\ggid) \ge 1$ odd): then $\lambda_v \le \frac{L_2}{R}\ell_K(v)$
+              if $\widetilde{\vv}_\pp(X^2) \ge 3$, and if $\widetilde{\vv}_\pp(X^2) = 1$,
+              \[
+               \lambda_v \;\le\; \frac{L_2}{R}\Bigl(\ell_K(v) + \frac{1}{2 e_0}\Bigr),
+               \qquad
+               n_v \lambda_v \log q \;\le\; \frac{L_2}{R}\,n_v \ell_K(v)\log q
+               + \frac{3}{4}\,L_k\cdot \frac{1}{d}\log \Nm(\pp).
+              \]
+        \item If $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = m_\pp \ge 1$: then
+              \[
+               \lambda_v \;\le\; \begin{cases}
+                \frac{L_2}{R}\bigl(\ell_K(v) + \frac{2}{3 e_0}\bigr) & (m_\pp = 1),\\
+                \frac{L_2}{R}\bigl(\ell_K(v) + \frac{1}{3 e_0}\bigr) & (m_\pp = 2),\\
+                \frac{L_2}{R}\,\ell_K(v) & (m_\pp \ge 3),
+               \end{cases}
+              \]
+              whence $n_v \lambda_v \log q \le \frac{L_2}{R}\,n_v \ell_K(v)\log q + L_k\cdot\frac{1}{d}\log \Nm(\pp)\cdot\mathbf{1}_{\{1 \le m_\pp \le 2\}}$.
+       \end{enumerate}
+ \item \textbf{Good primes $q \ge 5$, $\widetilde{\vv}_\pp(A) = m_\pp > 0$ (active flag gains):}
+       The twelve roots split into $8$ roots near $\{0, \infty\}$ ($S_0 = 0$) with
+       $c_0 = \frac{m}{4}$, $d_0 = \frac{m}{4} - h_K(v)$ and $4$ roots near $\{\pm 1\}$
+       ($S_1 = \frac{1}{2}\log 2$) with $c_1 = \frac{m}{2}$, $d_1 = \frac{m}{2} - h_K(v)$.
+       For \emph{every} $m > 0$,
+       \begin{equation}\label{eq:good-active-all-m}
+        m\,\rate_\infty - \overline{g_v} \;\le\; \kappa_A\,h_K(v).
+       \end{equation}
+ \item \textbf{Bad primes $q \in \{2, 3\}$, $\widetilde{\vv}_\pp(A) = 0$ (universal tower-of-different bound, zero $\log d$):}
+       Setting $w_v = 0$ on all twelve roots,
+       \begin{equation}\label{eq:bad-tower-diff}
+        \lambda_v \;\le\; \frac{L_2}{R}\bigl(\ell_K(v) + \tau_q\bigr), \qquad
+        \tau_2 \;:=\; \frac{31}{8}, \qquad \tau_3 \;:=\; \frac{23}{12},
+       \end{equation}
+       \emph{independently of $d = [K : \Q]$}.
+ \item \textbf{Bad prime $q = 2$, $\widetilde{\vv}_\pp(A) = m_\pp > 0$ (active $2$-adic flags):}
+       The twelve roots split cleanly for every $m > 0$:
+       \begin{itemize}
+        \item $8$ roots near $\{0, \infty\}$ ($S_0 = 0$) satisfy $c_0 = \frac{m + 2}{4}$ and
+              $d_0 = \frac{m + 2}{4} - 2 - \eta_2$;
+        \item for $m > 2$, $4$ roots near $\{\pm 1\}$ ($S_1 = \frac{1}{2}\log 2$) satisfy
+              $c_1 = \frac{m}{2}$ and $d_1 = \frac{m}{2} - 1 - \eta_2$,
+       \end{itemize}
+       where $\eta_2 = h_K(v)$ unconditionally, and $\eta_2 = \max(1, \ell_K(v))$ whenever the
+       normalized ratio $A'$ at $\pp$ is a rational power of $2$. In particular, for all
+       $m \ge 6 + 4\eta_2$, both $d_0, d_1 \ge 0$ and
+       \begin{equation}\label{eq:active-q2}
+        m\,\rate_\infty - \overline{g_v}
+        \;\le\; \frac{2}{3}\Bigl(\frac{3}{2} + \eta_2\Bigr)g_0 + \frac{1}{3}\bigl(1 + \eta_2\bigr)g_1.
+       \end{equation}
+ \item \textbf{Bad prime $q = 3$, $\widetilde{\vv}_\pp(A) = m_\pp > 3 e_0$ (active $3$-adic flags):}
+       For every $m > 3$, the twelve roots split cleanly into $8$ roots near $\{0, \infty\}$ with
+       $c_0 = \frac{m - 3}{4}$, $d_0 = \frac{m - 3}{4} - h_K(v)$ and $4$ roots near $\{\pm 1\}$ with
+       $c_1 = \frac{m - 3}{2}$, $d_1 = \frac{m - 3}{2} - h_K(v)$. In particular, for all
+       $m \ge 3 + 4 h_K(v)$, both $d_0, d_1 \ge 0$ and
+       \begin{equation}\label{eq:active-q3}
+        m\,\rate_\infty - \overline{g_v}
+        \;\le\; 3\,\rate_\infty + h_K(v)\Bigl(\frac{2}{3}g_0 + \frac{1}{3}g_1\Bigr).
+       \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\vv := \vv_q$, $L := K_\pp(u)$, and choose the integral chart $t = u$ if $\vv(u) \ge 0$ and
+$t = 1/u$ otherwise (by $u \leftrightarrow 1/u$ symmetry, $t$ satisfies the same equation).
+
+\textbf{Proof of (1).}
+Here $q \ge 5$ and $\widetilde{\vv}_\pp(A) = 0$. By Proposition~\ref{prop:fX08-alg}(4), $q$ does not
+divide $2$, $3$, $\Res(P, Q_{\mathrm{den}})$, $\disc(P)$, $\disc(Q)$, $\disc(R)$, or $\Res(P, R)$.
+
+\emph{Case (1a)--(1b): $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$.}
+In the polynomial $F(u)/A = 4 P(u)^3 - 27(K_{\mathrm{rem}}/A) Q_{\mathrm{den}}(u)$, both leading
+and constant coefficients equal $4 \in \OO_{K_\pp}^\times$, so every root $u$ is a unit in $\OO_L^\times$
+with $u \not\equiv 0, \pm 1 \pmod{\mathfrak{m}_L}$. By~\eqref{eq:Belyi-id},
+\begin{equation}\label{eq:R-sq-local}
+ R(u)^2 \;=\; -27\,u^4(u^2 - 1)^2\,\frac{X^2}{A}.
+\end{equation}
+If $\widetilde{\vv}_\pp(X^2) = 0$, then $X^2/A \in \OO_{K_\pp}^\times$ and $K_{\mathrm{rem}}/A \in \OO_{K_\pp}^\times$
+has residue $\not\equiv 0, 1, \infty$, so $F(u)/A \bmod \pp$ is separable (every critical value
+$0, 1, \infty$ is avoided); thus $L/K_\pp$ is unramified.
+If $\widetilde{\vv}_\pp(X^2) = r_\pp \ge 1$, then $R(u) \equiv 0 \pmod{\mathfrak{m}_L}$, so $u$ lies
+close to a unique root $\rho$ of $R$ in the unramified extension $K_\pp^{\mathrm{unr}}$ (since
+$q \nmid \disc(R)$, $\rho$ is a simple root of $R$ with $R'(\rho) \in \OO_{K_\pp^{\mathrm{unr}}}^\times$,
+and $q \nmid \Res(P, R)$ ensures $\rho \not\equiv 0, \pm 1$). Rewriting~\eqref{eq:R-sq-local} as
+\[
+ (u - \rho)^2 \;=\; \frac{X^2}{A}\,W(u), \qquad
+ W(u) \;:=\; \frac{-27 u^4(u^2 - 1)^2}{\bigl(R(u)/(u - \rho)\bigr)^2} \in \OO_L^\times,
+\]
+we consider the parity of $r_\pp = \widetilde{\vv}_\pp(X^2) = 2\vv_\pp(X) - \vv_\pp(\ggid)$:
+\begin{itemize}
+ \item If $r_\pp = 2s$ is \emph{even}, then $X^2/A = \pi_\pp^{2s} \cdot \varepsilon$ with
+       $\varepsilon \in \OO_{K_\pp}^\times$; extracting the square root of the unit $\varepsilon W(\rho)$
+       in $K_\pp^{\mathrm{unr}}$ (as $q \neq 2$) and applying Hensel's lemma shows that
+       $u \in K_\pp^{\mathrm{unr}}$! Thus $L/K_\pp$ is \emph{unramified}, $\ell_L = \ell_K(v)$, and
+       Lemma~\ref{lem:wild-diff}(1) yields $\vv(\partial u) \ge -\ell_K(v)$, proving~(1a).
+ \item If $r_\pp$ is \emph{odd} (which occurs only when $\vv_\pp(\ggid)$ is odd), then
+       $\vv(u - \rho) = \frac{r_\pp}{2 e_0} > 0$. Applying compatible brackets~\cite[Lemma~4.2]{OAI-Beal}
+       to $(u - \rho)^2 = (X^2/A) W(u)$ (noting $2 \in \OO_L^\times$ and $\partial\rho \in \OO_{\C_q}$
+       since $\rho \in \OO_{K_\pp^{\mathrm{unr}}}$) gives
+       \[
+        2\,\frac{\partial u}{u - \rho}
+        \;\equiv\; \partial\log\!\left(\frac{X^2}{A}\right) + \frac{W'(u)}{W(u)}\,\partial u
+        \pmod{\OO_{\C_q}}.
+       \]
+       Because $\vv(2/(u - \rho)) = -\frac{r_\pp}{2 e_0} < 0 \le \vv(W'(u)/W(u))$, the coefficient
+       $\frac{2}{u - \rho}$ strictly dominates $\frac{W'(u)}{W(u)}$. By Lemma~\ref{lem:wild-diff}(2),
+       $\vv(\partial\log(X^2/A)) \ge -h_K(v)$, whence
+       \[
+        \vv(\partial u) \;\ge\; \frac{r_\pp}{2 e_0} - h_K(v)
+        \;=\; -\ell_K(v) - \frac{2 - r_\pp}{2 e_0}.
+       \]
+       For $r_\pp \ge 3$ this gives $\vv(\partial u) \ge -\ell_K(v)$; for $r_\pp = 1$ it gives
+       $\vv(\partial u) \ge -\ell_K(v) - \frac{1}{2 e_0}$. Multiplying by $\frac{L_2}{R} n_v \log q$
+       and using $\frac{1}{2}\frac{L_2}{R} = \frac{3}{4} L_k$ and $\frac{n_v}{e_0}\log q = \frac{1}{d}\log\Nm(\pp)$
+       proves~(1b).
+\end{itemize}
+
+\emph{Case (1c): $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = m_\pp \ge 1$.}
+Here $4 P(u)^3 = 27 (K_{\mathrm{rem}}/A) Q_{\mathrm{den}}(u)$ forces $P(u) \equiv 0 \pmod{\mathfrak{m}_L}$.
+Since $q \nmid \disc(P)$, each root $u$ lies near a unique simple root $\rho \in \OO_{K_\pp^{\mathrm{unr}}}$
+of $P(u) = 0$ (so $\partial\rho \in \OO_{\C_q}$), and $(u - \rho)^3 = (K_{\mathrm{rem}}/A)\,U(u)$
+with $U(u) = \frac{27 Q_{\mathrm{den}}(u)}{4(P(u)/(u-\rho))^3} \in \OO_L^\times$ and
+$\vv(u - \rho) = \frac{m_\pp}{3 e_0} > 0$. Since $3 \in \OO_L^\times$, compatible brackets yield
+\[
+ 3\,\frac{\partial u}{u - \rho}
+ \;\equiv\; \partial\log\!\left(\frac{K_{\mathrm{rem}}}{A}\right) + \frac{U'(u)}{U(u)}\,\partial u
+ \pmod{\OO_{\C_q}},
+\]
+where $\frac{3}{u - \rho}$ strictly dominates $\frac{U'(u)}{U(u)} \in \OO_L$. Hence
+\[
+ \vv(\partial u) \;\ge\; \frac{m_\pp}{3 e_0} - h_K(v)
+ \;=\; -\ell_K(v) - \frac{3 - m_\pp}{3 e_0},
+\]
+which gives the exact three cases $m_\pp = 1$, $m_\pp = 2$, and $m_\pp \ge 3$ of~(1c).
+
+\textbf{Proof of (2).}
+Here $q \ge 5$ and $m = \widetilde{\vv}_\pp(A)/e_0 > 0$, so $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$.
+By Proposition~\ref{prop:fX08-alg}(4), $4, 27 \in \OO_{K_\pp}^\times$ and $P(0) = P(\pm 1) = 1$.
+\begin{itemize}
+ \item \emph{Eight roots near $\{0, \infty\}$ ($S_0 = 0$):} By $u \leftrightarrow 1/u$ symmetry, four
+       roots have $\vv(u) = m/4 > 0$ and four have $\vv(1/u) = m/4 > 0$. Writing $t \in \{u, 1/u\}$
+       with $\vv(t) = m/4$, we have $t^4 = \frac{4A}{27 K_{\mathrm{rem}}}\,U_0(t)$ where
+       $U_0(t) = P(t)^3/(t^2 - 1)^2 \in \OO_L^\times$ and $4 \in \OO_L^\times$. Compatible brackets
+       give $4\frac{\partial t}{t} \equiv \partial\log\bigl(\frac{4A}{27 K_{\mathrm{rem}}}\bigr) + \frac{U_0'(t)}{U_0(t)}\partial t \pmod{\OO_{\C_q}}$.
+       Since $\vv(4/t) = -m/4 < 0 \le \vv(U_0'/U_0)$, we obtain $c_0 = m/4$ and
+       $d_0 = \vv(\partial t) \ge m/4 - h_K(v)$.
+ \item \emph{Four roots near $\{\pm 1\}$ ($S_1 = \frac{1}{2}\log 2$):} For each $\epsilon \in \{1, -1\}$,
+       put $s = u - \epsilon$ ($\vv(s) = m/2 > 0$). Because $u^2 - 1 = s(2\epsilon + s)$ has
+       $(2\epsilon + s)^2 \equiv 4 \pmod{s}$, we obtain
+       $s^2 = \frac{A}{27 K_{\mathrm{rem}}}\,V_1(s)$ with
+       $V_1(s) = \frac{4 P(\epsilon + s)^3}{(\epsilon + s)^4 (2\epsilon + s)^2} \in \OO_L^\times$
+       and $2 \in \OO_L^\times$. Compatible brackets yield $c_1 = m/2$ and
+       $d_1 = \vv(\partial s) \ge m/2 - h_K(v)$.
+\end{itemize}
+To prove the all-$m > 0$ bound~\eqref{eq:good-active-all-m}, divide $m > 0$ into three intervals
+using $h := h_K(v) > 0$:
+\begin{itemize}
+ \item If $m \ge 4h$: both $d_0 \ge 0$ and $d_1 \ge 0$. Superadditivity of $g(\cdot, \cdot; S)$
+       gives $\overline{g_v} \ge \frac{8}{12}(\frac{m}{4} - h)g_0 + \frac{4}{12}(\frac{m}{2} - h)g_1 = m\,\rate_\infty - (\frac{2}{3}g_0 + \frac{1}{3}g_1)h$.
+ \item If $2h \le m < 4h$: keep the four roots near $\pm 1$ active ($d_1 \ge 0$, contributing
+       $\ge \frac{1}{3}(\frac{m}{2} - h)g_1$) and set $w_v = 0$ on the eight roots near $0, \infty$
+       (each losing at most $\frac{L_2}{R}(h - \frac{m}{4})$ since $d_0 = \frac{m}{4} - h < 0$).
+       Then $m\,\rate_\infty - \overline{g_v}$ is affine in $m$ on $[2h, 4h]$ with endpoint values
+       $(\frac{2}{3}g_0 + \frac{1}{3}g_1)h$ at $m = 4h$ and
+       $(\frac{1}{3}g_0 + \frac{1}{3}g_1 + \frac{1}{3}\frac{L_2}{R})h$ at $m = 2h$.
+ \item If $0 < m < 2h$: set $w_v = 0$ on all twelve roots. Then $m\,\rate_\infty - \overline{g_v}$
+       is affine in $m$ on $[0, 2h]$ with endpoint values
+       $(\frac{1}{3}g_0 + \frac{1}{3}g_1 + \frac{1}{3}\frac{L_2}{R})h$ at $m = 2h$ and
+       $\frac{L_2}{R}h$ at $m = 0$.
+\end{itemize}
+Since the middle endpoint satisfies
+\[
+ \frac{1}{3}g_0 + \frac{1}{3}g_1 + \frac{1}{3}\frac{L_2}{R}
+ \;=\; \frac{2}{3}\Bigl(\frac{1}{2}g_0 + \frac{1}{2}g_1\Bigr) + \frac{1}{3}\frac{L_2}{R}
+ \;\le\; \frac{2}{3}\Bigl(\frac{2}{3}g_0 + \frac{1}{3}g_1\Bigr) + \frac{1}{3}\frac{L_2}{R}
+ \;\le\; \max\Bigl(\frac{2}{3}g_0 + \frac{1}{3}g_1,\; \frac{L_2}{R}\Bigr) \;=\; \kappa_A
+\]
+(using only $g_1 \le g_0$, which holds for both Profiles~A and~B by Table~\ref{tab:profiles}), the
+maximum over all $m > 0$ is $\kappa_A h_K(v)$.
+
+\textbf{Proof of (3).}
+Let $q \in \{2, 3\}$, and let $L = K_\pp(u)$ for any root $u$ of $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$.
+Because $f_{X_0(8)}(u) = f_{S_3}(u^2)$ factors through the quadratic subextension
+$K_\pp \subseteq K_\pp(w) \subseteq L$ where $w = u^2$ satisfies the degree-$6$ equation
+$G_t(w) = 0$, we have $[K_\pp(w) : K_\pp] \le 6$ and $[L : K_\pp(w)] \le 2$. Consequently, the
+relative ramification index $e_{\mathrm{rel}} := e(L/K_\pp) = e(L/K_\pp(w))\cdot e(K_\pp(w)/K_\pp)$
+lies in the product set
+\[
+ \{1, 2\} \times \{1, 2, 3, 4, 5, 6\} \;=\; \{1, 2, 3, 4, 5, 6, 8, 10, 12\}.
+\]
+Crucially, \textbf{$e_{\mathrm{rel}} = 9$ is algebraically impossible!}
+By the tower law for the local different, $\DD_{L/\Q_q} = \DD_{L/K_\pp}\,\DD_{K_\pp/\Q_q}$, and by
+the standard Eisenstein derivative bound for any finite extension $L/K_\pp$ of relative ramification
+index $e_{\mathrm{rel}}$ (with residue characteristic $q$),
+\[
+ \vv_q(\DD_{L/K_\pp}) \;\le\; \vv_q(e_{\mathrm{rel}}) + \frac{1}{e_0}\Bigl(1 - \frac{1}{e_{\mathrm{rel}}}\Bigr)
+ \;\le\; \vv_q(e_{\mathrm{rel}}) + 1 - \frac{1}{e_{\mathrm{rel}}}.
+\]
+Evaluating $\vv_q(e_{\mathrm{rel}}) + 1 - \frac{1}{e_{\mathrm{rel}}}$ over all nine admissible values
+$e_{\mathrm{rel}} \in \{1, 2, 3, 4, 5, 6, 8, 10, 12\}$ gives:
+\begin{itemize}
+ \item at $q = 2$: maximum attained at $e_{\mathrm{rel}} = 8$, where $3 + \frac{7}{8} = \frac{31}{8}$;
+ \item at $q = 3$: since $e_{\mathrm{rel}} \neq 9$, $\vv_3(e_{\mathrm{rel}}) \le 1$, so the maximum
+       is attained at $e_{\mathrm{rel}} = 12$, where $1 + \frac{11}{12} = \frac{23}{12}$!
+\end{itemize}
+Applying Lemma~\ref{lem:wild-diff}(1) to the integral chart $t \in \{u, 1/u\} \cap \OO_L$ yields
+$\vv_q(\partial t) \ge -\vv_q(\DD_{L/\Q_q}) \ge -\ell_K(v) - \tau_q$ with zero $\log d$ term,
+proving~\eqref{eq:bad-tower-diff}.
+
+\textbf{Proof of (4).}
+Let $q = 2$ and $m = \widetilde{\vv}_\pp(A)/e_0 > 0$, so $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$.
+In $4 A P(u)^3 = 27 K_{\mathrm{rem}} u^4(u^2 - 1)^2$, write $w = u^2$ to obtain
+\[
+ 4 A (w^2 - w + 1)^3 \;=\; 27 K_{\mathrm{rem}}\,w^2(w - 1)^2.
+\]
+The $2$-adic valuations of the coefficients of $w^k$ ($k = 0, \dots, 6$) are
+$(m+2,\, m+2,\, 0,\, 1,\, 0,\, m+2,\, m+2)$ (since $27 K_{\mathrm{rem}}$ is a $2$-unit and
+$-54 = -2 \cdot 27$ has valuation~$1$). Because $m + 2 > 2$, the Newton polygon has exact segments
+of slopes $\pm\frac{m+2}{2}$ (length $2$ each, giving $4$ roots $w$ with $\vv_2(w) = \pm\frac{m+2}{2}$,
+hence $8$ roots $u = \pm\sqrt{w}$ with $\vv_2(u) = \pm\frac{m+2}{4}$) and a horizontal segment of
+length $2$ at height $0$ corresponding to $w^2 - 2w + 1 = (w - 1)^2 \equiv 0 \pmod{2}$ (giving $2$
+roots $w$ with $\vv_2(w - 1) > 0$, hence $4$ roots $u$ near $\pm 1$).
+\begin{itemize}
+ \item \emph{Eight roots near $\{0, \infty\}$ ($S_0 = 0$):} Taking $t \in \{u, 1/u\}$ with
+       $\vv_2(t) = \frac{m+2}{4} > \frac{1}{2}$, we have $t^4 = \frac{4A}{27 K_{\mathrm{rem}}}\,U_0(t)$
+       where $U_0(t)(t^2 - 1)^2 = (t^4 - t^2 + 1)^3$. Differentiating this polynomial identity via
+       the polynomial rule~\cite[Lemma~4.2]{OAI-Beal} gives
+       \[
+        (t^2 - 1)^2\,\partial U_0 + 4 t(t^2 - 1) U_0\,\partial t
+        \;\equiv\; 6 t(2t^2 - 1)(t^4 - t^2 + 1)^2\,\partial t \pmod{\OO_{\C_2}}.
+       \]
+       Because $t^2 - 1$, $2t^2 - 1$, and $t^4 - t^2 + 1$ are all $2$-adic units, dividing by
+       $(t^2 - 1)^2$ yields $\partial U_0 \equiv 2 t\,\mu_0\,\partial t \pmod{\OO_{\C_2}}$ for a
+       $2$-adic unit $\mu_0 \in \OO_L^\times$. Substituting into
+       $4\frac{\partial t}{t} \equiv \partial\log\bigl(\frac{4A}{27 K_{\mathrm{rem}}}\bigr) + \frac{\partial U_0}{U_0} \pmod{\OO_{\C_2}}$
+       produces
+       \[
+        \frac{4}{t}\Bigl(1 - \frac{t^2 \mu_0}{2 U_0}\Bigr)\partial t
+        \;\equiv\; \partial\log\!\left(\frac{4A}{27 K_{\mathrm{rem}}}\right) \pmod{\OO_{\C_2}}.
+       \]
+       Crucially, $\vv_2(t^2/2) = \frac{m+2}{2} - 1 = \frac{m}{2} > 0$, so the parenthesized factor
+       $1 - \frac{t^2\mu_0}{2 U_0}$ is a \emph{$2$-adic unit}! Since $\vv_2(4/t) = 2 - \frac{m+2}{4}$
+       and $\vv_2(\partial\log(\frac{4A}{27 K_{\mathrm{rem}}})) \ge -\eta_2$, we deduce
+       \[
+        c_0 \;=\; \frac{m + 2}{4}, \qquad d_0 \;=\; \vv_2(\partial t) \;\ge\; \frac{m + 2}{4} - 2 - \eta_2.
+       \]
+       Here $\eta_2 = h_K(v)$ unconditionally by Lemma~\ref{lem:wild-diff}(2). Moreover, when the
+       normalized $A'$ is a rational power of $2$, $\frac{4A'}{27} \in \Q^\times$ satisfies
+       $\vv_2(\partial\log(\frac{4A'}{27})) \ge -h_\Q(2) = -1$ while $K' \in \OO_{K_\pp}^\times$
+       satisfies $\vv_2(\partial\log K') \ge -\ell_K(v)$ by Lemma~\ref{lem:wild-diff}(2), sharpening
+       $\eta_2$ to $\max(1, \ell_K(v))$!
+ \item \emph{Four roots near $\{\pm 1\}$ ($S_1 = \frac{1}{2}\log 2$, $m > 2$):} For $\epsilon \in \{1, -1\}$,
+       set $s := u - \epsilon$ and $z := \epsilon s / 2$, so $w - 1 = u^2 - 1 = s(2\epsilon + s) = 4z(1 + z)$.
+       Putting $y := w - 1 = 4z(1 + z)$, the equation $4 A (1 + y + y^2)^3 = 27 K_{\mathrm{rem}}(1 + y)^2 \cdot 16 z^2(1 + z)^2$
+       divides identically by $4$ to give
+       \[
+        s^2 \;=\; 4 z^2 \;=\; \frac{A}{27 K_{\mathrm{rem}}}\,V_1(s), \qquad
+        V_1(s)\,(1 + y)^2(1 + z)^2 \;=\; (1 + y + y^2)^3.
+       \]
+       Since $m > 2$, we have $\vv_2(s) = \frac{m}{2} > 1$, $\vv_2(z) = \frac{m - 2}{2} > 0$,
+       $\vv_2(y) = \frac{m + 2}{2} > 2$, and $V_1(s) \in \OO_L^\times$. Applying the polynomial
+       rule to $V_1(1 + y)^2(1 + z)^2 = (1 + y + y^2)^3$ (noting $\partial y \equiv 4(1 + 2z)\partial z = 2\epsilon(1 + 2z)\partial s \pmod{\OO_{\C_2}}$
+       and $2\partial z = \epsilon\partial s$) yields:
+       \[
+        (1 + y)^2(1 + z)^2\,\partial V_1 + 2(1 + y)^2(1 + z) V_1\,\partial z
+        \;\equiv\; \bigl[3(1 + y + y^2)^2(1 + 2y) - 2(1 + y)(1 + z)^2 V_1\bigr]\partial y
+        \pmod{\OO_{\C_2}}.
+       \]
+       Because the factor of $2$ in $2\partial z = \epsilon\partial s$ \emph{cancels the denominator
+       of $z = \epsilon s/2$ identically}, we obtain $\partial V_1 \equiv \mu_1\,\partial s \pmod{\OO_{\C_2}}$
+       for a $2$-adic unit $\mu_1 \in \OO_L^\times$! Substituting into
+       $2\frac{\partial s}{s} \equiv \partial\log\bigl(\frac{A}{27 K_{\mathrm{rem}}}\bigr) + \frac{\partial V_1}{V_1} \pmod{\OO_{\C_2}}$
+       gives
+       \[
+        \frac{2}{s}\Bigl(1 - \frac{s\,\mu_1}{2 V_1}\Bigr)\partial s
+        \;\equiv\; \partial\log\!\left(\frac{A}{27 K_{\mathrm{rem}}}\right) \pmod{\OO_{\C_2}},
+       \]
+       where $\vv_2(s/2) = \frac{m - 2}{2} > 0$, so $1 - \frac{s\mu_1}{2 V_1} \in \OO_L^\times$.
+       Hence $c_1 = \frac{m}{2}$ and $d_1 = \vv_2(\partial s) \ge \frac{m}{2} - 1 - \eta_2$.
+\end{itemize}
+Whenever $m \ge 6 + 4\eta_2$, we have $d_0 \ge 0$ and $d_1 \ge 2 + \eta_2 > 0$, so superadditivity
+yields
+\[
+ \overline{g_v} \;\ge\; \frac{8}{12}\Bigl(\frac{m+2}{4} - 2 - \eta_2\Bigr)g_0
+                        + \frac{4}{12}\Bigl(\frac{m}{2} - 1 - \eta_2\Bigr)g_1
+ \;=\; m\,\rate_\infty - \frac{2}{3}\Bigl(\frac{3}{2} + \eta_2\Bigr)g_0 - \frac{1}{3}(1 + \eta_2)g_1,
+\]
+proving~\eqref{eq:active-q2}.
+
+\textbf{Proof of (5).}
+Let $q = 3$ and $m = \widetilde{\vv}_\pp(A)/e_0 > 3$, so $\widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$
+and $\vv_3(27 K_{\mathrm{rem}}) = 3 < m$. Since $2, 4 \in \Z_3^\times$, dividing
+$4 A P(u)^3 = 27 K_{\mathrm{rem}} u^4(u^2 - 1)^2$ by $27 K_{\mathrm{rem}}$ gives a unit ratio
+$A/(27 K_{\mathrm{rem}})$ of strictly positive $3$-adic valuation $m - 3 > 0$. The identical
+Newton-polygon and compatible-brackets computation of Part~(2) applies verbatim with $m$ replaced
+by $m - 3$ (as $2, 4$ are $3$-units, neither $4\frac{\partial t}{t}$ nor $2\frac{\partial s}{s}$
+loses any $3$-adic valuation!), yielding $c_0 = \frac{m - 3}{4}$, $d_0 = \frac{m - 3}{4} - h_K(v)$
+on the $8$ roots near $\{0, \infty\}$ and $c_1 = \frac{m - 3}{2}$, $d_1 = \frac{m - 3}{2} - h_K(v)$
+on the $4$ roots near $\{\pm 1\}$. For $m \ge 3 + 4 h_K(v)$, both $d_0, d_1 \ge 0$, and
+superadditivity gives~\eqref{eq:active-q3}.
+\end{proof}
+
+% ==============================================================================
+\section{Certified Order-\texorpdfstring{$\le 2$}{<= 2} Spectral Profiles and Proof of \texorpdfstring{Theorem~\ref{thm:unitarity}}{Theorem 1.1}}\label{sec:profiles}
+% ==============================================================================
+
+\subsection{Part~I of \texorpdfstring{\texttt{OAI-Height}}{OAI-Height}: Spectral Constant \texorpdfstring{$\Phi(a)$}{Phi(a)} and Isolated Layer Integrals}
+
+We recall the exact four results from Part~I of~\cite{OAI-Height} on which this paper depends
+(zero results from Section~5 of~\cite{OAI-Height} are used). Let
+$a : (0, \infty) \to \{0, 1, 2\}$ be a piecewise-constant compactly supported \emph{order profile}
+supported on $[1, z_{\max})$ with $z_{\max} \le 3$, written as a finite disjoint union of rational
+segments $\bigsqcup_{r} [a_r, b_r)$ on which $a(z) = o_r \in \{1, 2\}$. Define its reciprocal mass
+and second-layer mass by
+\[
+ R(a) \;:=\; \sum_{r} o_r\Bigl(\frac{1}{a_r} - \frac{1}{b_r}\Bigr), \qquad
+ L_2(a) \;:=\; \sum_{o_r = 2}\Bigl(\frac{1}{a_r} - \frac{1}{b_r}\Bigr), \qquad
+ L_k(a) \;:=\; \frac{2}{3}\,\frac{L_2(a)}{R(a)}.
+\]
+By~\cite[Theorem~2.1 (`thm:E`), Equations~(`E1gain`)--(`E1opposite`)]{OAI-Height}, the global
+archimedean spectral constant $\Phi(a)$ is given explicitly in terms of $F(t) := t\log t$
+($F(0) := 0$) and $\Gamma_0 := \gamma + \log(2\pi)$ (where $\gamma = 0.57721566\ldots$ is the
+Euler--Mascheroni constant) by
+\[
+ \Phi(a) \;=\; \frac{\mathcal{C}_+(a) + \mathcal{D}_+(a) + \mathcal{C}_0(a)}{2 R(a)},
+\]
+where, writing the reciprocal intervals $[l_r, h_r] := [1/b_r, 1/a_r]$ with weights $o_r$:
+\begin{align*}
+ \mathcal{C}_+(a) &= \sum_{r} \frac{o_r^2}{2}\bigl(F(h_r) - F(l_r) - F(h_r - l_r) - (h_r - l_r)\Gamma_0\bigr) \\
+ &\quad - \sum_{r < s} \frac{o_r o_s}{2}\bigl(F(h_s - l_r) - F(l_s - l_r) - F(h_s - h_r) + F(l_s - h_r)\bigr), \\
+ \mathcal{D}_+(a) &= \sum_{r, s} \frac{o_r o_s}{4}\bigl(F(h_r + h_s) - F(h_r + l_s) - F(l_r + h_s) + F(l_r + l_s)\bigr)
+\end{align*}
+(with the reciprocal intervals ordered $h_r \le l_s$ for $r < s$), and $\mathcal{C}_0(a)$ is the
+scalar-contact sum over prime powers $q^k < z_{\max}/z_{\min}$. Crucially, because both profiles
+below satisfy $z_{\max}/z_{\min} = 3$, the \emph{only} prime power strictly below $3$ is $q^k = 2^1 = 2$:
+every odd prime $q \ge 3$ has \emph{zero} scalar contacts! Thus
+\[
+ \mathcal{C}_0(a) \;=\; (\log 2)\sum_{r, s} o_r o_s
+ \max\!\left(0,\, \frac{1}{\max(a_r, 2 a_s)} - \frac{1}{\min(b_r, 2 b_s)}\right).
+\]
+At any finite place $v$ and any fibre point $[1 : u]$ near a $\Q$-rational cuspidal flag of height
+$S \ge 0$ with local proximity $c > 0$ and derivative valuation $d \in \R$, \cite[Lemma~2.2 (`lem:E1pivots`), Lemma~2.4 (`lem:E1layers`), and Theorem~3.3 (`thm:W-stability`)]{OAI-Height}
+give the local gain for any weight $w \ge 0$ by
+\begin{equation}\label{eq:gain-def}
+ g(c, d; S; w) \;:=\; \frac{1}{R(a)}\left(-S w + \sum_{o_r = 1} I_1(a_r, b_r; w, c)
+                                           + \sum_{o_r = 2} I_2(a_r, b_r; w, c, d)\right),
+\end{equation}
+where the exact isolated $1$-layer and $2$-layer integrals are
+\begin{align*}
+ I_1(a_r, b_r; w, c) &= \int_{a_r}^{b_r} \min\!\left(\frac{w}{2 z},\, \frac{c}{z^2} - \frac{w}{2 z}\right) dz,\\
+ I_2(a_r, b_r; w, c, d) &= \int_{a_r}^{b_r} \min\!\left(\frac{w}{z},\, \frac{d}{z^2},\, \frac{2c}{z^2} - \frac{w}{z}\right) dz
+\end{align*}
+(for $w = 0$, $I_1 = 0$ and $I_2 = \min(0, d)(\frac{1}{a_r} - \frac{1}{b_r})$, yielding
+$g(c, d; S; 0) = \frac{L_2(a)}{R(a)}\min(0, d)$). Note that
+$g(\lambda c, \lambda d; S; \lambda w) = \lambda\,g(c, d; S; w)$
+for all $\lambda > 0$ and $g(c, d; S; w)$ is nondecreasing in $c$ and $d$; hence for $c \ge d \ge 0$,
+choosing $w = d\,w_*$ yields the exact superadditivity inequality
+$g(c, d; S) \ge g(d, d; S; d w_*) = d\,g(1, 1; S; w_*)$.
+
+Applying~\cite[Theorem~2.1 and Theorem~3.3]{OAI-Height} over the Galois closure $E/\Q$ of the
+degree-$12$ fibre $\{[1 : u_1], \dots, [1 : u_{12}]\}$ (which contains zero $\Q$-rational marks by
+Proposition~\ref{prop:zero-real-marks}) gives the master spectral inequality on $f_{X_0(8)}$:
+\begin{equation}\label{eq:master-ATG}
+ \sum_{v \nmid \infty} n_v\,\overline{g_v}\,\log p_v
+ \;\le\; \overline{h_{I_2}([1 : u])} + \Phi(a).
+\end{equation}
+
+\subsection{Exact Certification of Profiles~A and~B}
+
+We introduce two complementary order-$\le 2$ profiles supported on $[1, 3)$:
+\begin{itemize}
+ \item \textbf{Profile~A (optimal $3$-piece profile):}
+       $a_A(z) := \mathbf{1}_{[1, 8/5)}(z) + 2\,\mathbf{1}_{[8/5, 5/2)}(z) + \mathbf{1}_{[5/2, 3)}(z)$,
+       with $R(a_A) = \frac{107}{120}$, $\frac{L_2(a_A)}{R(a_A)} = \frac{27}{107}$,
+       $L_k(a_A) = \frac{18}{107}$, and unit-increment rational weights
+       $(w_0, w_1) = (\frac{537}{1000}, \frac{452}{1000})$.
+ \item \textbf{Profile~B (pure $2$-layer, $4$-term Lean profile):}
+       $a_B(z) := 2\,\mathbf{1}_{[1, 3)}(z)$,
+       with $R(a_B) = \frac{4}{3}$, $\frac{L_2(a_B)}{R(a_B)} = \frac{1}{2}$,
+       $L_k(a_B) = \frac{1}{3}$, and unit-increment rational weights
+       $(w_0, w_1) = (\frac{577}{1000}, \frac{485}{1000})$.
+\end{itemize}
+For Profile~B, the reciprocal interval is $[l, h] = [\frac{1}{3}, 1]$ ($h - l = \frac{2}{3}$,
+$h + l = \frac{4}{3}$, $o = 2$), giving
+\begin{align*}
+ \mathcal{C}_+(a_B) &= 2\Bigl(0 - F\!\bigl(\tfrac{1}{3}\bigr) - F\!\bigl(\tfrac{2}{3}\bigr) - \tfrac{2}{3}\Gamma_0\Bigr)
+ = \frac{4}{3}\log 3 - \frac{4}{3}\log 2 - \frac{4}{3}\Gamma_0 + \frac{2}{3}\log 3, \\
+ \mathcal{D}_+(a_B) &= F(2) - 2 F\!\bigl(\tfrac{4}{3}\bigr) + F\!\bigl(\tfrac{2}{3}\bigr)
+ = \frac{2}{3}\log 3 - 2\log 2, \qquad
+ \mathcal{C}_0(a_B) = 4\Bigl(\frac{1}{2} - \frac{1}{3}\Bigr)\log 2 = \frac{2}{3}\log 2,
+\end{align*}
+which simplify identically to the exact four-term closed form
+\begin{equation}\label{eq:Phi-B-exact}
+ \Phi(a_B) \;=\; \frac{6\log 3 - 5\log 2 - 2\Gamma_0}{4}
+ \;\in\; [-0.42606191,\, -0.42606190].
+\end{equation}
+Table~\ref{tab:profiles} records all $96$-bit outward-rounded certified parameters of Profiles~A
+and~B computed in \lident{verify_quantum_gates.py} (Part~2).
+
+\begin{table}[htbp]
+\centering
+\caption{Certified order-$\le 2$ spectral profiles on $f_{X_0(8)}$ (both supported on $[1, 3)$ with
+zero odd scalar contacts; all bounds strictly outward-rounded from exact $96$-bit \texttt{QInt}
+intervals in \lident{verify_quantum_gates.py}, Part~2).}
+\label{tab:profiles}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Parameter & \textbf{Profile~A} ($3$-piece optimal) & \textbf{Profile~B} (pure $2$-layer, $4$-term) \\ \midrule
+Order profile $a(z)$ & $\mathbf{1}_{[1, 8/5)} + 2\,\mathbf{1}_{[8/5, 5/2)} + \mathbf{1}_{[5/2, 3)}$ & $2\,\mathbf{1}_{[1, 3)}$ \\
+Exact masses $R(a)$, $L_2/R$, $L_k = \frac{2}{3}\frac{L_2}{R}$ & $\frac{107}{120}$,\ \ $\frac{27}{107}$,\ \ $\frac{18}{107}$ & $\frac{4}{3}$,\ \ $\frac{1}{2}$,\ \ $\frac{1}{3}$ \\
+Spectral constant $\Phi(a)$ & $[-0.34544230,\,-0.34544229]$ & $\frac{6\log 3 - 5\log 2 - 2\Gamma_0}{4} \in [-0.42606191,\,-0.42606190]$ \\
+$\mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)$ & $\le \mathbf{0.220806}$ & $\le \mathbf{0.140187}$ \\
+Rational weights $(w_0, w_1)$ & $(\frac{537}{1000},\, \frac{452}{1000})$ & $(\frac{577}{1000},\, \frac{485}{1000})$ \\
+Unit gains $g_0 = g(1,1;0)$, $g_1 = g(1,1;\frac{1}{2}\log 2)$ & $g_0 \ge 0.382695$,\ \ $g_1 \ge 0.190955$ & $g_0 \ge 0.366025$,\ \ $g_1 \ge 0.228237$ \\
+Asymptotic rate $\rate_\infty = \frac{g_0 + g_1}{6}$ & $\ge 0.0956084$ & $\ge 0.0990437$ \\
+Margin $\marg_\infty = \rate_\infty - \frac{1}{12}$ & $\ge 0.0122750$ ($+14.73\%$) & $\ge 0.0157104$ ($+18.85\%$) \\
+$\beta = L_k/\marg_\infty$,\ \ $\delta = \marg_\infty/L_k$ & $\beta_A \le \mathbf{13.7046}$,\ \ $\delta_A \ge \mathbf{0.072968}$ & $\beta_B \le \mathbf{21.2174}$,\ \ $\delta_B \ge \mathbf{0.047131}$ \\
+$\PU(2)$ exponent $(1-\delta)/2$ & $\le \mathbf{0.463516}$ & $\le \mathbf{0.476435}$ \\
+Bourgain--Gamburd lift $1/(1-\delta)$ & $\ge \mathbf{1.07871}$ & $\ge \mathbf{1.04946}$ \\
+Synthesis depth slope $2/(1-\delta)$ & $\ge \mathbf{2.15742}$ & $\ge \mathbf{2.09892}$ \\
+All-$m>0$ penalty $\kappa_A$,\ \ $\kappa_A/L_k$ & $\kappa_A \le 0.318782$,\ \ $\frac{\kappa_A}{L_k} \le \mathbf{1.8950}$ & $\kappa_A = \frac{1}{2}$,\ \ $\frac{\kappa_A}{L_k} = \mathbf{1.5000}$ (exact) \\
+Unconditional disc.\ exp.\ $\max(\frac{L_2}{R}, \kappa_A)/L_k$ & $\le 1.8950$ ($\frac{3}{2}$ if $S_A$ unram.) & $= \mathbf{3/2}$ (exact) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:unitarity}}{Theorem 1.1} and Contrast with the Signature Wall}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unitarity}]
+Let $K$ be any totally real number field of degree $d \ge 1$ and $A, X, K_{\mathrm{rem}} \in \OO_K \setminus \{0\}$
+satisfy $A = X^2 + K_{\mathrm{rem}}$ together with~\eqref{eq:unitarity-cond}.
+
+\textbf{Part (1).}
+At every real embedding $\iota_j$ ($j = 1, \dots, d$), the unitarity condition~\eqref{eq:unitarity-cond}
+implies $0 < \iota_j(X)^2 < \iota_j(A)$ and $0 < \iota_j(K_{\mathrm{rem}}) = \iota_j(A) - \iota_j(X)^2 < \iota_j(A)$,
+so $\max(|\iota_j A|, |\iota_j X^2|, |\iota_j K_{\mathrm{rem}}|) = \iota_j(A)$. Consequently, the
+archimedean deficit vanishes identically:
+\[
+ \Delta_\infty(A) \;:=\; \frac{1}{d}\sum_{j=1}^{d}\log\frac{\max\bigl(|\iota_j A|, |\iota_j X^2|, |\iota_j K_{\mathrm{rem}}|\bigr)}{|\iota_j A|} \;=\; 0.
+\]
+By the product formula, $\frac{1}{d}\sum_{j=1}^d \log|\iota_j A| = \frac{1}{d}\log\Nm(A) = \sum_{v \nmid \infty} n_v \nu_v(A)$,
+while $\sum_{v \nmid \infty} n_v \mu_v = \frac{1}{d}\log\Nm(\ggid)$ for $\ggid = (A, X^2, K_{\mathrm{rem}})$
+(with $\mu_v = \min(\nu_v(A), \nu_v(X^2), \nu_v(K_{\mathrm{rem}})) = \nu_v(\ggid)$). Subtracting yields
+\[
+ h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr)
+ \;=\; \frac{1}{d}\log\Nm(A) - \frac{1}{d}\log\Nm(\ggid)
+ \;=\; \sum_{v \nmid \infty} n_v\,\nutilde_v(A),
+\]
+requiring no assumption that $\ggid$ is principal.
+
+\textbf{Part (2).}
+By Proposition~\ref{prop:zero-real-marks}, the degree-$12$ fibre $f_{X_0(8)}(u) = K_{\mathrm{rem}}/A$
+has zero real roots under every $\iota_j$, hence zero $\Q$-rational marks. Applying the master
+spectral inequality~\eqref{eq:master-ATG} together with Proposition~\ref{prop:fibre-height}(1)
+gives
+\begin{equation}\label{eq:thm1-step1}
+ \sum_{v \nmid \infty} n_v\,\overline{g_v}\,\log p_v
+ \;\le\; \frac{1}{12}\,h\bigl([A : X^2 : K_{\mathrm{rem}}]\bigr) + \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a).
+\end{equation}
+We bound the left-hand side from below using Lemma~\ref{lem:local-universal} at every finite place
+$v \mid \pp \mid q$:
+\begin{itemize}
+ \item For $v \mid \pp \in S_A$ (good prime $q \ge 5$ with $\widetilde{\vv}_\pp(A) > 0$): by
+       Lemma~\ref{lem:local-universal}(2),
+       \[
+        n_v\,\overline{g_v}\,\log q
+        \;\ge\; \rate_\infty\,n_v\,\nutilde_v(A) - \kappa_A\,n_v\,\ell_K(v)\log q
+                - \kappa_A\cdot\frac{1}{d}\log\Nm(\pp).
+       \]
+ \item For $v \mid \pp \nmid 6$ with $\widetilde{\vv}_\pp(A) = 0$: let $\ggid_{\mathrm{odd}}$ denote
+       the product of those primes $\pp \nmid 6$ where $\widetilde{\vv}_\pp(A) = \widetilde{\vv}_\pp(K_{\mathrm{rem}}) = 0$
+       and $\widetilde{\vv}_\pp(X^2) = 1$ (which forces $\vv_\pp(\ggid) \ge 1$ odd, so
+       $\ggid_{\mathrm{odd}} \mid \ggid$ and $\Nm(\ggid_{\mathrm{odd}}) \le \Nm(\ggid)$). By
+       Lemma~\ref{lem:local-universal}(1),
+       \[
+        n_v\,\overline{g_v}\,\log q
+        \;\ge\; -\frac{L_2}{R}\,n_v\,\ell_K(v)\log q
+                - L_k\cdot\frac{1}{d}\log\Nm(\pp)\cdot\mathbf{1}_{\{1 \le \widetilde{\vv}_\pp(K_{\mathrm{rem}}) \le 2\}}
+                - \frac{3}{4}\,L_k\cdot\frac{1}{d}\log\Nm(\pp)\cdot\mathbf{1}_{\{\pp \mid \ggid_{\mathrm{odd}}\}}.
+       \]
+ \item For $v \mid 2$ and $v \mid 3$ (assuming $\widetilde{\vv}_\pp(A) = 0$): by
+       Lemma~\ref{lem:local-universal}(3),
+       \[
+        n_v\,\overline{g_v}\,\log q
+        \;\ge\; -\frac{L_2}{R}\,n_v\,\ell_K(v)\log q - \frac{L_2}{R}\,\tau_q\,n_v\log q,
+       \]
+       and summing over $v \mid q$ uses $\sum_{v \mid q} n_v = 1$ (eliminating any factor of $d$!).
+\end{itemize}
+Because $\widetilde{\vv}_\pp(A) = 0$ for all $\pp \mid 6$, we have
+$\sum_{v \in S_A} n_v \nutilde_v(A) = \sum_{v \nmid \infty} n_v \nutilde_v(A) = h([A : X^2 : K_{\mathrm{rem}}])$
+by Part~(1). Summing over all $v \nmid \infty$, substituting into~\eqref{eq:thm1-step1}, using the
+different--discriminant identity~\eqref{eq:diff-disc-sum} with
+$\kappa_{\mathrm{disc}} L_k = \max(\frac{L_2}{R}, \kappa_A)$ (and $\kappa_{\mathrm{disc}} L_k = \frac{L_2}{R} = \frac{3}{2}L_k$
+whenever every $\pp \in S_A$ is unramified, since then $\ell_K(v) = 0$ for all $v \in S_A$!), and
+rearranging the margin $\marg_\infty = \rate_\infty - \frac{1}{12} > 0$ yields
+\begin{align*}
+ \marg_\infty\Bigl(\frac{1}{d}\log\Nm(A) - \frac{1}{d}\log\Nm(\ggid)\Bigr)
+ &\;\le\; \frac{L_k}{d}\log\rad_3^*(K_{\mathrm{rem}}\ggid^{-1})
+          + \frac{3}{4}\frac{L_k}{d}\log\Nm(\ggid_{\mathrm{odd}})
+          + \frac{\kappa_A}{d}\sum_{\pp \in S_A} \log\Nm(\pp) \\
+ &\qquad + \kappa_{\mathrm{disc}} L_k\,D_K
+          + \Bigl(\mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a) + \frac{L_2}{R}\bigl(\tfrac{31}{8}\log 2 + \tfrac{23}{12}\log 3\bigr)\Bigr).
+\end{align*}
+Define $C_0 := \frac{1}{L_k}\bigl(\mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a) + \frac{L_2}{R}(\frac{31}{8}\log 2 + \frac{23}{12}\log 3)\bigr)$,
+which \lident{verify_quantum_gates.py} (Part~3) certifies as $C_0 \le 8.5000$ (Profile~A) and
+$C_0 \le 7.6080$ (Profile~B). Multiplying by $d / L_k$, recalling $\delta = \marg_\infty / L_k$,
+and using $\log\Nm(\ggid_{\mathrm{odd}}) \le \log\Nm(\ggid)$ gives
+\[
+ \delta\log\Nm(A) - C_0 d - \kappa_{\mathrm{disc}}\log|\Disc(K)| - \frac{\kappa_A}{L_k}\sum_{\pp \in S_A}\log\Nm(\pp)
+ \;\le\; \log\rad_3^*(K_{\mathrm{rem}}\ggid^{-1}) + \Bigl(\delta + \frac{3}{4}\Bigr)\log\Nm(\ggid).
+\]
+Crucially, for both profiles we have $\delta < 0.073 < \frac{1}{4}$, so $\delta + \frac{3}{4} < 1$!
+Since $\Nm(\ggid) \ge 1$ ($\log\Nm(\ggid) \ge 0$), we obtain
+\[
+ \log\rad_3^*(K_{\mathrm{rem}}\ggid^{-1}) + \Bigl(\delta + \frac{3}{4}\Bigr)\log\Nm(\ggid)
+ \;\le\; \log\bigl(\Nm(\ggid)\cdot\rad_3^*(K_{\mathrm{rem}}\ggid^{-1})\bigr)
+ \;\le\; \log\Nm(K_{\mathrm{rem}}).
+\]
+Exponentiating proves~\eqref{eq:thm1-norm}. Notice how the odd-gcd tame quadratic loss
+$\frac{3}{4}\log\Nm(\ggid_{\mathrm{odd}})$ is \emph{completely absorbed} by the $(1 - \delta)\log\Nm(\ggid)$
+surplus!
+
+\textbf{Part (3).}
+Because $0 < \iota_j(K_{\mathrm{rem}}) < \iota_j(A)$ for every $j = 2, \dots, d$, we have
+$0 < \prod_{j=2}^d \iota_j(K_{\mathrm{rem}}) < \prod_{j=2}^d \iota_j(A)$, whence
+\[
+ \frac{\iota_1(K_{\mathrm{rem}})}{\iota_1(A)}
+ \;=\; \frac{\iota_1(K_{\mathrm{rem}})\prod_{j=2}^d \iota_j(K_{\mathrm{rem}})}{\iota_1(A)\prod_{j=2}^d \iota_j(K_{\mathrm{rem}})}
+ \;>\; \frac{\Nm(K_{\mathrm{rem}})}{\iota_1(A)\prod_{j=2}^d \iota_j(A)}
+ \;=\; \frac{\Nm(K_{\mathrm{rem}})}{\Nm(A)},
+\]
+establishing~\eqref{eq:norm-to-dist} and completing the proof of Theorem~\ref{thm:unitarity}.
+\end{proof}
+
+\begin{remark}[Sharp Contrast with the $r_1 + r_2 = 2$ Signature Wall]\label{rem:sig-wall}
+For \emph{general} (non-unitary) three-term equations $A + B + C = 0$ over a number field $K$ with
+$r_1 + r_2 \ge 3$ infinite places, the archimedean deficit $\Delta_\infty(A)$ cannot be bounded by
+any universal constant: for any integer $M \ge 5$, the totally real cubic polynomial
+\[
+ f_M(x) \;=\; x^3 - M x^2 + (M - 1)x + 1
+\]
+satisfies $f_M(-1) = -2M + 1 < 0 < f_M(0) = 1$, $f_M(1) = 1 > 0 > f_M(2) = -2M + 7$, and
+$f_M(M - 2) = -M^2 + 5M - 5 < 0 < f_M(M - 1) = 1$, hence has three real roots
+$r_1 \in (-1, 0)$, $r_2 \in (1, 2)$, $r_3 \in (M - 2, M - 1)$ (verified in
+\lident{verify_quantum_gates.py}, Part~3). Setting $A = r$, $B = 1 - r$, $C = -1$ gives
+$A + B + C = 0$ with $A, B, C \in \OO_K^\times$ (every finite valuation vanishes), yet the
+three signs of $(A, B, C)$ permute across the three embeddings so that
+$\min(\Delta_\infty(A), \Delta_\infty(B), \Delta_\infty(C)) \to +\infty$ as $M \to \infty$!
+Quantum unitarity ($U^* U = I$) and total definiteness of quaternion algebras enforce the
+simultaneous positivity $0 < \iota_j(X)^2 < \iota_j(A)$ across all $d$ real embeddings, eliminating
+this obstruction identically in every degree $d \ge 1$---as demonstrated concretely by our degree-$3$
+cubic $m$-qutrit Clifford+$T$+CSUM theorem (Theorem~\ref{thm:GoldenPU3}(4)) in
+Section~\ref{sec:GoldenPU3}.
+\end{remark}
+
+% ==============================================================================
+\section{LPS / Clifford+\texorpdfstring{$V$}{V} Gate Groups, Uniform-in-\texorpdfstring{$p$}{p} Bounds, and Bourgain--Gamburd Flattening (Proof of \texorpdfstring{Theorem~\ref{thm:LPS}}{Theorem 1.2})}\label{sec:LPS}
+% ==============================================================================
+
+\subsection{Metric Equivalence Lemma on \texorpdfstring{$\PU(2)$}{PU(2)} and \texorpdfstring{$\SO(3)$}{SO(3)}}
+
+\begin{lemma}[Metrics on $\SU(2)$, $\PU(2)$, and $\SO(3)$]\label{lem:pu2-metrics}
+Let $U \in \SU(2)$ correspond to the unit quaternion
+$q = \frac{1}{\sqrt{N}}(x + y\mathbf{i} + u\mathbf{j} + v\mathbf{k})$ with
+$c := \frac{|x|}{\sqrt{N}} = \frac{|\Tr(U)|}{2} = \cos(\theta/2) \in [0, 1]$ (where $\theta \in [0, \pi]$
+is the rotation angle of $R_U \in \SO(3)$). Define the projective, operator, and Frobenius distances
+to the identity in $\PU(2) = \SU(2)/\{\pm I\}$ by
+\[
+ d_{\proj}(U, I) := \sqrt{1 - c^2}, \qquad
+ d_{\op}(U, I) := \min_{\epsilon \in \{\pm 1\}} \|U - \epsilon I\|_{\op}, \qquad
+ d_F(U, I) := \min_{\epsilon \in \{\pm 1\}} \|U - \epsilon I\|_F.
+\]
+Then $d_{\proj}(U, I) = \sqrt{(N - x^2)/N} = \sin(\theta/2)$, $\|R_U - I_3\|_{\op} = 2\sin(\theta/2) = 2\,d_{\proj}(U, I)$,
+$\theta \ge 2\,d_{\proj}(U, I)$, and
+\[
+ d_{\proj}(U, I) \;\le\; d_{\op}(U, I) \;=\; \frac{1}{\sqrt{2}}\,d_F(U, I) \;=\; \sqrt{2(1 - c)} \;\le\; \sqrt{2}\,d_{\proj}(U, I).
+\]
+\end{lemma}
+
+\begin{proof}
+The eigenvalues of $U \in \SU(2)$ are $e^{\pm i\theta/2}$ with $\cos(\theta/2) = \pm c$. Choosing
+the sign $\epsilon$ so $\epsilon\Tr(U) = 2c \ge 0$ gives
+$\|U - \epsilon I\|_{\op} = |e^{i\theta/2} - 1| = 2\sin(\theta/4) = \sqrt{2(1 - c)}$ and
+$\|U - \epsilon I\|_F = \sqrt{2}\,|e^{i\theta/2} - 1| = \sqrt{2}\,d_{\op}(U, I)$. Since
+$1 \le 1 + c \le 2$, we have $\frac{1 - c^2}{2} \le 1 - c \le 1 - c^2$, whence
+$\sqrt{1 - c^2} \le \sqrt{2(1 - c)} \le \sqrt{2}\sqrt{1 - c^2}$. In $\SO(3)$, the eigenvalues of
+$R_U$ are $1, e^{\pm i\theta}$, giving $\|R_U - I_3\|_{\op} = |e^{i\theta} - 1| = 2\sin(\theta/2) = 2\,d_{\proj}(U, I)$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:LPS}(1)}{Theorem 1.2(1)}: Sharp Separation for All \texorpdfstring{$p \ge 5$}{p >= 5}, All \texorpdfstring{$n \ge 1$}{n >= 1}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:LPS}(1)]
+Let $p \ge 5$ be prime, $n \ge 1$, and $x \in \Z$ satisfy $0 \le x^2 < p^n$. If $x = 0$, then
+$p^n - x^2 = p^n$ and $d_{\proj}(w, I) = 1$, exceeding all stated bounds trivially. Assume
+$1 \le x^2 < p^n$, and write $p^r \parallel x$ ($r \ge 0$, so $2r < n$). Setting $A = p^n$,
+$X = x$, and $K_{\mathrm{rem}} = p^n - x^2 \ge 1$ over $K = \Q$ ($d = 1$, $|\Disc(\Q)| = 1$) gives
+$\ggid = (p^{2r})$, $S_A = \{p\}$, and $0 < X^2 < A$ (unitary regime). Applying
+Theorem~\ref{thm:unitarity}(2) directly yields
+\[
+ p^n - x^2 \;\ge\; p^{2r}\rad_3^*\!\left(\frac{p^n - x^2}{p^{2r}}\right)
+ \;\ge\; e^{-C_0}\,p^{-\kappa_A / L_k}\,p^{\delta n},
+\]
+where exact $96$-bit interval arithmetic (\lident{verify_quantum_gates.py}, Part~3) certifies:
+\begin{itemize}
+ \item \emph{Profile~A:} $C_0 \le 8.5000$, $c_{\mathrm{rad}} := e^{-C_0} \ge 2.034 \times 10^{-4}$,
+       $\sqrt{c_{\mathrm{rad}}} \ge 1.426 \times 10^{-2}$, $\kappa_A/L_k \le 1.8950$, and
+       $\delta_A \ge 0.072968$;
+ \item \emph{Profile~B:} $C_0 \le 7.6080$, $c_{\mathrm{rad}} := e^{-C_0} \ge 4.964 \times 10^{-4}$,
+       $\sqrt{c_{\mathrm{rad}}} \ge 2.228 \times 10^{-2}$, $\kappa_A/L_k = 1.5000$, and
+       $\delta_B \ge 0.047131$.
+\end{itemize}
+(Note that Lemma~\ref{lem:local-universal}(2) already covers \emph{all} $m = n - 2r \ge 1$ via
+the piecewise-linear bound~\eqref{eq:good-active-all-m}; in addition, for $n - 2r \in \{1, 2, 3\}$
+we even have $3\delta < \kappa_A / L_k$ and $c_{\mathrm{rad}} < 1$, so the bound holds trivially
+since $K_{\mathrm{rem}}/p^{2r} \ge 1$!) Taking square roots of $(p^n - x^2)/p^n$ gives the
+$d_{\proj}(w, I)$ bounds. Specializing to Clifford+$V$ ($p = 5$) and certifying
+$c_{\mathrm{rad}, 5} = \exp(-(C_{\Q}^{[0,1]} + \kappa_A\log 5)/L_k)$ directly in \texttt{QInt}
+yields $|5^n - x^2| \ge 9.637 \times 10^{-6}\cdot 5^{0.072968 n}$ and
+$d_{\proj}(w, I) \ge 3.104 \times 10^{-3}\cdot 5^{-0.463516 n}$ (Profile~A; and
+$4.440 \times 10^{-5}\cdot 5^{0.047131 n}$, $6.663 \times 10^{-3}\cdot 5^{-0.476435 n}$ under
+Profile~B).
+
+Finally, for the all-signs extension $x^2 \neq p^n$ ($x \ge 1$): if $x^2 > p^n$ and $2r > n$
+(where $p^r \parallel x$), then $x^2 - p^n = p^n(p^{2r - n} x_0^2 - 1) \ge p^n(p - 1) > p^{\delta n}$
+trivially. If $x^2 > p^n$ and $2r < n$, then $K_{\mathrm{rem}} = p^n - x^2 < 0$ gives
+$t = K_{\mathrm{rem}}/A \in (-\infty, 0)$, so Proposition~\ref{prop:zero-real-marks} still
+guarantees zero real marks, and replacing $\mathcal{R}_{X_0(8)}^{[0,1]}$ by
+$\mathcal{R}_{X_0(8)}^{(-\infty,1]} < 0.594254$ (Proposition~\ref{prop:fibre-height}(2)) certifies
+$c_{\mathrm{rad}}^{\mathrm{all}} \ge 1.722 \times 10^{-4}$ (Profile~A) and
+$\ge 4.564 \times 10^{-4}$ (Profile~B).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:LPS}(2)}{Theorem 1.2(2)}: Zero-\texorpdfstring{$p$}{p}-Dependence Uniform Bounds}
+
+The $p^{-\kappa_A/L_k}$ prefactor in Theorem~\ref{thm:LPS}(1) comes solely from absorbing the
+fixed $-1$ offset in $d_0 = \frac{n}{4} - 1$ and $d_1 = \frac{n}{2} - 1$ into a constant loss at
+$p$. Once $n \ge n_0$ is moderately large ($n_0 \ge 10$), we can instead absorb the $-1$ offset
+directly into the \emph{slope} by evaluating the exact finite-$n_0$ flag gains
+$g(\frac{n_0}{4}, \frac{n_0}{4} - 1; 0; w_4)$ and $g(\frac{n_0}{2}, \frac{n_0}{2} - 1; \frac{1}{2}\log 2; w_2)$,
+eliminating the $p$-dependence in the prefactor \emph{completely}!
+
+\begin{proof}[Proof of Theorem~\ref{thm:LPS}(2)]
+Fix a threshold $n_0$ and rational weights $(w_4, w_2)$ from Table~\ref{tab:uniform-p}. Set
+\[
+ r(n_0) \;:=\; \frac{\frac{2}{3}\,g\bigl(\frac{n_0}{4}, \frac{n_0}{4}-1; 0; w_4\bigr)
+                     + \frac{1}{3}\,g\bigl(\frac{n_0}{2}, \frac{n_0}{2}-1; \frac{1}{2}\log 2; w_2\bigr)}{n_0},
+ \qquad
+ m(n_0) := r(n_0) - \frac{1}{12}, \qquad
+ \delta(n_0) := \frac{m(n_0)}{L_k}.
+\]
+Suppose first that $p \nmid x$ and $n \ge n_0$. At the place $p$, using the additive decomposition
+$(\frac{n}{4}, \frac{n}{4} - 1) = (\frac{n_0}{4}, \frac{n_0}{4} - 1) + \frac{n - n_0}{4}(1, 1)$
+(and similarly at $\pm 1$), superadditivity of $g$ together with the certified strict inequality
+$\rate_\infty > r(n_0)$ (verified in \lident{verify_quantum_gates.py}, Part~3) yields
+\[
+ \overline{g_p} \;\ge\; n_0\,r(n_0) + (n - n_0)\,\rate_\infty \;>\; n\,r(n_0) \qquad (\forall\, n \ge n_0).
+\]
+Substituting $\overline{g_p} \ge n\,r(n_0)$ into~\eqref{eq:thm1-step1} gives \emph{zero} extra
+$\log p$ penalty:
+\[
+ p^n - x^2 \;\ge\; \rad_3^*(p^n - x^2) \;\ge\; c_{\mathrm{rad}}\,p^{\delta(n_0)\,n}, \qquad
+ d_{\proj}(w, I) \;\ge\; \sqrt{c_{\mathrm{rad}}}\,p^{-\frac{1 - \delta(n_0)}{2}\,n},
+\]
+with $p$-independent constant $\sqrt{c_{\mathrm{rad}}} \ge 1.426 \times 10^{-2}$ (Profile~A) or
+$\ge 2.228 \times 10^{-2}$ (Profile~B).
+
+Now drop the coprimality assumption: suppose $p^r \parallel x$ with $r \ge 1$ and $n = n' + 2r \ge n_0$
+($1 \le n' < n$, $p \nmid x_0$ where $x = p^r x_0$). Then $p^n - x^2 = p^{2r}(p^{n'} - x_0^2)$.
+\begin{itemize}
+ \item If $n' \ge n_0$: applying the primitive bound to $p^{n'} - x_0^2$ gives
+       $p^n - x^2 \ge p^{2r}\cdot c_{\mathrm{rad}}\,p^{\delta(n_0) n'} \ge c_{\mathrm{rad}}\,p^{\delta(n_0)(n' + 2r)}$
+       since $2 > 2\delta(n_0)$.
+ \item If $1 \le n' < n_0$: then $r \ge r_{\min}(n') := \max\bigl(1, \lceil (n_0 - n')/2 \rceil\bigr)$.
+       Using the trivial bound $p^{n'} - x_0^2 \ge 1$ gives $p^n - x^2 \ge p^{2r}$ (and for
+       $n' \ge 4$, Part~(1) also gives $p^n - x^2 \ge c_{\mathrm{rad}}\,p^{2r + \delta n' - \kappa_A/L_k}$).
+       Because $2 > 2\delta(n_0)$, the worst case occurs at $r = r_{\min}(n')$, i.e.,
+       $n_{\mathrm{test}} = n' + 2 r_{\min}(n')$, where exact \texttt{QInt} verification in
+       \lident{verify_quantum_gates.py} (Part~3) confirms
+       \[
+        \max\!\left(2 r_{\min}(n'),\; 2 r_{\min}(n') + n'\delta - \frac{\kappa_A}{L_k}\right)
+        \;\ge\; n_{\mathrm{test}}\,\delta(n_0)
+       \]
+       for \emph{every} $1 \le n' < n_0$ across all entries of Table~\ref{tab:uniform-p}! Since
+       $c_{\mathrm{rad}} < 1$, this yields $p^n - x^2 \ge c_{\mathrm{rad}}\,p^{\delta(n_0) n}$
+       unconditionally with no coprimality hypothesis.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:LPS}(2).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified zero-$p$-dependence uniform bounds $d_{\proj}(w, I) \ge c_{\mathrm{dist}}\,p^{-\frac{1-\delta(n_0)}{2} n}$
+for \emph{all} primes $p \ge 5$, \emph{all} $n \ge n_0$, with no coprimality assumption
+($c_{\mathrm{dist}} = 1.426 \times 10^{-2}$ for Profile~A and $2.228 \times 10^{-2}$ for Profile~B).}
+\label{tab:uniform-p}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Profile & Threshold $n_0$ & Certified weights $(w_4, w_2)$ & $\delta(n_0) \ge$ & $\beta(n_0) \le$ & $\PU(2)$ exp.\ $\frac{1-\delta(n_0)}{2} \le$ \\ \midrule
+B & $n \ge 10$ & $(1.3229,\, 2.3784)$ & $0.00362$ & $275.88$ & $0.49819$ \\
+B & $n \ge 11$ & $(1.4790,\, 2.6257)$ & $0.01141$ & $87.58$  & $0.49430$ \\
+B & $n \ge 13$ & $(1.7854,\, 3.1181)$ & $0.02178$ & $45.90$  & $0.48911$ \\
+B & $n \ge 15$ & $(2.0867,\, 3.6087)$ & $0.02820$ & $35.47$  & $0.48590$ \\
+B & $n \ge 25$ & $(3.5620,\, 6.0492)$ & $0.04038$ & $24.77$  & $0.47981$ \\
+B & $n \ge 50$ & $(7.1937,\, 12.1276)$ & $0.04545$ & $22.01$ & $0.47728$ \\ \midrule
+A & $n \ge 11$ & $(1.7254,\, 2.2964)$ & $0.00589$ & $169.54$ & $0.49706$ \\
+A & $n \ge 13$ & $(1.9630,\, 2.8067)$ & $0.01947$ & $51.35$  & $0.49027$ \\
+A & $n \ge 15$ & $(2.1939,\, 3.3170)$ & $0.02942$ & $33.99$  & $0.48529$ \\
+A & $n \ge 25$ & $(3.3486,\, 5.6294)$ & $0.05442$ & $18.38$  & $0.47279$ \\
+A & $n \ge 50$ & $(6.6945,\, 11.2860)$ & $0.06833$ & $14.64$ & $0.46584$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Complete Status of Small $n < 10$ Uniformly in $p$]\label{rem:small-n}
+For completeness, we record the exact status of a $p$-independent constant as $p \to \infty$ for
+$1 \le n \le 9$:
+\begin{itemize}
+ \item \emph{All even $n = 2k \ge 2$:} Elementary factorization gives
+       $p^{2k} - x^2 = (p^k - |x|)(p^k + |x|) \ge 2 p^k - 1 > p^{0.5 n}$, beating Liouville
+       trivially ($d_{\proj}(w, I) > p^{-0.25 n}$).
+ \item \emph{Cubes $n \in \{3, 9\}$:} Writing $p^n = (p^{n/3})^3$, effective Hall's conjecture
+       via a single degree-$24$ Belyi cover yields $|p^n - x^2| > \frac{1}{2118}\,p^{0.02056\,n}$
+       uniformly for all $p \ge 5$ (and even for all $n \equiv 0 \pmod 3$).
+ \item \emph{Length $n = 1$:} No $p$-independent sub-Liouville bound exists, since primes of the
+       form $p = m^2 + 1$ (e.g.\ $p = 5, 17, 37, 101, \dots$) attain $p^1 - m^2 = 1$.
+ \item \emph{Lengths $n \in \{5, 7\}$:} For every \emph{fixed} prime $p \ge 5$ (such as
+       Clifford+$V$ at $p = 5$), Theorem~\ref{thm:LPS}(1) already covers \emph{all} $n \ge 1$
+       unconditionally; only a $p$-independent prefactor as $p \to \infty$ remains open at
+       $n \in \{5, 7\}$.
+\end{itemize}
+\end{remark}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:LPS}(3)--(4)}{Theorem 1.2(3)-(4)}: Multi-Prime \texorpdfstring{$\Gamma_S$}{Gamma\_S} and Bourgain--Gamburd Lift}
+
+\begin{proof}[Proof of Theorem~\ref{thm:LPS}(3)--(4)]
+\textbf{Part (3).}
+For a non-identity word $w \in \Gamma_S$ represented by a quaternion of norm
+$A = u_S = \prod_{q \in S} q^{e_q}$ ($S \subset \{q \ge 5\}$) with scalar part $X \in \Z$
+($0 \le X^2 < u_S$), applying Theorem~\ref{thm:unitarity}(2) over $K = \Q$ with $S_A \subseteq S$
+gives $u_S - X^2 \ge c_{\mathrm{rad}}\bigl(\prod_{q \in S} q\bigr)^{-\kappa_A / L_k} u_S^\delta$,
+and taking square roots of $(u_S - X^2)/u_S$ proves Part~(3) with zero dependence on $|S|$ or the
+exponents $e_q$.
+
+\textbf{Part (4).}
+Let $B_m \subset \Gamma_p$ be the full ball of reduced words of length $\le m$ in the free group
+$\Gamma_p$ on $(p + 1)/2$ generators (of degree $p + 1$ in the Cayley tree), so
+$|B_m| = 1 + \frac{p+1}{p-1}(p^m - 1) \ge p^m$. For any two distinct words $w_1 \neq w_2 \in B_m$,
+the quotient $w := w_1 w_2^{-1} \in \Gamma_p \setminus \{I\}$ has reduced word length
+$1 \le n \le 2m$ (crucially, if $w_1$ and $w_2$ have opposite parity, $n$ is \emph{odd}, up to
+$2m - 1$, where even-length factorization fails!). By right-invariance of $d_{\proj}$ on $\PU(2)$
+and Theorem~\ref{thm:LPS}(1) (Profile~A),
+\[
+ d_{\proj}(w_1, w_2) \;=\; d_{\proj}(w_1 w_2^{-1}, I)
+ \;\ge\; c_p\,p^{-0.463516\,n}
+ \;\ge\; c_p\,p^{-0.927032\,m},
+\]
+where $c_p := 1.426 \times 10^{-2}\,p^{-0.9475}$. Setting
+$\delta_m := \frac{1}{2}\,c_p\,p^{-0.927032\,m}$, the triangle inequality guarantees that every
+projective ball $B(g, \delta_m) \subset \PU(2)$ contains \emph{at most one} element of $B_m$.
+Since $p^m = (\frac{2\delta_m}{c_p})^{-1/0.927032}$ and $1/0.927032 > 1.07871$, the uniform
+probability measure $\sigma_m$ on $B_m$ satisfies
+\[
+ \sup_{g \in \PU(2)} \sigma_m\bigl(B(g, \delta_m)\bigr)
+ \;\le\; \frac{1}{|B_m|} \;\le\; p^{-m}
+ \;\le\; \Bigl(\frac{c_p}{2}\Bigr)^{-1.07872}\,\delta_m^{\,\mathbf{1.07871}},
+\]
+lifting the initial non-concentration exponent strictly above $1$ from $1.0000$ to $1.07871$
+(and under Profile~B, to $1/0.952869 > 1.04946$).
+\end{proof}
+
+\begin{remark}[Exact Sphere $S_m$ vs.\ Full Ball $B_m$ Distinction in Bourgain--Gamburd]\label{rem:sphere-vs-ball}
+It is worth highlighting an important structural subtlety on the free LPS group $\Gamma_p$:
+because the Cayley graph of a free group is \emph{bipartite}, any two words $w_1, w_2$ on the
+\emph{fixed-length sphere} $S_m \subset \Gamma_p$ have the same parity, so their quotient
+$w_1 w_2^{-1}$ always has \emph{even} length $2r \le 2m$, where elementary factorization
+$p^{2r} - x^2 = (p^r - |x|)(p^r + |x|) \ge 2p^r - 1$ already yields separation $\gg p^{-m/2}$
+and sphere flattening exponent $\kappa_0 = 2$. By contrast, the \emph{full ball} $B_m$ and any
+\emph{lazy random walk} $\nu^{*m}$ contain words of both parities, where opposite-parity quotients
+hit odd lengths $2m - 1$ and suffer the full Liouville trap $\kappa_0 = 1.0000$; Theorem~\ref{thm:LPS}(4)
+strictly lifts this full-ball / lazy-walk exponent above $1$ to $1.07871$. Even more remarkably,
+for single-qubit Clifford+$T$ (Theorem~\ref{thm:CliffordT}A below), the Cayley graph is
+\emph{non-bipartite} and the Pell-unit trap affects \emph{both} parities, so Theorem~\ref{thm:CliffordT}A
+lifts Clifford+$T$'s Bourgain--Gamburd flattening dimension from $1.0000$ to $1.07871$ on
+\emph{both} the sphere $S_t$ and the ball $B_t$!
+\end{remark}
+
+% ==============================================================================
+\section{Single-Qubit Clifford+\texorpdfstring{$T$}{T} in Exact \texorpdfstring{$T$}{T}-Count and \texorpdfstring{$m$}{m}-Qubit Clifford+\texorpdfstring{$T$}{T}+CNOT (Proof of \texorpdfstring{Theorem~\ref{thm:CliffordT}}{Theorem 1.3})}\label{sec:CliffordT}
+% ==============================================================================
+
+\subsection{\texorpdfstring{Theorem~\ref{thm:CliffordT}A}{Theorem 1.3A}: Single-Qubit Clifford+\texorpdfstring{$T$}{T} via the Maximal Order \texorpdfstring{$\OO_{2O}$}{O\_2O}}
+
+A subtle arithmetic pitfall arises if one analyzes single-qubit Clifford+$T$ naively through its
+$2 \times 2$ matrix representation in $M_2(\Z[\zeta_8, 1/\sqrt{2}])$~\cite{KMM2013}: a circuit of
+$T$-count $t$ has smallest denominator exponent $s = \sde_{\sqrt{2}}(U) = \lfloor t/2 \rfloor + 1$,
+so working with the rational denominator $A = 2^{s + 3} \approx 2^{t/2}$ over $\Q(\sqrt{2})$ yields
+$\Nm_{\Q(\sqrt{2})/\Q}(A) = 2^{2s + 6} \approx 2^t$, giving an operator-norm Liouville baseline of
+$2^{-t}$ (or $2^{-0.927 t}$ after ATG)---which is \emph{worse} than the true quaternion Liouville
+barrier $\frac{1}{4}\cdot 2^{-0.5000 t}$!
+
+The resolution is to work directly in the \emph{maximal octahedral quaternion order}
+$\OO_{2O} \subset B := (-1, -1)/\Q(\sqrt{2})$ of Parzanchevski--Sarnak~\cite{ParzanchevskiSarnak2018}
+(the arithmetic home of single-qubit Clifford+$T$). Specifically, $K = \Q(\sqrt{2})$ has ring of
+integers $\OO_K = \Z[\sqrt{2}]$, discriminant $\Disc(K) = 8$, unique ramified prime
+$\pp_2 = (\sqrt{2})$ above $2$ ($e_0 = 2$, $\Nm(\pp_2) = 2$, $\ell_K(2) = \frac{3}{2}$,
+$h_K(2) = 2$), inert prime $3$ ($\ell_K(3) = 0$), and all primes $q \ge 5$ unramified. The
+binary octahedral group $2O \subset \OO_{2O}^\times$ of order $48$ (projectively the $24$-element
+single-qubit Clifford group $S_4$) is generated by the norm-$1$ elements
+\[
+ \alpha_H \;=\; \frac{\sqrt{2}(\mathbf{i} + \mathbf{j})}{2}, \qquad
+ \alpha_S \;=\; \frac{\sqrt{2}(1 + \mathbf{k})}{2}
+ \qquad \bigl(\Nrd(\alpha_H) = \Nrd(\alpha_S) = 1\bigr),
+\]
+while the $T$-gate $T = \operatorname{diag}(1, \zeta_8) \sim \operatorname{diag}(\zeta_8^{-1}, \zeta_8)$
+is represented in $\OO_{2O}$ by the element
+\[
+ \alpha_T \;:=\; \frac{(2 + \sqrt{2}) + \sqrt{2}\,\mathbf{k}}{2} \;\in\; \OO_{2O},
+\]
+whose reduced norm is the totally positive prime element
+\[
+ \Nrd(\alpha_T) \;=\; \frac{(2 + \sqrt{2})^2 + 2}{4} \;=\; 2 + \sqrt{2} \;\in\; \Z[\sqrt{2}]^+,
+ \qquad \Nm_{\Q(\sqrt{2})/\Q}(2 + \sqrt{2}) \;=\; 4 - 2 \;=\; \mathbf{2}
+\]
+(NOT $4$!). Because $\OO_{2O}$ is a maximal order in $(-1, -1)/\Q(\sqrt{2})$ containing
+$\frac{1}{2}\Z[\sqrt{2}][1, \mathbf{i}, \mathbf{j}, \mathbf{k}]$, every single-qubit Clifford+$T$
+unitary $U \neq \pm I$ of exact $T$-count $t \ge 1$ is represented in $\PU(2)$ by an element
+$\alpha \in \OO_{2O}$ (a product of $t$ copies of $\alpha_T$ interleaved with elements of $2O$)
+with reduced norm $\Nrd(\alpha) = (2 + \sqrt{2})^t$, and with $2\alpha \in \Z[\sqrt{2}]^4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:CliffordT}A]
+Let $U \in \langle H, S, T \rangle$ have exact $T$-count $t \ge 1$ and $U \notin \U(1)\cdot I$,
+represented by $\alpha \in \OO_{2O}$ with $\Nrd(\alpha) = (2 + \sqrt{2})^t$. Set
+\[
+ A \;:=\; 4\,\Nrd(\alpha) \;=\; 4(2 + \sqrt{2})^t \;\in\; \Z[\sqrt{2}]^+, \qquad
+ X \;:=\; \Trd(\alpha) \;\in\; \Z[\sqrt{2}], \qquad
+ K_{\mathrm{rem}} \;:=\; A - X^2 \;\in\; \Z[\sqrt{2}].
+\]
+Writing $2\alpha = X + Y\mathbf{i} + U_0\mathbf{j} + V_0\mathbf{k}$ with $X, Y, U_0, V_0 \in \Z[\sqrt{2}]$,
+we have $K_{\mathrm{rem}} = Y^2 + U_0^2 + V_0^2$. Because $U \notin \U(1)\cdot I$, at least one of
+$Y, U_0, V_0$ is nonzero, so $\iota_j(K_{\mathrm{rem}}) > 0$ at both real embeddings
+$\iota_1, \iota_2 : \Q(\sqrt{2}) \hookrightarrow \R$. If $X = 0$, then $d_{\proj}(U, I) = 1$,
+exceeding the theorem trivially; assume $X \neq 0$, so $0 < \iota_j(X)^2 < \iota_j(A)$ for
+$j \in \{1, 2\}$. Note that $\Nm(A) = 16\cdot 2^t$, and the projective distance satisfies
+$d_{\proj}(U, I)^2 = \iota_1(K_{\mathrm{rem}})/\iota_1(A) > \Nm(K_{\mathrm{rem}})/\Nm(A)$ by
+Theorem~\ref{thm:unitarity}(3). (Note that the trivial bound $\Nm(K_{\mathrm{rem}}) \ge 1$ yields
+precisely the true quaternion Liouville barrier $d_{\proj}(U, I) > \frac{1}{4}\cdot 2^{-t/2}$.)
+
+Let $\ggid = (A, X^2, K_{\mathrm{rem}}) \subseteq \Z[\sqrt{2}]$. Because $(A) = \pp_2^{4 + t}$ is
+supported solely at the principal prime ideal $\pp_2 = (\sqrt{2})$, we have $\ggid = \pp_2^{r}$
+for some integer $0 \le r \le 4 + t$. In fact $r < 4 + t$ strictly: if $r = 4 + t$, then
+$(A) \mid (K_{\mathrm{rem}})$ would imply $\Nm(K_{\mathrm{rem}}) \ge \Nm(A)$, contradicting
+$0 < \iota_j(K_{\mathrm{rem}}) < \iota_j(A)$ for $j = 1, 2$. Set
+$\widetilde{m} := \widetilde{\vv}_2(A) = \frac{4 + t - r}{2} > 0$, so
+$\Nm(A\ggid^{-1}) = 2^{4 + t - r} = 2^{2\widetilde{m}}$.
+
+\emph{Case~1: $\widetilde{m} \ge 14$.}
+Because $6 + 4 h_K(2) = 6 + 8 = 14 \le \widetilde{m}$, Lemma~\ref{lem:local-universal}(4) applies
+at $\pp_2$ with $\eta_2 = h_K(2) = 2$, yielding $c_0 = \frac{\widetilde{m}+2}{4}$,
+$d_0 = \frac{\widetilde{m} - 14}{4} \ge 0$, $c_1 = \frac{\widetilde{m}}{2}$,
+$d_1 = \frac{\widetilde{m} - 6}{2} \ge 4 > 0$, and penalty
+\[
+ \widetilde{m}\,\rate_\infty - \overline{g_2} \;\le\; \frac{7}{3}\,g_0 + g_1.
+\]
+At $q = 3$ (inert in $\Q(\sqrt{2})$, $\ell_K(3) = 0$), Lemma~\ref{lem:local-universal}(3) gives
+$\lambda_3 \le \frac{23}{12}\frac{L_2}{R}$. At every $q \ge 5$, $\widetilde{\vv}_\pp(A) = 0$ and
+$\ell_K(v) = 0$, and because $\pp \nmid \ggid$ ($\ggid = \pp_2^r$), $\vv_\pp(\ggid) = 0$ is even,
+so Lemma~\ref{lem:local-universal}(1a, 1c) incurs loss only on $\rad_3^*(K_{\mathrm{rem}}\ggid^{-1})$.
+Define
+\[
+ C_{\mathrm{CT}}^{\mathrm{gen}} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+ + \frac{23}{12}\frac{L_2}{R}\log 3 + \Bigl(\frac{7}{3}\,g_0 + g_1\Bigr)\log 2.
+\]
+Then~\eqref{eq:master-ATG} gives
+$\marg_\infty\cdot\frac{1}{2}\log\Nm(A\ggid^{-1}) \le \frac{L_k}{2}\log\Nm(K_{\mathrm{rem}}\ggid^{-1}) + C_{\mathrm{CT}}^{\mathrm{gen}}$,
+whence
+\[
+ \Nm(K_{\mathrm{rem}}\ggid^{-1}) \;\ge\; c_N\,\Nm(A\ggid^{-1})^{\delta}, \qquad
+ c_N \;:=\; \exp\!\left(-\frac{2\,C_{\mathrm{CT}}^{\mathrm{gen}}}{L_k}\right).
+\]
+Multiplying by $\Nm(\ggid) = \Nm(\ggid)^{1 - \delta}\Nm(\ggid)^\delta \ge \Nm(\ggid)^\delta$
+yields $\Nm(K_{\mathrm{rem}}) \ge c_N\,\Nm(A)^\delta$.
+
+\emph{Case~2: $\widetilde{m} < 14$ (i.e., $4 + t - r \le 27$).}
+Then $\Nm(A\ggid^{-1}) = 2^{4 + t - r} \le 2^{27}$ while $\Nm(K_{\mathrm{rem}}\ggid^{-1}) \ge 1$.
+Exact \texttt{QInt} verification in \lident{verify_quantum_gates.py} (Part~3) certifies
+$c_N\cdot (2^{27})^\delta < 1$ under both profiles ($C_{\mathrm{CT}}^{\mathrm{gen}} \le 1.50346$,
+$c_N \ge 1.727 \times 10^{-8}$ for Profile~A; $C_{\mathrm{CT}}^{\mathrm{gen}} \le 1.94322$,
+$c_N \ge 8.638 \times 10^{-6}$ for Profile~B). Hence
+$\Nm(K_{\mathrm{rem}}\ggid^{-1}) \ge 1 > c_N\,\Nm(A\ggid^{-1})^\delta$, and multiplying by
+$\Nm(\ggid)$ again yields $\Nm(K_{\mathrm{rem}}) \ge c_N\,\Nm(A)^\delta$!
+
+In \emph{both} cases, for \emph{every} $t \ge 1$ with zero threshold, substituting $\Nm(A) = 16\cdot 2^t$
+into~\eqref{eq:norm-to-dist} gives
+\[
+ d_{\proj}(U, I) \;>\; \sqrt{\frac{\Nm(K_{\mathrm{rem}})}{\Nm(A)}}
+ \;\ge\; \sqrt{c_N}\,16^{-(1-\delta)/2}\,2^{-\frac{1-\delta}{2}\,t}
+ \;\ge\; \begin{cases}
+  3.634 \times 10^{-5}\cdot 2^{-0.463516\,t} & \text{(Profile~A)},\\
+  7.843 \times 10^{-4}\cdot 2^{-0.476435\,t} & \text{(Profile~B)}.
+ \end{cases}
+\]
+Finally, by the normal form of~\cite{KMM2013,ParzanchevskiSarnak2018}, the single-qubit
+Clifford+$T$ Cayley graph modulo the $24$-element Clifford group $S_4$ is a $3$-regular tree of
+$T$-count (with $24\cdot 3\cdot 2^{t-1}$ gates on the sphere $S_t$ and $|B_t| \asymp 2^t$ in the
+ball of $T$-count $\le t$). Any two distinct gates $U_1, U_2 \in B_t$ satisfy
+$U_1 U_2^{-1} \neq I$ of $T$-count $\le 2t$, so
+$d_{\proj}(U_1, U_2) \ge 3.634 \times 10^{-5}\cdot 2^{-0.927032\,t}$. Thus every ball of radius
+$\delta_t = 1.817 \times 10^{-5}\cdot 2^{-0.927032\,t}$ contains at most one gate of $B_t$ (or
+$S_t$), giving $\mu(B(g, \delta_t)) \le |B_t|^{-1} \ll \delta_t^{1.07871}$ (Profile~A; and
+$\delta_t^{1.04946}$ under Profile~B).
+\end{proof}
+
+\subsection{\texorpdfstring{Theorem~\ref{thm:CliffordT}B}{Theorem 1.3B}: Arbitrary \texorpdfstring{$m$}{m}-Qubit Clifford+\texorpdfstring{$T$}{T}+CNOT Circuits in \texorpdfstring{$\U(2^m)$}{U(2\textasciicircum m)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:CliffordT}B]
+Let $U \in \U(2^m)$ be any $m$-qubit Clifford+$T$+CNOT circuit with
+$s = \sde_{\sqrt{2}}(U) \ge 0$, so $M := \sqrt{2}^s U \in M_{2^m}(\Z[\zeta_8])$, and fix
+$r \in \{0, \dots, 7\}$ with $U \neq \zeta_8^r I$. Put $V := \zeta_8^{-r} U \in \U(2^m) \setminus \{I\}$.
+If $V = -I$, then $\|V - I\|_{\op} = 2$, exceeding the claimed bound trivially; assume $V \neq \pm I$.
+Let $W := \sqrt{2}^s \Tr(V) \in \Z[\zeta_8]$. Writing $W = w_0 + w_1\zeta_8 + w_2\zeta_8^2 + w_3\zeta_8^3$
+($w_j \in \Z$) and using $\overline{\zeta_8} = -\zeta_8^3$, $\overline{\zeta_8^2} = -\zeta_8^2$,
+$\zeta_8 - \zeta_8^3 = \sqrt{2}$, we compute
+\[
+ W + \overline{W} \;=\; 2 w_0 + (w_1 - w_3)\sqrt{2} \;=\; \sqrt{2}\,\bigl((w_1 - w_3) + w_0\sqrt{2}\bigr)
+ \;\in\; \sqrt{2}\,\Z[\sqrt{2}].
+\]
+Hence
+\[
+ X \;:=\; \frac{W + \overline{W}}{\sqrt{2}} \;=\; \sqrt{2}^{s+1}\,\operatorname{Re}\bigl(\Tr(V)\bigr)
+ \;=\; (w_1 - w_3) + w_0\sqrt{2} \;\in\; \Z[\sqrt{2}].
+\]
+Now consider the nontrivial Galois automorphism $\sigma \in \Gal(\Q(\zeta_8)/\Q)$ defined by
+$\sigma(\zeta_8) = \zeta_8^3$ (which restricts to $\sqrt{2} \mapsto -\sqrt{2}$ on $\Q(\sqrt{2})$
+and commutes with complex conjugation $\tau(\zeta_8) = \zeta_8^{-1}$ because $\Gal(\Q(\zeta_8)/\Q)$
+is abelian!). On the generating gates of the $m$-qubit Clifford+$T$+CNOT group,
+\[
+ \sigma(H) = -H,\qquad \sigma(S) = S^\dagger,\qquad
+ \sigma(T) = \operatorname{diag}(1, \zeta_8^3),\qquad \sigma(\mathrm{CNOT}) = \mathrm{CNOT},
+\]
+all of which remain unitary! Because $\sigma$ acts entrywise as a ring homomorphism commuting with
+conjugate transposition, \emph{$\sigma(V) \in \U(2^m)$ is ALSO unitary}! (This is verified in exact
+$\Z[\zeta_8]$-matrix arithmetic for $1$-, $2$-, and $3$-qubit circuits in
+\lident{verify_quantum_gates.py}, Test~4.3.)
+
+Let $A := 2^{s + 2m + 1} \in \Z_{>0}$ and $K_{\mathrm{rem}} := A - X^2 \in \Z[\sqrt{2}]$. Since
+$V$ and $\sigma(V)$ are unitary of size $2^m$, $|\operatorname{Re}\Tr(V)| \le 2^m$ and
+$|\operatorname{Re}\Tr(\sigma(V))| \le 2^m$, with strict inequality in the first (as $V \neq \pm I$)
+and hence in the second (as $\sigma(V) = \pm I \iff V = \pm I$). Thus
+$0 \le \iota_j(X)^2 < A$ for $j = 1, 2$. If $X = 0$, then $\operatorname{Re}\Tr(V) = 0$, so
+$\|V - I\|_F^2 = 2\cdot 2^m - 2\operatorname{Re}\Tr(V) = 2^{m+1}$ and
+$\|V - I\|_{\op} \ge 2^{-m/2}\|V - I\|_F = \sqrt{2}$, exceeding our bound trivially! Assume
+$X \neq 0$, so $0 < \iota_j(X)^2 < A$ at both real embeddings of $\Q(\sqrt{2})$.
+
+Observe the exact trace--Frobenius--operator chain: since $\|V - I\|_F^2 = \Tr((V - I)^*(V - I)) = 2(2^m - \operatorname{Re}\Tr(V))$
+and $2^m + \operatorname{Re}\Tr(V) \le 2^{m+1}$,
+\begin{align}
+ \iota_1(K_{\mathrm{rem}})
+ &= 2^{s+1}\Bigl(2^{2m} - \bigl(\operatorname{Re}\Tr(V)\bigr)^2\Bigr)
+  = 2^s\,\|V - I\|_F^2\bigl(2^m + \operatorname{Re}\Tr(V)\bigr) \nonumber\\
+ &\le 2^{s + m + 1}\,\|V - I\|_F^2
+  \;\le\; 2^{s + 2m + 1}\,\|V - I\|_{\op}^2 \;=\; A\,\|V - I\|_{\op}^2. \label{eq:mqubit-trace-op}
+\end{align}
+Dividing by $A$ and applying Theorem~\ref{thm:unitarity}(3) gives
+$\|V - I\|_{\op}^2 \ge \iota_1(K_{\mathrm{rem}})/A > \Nm(K_{\mathrm{rem}})/\Nm(A)$ (and
+$\|V - I\|_F^2 \ge 2^m\cdot \iota_1(K_{\mathrm{rem}})/A > 2^m\Nm(K_{\mathrm{rem}})/\Nm(A)$).
+
+Finally, we invoke the \emph{sharpened rational-$A$ bound} of Lemma~\ref{lem:local-universal}(4) at
+$\pp_2 = (\sqrt{2})$! Let $\ggid = (A, X^2, K_{\mathrm{rem}}) = \pp_2^{r_0}$. Because
+$\vv_{\pp_2}(A) = 2(s + 2m + 1)$ and $\vv_{\pp_2}(X^2) = 2\vv_{\pp_2}(X)$ are \emph{both even},
+their minimum $r_0 = \min(\vv_{\pp_2}(A), \vv_{\pp_2}(X^2))$ is \emph{automatically even}, say
+$r_0 = 2r_1$! Dividing by $2^{r_1}$ therefore preserves the normalized term
+$A' = 2^{s + 2m + 1 - r_1} \in \Q^\times$ being a literal rational power of $2$. Hence
+Lemma~\ref{lem:local-universal}(4) applies with the sharper constant
+$\eta_2 = \max(1, \ell_K(2)) = \frac{3}{2}$, giving $d_0 = \frac{\widetilde{m} - 12}{4}$ and
+$d_1 = \frac{\widetilde{m} - 5}{2}$ (active for all $\widetilde{m} = s + 2m + 1 - r_1 \ge 12$) and
+$2$-adic penalty $(2 g_0 + \frac{5}{6} g_1)\log 2$. Setting
+\[
+ C_{\mathrm{CT}}^{\mathrm{rat}} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+ + \frac{23}{12}\frac{L_2}{R}\log 3 + \Bigl(2 g_0 + \frac{5}{6} g_1\Bigr)\log 2
+\]
+and $c_N^{\mathrm{rat}} := \exp(-2 C_{\mathrm{CT}}^{\mathrm{rat}}/L_k)$, exact \texttt{QInt}
+verification (\lident{verify_quantum_gates.py}, Part~3) certifies both
+$c_N^{\mathrm{rat}} \ge 6.422 \times 10^{-8}$ (Profile~A; $1.680 \times 10^{-5}$ for Profile~B)
+and the small-$\widetilde{m}$ overlap $c_N^{\mathrm{rat}}\cdot (2^{22})^\delta < 1$ covering all
+$\widetilde{m} \le 11$ (since $\Nm(A') = 2^{2\widetilde{m}} \le 2^{22}$ while
+$\Nm(K_{\mathrm{rem}}\ggid^{-1}) \ge 1$). Therefore $\Nm(K_{\mathrm{rem}}) \ge c_N^{\mathrm{rat}}\,\Nm(A)^\delta$
+for \emph{every} $m \ge 1$ and $s \ge 0$ with zero threshold! Since $\Nm(A) = 2^{2(s + 2m + 1)}$,
+taking square roots of $\Nm(K_{\mathrm{rem}})/\Nm(A) \ge c_N^{\mathrm{rat}}\,2^{-2(1-\delta)(s + 2m + 1)}$
+gives
+\[
+ \|U - \zeta_8^r I\|_{\op} \;\ge\; \sqrt{c_N^{\mathrm{rat}}}\,2^{-(1 - \delta)(s + 2m + 1)},
+\]
+with $\sqrt{c_N^{\mathrm{rat}}} \ge 2.534 \times 10^{-4}$ and $1 - \delta \le 0.927032$ (Profile~A;
+$4.099 \times 10^{-3}$ and $0.952869$ under Profile~B).
+\end{proof}
+
+% ==============================================================================
+\section{Super-Golden Gates, Universal Degree-\texorpdfstring{$d$}{d} Gates, \texorpdfstring{$\PU(3)$}{PU(3)}, and Cubic \texorpdfstring{$m$}{m}-Qutrit Clifford+\texorpdfstring{$T$}{T}+CSUM (Proof of \texorpdfstring{Theorem~\ref{thm:GoldenPU3}}{Theorem 1.4})}\label{sec:GoldenPU3}
+% ==============================================================================
+
+\subsection{The Universal Quaternion Trace Identity and All Five Parzanchevski--Sarnak Families}
+
+Let $K$ be any totally real number field of degree $d = [K : \Q] \ge 1$, let $B/K$ be any totally
+definite quaternion algebra (ramified at all $d$ real places $\iota_1, \dots, \iota_d : K \hookrightarrow \R$),
+and let $\OO \subset B$ be any order. Every element $\alpha \in \OO$ satisfies its reduced
+characteristic polynomial $\alpha^2 - \Trd(\alpha)\alpha + \Nrd(\alpha) = 0$ with
+$\Trd(\alpha), \Nrd(\alpha) \in \OO_K$. Decomposing $2\alpha = \Trd(\alpha) + \alpha_0$ into its
+scalar part $X := \Trd(\alpha) \in \OO_K$ and its pure quaternion part
+$\alpha_0 := 2\alpha - \Trd(\alpha) \in \OO$ ($\Trd(\alpha_0) = 0$) produces the \emph{universal
+quaternion trace identity}
+\begin{equation}\label{eq:quat-trace-id}
+ A \;:=\; 4\,\Nrd(\alpha) \;=\; \Trd(\alpha)^2 + \Nrd(\alpha_0) \;=\; X^2 + K_{\mathrm{pure}},
+ \qquad K_{\mathrm{pure}} := \Nrd(\alpha_0) \in \OO_K.
+\end{equation}
+Because $B$ is totally definite, $\Nrd$ is strictly positive definite on $B \otimes_{K, \iota_j} \R \cong \HH$
+at \emph{every} real embedding $\iota_j$. Hence for any non-scalar $\alpha \in \OO \setminus K$
+(representing a non-identity gate $w = [\alpha] \in \PU(2)$ at the distinguished embedding $\iota_1$),
+we have $\alpha_0 \neq 0$, so $\iota_j(K_{\mathrm{pure}}) > 0$ for all $j = 1, \dots, d$; whenever
+$X = \Trd(\alpha) \neq 0$ (if $X = 0$, $d_{\proj}(w, I) = 1$ trivially), \eqref{eq:quat-trace-id}
+satisfies the exact unitarity condition~\eqref{eq:unitarity-cond} at all $d$ real places, and
+\[
+ d_{\proj}(w, I)^2 \;=\; \frac{\iota_1(K_{\mathrm{pure}})}{\iota_1(A)}
+ \;>\; \frac{\Nm(K_{\mathrm{pure}})}{\Nm(A)}
+\]
+by Theorem~\ref{thm:unitarity}(3). Notice that the factor of $4$ in $A = 4\Nrd(\alpha)$ is
+essential (and sharp!) whenever $\OO$ contains half-integer elements whose reduced trace can be
+odd---such as Hurwitz quaternions, Eisenstein quaternions, octahedral $\OO_{2O}$, and especially
+icosahedral icosians $\OO_{I_2}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:GoldenPU3}(1)]
+In~\cite{Sarnak2015,ParzanchevskiSarnak2018}, Parzanchevski and Sarnak classified the five
+finite-group / Ramanujan \emph{Super-Golden-Gate} families in $\PU(2)$ arising from totally
+definite quaternion orders over $\Q$, $\Q(\sqrt{2})$, $\Q(\sqrt{3})$, and $\Q(\sqrt{5})$. For each
+family, we apply~\eqref{eq:quat-trace-id}, Lemma~\ref{lem:local-universal}, and exact \texttt{QInt}
+certification (\lident{verify_quantum_gates.py}, Part~3) to every non-identity word $w$ of
+$T$-count $n \ge 1$ (handling ideal gcds $\ggid$ and small valuations via the same two-case
+overlap argument as Theorem~\ref{thm:CliffordT}A). Table~\ref{tab:ps-five} summarizes all five
+families and their local invariants.
+
+\begin{table}[htbp]
+\centering
+\caption{Local arithmetic invariants and certified zero-threshold separation bounds
+$d_{\proj}(w, I) \ge c_d\,\Nm(\pp)^{-\frac{1-\delta}{2}\,n}$ (all $n \ge 1$) for all five
+Parzanchevski--Sarnak Super-Golden-Gate families~\cite{ParzanchevskiSarnak2018}.}
+\label{tab:ps-five}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Family & Field $K$ & $\Disc(K)$ & Prime $\pp$ ($\Nm(\pp)$) & Norm $A = 4\Nrd(\alpha)$ & Active / bad primes & Profile~A $c_d$ & Profile~B $c_d$ \\ \midrule
+Hurwitz $A_4$ & $\Q$ & $1$ & $(3)$ ($3$) & $4\cdot 3^n$ & $q=3$ act., $q=2$ bad & $3.397 \times 10^{-3}$ & $1.643 \times 10^{-2}$ \\
+Eisenstein $D_3$ & $\Q$ & $1$ & $(2)$ ($2$) & $2^{n+2}$ & $q=2$ act., $q=3$ bad & $1.162 \times 10^{-2}$ & $3.906 \times 10^{-2}$ \\
+Octahedral $S_4$ & $\Q(\sqrt{2})$ & $8$ & $(\sqrt{2})$ ($2$) & $4(2+\sqrt{2})^n$ & $\pp_2$ act., $3$ inert & $3.634 \times 10^{-5}$ & $7.843 \times 10^{-4}$ \\
+Dihedral $D_6$ & $\Q(\sqrt{3})$ & $12$ & $(1+\sqrt{3})$ ($2$) & $4\pi_2^n$ & $\pp_2$ act., $\pp_3$ ram. & $3.075 \times 10^{-5}$ & $4.799 \times 10^{-4}$ \\
+Icosahedral $A_5$ & $\Q(\sqrt{5})$ & $5$ & $(2)$ ($4$) & $2^{n+2}$ & $(2)$ act., $3$ in., $5$ ram. & $4.043 \times 10^{-5}$ & $4.564 \times 10^{-4}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Hurwitz Tetrahedral $A_4 / \Q$ ($p = 3$):}
+       Here $B = (-1, -1)/\Q$, $\OO$ is the Hurwitz order, $T_3 = \mathbf{i} + \mathbf{j} + \mathbf{k}$
+       has $\Nrd(T_3) = 3$, and $A = 4\cdot 3^n$ ($n \ge 1$). Write $g = \gcd(A, X^2, K_{\mathrm{pure}}) = 2^a 3^b$
+       with $a \in \{0, 1, 2\}$ and $0 \le b \le n$, setting $A' = A/g = 2^{2-a} 3^{n-b}$ and
+       $K' = K_{\mathrm{pure}}/g \ge 1$.
+       At $q = 2$, $\vv_2(A') = 2 - a \in \{0, 1, 2\}$, so setting $w_2 = 0$ incurs total $2$-adic
+       overhead at most $(2\rate_\infty + \frac{31}{8}\frac{L_2}{R})\log 2$ (using Lemma~\ref{lem:local-universal}(3)).
+       At $q = 3$, if $n' := n - b \ge 7 = 3 + 4 h_\Q(3)$, Lemma~\ref{lem:local-universal}(5) yields
+       active $3$-adic penalty $(3\rate_\infty + \frac{2}{3}g_0 + \frac{1}{3}g_1)\log 3$. Defining
+       $C_{\mathrm{Hurw}, 3} := \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a) + (2\rate_\infty + \frac{31}{8}\frac{L_2}{R})\log 2 + (3\rate_\infty + \frac{2}{3}g_0 + \frac{1}{3}g_1)\log 3$
+       and $c_N := \exp(-C_{\mathrm{Hurw}, 3}/L_k)$, we obtain $K' \ge c_N (A')^\delta$ for $n' \ge 7$.
+       For $n' \le 6$, we have $A' \le 4\cdot 3^6 = 2916$, and exact \texttt{QInt} certification confirms
+       $c_N\cdot 2916^\delta < 1 \le K'$. Multiplying by $g$ yields $K_{\mathrm{pure}} \ge c_N A^\delta$
+       for all $n \ge 1$, whence $d_{\proj}(w, I) \ge \sqrt{c_N}\,4^{-(1-\delta)/2}\,3^{-\frac{1-\delta}{2} n}$,
+       giving $3.397 \times 10^{-3}\cdot 3^{-0.463516 n}$ (A) and $1.643 \times 10^{-2}\cdot 3^{-0.476435 n}$ (B).
+       (The split primes $p = 5, 11$ of $A_4$ are already covered by Theorem~\ref{thm:LPS}(1) with
+       an extra $4^{-(1-\delta)/2}$ factor for half-integer Hurwitz words, or directly by Part~(2) below.)
+
+ \item \textbf{Eisenstein Dihedral $D_3 / \Q$ ($p = 2$):}
+       Here $B = (-1, -3)/\Q$ and $A = 4\cdot 2^n = 2^{n+2}$ ($h_\Q(2) = 1$). Writing
+       $g = \gcd(A, X^2, K_{\mathrm{pure}}) = 2^b$ and $m' = n + 2 - b$, for $m' \ge 10 = 6 + 4 h_\Q(2)$
+       (i.e.\ $n' \ge 8$) Lemma~\ref{lem:local-universal}(4) gives $d_0 = \frac{m' - 10}{4} \ge 0$,
+       $d_1 = \frac{m' - 4}{2} \ge 3$, and $2$-adic penalty $(\frac{5}{3}g_0 + \frac{2}{3}g_1)\log 2$,
+       while $q = 3$ contributes $\frac{23}{12}\frac{L_2}{R}\log 3$. For $m' \le 9$, $A' \le 2^9 = 512$,
+       and \texttt{QInt} confirms $c_N\cdot 512^\delta < 1 \le K'$. Absorbing $4^{-(1-\delta)/2}$ yields
+       $1.162 \times 10^{-2}\cdot 2^{-0.463516 n}$ (A) and $3.906 \times 10^{-2}\cdot 2^{-0.476435 n}$ (B).
+
+ \item \textbf{Octahedral $S_4 / \Q(\sqrt{2})$ ($\pp_2 = (\sqrt{2})$):}
+       This is precisely Theorem~\ref{thm:CliffordT}A proved in Section~\ref{sec:CliffordT}:
+       $3.634 \times 10^{-5}\cdot 2^{-0.463516 n}$ (A) and $7.843 \times 10^{-4}\cdot 2^{-0.476435 n}$ (B).
+
+ \item \textbf{Dihedral $D_6 / \Q(\sqrt{3})$ ($\pp_2 = (1 + \sqrt{3})$, $\Nm(\pp_2) = 2$):}
+       Here $K = \Q(\sqrt{3})$ has $\Disc(K) = 12$, $2 = (2 - \sqrt{3})(1 + \sqrt{3})^2$
+       ($e_0(2) = 2$, $\ell_K(2) = 1$, $h_K(2) = \frac{3}{2}$), $3 = (\sqrt{3})^2$ ($e_0(3) = 2$,
+       $\ell_K(3) = \frac{1}{2}$), and all $q \ge 5$ unramified. Writing $A = 4\pi_2^n$
+       ($\Nm(A) = 16\cdot 2^n$) and $\ggid = \pp_2^r$, the normalized $2$-adic valuation
+       $\widetilde{m} = \frac{4 + n - r}{2}$ activates both $2$-adic flags for
+       $\widetilde{m} \ge 6 + 4(\frac{3}{2}) = 12$ ($d_0 = \frac{\widetilde{m}-12}{4} \ge 0$,
+       $d_1 = \frac{\widetilde{m}-5}{2} \ge \frac{7}{2}$), with penalty $(2 g_0 + \frac{5}{6}g_1)\log 2$,
+       while $q = 3$ incurs $\frac{L_2}{R}(\ell_K(3) + \frac{23}{12})\log 3 = \frac{29}{12}\frac{L_2}{R}\log 3$
+       by Lemma~\ref{lem:local-universal}(3). For $\widetilde{m} < 12$ ($\Nm(A\ggid^{-1}) \le 2^{23}$),
+       \texttt{QInt} confirms $c_N\cdot (2^{23})^\delta < 1 \le \Nm(K_{\mathrm{pure}}\ggid^{-1})$.
+       Including $16^{-(1-\delta)/2}$ yields $3.075 \times 10^{-5}\cdot 2^{-0.463516 n}$ (A) and
+       $4.799 \times 10^{-4}\cdot 2^{-0.476435 n}$ (B).
+
+ \item \textbf{Icosahedral $A_5 / \Q(\sqrt{5})$ ($I_2$, exact half-integer icosian norm $A = 2^{n+2}$):}
+       Here $K = \Q(\sqrt{5})$ has $\OO_K = \Z[\phi]$ ($\phi = \frac{1+\sqrt{5}}{2}$), $\Disc(K) = 5$,
+       inert primes $2$ ($h_K(2) = 1$, $\Nm(2) = 4$) and $3$ ($\ell_K(3) = 0$), and tamely ramified
+       prime $5 = (\sqrt{5})^2$ ($\ell_K(5) = \frac{1}{2}$). Because elements of the maximal icosian
+       order $\OO_{I_2} \subset (-1, -1)/\Q(\sqrt{5})$ have half-integer coordinates in
+       $\frac{1}{2}\Z[\phi]^4$ (so $\Trd(\alpha) \in \Z[\phi]$ is genuinely odd on half-integer
+       icosians!), a word of $T$-count $n$ generated by the binary icosahedral group $2I$ and a
+       norm-$2$ involution has $\Nrd(\alpha) = 2^n$ and therefore $A = 4\Nrd(\alpha) = 2^{n+2}$
+       (not $2^n$!), with $\Nm(A) = 16\cdot 4^n$. Writing $\ggid = (2)^r$ and $\widetilde{m} = n + 2 - r$,
+       for $\widetilde{m} \ge 10$ Lemma~\ref{lem:local-universal}(4) gives penalty
+       $(\frac{5}{3}g_0 + \frac{2}{3}g_1)\log 2$, $q = 3$ gives $\frac{23}{12}\frac{L_2}{R}\log 3$,
+       and $q = 5$ gives $\frac{1}{2}\frac{L_2}{R}\log 5$ (Lemma~\ref{lem:local-universal}(1a)).
+       For $\widetilde{m} \le 9$ ($\Nm(A\ggid^{-1}) \le 4^9 = 2^{18}$), \texttt{QInt} confirms
+       $c_N\cdot (2^{18})^\delta < 1$. Including the exact half-integer factor $16^{-(1-\delta)/2}$
+       certifies $4.043 \times 10^{-5}\cdot 4^{-0.463516 n}$ (A) and
+       $4.564 \times 10^{-4}\cdot 4^{-0.476435 n}$ (B).
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:GoldenPU3}(2)}{Theorem 1.4(2)}: Universal Degree-\texorpdfstring{$d$}{d} Quaternion Gates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:GoldenPU3}(2)]
+Let $\alpha \in \OO \setminus K$ have $(\Nrd\alpha) = \prod_{\pp \in S} \pp^{n_\pp}$ with
+$S \cap \{\pp \mid 6\} = \emptyset$. If $\Trd(\alpha) = 0$, then $d_{\proj}(w, I) = 1$ trivially;
+assume $\Trd(\alpha) \neq 0$.
+
+If $\Trd(\alpha) \in 2\OO_K$, then $X_0 := \frac{1}{2}\Trd(\alpha) \in \OO_K$ and
+$K_0 := \Nrd(\alpha) - X_0^2 = \frac{1}{4}K_{\mathrm{pure}} \in \OO_K$ satisfy
+$A_0 := \Nrd(\alpha) = X_0^2 + K_0$ with $\widetilde{\vv}_\pp(A_0) = 0$ for every $\pp \mid 6$.
+Applying Theorem~\ref{thm:unitarity}(2)--(3) directly yields
+\[
+ d_{\proj}(w, I) \;>\; \sqrt{\frac{\Nm(K_0)}{\Nm(A_0)}}
+ \;\ge\; e^{-\frac{C_0}{2}\,d}\,|\Disc(K)|^{-\frac{\kappa_{\mathrm{disc}}}{2}}
+         \Bigl(\prod_{\pp \in S} \Nm(\pp)\Bigr)^{-\frac{\kappa_A}{2 L_k}}
+         \Nm(\Nrd\alpha)^{-\frac{1 - \delta}{2}},
+\]
+where $e^{-C_0/2} \ge 0.01426$ (Profile~A) and $\ge 0.02228$ (Profile~B) by
+\lident{verify_quantum_gates.py} (Part~3), with $\kappa_{\mathrm{disc}}/2 \le 0.9475$ (Profile~A)
+and $= 3/4$ (Profile~B).
+
+For an arbitrary (possibly half-integer) order $\OO \subset B$ where $\Trd(\alpha) \notin 2\OO_K$,
+we use $A = 4\Nrd(\alpha) = \Trd(\alpha)^2 + K_{\mathrm{pure}}$ ($\Nm(A) = 4^d \Nm(\Nrd\alpha)$).
+At every place $v \mid 2$, we have $0 \le \nutilde_v(A) \le \nu_v(4) = 2\log 2$. Setting $w_v = 0$
+at all $v \mid 2$ loses at most $\frac{L_2}{R}(\ell_K(v) + \frac{31}{8})\log 2$ via
+Lemma~\ref{lem:local-universal}(3), while omitting the active $2$-adic gain $\rate_\infty\,\nutilde_v(A)$
+adds at most $\rate_\infty \sum_{v \mid 2} n_v (2\log 2) = 2\rate_\infty\log 2$ to the constant
+$C_0 L_k$ in~\eqref{eq:thm1-step1}. Combining this extra factor $e^{-\rate_\infty\log 2 / L_k}$ with
+the normalization factor $4^{-(1-\delta)/2}$ from $\Nm(A) = 4^d \Nm(\Nrd\alpha)$ replaces
+$e^{-C_0/2}$ by
+\[
+ c_{\mathrm{deg}} \;:=\; \exp\!\left(-\frac{C_0}{2} - \frac{\rate_\infty\log 2}{L_k}\right)\cdot 4^{-\frac{1-\delta}{2}}
+ \;\ge\; \begin{cases}
+  0.00505 & \text{(Profile~A)},\\
+  0.00936 & \text{(Profile~B)},
+ \end{cases}
+\]
+establishing Theorem~\ref{thm:GoldenPU3}(2) unconditionally for all orders $\OO \subset B$.
+\end{proof}
+
+\subsection{\texorpdfstring{Theorem~\ref{thm:GoldenPU3}(3)}{Theorem 1.4(3)}: Evra--Parzanchevski \texorpdfstring{$\PU(3)$}{PU(3)} Qutrit Golden Gates over \texorpdfstring{$\Z[\zeta_3]$}{Z[zeta\_3]}}
+
+In~\cite{EvraParzanchevski2022}, Evra and Parzanchevski constructed optimal Ramanujan Golden Gates in
+$\PU(3)$ from congruence subgroups of the arithmetic group $\U(3, \Z[\zeta_3, 1/p])$ associated
+with $p$-adic Bruhat--Tits buildings. To pass cleanly from the projective operator metric
+\[
+ d_{\PU(3),\op}(U, I_3) \;:=\; \min_{\phi \in \R}\|U - e^{i\phi} I_3\|_{\op}
+\]
+to a fixed cube root of unity $\zeta_3^r \in Z(\SU(3))$ (which lies in $\Z[\zeta_3]$), we first
+establish an exact geometric projection inequality with optimal constant $\frac{2}{5}$.
+
+\begin{lemma}[Exact $\SU(3) \to \PU(3)$ Projection Lemma]\label{lem:su3-pu3}
+For every $U \in \SU(3)$,
+\begin{equation}\label{eq:su3-pu3}
+ d_{\PU(3),\op}(U, I_3)
+ \;\ge\; \frac{2}{5}\,\min_{r \in \{0, 1, 2\}} \|U - \zeta_3^r I_3\|_{\op}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon := d_{\PU(3),\op}(U, I_3) = \|U - e^{i\phi} I_3\|_{\op}$ for an optimal phase
+$\phi \in \R$, and let $e^{i\theta_1}, e^{i\theta_2}, e^{i\theta_3}$ be the eigenvalues of $U$, so
+$\|U - e^{i\phi} I_3\|_{\op} = \max_{1 \le j \le 3} |e^{i\theta_j} - e^{i\phi}| = \varepsilon$.
+Because $\det(U) = e^{i(\theta_1 + \theta_2 + \theta_3)} = 1$, telescoping gives
+\[
+ |e^{3i\phi} - 1|
+ \;=\; \bigl|e^{i(\theta_1 - \phi)} e^{i(\theta_2 - \phi)} e^{i(\theta_3 - \phi)} - 1\bigr|
+ \;\le\; \sum_{j=1}^{3} \bigl|e^{i(\theta_j - \phi)} - 1\bigr|
+ \;\le\; 3\varepsilon.
+\]
+Choose $r \in \{0, 1, 2\}$ minimizing $|\alpha|$, where $\alpha := \phi - \frac{2\pi r}{3} \pmod{2\pi}$
+satisfies $|\alpha| \le \frac{\pi}{3}$. Setting $u := \frac{\alpha}{2} \in [-\frac{\pi}{6}, \frac{\pi}{6}]$,
+we have $\sin^2 u \le \frac{1}{4}$, and the exact Chebyshev identity
+$\sin(3u) = (3 - 4\sin^2 u)\sin u$ yields
+\[
+ |e^{3i\phi} - 1| \;=\; 2|\sin(3u)| \;=\; 2(3 - 4\sin^2 u)|\sin u|
+ \;\ge\; 2(3 - 1)|\sin u| \;=\; 2\,|e^{i\phi} - \zeta_3^r|.
+\]
+Therefore $|e^{i\phi} - \zeta_3^r| \le \frac{1}{2}|e^{3i\phi} - 1| \le \frac{3}{2}\varepsilon$, and
+the triangle inequality gives
+\[
+ \|U - \zeta_3^r I_3\|_{\op}
+ \;\le\; \|U - e^{i\phi} I_3\|_{\op} + |e^{i\phi} - \zeta_3^r|
+ \;\le\; \varepsilon + \frac{3}{2}\varepsilon \;=\; \frac{5}{2}\varepsilon,
+\]
+proving~\eqref{eq:su3-pu3}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:GoldenPU3}(3)]
+Let $p \ge 5$ be prime, $n \ge 1$, and $U \in \SU(3) \setminus \langle \zeta_3 \rangle I_3$ satisfy
+$M := \sqrt{p^n}\,U \in M_3(\Z[\zeta_3])$. Choose $r \in \{0, 1, 2\}$ attaining
+$\min_{r \in \{0,1,2\}} \|U - \zeta_3^r I_3\|_{\op}$, and put $V := \zeta_3^{-r} U \in \SU(3) \setminus \{I_3\}$.
+Since $\det(V) = 1$, $V \neq -I_3$ automatically (as $\det(-I_3) = -1$). Set
+$W := \sqrt{p^n}\Tr(V) \in \Z[\zeta_3]$, so that
+\[
+ X \;:=\; W + \overline{W} \;=\; 2\sqrt{p^n}\operatorname{Re}\bigl(\Tr(V)\bigr) \;\in\; \Z
+\]
+(since $\zeta_3 + \overline{\zeta_3} = -1 \in \Z$, $a + b\zeta_3 + a + b\overline{\zeta_3} = 2a - b \in \Z$).
+Because $V \in \SU(3)$ is unitary and $V \neq \pm I_3$, we have $|\operatorname{Re}\Tr(V)| < 3$,
+hence $0 \le X^2 < 36 p^n$. If $X = 0$, then $\operatorname{Re}\Tr(V) = 0$, so
+$\|V - I_3\|_F^2 = 2(3 - \operatorname{Re}\Tr(V)) = 6$ and
+$\|V - I_3\|_{\op} \ge \frac{1}{\sqrt{3}}\|V - I_3\|_F = \sqrt{2}$, whence
+$d_{\PU(3),\op}(U, I_3) \ge \frac{2\sqrt{2}}{5} > 0.56$, exceeding the claimed bound trivially.
+Assume $X \neq 0$, and define
+\[
+ A \;:=\; 36\,p^n \;\in\; \Z_{>0}, \qquad
+ K_{\mathrm{rem}} \;:=\; A - X^2 \;=\; 4 p^n\Bigl(9 - \bigl(\operatorname{Re}\Tr(V)\bigr)^2\Bigr) \;\in\; \Z_{>0}.
+\]
+Crucially, $36 = 2^2 \cdot 3^2$ introduces \emph{zero} new bad primes beyond $\{2, 3\}$!
+Using $\|V - I_3\|_F^2 = 2(3 - \operatorname{Re}\Tr(V))$ and $3 + \operatorname{Re}\Tr(V) \le 6$,
+we obtain
+\[
+ K_{\mathrm{rem}}
+ \;=\; 2 p^n\,\|V - I_3\|_F^2\bigl(3 + \operatorname{Re}\Tr(V)\bigr)
+ \;\le\; 12 p^n\,\|V - I_3\|_F^2
+ \;\le\; 36 p^n\,\|V - I_3\|_{\op}^2 \;=\; A\,\|V - I_3\|_{\op}^2,
+\]
+whence Lemma~\ref{lem:su3-pu3} gives
+\begin{equation}\label{eq:pu3-dist}
+ d_{\PU(3),\op}(U, I_3) \;\ge\; \frac{2}{5}\,\|V - I_3\|_{\op}
+ \;\ge\; \frac{2}{5}\sqrt{\frac{K_{\mathrm{rem}}}{A}}.
+\end{equation}
+Let $g := \gcd(36 p^n, X^2, K_{\mathrm{rem}}) = 2^a 3^b p^{2c}$ ($a, b \in \{0, 1, 2\}$, $0 \le 2c < n$),
+and put $A' := A/g$, $K' := K_{\mathrm{rem}}/g \ge 1$. At $q = 2$ and $q = 3$, $\vv_2(A') \le 2$
+and $\vv_3(A') \le 2$, so setting $w_2 = w_3 = 0$ incurs total overhead at most
+$(2\rate_\infty + \frac{31}{8}\frac{L_2}{R})\log 2 + (2\rate_\infty + \frac{23}{12}\frac{L_2}{R})\log 3$
+by Lemma~\ref{lem:local-universal}(3). At $p \ge 5$, Lemma~\ref{lem:local-universal}(2) covers all
+$n' = n - 2c \ge 1$ with penalty $\kappa_A\log p$. Defining
+\[
+ C_{\PU(3)} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+ + \Bigl(2\rate_\infty + \frac{31}{8}\frac{L_2}{R}\Bigr)\log 2
+ + \Bigl(2\rate_\infty + \frac{23}{12}\frac{L_2}{R}\Bigr)\log 3,
+\]
+we obtain $K' \ge \exp(-C_{\PU(3)}/L_k)\,p^{-\kappa_A/L_k}\,(A')^\delta$, and multiplying by $g$
+gives
+\[
+ K_{\mathrm{rem}} \;\ge\; \exp(-C_{\PU(3)}/L_k)\,p^{-\kappa_A/L_k}\,(36 p^n)^\delta
+\]
+for all $n \ge 1$ (exact \texttt{QInt} certification also confirms
+$\exp(-C_{\PU(3)}/L_k)\cdot 36^\delta < 2.1 \times 10^{-4} < 1$, giving an independent trivial check
+for small $n$). Substituting into~\eqref{eq:pu3-dist} and evaluating
+$\frac{2}{5}\exp(-C_{\PU(3)}/(2 L_k))\,36^{-(1-\delta)/2}$ in \texttt{QInt}
+(\lident{verify_quantum_gates.py}, Part~3) certifies
+\[
+ d_{\PU(3),\op}(U, I_3) \;\ge\;
+ \begin{cases}
+  3.914 \times 10^{-4}\,p^{-0.9475}\,p^{-0.463516\,n} & \text{(Profile~A)},\\
+  9.491 \times 10^{-4}\,p^{-0.7500}\,p^{-0.476435\,n} & \text{(Profile~B)}.
+ \end{cases}
+\]
+\end{proof}
+
+\subsection{\texorpdfstring{Theorem~\ref{thm:GoldenPU3}(4)}{Theorem 1.4(4)}: Degree-\texorpdfstring{$3$}{3} Totally Real Cubic \texorpdfstring{$m$}{m}-Qutrit Clifford+\texorpdfstring{$T$}{T}+CSUM}
+
+To showcase Theorem~\ref{thm:unitarity}'s annihilation of the $r_1 + r_2 = 2$ archimedean signature
+wall in a genuine degree-$3$ quantum computing architecture, we treat universal $m$-qutrit
+Clifford+$T$+CSUM circuits over $\Z[\zeta_9]$, whose maximal totally real subfield
+$K := \Q(2\cos\frac{2\pi}{9}) = \Q(\zeta_9 + \zeta_9^{-1})$ has signature $(r_1, r_2) = (3, 0)$
+($r_1 + r_2 = 3$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:GoldenPU3}(4)]
+Set $\zeta := \zeta_9 = e^{2\pi i/9}$ (minimal polynomial $\Phi_9(z) = z^6 + z^3 + 1$) and
+$\omega := \zeta^3 = \zeta_3$. The maximal totally real subfield $K = \Q(\alpha)$ generated by
+$\alpha := \zeta + \zeta^{-1} = 2\cos\frac{2\pi}{9}$ is a cyclic totally real cubic field
+($d = 3$, $r_1 = 3, r_2 = 0$) with minimal polynomial $\alpha^3 - 3\alpha + 1 = 0$, ring of integers
+$\OO_K = \Z[\alpha]$, and discriminant $\Disc(K) = 81 = 3^4$. Its local ramification invariants are:
+\begin{itemize}
+ \item $q = 2$: inert in $K$ ($\alpha^3 - 3\alpha + 1 \equiv \alpha^3 + \alpha + 1 \pmod 2$ is
+       irreducible over $\mathbb{F}_2$), so $e_0(2) = 1$, $f(2) = 3$, $\ell_K(2) = 0$;
+ \item $q = 3$: totally ramified, $3\OO_K = \pp_3^3$ where $\pp_3 = (1 - \alpha)$
+       ($\Nm(\pp_3) = 3$), with $e_0(3) = 3$, $\ell_K(3) = \frac{1}{3}\vv_3(\Disc(K)) = \frac{4}{3}$,
+       and $h_K(3) = \ell_K(3) + \frac{1}{3} = \frac{5}{3}$;
+ \item all $q \ge 5$: unramified in $K$ ($\ell_K(q) = 0$).
+\end{itemize}
+Consider the three Galois embeddings $\sigma_a : \Q(\zeta_9) \hookrightarrow \C$ given by
+$\zeta_9 \mapsto \zeta_9^a$ for $a \in \{1, 2, 4\}$ (whose restrictions to $K$ are the three
+distinct real embeddings $\iota_1, \iota_2, \iota_3$ of $K$). Since $\Gal(\Q(\zeta_9)/\Q)$ is
+abelian, every $\sigma_a$ commutes with complex conjugation. Observe that
+$\sqrt{-3} = \omega - \omega^2 \in \Z[\zeta_9]$ satisfies
+$\sigma_a(\sqrt{-3}) = \omega^a - \omega^{2a} = \pm\sqrt{-3}$ (specifically $+\sqrt{-3}$ for
+$a \in \{1, 4\}$ and $-\sqrt{-3}$ for $a = 2$). Therefore, on the four generating gates of
+$m$-qutrit Clifford+$T$+CSUM---namely
+\[
+ \widetilde{H}_3 \;=\; \frac{1}{\sqrt{-3}}\begin{pmatrix} 1 & 1 & 1 \\ 1 & \omega & \omega^2 \\ 1 & \omega^2 & \omega \end{pmatrix},
+ \qquad
+ S_3 \;=\; \operatorname{diag}(1, 1, \omega),
+ \qquad
+ T_3 \;=\; \operatorname{diag}(1, \zeta_9, \zeta_9^{-1}),
+\]
+and the two-qutrit permutation matrix $\mathrm{CSUM}|x, y\rangle = |x,\, y + x \bmod 3\rangle$---we
+have $\sigma_a(\widetilde{H}_3)^*\sigma_a(\widetilde{H}_3) = I_3$,
+$\sigma_a(S_3) = \operatorname{diag}(1, 1, \omega^a)$,
+$\sigma_a(T_3) = \operatorname{diag}(1, \zeta_9^a, \zeta_9^{-a})$, and
+$\sigma_a(\mathrm{CSUM}) = \mathrm{CSUM}$. Thus \emph{every Galois conjugate $\sigma_a(U)$
+($a \in \{1, 2, 4\}$) is unitary in $\U(3^m)$!} (Verified in exact $\Z[\zeta_9]$-matrix arithmetic
+in \lident{verify_quantum_gates.py}, Test~4.5.)
+
+Now let $U \in \U(3^m)$ satisfy $3^k U \in M_{3^m}(\Z[\zeta_9])$ ($k \ge 0$), and fix
+$r \in \{0, \dots, 8\}$ with $U \neq \pm\zeta_9^r I$. Put $V := \zeta_9^{-r} U \in \U(3^m) \setminus \{\pm I\}$
+and $W := 3^k \Tr(V) \in \Z[\zeta_9]$. Because $\zeta_9^j + \zeta_9^{-j} \in \Z[\alpha] = \OO_K$
+for all $j$, the element
+\[
+ X \;:=\; W + \overline{W} \;=\; 2\cdot 3^k\,\operatorname{Re}\bigl(\Tr(V)\bigr) \;\in\; \OO_K
+\]
+is totally real! If $X = 0$, then $\operatorname{Re}\Tr(V) = 0$ gives $\|V - I\|_F^2 = 2\cdot 3^m$
+and $\|V - I\|_{\op} \ge \sqrt{2}$, exceeding the theorem trivially. Assume $X \neq 0$, and define
+\[
+ A \;:=\; 4\cdot 3^{2(k + m)} \;\in\; \Z_{>0}, \qquad
+ K_{\mathrm{tr}} \;:=\; A - X^2 \;\in\; \OO_K.
+\]
+Because $\sigma_a(V) \in \U(3^m) \setminus \{\pm I\}$ for all $a \in \{1, 2, 4\}$, we have
+$0 < \iota_j(X)^2 < A$ and $0 < \iota_j(K_{\mathrm{tr}}) < A$ simultaneously at \emph{all three}
+real embeddings of the cubic field $K$! Moreover, the exact trace--Frobenius--operator chain yields
+\[
+ \iota_1(K_{\mathrm{tr}})
+ \;=\; 4\cdot 3^{2k}\Bigl(3^{2m} - \bigl(\operatorname{Re}\Tr(V)\bigr)^2\Bigr)
+ \;=\; 2\cdot 3^{2k}\|V - I\|_F^2\bigl(3^m + \operatorname{Re}\Tr(V)\bigr)
+ \;\le\; 4\cdot 3^{2k + m}\|V - I\|_F^2
+ \;\le\; A\,\|V - I\|_{\op}^2.
+\]
+Hence Theorem~\ref{thm:unitarity}(3) gives
+\begin{equation}\label{eq:qutrit-dist}
+ \|U - \zeta_9^r I\|_{\op}^2
+ \;\ge\; \frac{\iota_1(K_{\mathrm{tr}})}{A}
+ \;>\; \frac{\Nm(K_{\mathrm{tr}})}{\Nm(A)}
+ \;=\; \frac{\Nm(K_{\mathrm{tr}})}{A^3}.
+\end{equation}
+
+Let $\ggid := (A, X^2, K_{\mathrm{tr}}) = (2)^a \pp_3^b$ with $a \in \{0, 1, 2\}$ and
+$0 \le b \le 6(k + m)$ (in fact, since $\vv_{\pp_3}(A) = 6(k + m)$ and $\vv_{\pp_3}(X^2)$ are both
+even, $b$ is always even). Set $m_3' := \widetilde{\vv}_3(A) = \frac{6(k + m) - b}{3}$.
+\begin{itemize}
+ \item \emph{Case~1: $m_3' \ge 3 + 4 h_K(3) = \frac{29}{3}$ (since $6(k+m) - b$ is even, equivalently $m_3' \ge 10$).}
+       At $q = 2$ (inert, $\ell_K(2) = 0$), $\widetilde{\vv}_2(A) = 2 - a \le 2$, so setting
+       $w_2 = 0$ incurs total overhead at most $(2\rate_\infty + \frac{31}{8}\frac{L_2}{R})\log 2$
+       by Lemma~\ref{lem:local-universal}(3). At $q = 3$ ($h_K(3) = \frac{5}{3}$),
+       Lemma~\ref{lem:local-universal}(5) applies directly with $d_0 = \frac{m_3' - 3}{4} - \frac{5}{3} > 0$
+       and $d_1 = \frac{m_3' - 3}{2} - \frac{5}{3} > 0$, yielding penalty
+       $\bigl(3\rate_\infty + \frac{5}{3}(\frac{2}{3}g_0 + \frac{1}{3}g_1)\bigr)\log 3$. At all
+       $q \ge 5$, $\ell_K(q) = 0$ and $\pp \nmid \ggid$. Defining
+       \[
+        C_{\mathrm{qut}} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+        + \Bigl(2\rate_\infty + \frac{31}{8}\frac{L_2}{R}\Bigr)\log 2
+        + \Bigl(3\rate_\infty + \frac{5}{3}\Bigl(\frac{2}{3}g_0 + \frac{1}{3}g_1\Bigr)\Bigr)\log 3
+       \]
+       and $c_{\mathrm{qut}, N} := \exp(-3 C_{\mathrm{qut}}/L_k)$ (multiplying the height inequality
+       by $d = 3$!), we obtain $\Nm(K_{\mathrm{tr}}\ggid^{-1}) \ge c_{\mathrm{qut}, N}\,\Nm(A\ggid^{-1})^\delta$,
+       and multiplying by $\Nm(\ggid)$ gives $\Nm(K_{\mathrm{tr}}) \ge c_{\mathrm{qut}, N}\,\Nm(A)^\delta$.
+ \item \emph{Case~2: $m_3' < \frac{29}{3}$ (so $6(k + m) - b \le 28$).}
+       Then $\Nm(A\ggid^{-1}) \le \Nm(4)\cdot 3^{28} = 64\cdot 3^{28}$, while
+       $\Nm(K_{\mathrm{tr}}\ggid^{-1}) \ge 1$. Exact \texttt{QInt} verification confirms
+       $c_{\mathrm{qut}, N}\cdot (64\cdot 3^{28})^\delta < 1.5 \times 10^{-14} < 1$ (Profile~A) and
+       $< 6.6 \times 10^{-10} < 1$ (Profile~B)! Thus $\Nm(K_{\mathrm{tr}}) \ge c_{\mathrm{qut}, N}\,\Nm(A)^\delta$
+       holds unconditionally for \emph{all} $m \ge 1$ and $k \ge 0$!
+\end{itemize}
+Substituting $\Nm(A) = A^3 = 4^3\cdot 3^{6(k + m)}$ into~\eqref{eq:qutrit-dist} and taking square
+roots gives
+\[
+ \|U - \zeta_9^r I\|_{\op}
+ \;\ge\; \sqrt{c_{\mathrm{qut}, N}}\,4^{-\frac{3}{2}(1 - \delta)}\,3^{-3(1 - \delta)(k + m)},
+\]
+where exact \texttt{QInt} certification (\lident{verify_quantum_gates.py}, Part~3) yields
+$4.889 \times 10^{-9}\cdot 3^{-2.78110(k + m)}$ under Profile~A and
+$1.545 \times 10^{-6}\cdot 3^{-2.85861(k + m)}$ under Profile~B, unconditionally shattering the
+cubic Liouville barrier $3^{-3.00000(k+m)}$!
+\end{proof}
+
+% ==============================================================================
+\section{Target-Gate Cross-Compilation and Synthesis Depth Lower Bounds (Proof of \texorpdfstring{Theorem~\ref{thm:Synthesis}}{Theorem 1.5})}\label{sec:Synthesis}
+% ==============================================================================
+
+While volume counting~\cite{HRC2002,DawsonNielsen2006} gives generic lower bounds for Haar-random
+targets---and exact synthesis algorithms~\cite{KBS2014,Selinger2015,BocharovRoettelerSvore2015,RossSelinger2016}
+construct optimal circuits of depth $3\log_b(1/\varepsilon)$ (or $1\log_b(1/\varepsilon)$ with
+ancillas/measurements) for $z$-rotations---proving an unconditional lower bound strictly above the
+trivial Liouville slope $2.0000\log_b(1/\varepsilon)$ for an \emph{individual} algebraic target
+gate $g \in \PU(2)$ requires breaking Liouville's inequality on the composite norm $A = q p^n$ (or
+$A = 4 q (2 + \sqrt{2})^t$). Because a general target norm $q = 2^{e_2} 3^{e_3} q_0$ can carry
+arbitrary $2$-adic and $3$-adic valuations $e_2, e_3 \ge 0$, we first isolate universal bad-prime
+penalty bounds valid for \emph{all} $e_2, e_3 \ge 0$ simultaneously.
+
+\begin{lemma}[Universal $2$-Adic and $3$-Adic Penalty Bounds Over All Valuations]\label{lem:univ-23-pen}
+Let $v \mid q$ with $q \in \{2, 3\}$ and let $\widetilde{m} := \widetilde{\vv}_q(A) \ge 0$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item Over $K = \Q$ ($h_\Q(2) = h_\Q(3) = 1$):
+       \begin{align*}
+        q = 2:\quad & \widetilde{m}\,\rate_\infty - \overline{g_2}
+          \;\le\; 9\,\rate_\infty + \frac{31}{8}\frac{L_2}{R} \qquad (\forall\, \widetilde{m} \in \Z_{\ge 0}),\\
+        q = 3:\quad & \widetilde{m}\,\rate_\infty - \overline{g_3}
+          \;\le\; 6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R} \qquad (\forall\, \widetilde{m} \in \Z_{\ge 0}).
+       \end{align*}
+ \item Over $K = \Q(\sqrt{2})$ ($e_0(2) = 2$, $\ell_K(2) = \frac{3}{2}$, $h_K(2) = 2$, $q = 3$ inert):
+       \begin{align*}
+        q = 2:\quad & \widetilde{m}\,\rate_\infty - \overline{g_2}
+          \;\le\; 13\,\rate_\infty + \frac{43}{8}\frac{L_2}{R} \qquad (\forall\, \widetilde{m} \in \tfrac{1}{2}\Z_{\ge 0}),\\
+        q = 3:\quad & \widetilde{m}\,\rate_\infty - \overline{g_3}
+          \;\le\; 6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R} \qquad (\forall\, \widetilde{m} \in \Z_{\ge 0}).
+       \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} At $q = 2$ over $\Q$: for $0 \le \widetilde{m} \le 9$, setting $w_2 = 0$ gives
+$\overline{g_2} \ge -\frac{31}{8}\frac{L_2}{R}$ by Lemma~\ref{lem:local-universal}(3), so
+$\widetilde{m}\,\rate_\infty - \overline{g_2} \le 9\,\rate_\infty + \frac{31}{8}\frac{L_2}{R}$.
+For $\widetilde{m} \ge 10 = 6 + 4 h_\Q(2)$, Lemma~\ref{lem:local-universal}(4) gives
+$\widetilde{m}\,\rate_\infty - \overline{g_2} \le \frac{5}{3}g_0 + \frac{2}{3}g_1$. Direct
+comparison using Table~\ref{tab:profiles} verifies $\frac{5}{3}g_0 + \frac{2}{3}g_1 < 0.77 < 1.83 < 9\,\rate_\infty + \frac{31}{8}\frac{L_2}{R}$
+for both profiles!
+At $q = 3$ over $\Q$ (and identically over $\Q(\sqrt{2})$, where $3$ is inert): for
+$0 \le \widetilde{m} \le 6$, setting $w_3 = 0$ gives
+$\widetilde{m}\,\rate_\infty - \overline{g_3} \le 6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R}$.
+For $\widetilde{m} \ge 7 = 3 + 4 h_\Q(3)$, Lemma~\ref{lem:local-universal}(5) gives
+$\widetilde{m}\,\rate_\infty - \overline{g_3} \le 3\,\rate_\infty + \frac{2}{3}g_0 + \frac{1}{3}g_1 < 0.62 < 1.05 < 6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R}$
+for both profiles.
+
+\textbf{(2)} At $q = 2$ over $\Q(\sqrt{2})$, $\widetilde{m} \in \frac{1}{2}\Z_{\ge 0}$ is a
+half-integer, and $\ell_K(2) + \frac{31}{8} = \frac{3}{2} + \frac{31}{8} = \frac{43}{8}$. We
+check three exhaustive cases:
+\begin{itemize}
+ \item If $\widetilde{m} \le 13$: setting $w_2 = 0$ yields
+       $\widetilde{m}\,\rate_\infty - \overline{g_2} \le 13\,\rate_\infty + \frac{43}{8}\frac{L_2}{R}$
+       by Lemma~\ref{lem:local-universal}(3).
+ \item If $\widetilde{m} = \frac{27}{2} = 13.5$: by Lemma~\ref{lem:local-universal}(4), the $4$
+       roots near $\{\pm 1\}$ already have $d_1 = \frac{13.5 - 6}{2} = \frac{15}{4} > 0$ (active!),
+       while the $8$ roots near $\{0, \infty\}$ have $d_0 = \frac{13.5 - 14}{4} = -\frac{1}{8}$
+       (set $w_2 = 0$ on those $8$ roots). Thus
+       $\overline{g_2} \ge \frac{1}{3}\cdot\frac{15}{4} g_1 - \frac{2}{3}\cdot\frac{1}{8}\frac{L_2}{R} = \frac{5}{4}g_1 - \frac{1}{12}\frac{L_2}{R} > 0.21 > 0$
+       for both profiles! Hence
+       $13.5\,\rate_\infty - \overline{g_2} < 13.5\,\rate_\infty < 13\,\rate_\infty + \frac{43}{8}\frac{L_2}{R}$
+       (since $0.5\,\rate_\infty < 0.05 \ll 1.35 < \frac{43}{8}\frac{L_2}{R}$).
+ \item If $\widetilde{m} \ge 14$: Lemma~\ref{lem:local-universal}(4) activates both flags and gives
+       $\widetilde{m}\,\rate_\infty - \overline{g_2} \le \frac{7}{3}g_0 + g_1 < 1.09 < 2.59 < 13\,\rate_\infty + \frac{43}{8}\frac{L_2}{R}$
+       for both profiles (\lident{verify_quantum_gates.py}, Part~3).
+\end{itemize}
+This covers every half-integer $\widetilde{m} \in \frac{1}{2}\Z_{\ge 0}$ unconditionally.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Synthesis}]
+Let $\beta \in \HH(\Z)$ be a primitive integral quaternion of reduced norm $q = \Nrd(\beta) \ge 2$
+representing the target gate $g = [\beta] \in \PU(2)$.
+
+\textbf{Part (1): Cross-compiling $g$ into $\Gamma_p$ ($p \ge 5$).}
+Let $w = [\alpha] \in \Gamma_p$ ($w \neq g$) have length $n \ge 1$, so $\alpha \in \HH(\Z)$ has
+$\Nrd(\alpha) = p^n$. The product $\gamma := \alpha\bar{\beta} \in \HH(\Z)$ represents the
+relative error $w g^{-1} \neq I$ in $\PU(2)$ and has reduced norm $A := \Nrd(\gamma) = q p^n$.
+Writing $X \in \Z$ for the scalar part of $\gamma$ and $K_{\mathrm{rem}} := q p^n - X^2 \in \Z_{>0}$
+(if $X = 0$, $d_{\proj}(w, g) = 1$, exceeding all bounds trivially), we have
+$d_{\proj}(w, g) = d_{\proj}(w g^{-1}, I) = \sqrt{K_{\mathrm{rem}}/(q p^n)}$ and $0 < X^2 < A$.
+
+Apply~\eqref{eq:thm1-step1} over $K = \Q$, using Lemma~\ref{lem:univ-23-pen}(1) at $q = 2, 3$ and
+Lemma~\ref{lem:local-universal}(1)--(2) at all primes $\ell \ge 5$ (noting that every prime
+$\ell \ge 5$ dividing $A$ divides $\rad_{>3}(q p)$!). With
+\[
+ C_{\mathrm{cc}} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+ + \Bigl(9\,\rate_\infty + \frac{31}{8}\frac{L_2}{R}\Bigr)\log 2
+ + \Bigl(6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R}\Bigr)\log 3,
+\]
+the identical gcd-absorption calculation of Theorem~\ref{thm:unitarity}(2) gives
+\[
+ K_{\mathrm{rem}} \;\ge\; \exp\!\left(-\frac{C_{\mathrm{cc}}}{L_k}\right)\,
+                          \rad_{>3}(qp)^{-\frac{\kappa_A}{L_k}}\,(q p^n)^\delta,
+\]
+whence
+\[
+ d_{\proj}(w, g) \;=\; \sqrt{\frac{K_{\mathrm{rem}}}{q p^n}}
+ \;\ge\; c_{\mathrm{cc}}\,\rad_{>3}(qp)^{-\frac{\kappa_A}{2 L_k}}\,(q p^n)^{-\frac{1 - \delta}{2}},
+ \qquad c_{\mathrm{cc}} := \exp\!\left(-\frac{C_{\mathrm{cc}}}{2 L_k}\right).
+\]
+Exact \texttt{QInt} certification (\lident{verify_quantum_gates.py}, Part~3) yields
+$c_{\mathrm{cc}} \ge 3.722 \times 10^{-4}$ (Profile~A; $3.312 \times 10^{-3}$ for Profile~B).
+Now suppose $d_{\proj}(w, g) \le \varepsilon$. Taking logarithms, dividing by
+$\frac{1 - \delta}{2}\log p$, and rearranging for $n$ produces
+\[
+ n \;\ge\; \frac{2}{1 - \delta}\log_p(1/\varepsilon) - \log_p q
+           - \frac{\kappa_A / L_k}{1 - \delta}\log_p\rad_{>3}(qp)
+           - \frac{C_{\mathrm{cc}}}{L_k(1 - \delta)\log p}.
+\]
+Outward-rounding each \texttt{QInt} coefficient conservatively gives
+$\frac{2}{1-\delta} \ge 2.15742$, $\frac{\kappa_A/L_k}{1-\delta} \le 2.0442$, and
+$\frac{C_{\mathrm{cc}}}{L_k(1-\delta)} \le 17.04$ under Profile~A (and $2.09892$, $1.5742$,
+$11.99$ under Profile~B). Note that whenever $q$ is non-square (e.g.\ $q = 2$ or a prime
+$q_0 \neq p$), $q p^n$ is non-square for at least one parity---and for $q_0 \neq p$ it is non-square
+for \emph{both} even and odd $n$, so the sub-Liouville depth bound holds across \emph{all}
+depths $n \ge 1$!
+
+\textbf{Part (2): Cross-compiling $g$ into single-qubit Clifford+$T$ ($\OO_{2O}$).}
+Let $w = [\alpha] \in \PU(2)$ ($w \neq g$) be any single-qubit Clifford+$T$ circuit of exact
+$T$-count $t \ge 1$, represented by $\alpha \in \OO_{2O}$ with $\Nrd(\alpha) = (2 + \sqrt{2})^t$.
+Since $\beta \in \HH(\Z) \subset \OO_{2O}$, the product $\gamma := \alpha\bar{\beta} \in \OO_{2O}$
+represents $w g^{-1} \neq I$ and satisfies
+\[
+ A \;:=\; 4\,\Nrd(\gamma) \;=\; 4 q\,(2 + \sqrt{2})^t \;\in\; \Z[\sqrt{2}]^+,
+ \qquad \Nm_{\Q(\sqrt{2})/\Q}(A) \;=\; 16\,q^2\cdot 2^t.
+\]
+Writing $X := \Trd(\gamma) \in \Z[\sqrt{2}]$ and $K_{\mathrm{rem}} := A - X^2 \in \Z[\sqrt{2}]^+$
+(assuming $X \neq 0$, else $d_{\proj}(w, g) = 1$), we have
+$d_{\proj}(w, g)^2 > \Nm(K_{\mathrm{rem}})/\Nm(A)$ by Theorem~\ref{thm:unitarity}(3).
+Apply~\eqref{eq:thm1-step1} over $K = \Q(\sqrt{2})$ using Lemma~\ref{lem:univ-23-pen}(2) at
+$q = 2, 3$ (which covers \emph{every} half-integer $\widetilde{m} \in \frac{1}{2}\Z_{\ge 0}$
+simultaneously, including $\widetilde{m} = \frac{27}{2}$!) and Lemma~\ref{lem:local-universal}(1)--(2)
+at all primes $\pp \nmid 6$. Because every prime $\pp \nmid 6$ dividing $A$ lies over a rational
+prime $\ell \mid \rad_{>3}(q)$, we have
+$\prod_{\pp \in S_A} \Nm(\pp) \le \Nm_{\Q(\sqrt{2})/\Q}(\rad_{>3}(q)) = \rad_{>3}(q)^2$.
+Defining
+\[
+ C_{\mathrm{cc, CT}} \;:=\; \mathcal{R}_{X_0(8)}^{[0,1]} + \Phi(a)
+ + \Bigl(13\,\rate_\infty + \frac{43}{8}\frac{L_2}{R}\Bigr)\log 2
+ + \Bigl(6\,\rate_\infty + \frac{23}{12}\frac{L_2}{R}\Bigr)\log 3,
+\]
+multiplying the height inequality by $d = 2$, and absorbing $\ggid$ as in Theorem~\ref{thm:unitarity}(2)
+gives
+\[
+ \Nm(K_{\mathrm{rem}})
+ \;\ge\; \exp\!\left(-\frac{2\,C_{\mathrm{cc, CT}}}{L_k}\right)\,
+         \rad_{>3}(q)^{-\frac{2\kappa_A}{L_k}}\,\bigl(16\,q^2\cdot 2^t\bigr)^\delta,
+\]
+and therefore
+\[
+ d_{\proj}(w, g) \;>\; \sqrt{\frac{\Nm(K_{\mathrm{rem}})}{16\,q^2\cdot 2^t}}
+ \;\ge\; \exp\!\left(-\frac{C_{\mathrm{cc, CT}}}{L_k}\right)\,
+         \rad_{>3}(q)^{-\frac{\kappa_A}{L_k}}\,\bigl(16\,q^2\cdot 2^t\bigr)^{-\frac{1 - \delta}{2}}.
+\]
+Setting $d_{\proj}(w, g) \le \varepsilon$, taking $\log_2$, and solving for $t$ yields
+\[
+ t \;\ge\; \frac{2}{1 - \delta}\log_2(1/\varepsilon) - 2\log_2 q
+           - \frac{2\kappa_A / L_k}{1 - \delta}\log_2\rad_{>3}(q)
+           - \left(4 + \frac{2\,C_{\mathrm{cc, CT}}}{L_k(1 - \delta)\log 2}\right).
+\]
+Exact \texttt{QInt} certification (\lident{verify_quantum_gates.py}, Part~3) certifies
+$2\frac{\kappa_A/L_k}{1-\delta} \le 4.0883$ and
+$4 + \frac{2 C_{\mathrm{cc, CT}}}{L_k(1-\delta)\log 2} \le 62.92$ under Profile~A (and $3.1484$,
+$45.80$ under Profile~B). For instance, compiling the Clifford+$V$ gate $V_5$ ($q = 5$) or the
+Pythagorean rotation $R_z(2\arctan(3/4))$ ($q = 25$, $\rad_{>3}(25) = 5$) into Clifford+$T$
+unconditionally requires $T$-count $t \ge 2.15742\log_2(1/\varepsilon) - O(1)$ (specifically
+$-77.08$ for $V_5$ and $-81.72$ for $R_z(2\arctan(3/4))$), strictly beating the $2.0000\log_2(1/\varepsilon)$
+Liouville barrier for every $\varepsilon \ll 10^{-160}$.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Rational Certification, Companion Lean~4.34.1 Formalization, and Disclosure}\label{sec:cert}
+% ==============================================================================
+
+\subsection{Zero-Floating-Point Exact Rational Verifier (\texorpdfstring{\lident{verify_quantum_gates.py}}{verify\_quantum\_gates.py})}
+
+Every polynomial identity, Sylvester resultant, discriminant, transcendental constant, spectral
+rate, local ramification bound, small-valuation overlap, and concrete gate-group stress test in
+this paper is certified by a standalone, zero-dependency Python~3 verifier,
+\lident{verify_quantum_gates.py}, executing end-to-end in \textbf{$0.21$\,s} with \emph{zero
+floating-point trust} in any assertion or certified bound:
+\begin{itemize}
+ \item \textbf{Exact integer algebra (Part~1):} All polynomial multiplications, fraction-free
+       Bareiss determinants, Sylvester resultants, and discriminants for Proposition~\ref{prop:fX08-alg}
+       are evaluated in exact Python \texttt{int}, verifying the Belyi identity~\eqref{eq:Belyi-id},
+       palindromic $u \leftrightarrow 1/u$ symmetry, $\Res(P, Q_{\mathrm{den}}) = 1$,
+       $\disc(P) = 2^4 \cdot 3^2$, $\disc(Q) = 4$, $\disc(R) = -2^8 \cdot 3^{12}$,
+       $\Res(P, R) = 3^6$, the exact $\ell^2$-norm quadratic $\|G_t\|_2^2 = 2256 - 5616 t + 4374 t^2$,
+       and the relative different maxima $\tau_2 = \frac{31}{8}$ and $\tau_3 = \frac{23}{12}$ over
+       $e_{\mathrm{rel}} \in \{1, 2, 3, 4, 5, 6, 8, 10, 12\}$.
+ \item \textbf{Exact $96$-bit outward-rounded rational interval arithmetic \texttt{QInt} (Parts~1--3):}
+       All transcendental constants ($\log q$ via the monotonic hyperbolically-accelerated series
+       $2\sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1}$ with strict geometric remainder; $\exp$ via
+       halving, Taylor series, and Lagrange remainder; $\sqrt{\cdot}$ via \texttt{math.isqrt} with
+       verified square brackets; $\pi$ via Machin's formula with alternating $\arctan$ bounds;
+       Euler's constant $\gamma$ via Euler--Maclaurin at $N = 20$ with exact Bernoulli remainders;
+       and $\Gamma_0 = \gamma + \log(2\pi)$) are computed strictly as closed \texttt{fractions.Fraction}
+       intervals outward-rounded to $2^{-96}$ dyadic grids. Both Profiles~A and~B (including
+       subdivision invariance of $\Phi$ to $< 2^{-80}$ and the exact four-term
+       identity~\eqref{eq:Phi-B-exact}), all uniform-in-$p$ weights and non-primitive $p^r \parallel x$
+       absorption checks (Table~\ref{tab:uniform-p}), and every small-valuation overlap check for
+       Theorems~\ref{thm:unitarity}--\ref{thm:Synthesis} are verified in exact \texttt{QInt}.
+ \item \textbf{Seven concrete exact algebraic gate-group stress tests (Part~4):} To confirm that
+       every matrix/quaternion representation, unitarity condition, Galois conjugation, norm
+       identity, and sub-Liouville bound operates verbatim on real quantum circuits, Part~4 of
+       \lident{verify_quantum_gates.py} executes seven exact algebraic stress tests with zero
+       floating-point arithmetic, summarized in Table~\ref{tab:stress-tests}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the seven exact algebraic matrix and quaternion stress tests verified in
+\lident{verify_quantum_gates.py} (Part~4; $100\%$ pass in $0.21$\,s with zero floating-point trust).}
+\label{tab:stress-tests}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Test & Quantum Gate Group & Exact Algebraic Invariants Verified \\ \midrule
+\textbf{Test~4.1} & LPS / Clifford+$V$ ($p = 5$) & Non-backtracking Hurwitz words $n = 1, \dots, 18$ in $\HH(\Z)$: $\Nrd = 5^n$, $0 < 5^n - x^2 \le 5^n$, and certified Theorem~\ref{thm:LPS}(1) \texttt{QInt} inequality. \\
+\textbf{Test~4.2} & Single-qubit Clifford+$T$ ($\OO_{2O}$) & Random circuits of exact $T$-count $t = 1, \dots, 15$ in $\frac{1}{2}\Z[\sqrt{2}]^4$: $\Nm(A) = 16\cdot 2^t$, exact positivity of $A$ and $K$ at both embeddings of $\Q(\sqrt{2})$. \\
+\textbf{Test~4.3} & $1$-, $2$-, $3$-qubit Clifford+$T$+CNOT & Exact $\Z[\zeta_8]$-matrix arithmetic for $m \in \{1, 2, 3\}$: $M^* M = 2^s I$ AND $\sigma(M)^*\sigma(M) = 2^s I$, plus $A = 2^{s+2m+1} = X^2 + K$ across all $8$ phases $\zeta_8^r$. \\
+\textbf{Test~4.4} & Icosahedral $A_5$ ($I_2 / \Q(\sqrt{5})$) & Half-integer icosians in $\frac{1}{2}\Z[\phi]^4$ ($n = 1, \dots, 12$): exact $A = 2^{n+2}$, genuinely odd $\Trd(\alpha) \in \Z[\phi]$, and exact positivity at both embeddings. \\
+\textbf{Test~4.5} & Cubic qutrit Clifford+$T$ ($\Z[\zeta_9]$) & Random $1$-qutrit circuits in $M_3(\Z[\zeta_9])$: exact $M^* M = 3^{2k} I_3$ at \emph{all three} embeddings $\sigma_1, \sigma_2, \sigma_4$, exact rational cubic norm $\Nm(K) \in \Z_{>0}$, and Descartes positivity ($e_1, e_2, e_3 > 0$). \\
+\textbf{Test~4.6} & $\SU(3) / \PU(3)$ over $\Z[\zeta_3]$ & Exact Chebyshev identity $3 - 4(\frac{1}{2})^2 = 2$ for Lemma~\ref{lem:su3-pu3} ($\frac{2}{5}$), plus concrete $\Z[\zeta_3]$-unitary words $M^* M = 7^n I_3$ ($n = 1, \dots, 8$) with $A = 36\cdot 7^n = X^2 + K$. \\
+\textbf{Test~4.7} & Hurwitz $A_4$ ($p=3$) \& Eisenstein $D_3$ ($p=2$) & Non-backtracking quaternion words $n = 1, \dots, 12$ in Hurwitz $\OO_{A_4}$ ($A = 4\cdot 3^n$) and Eisenstein $\OO_{D_3} \subset (-1,-3)/\Q$ ($A = 4\cdot 2^n$). \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Companion Zero-Mathlib Lean~4.34.1 Formalization (\texorpdfstring{\texttt{QuantumGateATG}}{QuantumGateATG})}
+
+Alongside \lident{verify_quantum_gates.py}, the algebraic, analytic, and spectral certification core
+of this paper is accompanied by a complete, standalone, zero-Mathlib \textbf{Lean~4.34.1}
+formalization library \texttt{QuantumGateATG} built on the identical zero-dependency Lean~4.34.1
+kernel architecture as OpenAI's \texttt{openai/math} repository~\cite{OAI-Beal} and~\cite{Acker2026}.
+The library spans \textbf{$12{,}653$ lines} across $7$ files ($5$ core modules, root re-export, and
+\lident{AuditAxiomsQuantumGate.lean}) and completes a clean \texttt{lake build} in $22$\,s with
+\textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, 0
+\texttt{Lean.ofReduceBool}}, and \textbf{0 real-analysis axioms} (real, square-root, power, and
+logarithm operations are carried by an axiom-free \texttt{RealLogField} typeclass). Running
+\texttt{lake env lean AuditAxiomsQuantumGate.lean} audits $64$ core lemmas and all $25$ flagship
+theorems, confirming a clean separation:
+\begin{itemize}
+ \item \emph{Zero-axiom pure-kernel modules:}
+       \texttt{Basic.lean} ($2{,}191$ lines: exact $10^{12}$-scaled \texttt{FIV}, certified
+       $\log 2$, $\log 3$, $\log 5$, $\log 7$, $\pi$, $\gamma$, and $\Gamma_0$, computable \texttt{padicVal},
+       \texttt{radGt3}, \texttt{rad3Star}, \texttt{RealLogField});
+       \texttt{CoverFX08.lean} ($1{,}246$ lines: the Belyi identity~\eqref{eq:Belyi-id}, involutions,
+       exact resultants and discriminants, zero real marks, Landau--convexity height bounds, exact
+       relative different maxima $\tau_2 = \frac{31}{8}$ and $\tau_3 = \frac{23}{12}$, and the
+       cubic signature wall sign changes);
+       \texttt{IntervalCerts.lean} ($593$ lines: pure-kernel \texttt{decide} certificates for
+       Profiles~A and~B, all $11$ rows of Table~\ref{tab:uniform-p}, and every outward-rounded
+       constant of Theorems~\ref{thm:unitarity}--\ref{thm:Synthesis}); and the module
+       \texttt{LocalAndUnitarity.lean} ($1{,}661$ lines: universal local penalty law, odd-gcd tame
+       ramification absorption, active $2$-adic and $3$-adic flags including $\widetilde{m} = 27/2$
+       and $m_3' = 28/3$, vanishing $\Delta_\infty = 0$, norm-to-distance reduction, the exact
+       $\frac{2}{5}$ $\SU(3) \to \PU(3)$ projection bound, and Galois unitarity checks). All $64$
+       core lemmas depend exclusively on standard Lean~4 kernel axioms (\texttt{propext},
+       \texttt{Classical.choice}, \texttt{Quot.sound}).
+ \item \emph{Single-axiom ATG boundary:}
+       \lident{MainTheorems.lean} ($6{,}812$ lines), \lident{QuantumGateATG.lean} ($14$ lines), and
+       \lident{AuditAxiomsQuantumGate.lean} ($136$ lines) prove all $25$ flagship headline theorems
+       covering Theorems~\ref{thm:unitarity}--\ref{thm:Synthesis} (both Profiles~A and~B) above
+       \textbf{exactly one} external axiom, \lident{oai_fX08_master_spectral_bound}, isolating
+       Part~I of~\cite{OAI-Height} (\texttt{thm:E}, \texttt{lem:E1pivots}, \texttt{lem:E1layers},
+       \texttt{thm:W-stability}) and~\cite[Lemma~4.1]{OAI-Beal}.
+\end{itemize}
+
+\subsection{Acknowledgments, AI-Assistance, Dependency, and Reproducibility Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research workflow.} The construction and analysis of the degree-$12$
+       modular Belyi cover $f_{X_0(8)}$, the local different and active bad-prime analysis across
+       arbitrary totally real number fields, the exact rational interval-arithmetic certification
+       script (\lident{verify_quantum_gates.py}) and its seven concrete gate-group stress tests,
+       the companion Lean~4.34.1 formalization (\texttt{QuantumGateATG}), and the drafting of this
+       manuscript were developed by the sole author in collaboration with AI research assistants
+       (Gemini / Antigravity). Every polynomial identity, resultant, rational interval inequality,
+       and algebraic stress test has been independently checked in standalone zero-floating-point
+       exact arithmetic.
+ \item \textbf{Exact dependency on Part~I of OpenAI's ATG framework.}
+       Theorems~\ref{thm:unitarity}--\ref{thm:Synthesis} are unconditional \emph{given} Part~I of
+       OpenAI's absolute spectral height framework~\cite{OAI-Height}---specifically Theorem~2.1
+       (\texttt{thm:E}), Lemma~2.2 (\texttt{lem:E1pivots}), Lemma~2.4 (\texttt{lem:E1layers}), and
+       Theorem~3.3 (\texttt{thm:W-stability})---together with the derivative, polynomial, and
+       compatible-brackets lemma~\cite[Lemma~4.2 (\texttt{lem:Fcoefficient})]{OAI-Beal} applied to
+       the finite Galois closure of the degree-$12$ fibre of $f_{X_0(8)}$. Crucially, \emph{zero}
+       results from Section~5 (\texttt{sec:V}), \texttt{cor:V-CM}, rational-mark balancing
+       (\texttt{prop:W-balance}), or order $L \ge 3$ jets of~\cite{OAI-Height} are used anywhere in
+       this paper. Conversely, all purely algebraic, geometric, and archimedean results---including
+       Propositions~\ref{prop:fX08-alg}, \ref{prop:zero-real-marks}, and~\ref{prop:fibre-height},
+       the relative different bounds $\tau_2 = \frac{31}{8}$ and $\tau_3 = \frac{23}{12}$,
+       Lemmas~\ref{lem:pu2-metrics} and~\ref{lem:su3-pu3}, the Galois-unitarity proofs over
+       $\Z[\zeta_8]$ and $\Z[\zeta_9]$, and the indefinite cubic counterexample of
+       Remark~\ref{rem:sig-wall}---stand completely unconditionally and independently
+       of~\cite{OAI-ATG,OAI-Height,OAI-Beal}.
+ \item \textbf{Open-source artifact and reproducibility.}
+       The LaTeX source of this manuscript, the standalone exact rational certification script
+       \lident{verify_quantum_gates.py}, and the companion Lean~4.34.1 formalization
+       \texttt{QuantumGateATG} are archived at \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and
+$\Q(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic
+Fields via Arithmetic Tensor Geometry}, Hexagon Preprint \texttt{hexagon:2612.05237}, December~2026.
+
+\bibitem{BauerBennett2002}
+M.~Bauer and M.~A.~Bennett, \emph{Applications of the hypergeometric method to the generalized
+Ramanujan--Nagell equation}, Ramanujan J.\ \textbf{6} (2002), no.~2, 209--270.
+
+\bibitem{Beukers1981}
+F.~Beukers, \emph{On the generalized Ramanujan--Nagell equation I},
+Acta Arith.\ \textbf{38} (1981), no.~4, 389--410.
+
+\bibitem{BocharovRoettelerSvore2015}
+A.~Bocharov, M.~Roetteler, and K.~M.~Svore, \emph{Efficient synthesis of universal
+repeat-until-success quantum circuits}, Phys.\ Rev.\ Lett.\ \textbf{114} (2015), no.~8, 080502.
+
+\bibitem{BombieriGubler2006}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry},
+New Mathematical Monographs \textbf{4}, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{BourgainGamburd2008}
+J.~Bourgain and A.~Gamburd, \emph{On the spectral gap for finitely-generated subgroups of
+$\SU(2)$}, Invent.\ Math.\ \textbf{171} (2008), no.~1, 83--121.
+
+\bibitem{DawsonNielsen2006}
+C.~M.~Dawson and M.~A.~Nielsen, \emph{The Solovay--Kitaev algorithm},
+Quantum Inf.\ Comput.\ \textbf{6} (2006), no.~1, 81--95.
+
+\bibitem{EvraParzanchevski2022}
+S.~Evra and O.~Parzanchevski, \emph{Ramanujan complexes and golden gates in $\PU(3)$},
+Geom.\ Funct.\ Anal.\ \textbf{32} (2022), no.~2, 193--235.
+
+\bibitem{GJS1999}
+A.~Gamburd, D.~Jakobson, and P.~Sarnak, \emph{Spectra of elements in the group ring of $\SU(2)$},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{1} (1999), no.~1, 51--85.
+
+\bibitem{GilesSelinger2013}
+B.~Giles and P.~Selinger, \emph{Exact synthesis of multiqubit Clifford+$T$ circuits},
+Phys.\ Rev.\ A \textbf{87} (2013), no.~3, 032332 (7~pp.).
+
+\bibitem{HRC2002}
+A.~W.~Harrow, B.~Recht, and I.~L.~Chuang, \emph{Efficient discrete approximations of quantum gates},
+J.\ Math.\ Phys.\ \textbf{43} (2002), no.~9, 4445--4451.
+
+\bibitem{Kitaev1997}
+A.~Yu.~Kitaev, \emph{Quantum computations: algorithms and error correction},
+Russian Math.\ Surveys \textbf{52} (1997), no.~6, 1191--1249.
+
+\bibitem{KBS2014}
+V.~Kliuchnikov, A.~Bocharov, and K.~M.~Svore, \emph{Asymptotically optimal topological quantum
+compiling}, Phys.\ Rev.\ Lett.\ \textbf{112} (2014), no.~14, 140504 (5~pp.).
+
+\bibitem{KMM2013}
+V.~Kliuchnikov, D.~Maslov, and M.~Mosca, \emph{Fast and efficient exact synthesis of single-qubit
+unitaries generated by Clifford and $T$ gates}, Quantum Inf.\ Comput.\ \textbf{13} (2013),
+no.~7--8, 607--630.
+
+\bibitem{LPS1986}
+A.~Lubotzky, R.~Phillips, and P.~Sarnak, \emph{Hecke operators and distributing points on the
+sphere I}, Comm.\ Pure Appl.\ Math.\ \textbf{39} (1986), no.~S1, S149--S186.
+
+\bibitem{LPS1987}
+A.~Lubotzky, R.~Phillips, and P.~Sarnak, \emph{Hecke operators and distributing points on the
+sphere II}, Comm.\ Pure Appl.\ Math.\ \textbf{40} (1987), no.~4, 401--420.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{Effective $abc$ and Mordell bounds}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint,
+December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December~14, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{ParzanchevskiSarnak2018}
+O.~Parzanchevski and P.~Sarnak, \emph{Super-Golden-Gates for $\PU(2)$},
+Adv.\ Math.\ \textbf{327} (2018), 869--901.
+
+\bibitem{Ridout1957}
+D.~Ridout, \emph{Rational approximations to algebraic numbers},
+Mathematika \textbf{4} (1957), no.~2, 125--131.
+
+\bibitem{RossSelinger2016}
+N.~J.~Ross and P.~Selinger, \emph{Optimal ancilla-free Clifford+$T$ approximation of $z$-rotations},
+Quantum Inf.\ Comput.\ \textbf{16} (2016), no.~11--12, 901--953.
+
+\bibitem{Sarnak1990}
+P.~Sarnak, \emph{Some Applications of Modular Forms},
+Cambridge Tracts in Mathematics \textbf{99}, Cambridge University Press, Cambridge, 1990.
+
+\bibitem{Sarnak2015}
+P.~Sarnak, \emph{Letter to Scott Aaronson and Andy Pollington on the Solovay--Kitaev theorem and
+Golden Gates}, Preprint, 2015.
+
+\bibitem{Selinger2015}
+P.~Selinger, \emph{Efficient Clifford+$T$ approximation of single-qubit operators},
+Quantum Inf.\ Comput.\ \textbf{15} (2015), no.~1--2, 159--180.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1833 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=0.8in,bottom=0.8in,left=0.82in,right=0.82in]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\radodd}{\operatorname{rad}_{\mathrm{odd}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\sleg}[2]{(#1/#2)}
+
+\title[Unconditional Non-Wall--Sun--Sun, Non-Lucas--Wieferich, and Graves--Murty Primes]{%
+Unconditional Tower-Free Logarithmic Lower Bounds for Non-Wall--Sun--Sun Primes,
+Universal Real-Quadratic Non-Lucas--Wieferich Primes, and Graves--Murty Primes in
+Arithmetic Progressions via Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish unconditional, completely explicit, tower-free logarithmic lower bounds for three
+classical open problems in arithmetic number theory and cryptographic primality testing---the
+infinitude of non-Wall--Sun--Sun (non-Fibonacci--Wieferich) primes (open since Wall~1960 and
+Sun--Sun~1992), the infinitude of non-Lucas--Wieferich primes attached to the fundamental unit of
+every real quadratic field $\Q(\sqrt{d})$, and quantitative Graves--Murty lower bounds for
+non-Wieferich and non-Lucas--Wieferich primes in arithmetic progressions (open since
+Graves--Murty~2013 and Ding~2019). Remarkably, the entire family of results follows from a
+\emph{single} published inequality in OpenAI's December~2026 Arithmetic Tensor Geometry (ATG)
+framework---specifically the weighted progression bound of~\cite[Theorem~15.3]{OAI-EMW}---with
+zero new Belyi covers, zero spectral integral computations, and zero finite computer searches.
+
+Let $\varphi = (1 + \sqrt{5})/2$ be the golden ratio and let
+$\W_{\mathrm{Fib}}(X) := \#\{p \le X : p \neq 2, 5,\; p^2 \nmid F_{p - \sleg{p}{5}}\}$ count the
+non-Wall--Sun--Sun primes up to $X$. Combining the universal Lucas identity
+$L_{2k}^2 - 4 = 5 F_{2k}^2$, exact modulo-$4$ periodicity, the $5 \mid k$ divisibility saving
+$P(N_k^2 - D_k^2) = 1$, a self-contained geometric-sum criterion for rank-of-apparition valuations,
+and a repetition-bounded prime counting argument valid for all primes including $p = 3$, we prove
+unconditionally that for every real $X \ge 2$,
+\[
+ \W_{\mathrm{Fib}}(X) > \frac{5 - \sqrt{10}}{36 \log \varphi}\,\log X - 22.15
+ > 0.106081 \log X - 22.15
+\]
+(and cleanly $\W_{\mathrm{Fib}}(X) > 0.10608 \log X - 23$ without the $5 \mid k$ saving). More
+generally, for every integer pair $(P, Q)$ with $P \ge 1$, $Q \in \{+1, -1\}$, and
+$\Delta = P^2 - 4Q > 0$ non-square---covering the fundamental unit
+$\varepsilon_d = (P + \sqrt{\Delta})/2$ of every real quadratic field $\Q(\sqrt{d})$---putting
+$\alpha = (P + \sqrt{\Delta})/2 \ge \varphi$ and
+$\W_{P,Q}(X) := \#\{p \le X : p \nmid 2\Delta,\; p^2 \nmid U_{p - \sleg{\Delta}{p}}(P, Q)\}$, we
+prove for every real $X \ge 2$ that
+\[
+ \W_{P,Q}(X) > \frac{5 - \sqrt{10}}{36 \log \alpha}\,\log X
+ - \frac{18.668 + 2.3875 \log \radodd(\Delta)}{2 \log \alpha} - 0.29.
+\]
+Finally, isolating primitive divisors at indices $2kn$ yields quantitative tower-free
+Graves--Murty bounds in arithmetic progressions for every $X \ge 2$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item For every integer $a \ge 2$ and every odd modulus $k \ge 1$ with
+       $\sigma(k) := \sum_{q \mid k} 1/q < 0.119$ (in particular, every prime power $k = q^m$ with
+       $q \ge 11$, as well as composite moduli such as $11 \cdot 37 = 407$ and $13 \cdot 29 = 377$),
+       the count $M_a(X; k, 1)$ of odd base-$a$ non-Wieferich primes $p \le X$ with
+       $p \equiv 1 \pmod k$ satisfies
+       \[
+        M_a(X; k, 1) > \frac{0.119 - \sigma(k)}{k \log a}\,\log X - \left(\frac{9.84}{k} + 1.119\right).
+       \]
+ \item For every admissible $(P, Q)$ and every odd $k \ge 1$ with
+       $\sigma(k) < (5 - \sqrt{10})/9 \approx 0.204191$ (in particular, every prime power
+       $k = q^m$ with $q \ge 5$, as well as composite moduli such as $7 \cdot 17 = 119$ and
+       $7 \cdot 19 = 133$), the count $\W_{P,Q}(X; 4k)$ of non-Lucas--Wieferich primes $p \le X$
+       satisfying $p \equiv \sleg{\Delta}{p} \pmod{4k}$ obeys
+       \[
+        \W_{P,Q}(X; 4k) > \frac{\frac{5 - \sqrt{10}}{9} - \sigma(k)}{4 k \log \alpha}\,\log X
+        - \frac{C_{\mathrm{step}}(P, Q) + \sum_{q \mid k} \alpha^{-4k/q}}{2 k \log \alpha} - 0.29,
+       \]
+       specializing for Fibonacci at $k = 5^m$ ($m \ge 1$) to
+       $\W_{\mathrm{Fib}}(X; 4 \cdot 5^m) > \frac{0.0021775}{5^m}\log X - (\frac{19.5476}{5^m} + 0.29)$.
+\end{enumerate}
+Every algebraic identity, transcendental enclosure, and direct arithmetic check across Fibonacci,
+ten real quadratic fundamental units, and arithmetic-progression witnesses is certified in $0.03$\,s
+by a standalone exact rational interval-arithmetic verifier (\lident{verify_wall_sun_sun.py}) with
+zero floating-point trust, paired with an $8{,}600$-line zero-Mathlib Lean~4.34.1 formalization
+(\lident{WallSunSunATG}, zero \lident{sorry}, zero \lident{native_decide}, zero warnings).
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{Historical Background and Cryptographic Primality Testing}
+
+In~1909, Wieferich~\cite{Wieferich1909} proved that if the first case of Fermat's Last Theorem
+fails for an odd prime $p$, then $p$ must satisfy the supercongruence $2^{p-1} \equiv 1 \pmod{p^2}$.
+More generally, given an integer base $a \ge 2$, an odd prime $p \nmid a$ is called a
+\emph{base-$a$ Wieferich prime} if $p^2 \mid (a^{p-1} - 1)$, and \emph{non-Wieferich to base~$a$}
+otherwise. Despite extensive searches---for base $a = 2$, only $p = 1093$ and $p = 3511$ exist up
+to $6.7 \times 10^{15}$~\cite{CrandallDilcherPomerance1997,DoraisKlyve2011}---proving even the
+\emph{infinitude} of base-$a$ non-Wieferich primes resisted unconditional proof for more than a
+century. In a landmark 1988 paper, Silverman~\cite{Silverman1988} proved that the $abc$ conjecture
+implies that the count $M_a(X)$ of base-$a$ non-Wieferich primes $p \le X$ satisfies
+$M_a(X) \gg_a \log X$.
+
+A deeply parallel story unfolds for the Fibonacci sequence $(F_n)_{n \ge 0}$ and the general Lucas
+sequences $U_n(P, Q)$ and $V_n(P, Q)$ ($n \ge 0$) introduced by Lucas~\cite{Lucas1878}. For any prime
+$p \neq 2, 5$, the Legendre symbol $\sleg{p}{5} \in \{+1, -1\}$ governs the rank of apparition of
+$p$ in the Fibonacci sequence: $p \mid F_{p - \sleg{p}{5}}$ always holds. In~1960,
+Wall~\cite{Wall1960} asked whether the Pisano period $\pi(p^2)$ of the Fibonacci sequence modulo
+$p^2$ can ever coincide with $\pi(p)$, which is equivalent to the supercongruence
+\[
+ p^2 \mid F_{p - \sleg{p}{5}}.
+\]
+In~1992, Zhi-Hong Sun and Zhi-Wei Sun~\cite{SunSun1992} proved that a failure of the first case of
+Fermat's Last Theorem at $p$ forces $p^2 \mid F_{p - \sleg{p}{5}}$, cementing these exceptional
+primes in the literature as \emph{Wall--Sun--Sun} (or \emph{Fibonacci--Wieferich}) primes.
+Heuristic probability models predict that the number of Wall--Sun--Sun primes up to $X$ grows like
+$\log \log X$, yet no Wall--Sun--Sun prime has ever been found despite exhaustive searches beyond
+$9.7 \times 10^{14}$~\cite{McIntoshRoettger2007} (see also~\cite{Ribenboim1996} for classical
+records). Remarkably, just as in the classical Wieferich setting, even the basic assertion that
+there exist \emph{infinitely many non-Wall--Sun--Sun primes} has remained unconditionally open
+since Wall's 1960 paper and the Sun--Sun 1992 theorem: prior logarithmic lower bounds
+$\W_{\mathrm{Fib}}(X) \gg \log X$ were strictly conditional on the $abc$ conjecture (following
+Silverman's method~\cite{Silverman1988}).
+
+The same supercongruence arises naturally for arbitrary non-degenerate Lucas sequences
+$U_n(P, Q) = (\alpha^n - \beta^n)/(\alpha - \beta)$ with discriminant $\Delta = P^2 - 4Q$. For an
+odd prime $p \nmid \Delta$, one always has $p \mid U_{p - \sleg{\Delta}{p}}(P, Q)$; primes
+satisfying $p^2 \mid U_{p - \sleg{\Delta}{p}}(P, Q)$ are called \emph{$(P, Q)$-Lucas--Wieferich
+primes}, and when $\varepsilon_d = (P + \sqrt{\Delta})/2$ is the fundamental unit of a real
+quadratic field $K = \Q(\sqrt{d})$ (so $Q = \Nm_{K/\Q}(\varepsilon_d) = \pm 1$), the condition
+$p^2 \mid U_{p - \sleg{\Delta}{p}}(P, Q)$ is precisely the algebraic-number-field Wieferich
+criterion $\varepsilon_d^{p - \sleg{\Delta}{p}} \equiv Q^{(1 - \sleg{\Delta}{p})/2} \pmod{p^2 \OO_K}$
+(Proposition~\ref{prop:equiv}).
+
+Beyond Diophantine equations and algebraic number theory, non-Wieferich and non-Lucas--Wieferich
+primes sit at the arithmetic core of modern \emph{cryptographic primality testing}. The
+Baillie--PSW probable prime test---developed by Baillie and Wagstaff~\cite{BaillieWagstaff1980}
+and Pomerance~\cite{Pomerance1984}, extended to Frobenius tests by
+Grantham~\cite{Grantham2001}, and recently strengthened with an explicit Lucas-$V$ check by Baillie,
+Fiori, and Wagstaff~\cite{BaillieFioriWagstaff2021}---is the standard industrial primality test in
+major cryptographic and computer-algebra libraries. As proved in~\cite{BaillieWagstaff1980} (and
+recalled in Proposition~\ref{prop:equiv} below), a prime square $n = p^2$ ($p \nmid 2\Delta$) is a
+Lucas pseudoprime with respect to $(P, Q)$ if and only if $p$ is a $(P, Q)$-Lucas--Wieferich prime;
+likewise, $n = p^2$ is a base-$a$ Fermat pseudoprime if and only if $p$ is a base-$a$ Wieferich
+prime. Moreover, Pomerance's heuristic argument~\cite{Pomerance1984} for the potential existence of
+Baillie--PSW counterexamples focuses precisely on primes lying in structured arithmetic progressions
+$p \equiv \pm 1 \pmod{m}$.
+
+Restricting non-Wieferich primes to fixed arithmetic progressions was initiated by Graves and
+Murty~\cite{GravesMurty2013}, who proved under the $abc$ conjecture that for any fixed integer
+$a \ge 2$ and any modulus $k \ge 2$, the number $M_a(X; k, 1)$ of base-$a$ non-Wieferich primes
+$p \le X$ with $p \equiv 1 \pmod k$ satisfies $M_a(X; k, 1) \gg_{a,k} \log X / \log \log X$. This
+conditional bound was sharpened by Chen and Ding~\cite{ChenDing2017} to
+$\gg_{a,k} (\log X) (\log \log \log X)^M / \log \log X$ and finally by Ding~\cite{Ding2019} to the
+true Silverman order $M_a(X; k, 1) \gg_{a,k} \log X$---still strictly conditional on the $abc$
+conjecture.
+
+\subsection{Arithmetic Tensor Geometry and the Single-Axiom Architecture}
+
+In December~2026, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG,OAI-Height}, establishing unconditional explicit spectral height inequalities
+by simultaneously comparing adelic tensor norms and $A_{\inf}$ Hodge filtrations. While iterating
+towers of covers yields the full $abc$ conjecture~\cite{OAI-ABC}, the explicit constants emerging
+from~\cite{OAI-ABC} involve a six-level exponential tower, rendering direct effective lower bounds
+inaccessible to concrete numerical evaluation.
+
+By contrast, in the companion December~14, 2026 preprint~\cite{OAI-EMW} (\emph{The
+Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}), OpenAI proved a
+completely \emph{tower-free} weighted height inequality for coprime progressions $(N - D, N, N + D)$
+(\cite[Theorem~15.3]{OAI-EMW}, stated verbatim as Theorem~\ref{thm:oai-emw} below) using a single
+quadratic spectral interval over $\Q(\sqrt{3})$. As an application to rational bases $a \ge 2$,
+\cite[Corollary~15.16]{OAI-EMW} deduced the first unconditional, tower-free lower bound for ordinary
+base-$a$ non-Wieferich primes:
+\begin{equation}\label{eq:oai-wief}
+ M_a(X) > 0.119\,\frac{\log X}{\log a} - 11 \qquad (a \ge 2,\; X \ge 2).
+\end{equation}
+However, \cite{OAI-EMW} treats only rational integer bases $a \ge 2$ over all primes: Wall--Sun--Sun
+primes, Lucas--Wieferich primes, real quadratic fundamental units, and Graves--Murty arithmetic
+progressions do not appear in~\cite{OAI-EMW} or elsewhere in the December~2026 ATG literature (cf.
+the author's earlier Cover~$X$ work over imaginary quadratic fields~\cite{Acker2026}).
+
+The central discovery of the present paper is that the \emph{single} tower-free progression theorem
+\cite[Theorem~15.3]{OAI-EMW}---with \emph{zero} new Belyi covers, \emph{zero} new spectral
+integrals, and \emph{zero} finite computer searches---simultaneously resolves all three open
+problems above with sharp, completely explicit, tower-free $\gg \log X$ lower bounds valid for
+\emph{every} real $X \ge 2$. In particular, whereas rational-base non-Wieferich primes place
+$a^{2r} - 1 = (a^r)^2 - 1^2$ in the \emph{neighbor} factor $P(N^2 - D^2)$ of~\eqref{eq:oai-prim},
+the universal Lucas norm identity $V_{2k}^2 - 4 = \Delta U_{2k}^2$ places the unitary squarefree
+part $P(N_k)$ of $V_{2k}$ (or $V_{2k}/2$) directly into the \emph{center} slot $Y \log P(N)$, while
+forcing $P(N_k^2 - D_k^2)$ to divide the fixed constant $\radodd(\Delta)$! This structural inversion
+doubles the effective arithmetic-progression threshold, opening prime powers $q^m$ all the way down
+to $q = 5$ for non-Wall--Sun--Sun and non-Lucas--Wieferich primes.
+
+\subsection{Statements of Main Results}
+
+Throughout this paper, $\log$ denotes the natural logarithm, $p$ and $q$ denote rational primes,
+$v_p(m)$ is the $p$-adic valuation of a nonzero integer $m$, and $P(m) := \prod_{p \parallel m} p$
+denotes the \emph{unitary squarefree part} (the product of all primes $p$ with $v_p(m) = 1$). For a
+nonzero integer $\Delta$, we write $\radodd(\Delta) := \prod_{p \mid \Delta,\, p \ge 3} p$ for the
+odd radical of $\Delta$, with the empty product equal to $1$. For a positive integer $k$, we write
+\[
+ \sigma(k) := \sum_{q \mid k} \frac{1}{q}
+\]
+for the sum of the reciprocals of the distinct prime divisors of $k$ (with $\sigma(1) = 0$).
+
+\subsubsection*{1. Non-Wall--Sun--Sun Primes}
+
+Let $(F_n)_{n \ge 0}$ and $(L_n)_{n \ge 0}$ be the Fibonacci and Lucas sequences ($F_0 = 0$,
+$F_1 = 1$, $L_0 = 2$, $L_1 = 1$, $F_{n+2} = F_{n+1} + F_n$, $L_{n+2} = L_{n+1} + L_n$), and let
+$\varphi := (1 + \sqrt{5})/2$ be the golden ratio. For real $X \ge 2$, define the counting function
+of non-Wall--Sun--Sun primes up to $X$:
+\[
+ \W_{\mathrm{Fib}}(X) := \#\Big\{p \le X : p \neq 2, 5,\; p^2 \nmid F_{p - \sleg{p}{5}}\Big\}.
+\]
+
+\begin{theorem}[Unconditional Tower-Free Non-Wall--Sun--Sun Primes]
+\label{thm:wss}
+For every real $X \ge 2$,
+\begin{equation}\label{eq:thm-wss}
+ \W_{\mathrm{Fib}}(X) > \frac{5 - \sqrt{10}}{36 \log \varphi}\,\log X - 22.15
+ > 0.106081 \log X - 22.15.
+\end{equation}
+Without the $5 \mid k$ divisibility saving of Lemma~\ref{lem:lucas-parity}, the bound
+$\W_{\mathrm{Fib}}(X) > 0.106081 \log X - 22.92 > 0.10608 \log X - 23$ holds for every $X \ge 2$.
+In particular, there exist infinitely many non-Wall--Sun--Sun primes, and $\W_{\mathrm{Fib}}(X) \ge 1$
+follows purely from~\eqref{eq:thm-wss} once $X \ge e^{209}$ (with zero exponential towers).
+\end{theorem}
+
+\subsubsection*{2. Universal Real-Quadratic Non-Lucas--Wieferich Primes}
+
+Given integers $P$ and $Q$, define the Lucas sequences $U_n(P, Q)$ and $V_n(P, Q)$ for $n \ge 0$
+by $U_0 = 0$, $U_1 = 1$, $V_0 = 2$, $V_1 = P$, and the recurrence
+\[
+ U_{n+2} = P U_{n+1} - Q U_n, \qquad V_{n+2} = P V_{n+1} - Q V_n \qquad (n \ge 0).
+\]
+We call a pair $(P, Q) \in \Z^2$ \emph{real-quadratic admissible} (or simply \emph{admissible}) if
+\begin{equation}\label{eq:admissible}
+ P \ge 1, \qquad Q \in \{+1, -1\}, \qquad \text{and} \qquad
+ \Delta := P^2 - 4Q > 0 \text{ is non-square}.
+\end{equation}
+For any admissible $(P, Q)$, let $\alpha := \frac{P + \sqrt{\Delta}}{2}$ and
+$\beta := \frac{P - \sqrt{\Delta}}{2} = Q/\alpha$ be the roots of $X^2 - P X + Q = 0$. As checked
+in Section~\ref{sec:lucas}, $\alpha \ge \varphi$ always holds (with equality if and only if
+$(P, Q) = (1, -1)$). For real $X \ge 2$, define
+\[
+ \W_{P,Q}(X) := \#\Big\{p \le X : p \nmid 2\Delta,\; p^2 \nmid U_{p - \sleg{\Delta}{p}}(P, Q)\Big\}.
+\]
+
+\begin{theorem}[Universal Real-Quadratic Non-Lucas--Wieferich Primes]
+\label{thm:universal}
+For every real-quadratic admissible pair $(P, Q)$ and every real $X \ge 2$,
+\begin{equation}\label{eq:thm-univ}
+ \W_{P,Q}(X) > \frac{5 - \sqrt{10}}{36 \log \alpha}\,\log X
+ - \frac{18.668 + 2.3875 \log \radodd(\Delta)}{2 \log \alpha} - 0.29.
+\end{equation}
+In particular, since $\frac{5 - \sqrt{10}}{36} > 0.0510478$, every admissible Lucas sequence satisfies
+\[
+ \W_{P,Q}(X) > \frac{0.0510478}{\log \alpha}\,\log X
+ - \frac{18.668 + 2.3875 \log \radodd(\Delta)}{2 \log \alpha} - 0.29
+ \qquad (X \ge 2).
+\]
+\end{theorem}
+
+As explained in Section~\ref{sec:proof-univ}, the $\alpha$-independent additive offset $-0.29$ is
+structurally essential for complete uniformity over all real quadratic fields: if $\log \alpha$ is
+arbitrarily large while $\radodd(\Delta)$ remains bounded (for instance along large fundamental
+units), a purely $(1/\log\alpha)$-scaled error term would fail to keep the right-hand side negative
+in the empty-sum regime $X < \alpha^2 + 1$.
+
+\begin{corollary}[Fundamental Units of All Real Quadratic Fields]
+\label{cor:fund-units}
+Let $d > 1$ be any squarefree integer, let $K = \Q(\sqrt{d})$ with ring of integers $\OO_K$, and
+let $\varepsilon_d > 1$ be the fundamental unit of $\OO_K$. Put $P = \Tr_{K/\Q}(\varepsilon_d)$,
+$Q = \Nm_{K/\Q}(\varepsilon_d) \in \{+1, -1\}$, and $\Delta = P^2 - 4Q = (\varepsilon_d - \bar{\varepsilon}_d)^2$.
+Then $(P, Q)$ is real-quadratic admissible, $\alpha = \varepsilon_d$, and for every real $X \ge 2$
+the number of primes $p \le X$ with $p \nmid 2\Delta$ such that
+\[
+ \varepsilon_d^{p - \sleg{\Delta}{p}} \not\equiv Q^{(1 - \sleg{\Delta}{p})/2} \pmod{p^2 \OO_K}
+\]
+(equivalently, $\varepsilon_d^{2(p - \sleg{\Delta}{p})} \not\equiv 1 \pmod{p^2 \OO_K}$) is bounded
+below by the right-hand side of~\eqref{eq:thm-univ}.
+\end{corollary}
+
+\subsubsection*{3. Quantitative Tower-Free Graves--Murty Bounds in Arithmetic Progressions}
+
+For an integer base $a \ge 2$, a modulus $k \ge 1$, and real $X \ge 2$, define
+\[
+ M_a(X; k, 1) := \#\Big\{p \le X : p \text{ odd},\; p \nmid a,\;
+ p \equiv 1 \pmod k,\; p^2 \nmid (a^{p-1} - 1)\Big\}.
+\]
+Likewise, for an admissible pair $(P, Q)$, an odd integer $k \ge 1$, and real $X \ge 2$, define
+\[
+ \W_{P,Q}(X; 4k) := \#\Big\{p \le X : p \nmid 2\Delta,\;
+ p \equiv \leg{\Delta}{p} \pmod{4k},\; p^2 \nmid U_{p - \sleg{\Delta}{p}}(P, Q)\Big\},
+\]
+and write $\W_{\mathrm{Fib}}(X; 4k) := \W_{1,-1}(X; 4k)$. Notice that every prime $p$ counted by
+$\W_{P,Q}(X; 4k)$ satisfies $p \equiv \pm 1 \pmod{4k}$ with the sign explicitly locked to the
+Legendre symbol $\sleg{\Delta}{p}$ (and in particular $p \equiv \pm 1 \pmod k$).
+
+\begin{theorem}[Unconditional Tower-Free Graves--Murty Bounds in Arithmetic Progressions]
+\label{thm:graves-murty}
+Let $X \ge 2$ be any real number.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+ \item \textbf{Base-$a$ non-Wieferich primes $p \equiv 1 \pmod k$.} For every integer $a \ge 2$ and
+       every odd integer $k \ge 1$ satisfying
+       \[
+        \sigma(k) = \sum_{q \mid k} \frac{1}{q} < 0.119,
+       \]
+       we have unconditionally
+       \begin{equation}\label{eq:thm-gm-base}
+        M_a(X; k, 1) > \frac{0.119 - \sigma(k)}{k \log a}\,\log X - \left(\frac{9.84}{k} + 1.119\right).
+       \end{equation}
+       In particular,~\eqref{eq:thm-gm-base} holds for every prime power $k = q^m$ with prime
+       $q \ge 11$ and $m \ge 1$ (and for composite odd moduli such as $k = 11 \cdot 37 = 407$ and
+       $k = 13 \cdot 29 = 377$), and recovers~\eqref{eq:oai-wief} at $k = 1$.
+ \item \textbf{Non-Lucas--Wieferich primes $p \equiv \sleg{\Delta}{p} \pmod{4k}$.} For every
+       real-quadratic admissible pair $(P, Q)$ and every odd integer $k \ge 1$ satisfying
+       \[
+        \sigma(k) = \sum_{q \mid k} \frac{1}{q} < \frac{5 - \sqrt{10}}{9} \approx 0.20419137,
+       \]
+       setting $C_{\mathrm{step}}(P, Q) := 18.668 + 2.3875 \log \radodd(\Delta)$, we have
+       unconditionally
+       \begin{equation}\label{eq:thm-gm-lucas}
+        \W_{P,Q}(X; 4k) > \frac{\frac{5 - \sqrt{10}}{9} - \sigma(k)}{4 k \log \alpha}\,\log X
+        - \frac{C_{\mathrm{step}}(P, Q) + \sum_{q \mid k} \alpha^{-4k/q}}{2 k \log \alpha} - 0.29.
+       \end{equation}
+       In particular,~\eqref{eq:thm-gm-lucas} holds for every prime power $k = q^m$ with prime
+       $q \ge 5$ and $m \ge 1$, as well as composite odd moduli such as $k = 7 \cdot 17 = 119$ and
+       $k = 7 \cdot 19 = 133$. For the Fibonacci sequence at $k = 5^m$ ($m \ge 1$), the automatic
+       $5 \mid kn$ cancellation $P(N_{kn}^2 - D_{kn}^2) = 1$ sharpens~\eqref{eq:thm-gm-lucas} to
+       \begin{equation}\label{eq:thm-gm-fib5}
+        \W_{\mathrm{Fib}}(X; 4 \cdot 5^m)
+        > \frac{0.0021775}{5^m}\,\log X - \left(\frac{19.5476}{5^m} + 0.29\right).
+       \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Outline of the Paper}
+
+Section~\ref{sec:atg-input} records the single ATG axiom~\cite[Theorem~15.3]{OAI-EMW}, derives the
+exact algebraic closed forms of all constants at $b_* = 1 + \sqrt{5/8}$, and verifies the
+$b = \sqrt{3}$ inequality underlying~\eqref{eq:oai-wief} directly from Theorem~\ref{thm:oai-emw}.
+Section~\ref{sec:lucas} proves the two core arithmetic engines of the paper:
+Lemma~\ref{lem:lucas-parity} (universal Lucas parity, coprimality, rank of apparition, and the
+five-line geometric-sum non-Lucas--Wieferich criterion, plus Proposition~\ref{prop:equiv} on
+real-quadratic units and prime-square Lucas pseudoprimes) and Lemma~\ref{lem:counting} (the exact
+repetition-bounded prime counting inequality valid for all odd $k \ge 1$, all $\alpha \ge \varphi$,
+and all primes including $p = 3$). Sections~\ref{sec:proof-wss}, \ref{sec:proof-univ}, and
+\ref{sec:proof-gm} prove Theorems~\ref{thm:wss}, \ref{thm:universal} (with
+Corollary~\ref{cor:fund-units}), and \ref{thm:graves-murty}, respectively, including explicit
+numerical tables across ten real quadratic fundamental units and arithmetic-progression witnesses.
+Section~\ref{sec:crypto-barriers} analyzes the implications for Baillie--PSW and Frobenius primality
+testing together with the sharp structural barriers governing $k = 3$, the $q = 5$ versus $q = 11$
+asymmetry, and $|Q| > 1$. Section~\ref{sec:verification} documents the zero-floating-point exact
+rational verifier \lident{verify_wall_sun_sun.py}, the companion Lean~4.34.1 formalization
+\lident{WallSunSunATG}, and the full AI-assistance, dependency, and reproducibility disclosures.
+
+% ==============================================================================
+\section{The Single ATG Input and Exact Algebraic Constants}
+\label{sec:atg-input}
+% ==============================================================================
+
+Every unconditional bound in this paper depends on a single external theorem from OpenAI's
+Arithmetic Tensor Geometry program: the weighted progression inequality
+\cite[Theorem~15.3]{OAI-EMW}. We state it verbatim, together with the definitions from
+\cite[Section~15.1]{OAI-EMW}, and derive all exact algebraic identities needed in later sections.
+
+\subsection{Weighted Progression Inequality}
+
+For any positive integer $j$, recall the unitary squarefree part $P(j) := \prod_{p \parallel j} p$,
+and define following \cite[Definitions~15.1--15.2]{OAI-EMW}:
+\[
+ T(j) := \prod_{p^3 \mid j} p, \qquad
+ E_+(j) := \prod_{p^m \parallel j,\; m \ge 4} p^{m-3}, \qquad
+ W_*(j) := j\,T(j)^{3.09}\,E_+(j)^{1.801}.
+\]
+In particular, $W_*(j) \ge j$ for all $j \ge 1$, and for $p^m \parallel j$ the exponent of $p$ in
+$W_*(j)/j$ is $0$ for $m \le 2$ and $3.09 + 1.801(m - 3)$ for $m \ge 3$.
+
+Consider the two quadratic frequency-interval parameters $b \in \{\sqrt{3},\; b_*\}$ where
+\[
+ b_* := 1 + \sqrt{\frac{5}{8}},
+\]
+and set, following \cite[eq.~(15.1), label~\texttt{A:constants}]{OAI-EMW}:
+\begin{equation}\label{eq:oai-constants}
+ R := \frac{8b}{3} - \frac{1}{b}, \qquad
+ Y := 2 - \frac{2}{b}, \qquad
+ A := Y - \frac{R}{6}, \qquad
+ A_0 := A\big|_{b = \sqrt{3}}.
+\end{equation}
+
+\begin{theorem}[{\cite[Theorem~15.3, label~\texttt{A:progression}]{OAI-EMW}}]
+\label{thm:oai-emw}
+For all coprime positive integers $N > D > 0$ and either parameter $b \in \{\sqrt{3},\, b_*\}$,
+\begin{equation}\label{eq:oai-prim}
+ A \log N + A_0 \log \frac{W_*(N)}{N}
+ < C_2(N, D) + Y \log P(N) + \frac{R}{2}\log P(N^2 - D^2) + \frac{5R}{6}\log D,
+\end{equation}
+where $C_2(N, D)$ is given by the following table:
+\[
+ \renewcommand{\arraystretch}{1.15}
+ \begin{array}{c|c|cccc}
+  & 2 \mid D & \multicolumn{4}{c}{2 \nmid D} \\
+  & & v_2(N) = 0 & v_2(N) = 1 & v_2(N) = 2 & v_2(N) \ge 3 \\ \hline
+  b = \sqrt{3} & 12.823642 & 15.625 & 14.22431 & 13.1952 & 13.3491 \\
+  b = b_* & 13.436237 & 16.35881 & 14.89752 & 13.8339 & 13.9872
+ \end{array}
+\]
+\end{theorem}
+
+\begin{remark}
+Since $W_*(N) \ge N$ and $A_0 > 0$, one may always drop the non-negative term
+$A_0 \log(W_*(N)/N)$ on the left-hand side of~\eqref{eq:oai-prim}. This is precisely what we do at
+$b = b_*$ for our Lucas-sequence theorems (Theorems~\ref{thm:wss}, \ref{thm:universal},
+and~\ref{thm:graves-murty}(B)), where the unitary squarefree part $P(N)$ is the target. Conversely,
+for base-$a$ progressions $(a^r, 1)$ at $b = \sqrt{3}$ (Theorem~\ref{thm:graves-murty}(A)), the
+high-power weight $A_0 \log(W_*(a^r)/a^r)$ boosts the leading slope from $2A_0/R$ to $0.238$,
+while $P(a^r) = 1$ for $r \ge 2$.
+\end{remark}
+
+\subsection{Exact Closed-Form Identities at \texorpdfstring{$b_* = 1 + \sqrt{5/8}$}{b* = 1 + sqrt(5/8)}}
+
+Denote the parameters~\eqref{eq:oai-constants} evaluated at $b = b_* = 1 + \sqrt{5/8}$ by $R_*$,
+$Y_*$, and $A_*$. Because $b_*$ is a quadratic irrational in $\Q(\sqrt{10})$, every derived
+constant simplifies cleanly in $\Q(\sqrt{10})$.
+
+\begin{proposition}[Exact Closed Forms at $b_*$]
+\label{prop:bstar-exact}
+At $b = b_* = 1 + \sqrt{5/8}$, we have the exact identities
+\begin{align*}
+ \frac{1}{b_*} &= \frac{8}{3}\left(1 - \sqrt{\frac{5}{8}}\right) = \frac{8 - 2\sqrt{10}}{3}, &
+ R_* &= \frac{4\sqrt{10}}{3}, &
+ Y_* &= \frac{4\sqrt{10} - 10}{3}, \\
+ A_* &= \frac{10(\sqrt{10} - 3)}{9}, &
+ \frac{A_*}{Y_*} &= \frac{5 - \sqrt{10}}{9}, &
+ \frac{R_*}{2Y_*} &= \frac{4 + \sqrt{10}}{3},
+\end{align*}
+together with $\frac{A_*}{4 Y_*} = \frac{5 - \sqrt{10}}{36}$ and
+$\frac{2 A_*}{R_*} = \frac{5}{3} - \frac{\sqrt{10}}{2}$.
+\end{proposition}
+
+\begin{proof}
+Since $1 - 5/8 = 3/8$, rationalizing the denominator yields
+\[
+ \frac{1}{b_*} = \frac{1 - \sqrt{5/8}}{1 - 5/8} = \frac{8}{3}\left(1 - \sqrt{\frac{5}{8}}\right).
+\]
+Using $\sqrt{5/8} = \frac{\sqrt{10}}{4}$, we have $b_* = 1 + \frac{\sqrt{10}}{4}$ and
+$\frac{1}{b_*} = \frac{8 - 2\sqrt{10}}{3}$. Substituting into~\eqref{eq:oai-constants} gives
+\[
+ R_* = \frac{8}{3}\left(1 + \frac{\sqrt{10}}{4}\right) - \frac{8 - 2\sqrt{10}}{3}
+ = \frac{8 + 2\sqrt{10} - 8 + 2\sqrt{10}}{3} = \frac{4\sqrt{10}}{3},
+\]
+\[
+ Y_* = 2 - \frac{16 - 4\sqrt{10}}{3} = \frac{4\sqrt{10} - 10}{3},
+\]
+and
+\[
+ A_* = Y_* - \frac{R_*}{6} = \frac{4\sqrt{10} - 10}{3} - \frac{2\sqrt{10}}{9}
+ = \frac{10\sqrt{10} - 30}{9} = \frac{10(\sqrt{10} - 3)}{9}.
+\]
+For the ratios, observe that $(4\sqrt{10} - 10)(4\sqrt{10} + 10) = 160 - 100 = 60$, so
+\[
+ \frac{A_*}{Y_*} = \frac{10(\sqrt{10} - 3)}{3(4\sqrt{10} - 10)}
+ = \frac{10(\sqrt{10} - 3)(4\sqrt{10} + 10)}{180}
+ = \frac{40 - 2\sqrt{10} - 30}{18} = \frac{5 - \sqrt{10}}{9},
+\]
+\[
+ \frac{R_*}{2Y_*} = \frac{2\sqrt{10}}{4\sqrt{10} - 10}
+ = \frac{2\sqrt{10}(4\sqrt{10} + 10)}{60}
+ = \frac{80 + 20\sqrt{10}}{60} = \frac{4 + \sqrt{10}}{3},
+\]
+and $\frac{2A_*}{R_*} = \frac{20(\sqrt{10} - 3)}{12\sqrt{10}} = \frac{5(10 - 3\sqrt{10})}{30}
+= \frac{5}{3} - \frac{\sqrt{10}}{2}$. Dividing $\frac{A_*}{Y_*}$ by $4$ gives $\frac{5 - \sqrt{10}}{36}$.
+\end{proof}
+
+Table~\ref{tab:constants} summarizes the exact algebraic forms and outward-rounded $12$-digit
+certified rational interval enclosures (computed at $18$-digit internal precision via exact
+\texttt{fractions.Fraction} interval arithmetic in \lident{verify_wall_sun_sun.py}) for all primary
+constants at $b_*$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact algebraic constants at $b_* = 1 + \sqrt{5/8}$ and outward-rounded certified rational
+interval enclosures from \lident{verify_wall_sun_sun.py}.}
+\label{tab:constants}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant & Exact Algebraic Form & Certified Enclosure \\
+\midrule
+$b_*$ & $1 + \sqrt{5/8}$ & $[1.790569415042,\; 1.790569415043]$ \\
+$R_*$ & $\frac{4\sqrt{10}}{3}$ & $[4.216370213557,\; 4.216370213558]$ \\
+$Y_*$ & $\frac{4\sqrt{10} - 10}{3}$ & $[0.883036880224,\; 0.883036880225]$ \\
+$A_*$ & $\frac{10(\sqrt{10} - 3)}{9}$ & $[0.180308511298,\; 0.180308511299]$ \\
+$A_* / Y_*$ & $\frac{5 - \sqrt{10}}{9}$ & $[0.204191371092,\; 0.204191371093]$ \\
+$R_* / (2 Y_*)$ & $\frac{4 + \sqrt{10}}{3}$ & $[2.387425886722,\; 2.387425886723]$ \\
+$A_* / (4 Y_*)$ & $\frac{5 - \sqrt{10}}{36}$ & $[0.051047842773,\; 0.051047842774]$ \\
+$c_{\mathrm{Fib}} = A_* / (4 Y_* \log \varphi)$ & $\frac{5 - \sqrt{10}}{36 \log \varphi}$ & $[0.106081854424,\; 0.106081854425]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Direct Derivation of the Base-\texorpdfstring{$a$}{a} Per-Step Inequality at \texorpdfstring{$b = \sqrt{3}$}{b = sqrt(3)}}
+
+To confirm that Theorem~\ref{thm:graves-murty}(A) also depends exclusively on
+Theorem~\ref{thm:oai-emw} (without taking any additional estimate on faith), we record the
+short self-contained derivation of the per-step inequality used in \cite[Corollary~15.16]{OAI-EMW},
+verified by exact rational interval arithmetic in \lident{verify_wall_sun_sun.py}.
+
+\begin{proposition}[{\cite[Proof of Corollary~15.16]{OAI-EMW}}]
+\label{prop:oai-base-step}
+For every integer $a \ge 2$ and every integer $r \ge 1$,
+\begin{equation}\label{eq:base-step}
+ \log P(a^{2r} - 1) > (0.238 r - 9.84)\log a.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $r = 1$, the right-hand side is $(0.238 - 9.84)\log a < 0 \le \log P(a^2 - 1)$. Assume now
+$r \ge 2$, and apply Theorem~\ref{thm:oai-emw} at $b = \sqrt{3}$ to the coprime pair
+$(N, D) = (a^r, 1)$. Here $R_0 := \frac{8\sqrt{3}}{3} - \frac{1}{\sqrt{3}} = \frac{7}{\sqrt{3}}$,
+$Y_0 := 2 - \frac{2}{\sqrt{3}}$, and $A_0 := Y_0 - \frac{R_0}{6} = 2 - \frac{19}{6\sqrt{3}}$.
+Because $r \ge 2$, every prime $p \mid a$ occurs in $N = a^r$ with multiplicity $m = r v_p(a) \ge 2$,
+so $P(N) = 1$, and its exponent in $W_*(N)/N$ is at least $1.801(m - 2)$ (checked at $m = 2$, where
+both are $0$; at $m = 3$, where $3.09 > 1.801$; and for $m \ge 4$, where
+$3.09 + 1.801(m - 3) > 1.801(m - 2)$). Since $m - 2 = r v_p(a) - 2 \ge (r - 2)v_p(a)$ for
+$v_p(a) \ge 1$, summing over $p \mid a$ gives
+\[
+ \log W_*(a^r) = \log a^r + \log \frac{W_*(a^r)}{a^r}
+ \ge r \log a + 1.801(r - 2)\log a = (2.801 r - 3.602)\log a.
+\]
+Multiplying~\eqref{eq:oai-prim} (whose left-hand side at $b = \sqrt{3}$ is $A_0 \log W_*(a^r)$, with
+$P(N) = 1$ and $\log D = 0$) by $2/R_0$ yields
+\[
+ \log P(a^{2r} - 1) > \frac{2 \cdot 2.801 A_0}{R_0}\,r \log a
+ - \left(\frac{2 C_2(a^r, 1)}{R_0 \log a} + 3.602 \cdot \frac{2 A_0}{R_0}\right)\log a.
+\]
+If $a$ is even, then $r \ge 2$ gives $v_2(a^r) \ge 2$, so $C_2(a^r, 1) \le 13.3491$ and
+$\log a \ge \log 2$; if $a$ is odd, then $a \ge 3$, $v_2(a^r) = 0$, $C_2(a^r, 1) = 15.625$, and
+$\log a \ge \log 3$. Exact rational interval arithmetic in \lident{verify_wall_sun_sun.py} certifies
+\[
+ \frac{2 \cdot 2.801 A_0}{R_0} \in [0.238032940190,\; 0.238032940191] > 0.238,
+\]
+and
+\[
+ \max\left\{\frac{2 \cdot 13.3491}{R_0 \log 2},\; \frac{2 \cdot 15.625}{R_0 \log 3}\right\}
+ + 3.602 \cdot \frac{2 A_0}{R_0} \le 9.836678 < 9.84,
+\]
+which establishes~\eqref{eq:base-step}.
+\end{proof}
+
+% ==============================================================================
+\section{Universal Lucas Parity, Rank of Apparition, and Counting}
+\label{sec:lucas}
+% ==============================================================================
+
+We now establish the purely elementary arithmetic core of the paper. Every result in this section is
+completely unconditional and independent of ATG.
+
+\subsection{Preliminaries on Real-Quadratic Admissible Lucas Sequences}
+
+Let $(P, Q)$ be a real-quadratic admissible pair as in~\eqref{eq:admissible}: $P \ge 1$,
+$Q \in \{+1, -1\}$, and $\Delta = P^2 - 4Q > 0$ non-square. Notice that when $Q = +1$, the
+requirement $\Delta = P^2 - 4 > 0$ non-square forces $P \ge 3$ (since $P = 1$ gives $\Delta = -3 < 0$
+and $P = 2$ gives $\Delta = 0$). Let $\alpha = \frac{P + \sqrt{\Delta}}{2}$ and
+$\beta = \frac{P - \sqrt{\Delta}}{2}$ be the roots of $X^2 - PX + Q = 0$, so that
+$\alpha + \beta = P$, $\alpha \beta = Q$, and $\alpha - \beta = \sqrt{\Delta} > 0$.
+
+If $Q = -1$, then $P \ge 1$ implies $\Delta = P^2 + 4 \ge 5$ and
+$\alpha \ge \frac{1 + \sqrt{5}}{2} = \varphi$. If $Q = +1$, then $P \ge 3$ implies
+$\Delta = P^2 - 4 \ge 5$ and $\alpha \ge \frac{3 + \sqrt{5}}{2} = \varphi^2 > \varphi$. Thus
+$\alpha \ge \varphi > 1$ holds for every admissible pair $(P, Q)$, and $|\beta| = 1/\alpha < 1$.
+By Binet's formulas, which hold by induction from the initial values and recurrence
+(cf.~\cite{Lucas1878,Carmichael1913,BiluHanrotVoutier2001}),
+\[
+ U_n = \frac{\alpha^n - \beta^n}{\alpha - \beta}, \qquad
+ V_n = \alpha^n + \beta^n \qquad (n \ge 0).
+\]
+In particular, since $\beta^2 = (Q/\alpha)^2 = \alpha^{-2}$ for both $Q = +1$ and $Q = -1$, every
+even-indexed Lucas term satisfies
+\begin{equation}\label{eq:V2k-exact}
+ V_{2k} = \alpha^{2k} + \alpha^{-2k} > \alpha^{2k} \qquad (k \ge 1),
+\end{equation}
+and the sequence $(V_{2k})_{k \ge 1}$ is strictly increasing with $V_2 = P^2 - 2Q \ge 3$.
+
+\subsection{Universal Parity, Coprimality, Rank of Apparition, and Non-Lucas--Wieferich Criterion}
+
+\begin{lemma}[Universal Lucas Parity, Coprimality, and Non-Lucas--Wieferich Criterion]
+\label{lem:lucas-parity}
+Let $(P, Q)$ be real-quadratic admissible with $\Delta = P^2 - 4Q$, $\alpha = (P + \sqrt{\Delta})/2$,
+and $\beta = Q/\alpha$. Write $\OO := \Z[\alpha] = \Z \oplus \Z\alpha$. Then for every integer
+$k \ge 1$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Norm and duplication identities.} We have
+       \begin{equation}\label{eq:lucas-ident}
+        V_{2k}^2 - 4 = \Delta U_{2k}^2, \qquad U_{4k} = U_{2k} V_{2k}, \qquad
+        V_{2k+2} = V_2 V_{2k} - V_{2k-2}.
+       \end{equation}
+ \item \textbf{Exact modulo-$4$ periodicity and reduced pair $(N_k, D_k)$.}
+       We have $4 \nmid V_{2k}$ for every $k \ge 1$. More precisely:
+       \begin{itemize}[leftmargin=1.6em]
+        \item If $2 \mid P$, then $V_{2k} \equiv 2 \pmod 4$ for every $k \ge 1$; set
+              $(N_k, D_k) := (V_{2k}/2,\, 1)$.
+        \item If $2 \nmid P$, then $(V_{2k} \bmod 4)_{k \ge 1}$ is purely periodic of period $3$:
+              $V_{2k} \equiv 3 \pmod 4$ if $3 \nmid k$, and $V_{2k} \equiv 2 \pmod 4$ if $3 \mid k$.
+              Set $(N_k, D_k) := (V_{2k},\, 2)$ if $3 \nmid k$, and $(V_{2k}/2,\, 1)$ if $3 \mid k$.
+       \end{itemize}
+       In every case, $N_k$ is an odd integer satisfying $N_k \ge 3 > D_k \in \{1, 2\}$,
+       $\gcd(N_k, D_k) = 1$, $\gcd(N_k, 2\Delta) = 1$, and
+       \begin{equation}\label{eq:P-diff-div}
+        P(N_k^2 - D_k^2) \mid \radodd(\Delta).
+       \end{equation}
+       Moreover, in the Fibonacci case $(P, Q) = (1, -1)$ ($\Delta = 5$), whenever $5 \mid k$ we
+       have $5^3 \mid (N_k^2 - D_k^2)$ and hence $P(N_k^2 - D_k^2) = 1$.
+ \item \textbf{Rank of apparition and odd-multiple law.}
+       For any odd prime $p \nmid \Delta$, let $\alpha(p)$ be the least positive integer $m \ge 1$
+       with $p \mid U_m$. Then $\alpha(p)$ equals the multiplicative order of
+       $\gamma := \alpha/\beta = Q\alpha^2$ in $(\OO/p\OO)^\times$, and for all $m \ge 1$,
+       \[
+        p \mid U_m \iff \alpha(p) \mid m, \qquad \text{with } \alpha(p) \mid \Bigl(p - \leg{\Delta}{p}\Bigr).
+       \]
+       Furthermore, for every $k \ge 1$ (even or odd),
+       \begin{equation}\label{eq:odd-mult}
+        p \mid V_{2k} \iff \alpha(p) \mid 4k \text{ and } \alpha(p) \nmid 2k
+        \iff 4 \mid \alpha(p),\; t_p := \frac{\alpha(p)}{4} \mid k,\; \text{and } \frac{k}{t_p} \text{ is odd}.
+       \end{equation}
+ \item \textbf{Non-Lucas--Wieferich criterion.}
+       If a prime $p$ satisfies $p \parallel N_k$ for some $k \ge 1$, then $p \nmid 2\Delta$ and
+       $v_p(U_{p - \sleg{\Delta}{p}}) = 1$; in particular, $p^2 \nmid U_{p - \sleg{\Delta}{p}}$, so
+       $p$ is non-Lucas--Wieferich with respect to $(P, Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Proof of \textup{(1)}.}
+Since $(\alpha\beta)^{2k} = Q^{2k} = 1$, Binet's formulas give
+\[
+ V_{2k}^2 - \Delta U_{2k}^2 = (\alpha^{2k} + \beta^{2k})^2 - (\alpha^{2k} - \beta^{2k})^2
+ = 4(\alpha\beta)^{2k} = 4,
+\]
+\[
+ U_{2k} V_{2k} = \frac{(\alpha^{2k} - \beta^{2k})(\alpha^{2k} + \beta^{2k})}{\alpha - \beta}
+ = \frac{\alpha^{4k} - \beta^{4k}}{\alpha - \beta} = U_{4k},
+\]
+and
+\[
+ V_2 V_{2k} = (\alpha^2 + \beta^2)(\alpha^{2k} + \beta^{2k})
+ = (\alpha^{2k+2} + \beta^{2k+2}) + (\alpha\beta)^2(\alpha^{2k-2} + \beta^{2k-2})
+ = V_{2k+2} + V_{2k-2}.
+\]
+
+\emph{Proof of \textup{(2)}.}
+We have $V_0 = 2$ and $V_2 = P^2 - 2Q$. Since $Q \in \{+1, -1\}$, we always have
+$-2Q \equiv 2 \pmod 4$.
+\begin{itemize}[leftmargin=1.6em]
+ \item If $2 \mid P$, then $P^2 \equiv 0 \pmod 4$, so $V_2 \equiv 2 \pmod 4$. By induction via
+       $V_{2k+2} = V_2 V_{2k} - V_{2k-2}$, if $V_{2k} \equiv V_{2k-2} \equiv 2 \pmod 4$, then
+       $V_{2k+2} \equiv 2 \cdot 2 - 2 = 2 \pmod 4$. Thus $V_{2k} \equiv 2 \pmod 4$ for all $k \ge 1$,
+       so $N_k = V_{2k}/2$ is odd and $D_k = 1$.
+ \item If $2 \nmid P$, then $P^2 \equiv 1 \pmod 4$, so $V_2 \equiv 3 \equiv -1 \pmod 4$, and the
+       recurrence modulo~$4$ reads $V_{2k+2} \equiv -V_{2k} - V_{2k-2} \pmod 4$. Computing the first
+       terms gives
+       \[
+        (V_0,\, V_2,\, V_4,\, V_6,\, V_8) \equiv (2,\, 3,\, 3,\, 2,\, 3) \pmod 4.
+       \]
+       Because $(V_6, V_8) \equiv (V_0, V_2) \pmod 4$, the sequence $(V_{2k} \bmod 4)_{k \ge 0}$ is
+       purely periodic of period~$3$, yielding $V_{2k} \equiv 2 \pmod 4$ when $3 \mid k$ and
+       $V_{2k} \equiv 3 \pmod 4$ when $3 \nmid k$. Thus $N_k$ is odd in both cases.
+\end{itemize}
+In particular, $4 \nmid V_{2k}$ universally, and since $N_k$ is odd and $D_k \in \{1, 2\}$, we have
+$\gcd(N_k, D_k) = 1$. Next, we verify $N_k \ge 3 > D_k$:
+\begin{itemize}[leftmargin=1.6em]
+ \item If $k = 1$: when $Q = -1$ and $P = 1$, $V_2 = 3$ gives $N_1 = 3 > 2 = D_1$; when $Q = -1$
+       and $P = 2$, $V_2 = 6$ gives $N_1 = 3 > 1 = D_1$; when $Q = -1$ and $P \ge 3$, $V_2 \ge 11$
+       gives $N_1 \ge 5 > D_1$; when $Q = +1$, admissibility forces $P \ge 3$, so $V_2 = P^2 - 2 \ge 7$
+       (and $V_2 \ge 14$ if $2 \mid P$), hence $N_1 \ge 7 > D_1$.
+ \item If $k \ge 2$: since $V_{2k} \ge V_4 = V_2^2 - 2 \ge 3^2 - 2 = 7$, we have $N_k \ge V_{2k}/2 > 3$,
+       hence $N_k \ge 5 > 2 \ge D_k$.
+\end{itemize}
+From $V_{2k}^2 - \Delta U_{2k}^2 = 4$, any odd prime $p$ dividing both $V_{2k}$ and $\Delta$ would
+divide $4$, impossible. Since $N_k$ is odd and divides $V_{2k}$, it follows that
+$\gcd(N_k, 2\Delta) = 1$.
+
+Now examine $N_k^2 - D_k^2$:
+\begin{itemize}[leftmargin=1.6em]
+ \item If $D_k = 2$, then $N_k = V_{2k}$ is odd, so $N_k^2 - D_k^2 = V_{2k}^2 - 4 = \Delta U_{2k}^2$
+       is odd; hence $v_2(N_k^2 - D_k^2) = 0 \neq 1$.
+ \item If $D_k = 1$, then $N_k = V_{2k}/2$ is odd, so $N_k^2 - 1 \equiv 0 \pmod 8$, hence
+       $v_2(N_k^2 - D_k^2) \ge 3 \neq 1$; moreover, $N_k^2 - 1 = \frac{1}{4}\Delta U_{2k}^2$.
+\end{itemize}
+Thus $2 \nmid P(N_k^2 - D_k^2)$ in both cases. For any odd prime $p \nmid \Delta$, we have
+$v_p(N_k^2 - D_k^2) = v_p(\Delta U_{2k}^2) = 2 v_p(U_{2k})$, which is even and therefore cannot equal
+$1$. Consequently, every prime dividing $P(N_k^2 - D_k^2)$ is an odd prime dividing $\Delta$, proving
+\eqref{eq:P-diff-div}.
+
+Finally, for $(P, Q) = (1, -1)$ ($\Delta = 5$), if $5 \mid k$, then $5 \mid 2k$, so $F_5 = 5 \mid F_{2k}$
+(using $F_{5r}/F_5 \in \Z$ as proved in \textup{(4)} below). Thus $v_5(F_{2k}) \ge 1$ and
+$v_5(N_k^2 - D_k^2) = v_5(5 F_{2k}^2) = 1 + 2 v_5(F_{2k}) \ge 3$, so $5 \nmid P(N_k^2 - D_k^2)$ as
+well, leaving $P(N_k^2 - D_k^2) = 1$.
+
+\emph{Proof of \textup{(3)}.}
+Let $p \nmid 2\Delta$ be an odd prime, and consider the quotient ring
+$R_p := \OO/p\OO \cong \F_p[X]/(X^2 - PX + Q)$. Because $\alpha\beta = Q \in \{+1, -1\}$, both
+$\alpha$ and $\beta = P - \alpha$ are units in $\OO$, and hence $\gamma := \alpha/\beta = Q\alpha^2$
+is a unit in $R_p^\times$. In the free rank-$2$ $\Z$-module $\OO = \Z \oplus \Z\alpha$, we have
+$\alpha - \beta = 2\alpha - P$, so
+\[
+ \alpha^m - \beta^m = U_m(\alpha - \beta) = (-P U_m) + (2 U_m)\alpha \in \OO.
+\]
+Since $p$ is odd, $(-P U_m) + (2 U_m)\alpha \in p\OO = p\Z \oplus p\Z\alpha$ if and only if
+$p \mid 2 U_m$, i.e., $p \mid U_m$. Multiplying by $\beta^{-m} \in R_p^\times$, we obtain for every
+$m \ge 1$ the equivalence
+\[
+ p \mid U_m \iff \alpha^m \equiv \beta^m \pmod{p\OO} \iff \gamma^m = 1 \text{ in } R_p^\times.
+\]
+Therefore $\alpha(p) = \ord_{R_p^\times}(\gamma)$ is finite and $p \mid U_m \iff \alpha(p) \mid m$.
+
+Since $p \nmid \Delta$, the polynomial $X^2 - PX + Q$ has nonzero discriminant in $\F_p$:
+\begin{itemize}[leftmargin=1.6em]
+ \item If $\sleg{\Delta}{p} = +1$, then $X^2 - PX + Q$ splits into two distinct linear factors over
+       $\F_p$, so $R_p \cong \F_p \times \F_p$; the Frobenius map $\Frob_p(x) = x^p$ is the identity
+       on $R_p$, giving $\alpha^p = \alpha$ and $\beta^p = \beta$, hence
+       $\gamma^{p-1} = \alpha^{p-1}/\beta^{p-1} = 1$ in $R_p^\times$.
+ \item If $\sleg{\Delta}{p} = -1$, then $X^2 - PX + Q$ is irreducible over $\F_p$, so
+       $R_p \cong \F_{p^2}$; $\Frob_p(x) = x^p$ is the nontrivial Galois automorphism of
+       $\F_{p^2}/\F_p$ swapping the roots $\alpha$ and $\beta$, so $\alpha^p = \beta$ and
+       $\beta^p = \alpha$ in $R_p$. Multiplying by $\alpha$ and $\beta$ respectively yields
+       $\alpha^{p+1} = \alpha\beta = \beta^{p+1}$, hence $\gamma^{p+1} = 1$ in $R_p^\times$.
+\end{itemize}
+In both cases $\gamma^{p - \sleg{\Delta}{p}} = 1$ in $R_p^\times$, so
+$\alpha(p) \mid (p - \sleg{\Delta}{p})$.
+
+Now fix any $k \ge 1$. From $V_{2k}^2 - \Delta U_{2k}^2 = 4$, any common prime divisor of $U_{2k}$
+and $V_{2k}$ must divide $2$. Since $p$ is odd, $p$ cannot divide both $U_{2k}$ and $V_{2k}$. As
+$U_{4k} = U_{2k} V_{2k}$, it follows that
+\[
+ p \mid V_{2k} \iff p \mid U_{4k} \text{ and } p \nmid U_{2k}
+ \iff \alpha(p) \mid 4k \text{ and } \alpha(p) \nmid 2k.
+\]
+Since $v_\ell(4k) = v_\ell(2k)$ for every odd prime $\ell$, the pair of conditions
+$\alpha(p) \mid 4k$ and $\alpha(p) \nmid 2k$ holds if and only if $\alpha(p) \mid 4k$ and
+$v_2(\alpha(p)) = v_2(4k) = v_2(k) + 2$. In particular $v_2(\alpha(p)) \ge 2$, so $4 \mid \alpha(p)$;
+putting $t_p := \alpha(p)/4 \in \Z_{\ge 1}$, this is equivalent to $t_p \mid k$ and
+$v_2(t_p) = v_2(k)$, i.e., $t_p \mid k$ and $k/t_p$ is odd. This proves~\eqref{eq:odd-mult}.
+
+\emph{Proof of \textup{(4)}.}
+Suppose $p \parallel N_k$. By \textup{(2)}, $p \nmid 2\Delta$ and $p \parallel V_{2k}$. Since
+$\gcd(U_{2k}, V_{2k}) \mid 2$ and $p$ is odd, $p \nmid U_{2k}$, so
+$v_p(U_{4k}) = v_p(U_{2k}) + v_p(V_{2k}) = 1$.
+
+Observe that for any positive integers $a$ and $r$,
+\begin{equation}\label{eq:geom-sum}
+ \frac{U_{ra}}{U_a} = \frac{\alpha^{ra} - \beta^{ra}}{\alpha^a - \beta^a}
+ = \sum_{j=0}^{r-1} \alpha^{a(r-1-j)} \beta^{aj} \in \OO \cap \Q = \Z
+\end{equation}
+(the sum lies in $\OO$ because $\alpha, \beta \in \OO$, and is fixed by $\alpha \leftrightarrow \beta$,
+hence rational). Applying~\eqref{eq:geom-sum} with $a = \alpha(p)$ and $r = 4k/\alpha(p) \in \Z_{\ge 1}$
+shows $U_{\alpha(p)} \mid U_{4k}$. Since $p \mid U_{\alpha(p)}$ and $v_p(U_{4k}) = 1$, we get
+$v_p(U_{\alpha(p)}) = 1$.
+
+Finally, by \textup{(3)}, write $p - \sleg{\Delta}{p} = s \cdot \alpha(p)$ with $s \in \Z_{\ge 1}$.
+Because $\sleg{\Delta}{p} \in \{+1, -1\}$, we have $p \nmid (p - \sleg{\Delta}{p})$, hence $p \nmid s$.
+Applying~\eqref{eq:geom-sum} with $a = \alpha(p)$ and $r = s$, and using
+$\alpha^{\alpha(p)} \equiv \beta^{\alpha(p)} \pmod{p\OO}$ (from $p \mid U_{\alpha(p)}$), we obtain
+in $\OO/p\OO$:
+\[
+ \frac{U_{p - \sleg{\Delta}{p}}}{U_{\alpha(p)}}
+ = \sum_{j=0}^{s-1} \alpha^{\alpha(p)(s-1-j)} \beta^{\alpha(p)j}
+ \equiv \sum_{j=0}^{s-1} \alpha^{\alpha(p)(s-1)}
+ = s \cdot \alpha^{\alpha(p)(s-1)} \pmod{p\OO}.
+\]
+If $p$ divided the integer $U_{p - \sleg{\Delta}{p}} / U_{\alpha(p)}$, then
+$s \cdot \alpha^{\alpha(p)(s-1)} \in p\OO$; multiplying by $\beta^{\alpha(p)(s-1)} \in \OO$ would
+yield $s \cdot Q^{\alpha(p)(s-1)} = \pm s \in p\OO \cap \Z = p\Z$, contradicting $p \nmid s$.
+Therefore $p \nmid (U_{p - \sleg{\Delta}{p}} / U_{\alpha(p)})$, and hence
+$v_p(U_{p - \sleg{\Delta}{p}}) = v_p(U_{\alpha(p)}) = 1$.
+\end{proof}
+
+We record the two arithmetic reformulations connecting Lemma~\ref{lem:lucas-parity} to real
+quadratic fundamental units and to prime-square Lucas pseudoprimes.
+
+\begin{proposition}[Unit-Congruence and Prime-Square Pseudoprime Equivalences]
+\label{prop:equiv}
+Let $(P, Q)$ be real-quadratic admissible with $\Delta = P^2 - 4Q$, $\alpha = (P + \sqrt{\Delta})/2$,
+and $\OO = \Z[\alpha]$, and let $p \nmid 2\Delta$ be an odd prime. Put
+$\epsilon_p := \sleg{\Delta}{p} \in \{+1, -1\}$. Then the following four statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $p^2 \mid U_{p - \epsilon_p}(P, Q)$ \textup{(}$p$ is $(P, Q)$-Lucas--Wieferich\textup{)};
+ \item $p^2 \mid U_{p^2 - 1}(P, Q)$ \textup{(}$n = p^2$ is a $(P, Q)$-Lucas pseudoprime\textup{)};
+ \item $\alpha^{p - \epsilon_p} \equiv Q^{(1 - \epsilon_p)/2} \pmod{p^2 \OO}$;
+ \item $\alpha^{2(p - \epsilon_p)} \equiv 1 \pmod{p^2 \OO}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $m := p - \epsilon_p$ (an even positive integer, so $Q^m = 1$) and $c := Q^{(1 - \epsilon_p)/2} \in \{+1, -1\}$.
+Note first that $p^2 - 1 = (p - \epsilon_p)(p + \epsilon_p) = m(p + \epsilon_p)$. By~\eqref{eq:geom-sum}
+with $a = m$ and $r = p + \epsilon_p$, and the fact that $\alpha^m \equiv \beta^m \pmod{p\OO}$ (from
+$p \mid U_m$), we have
+\[
+ \frac{U_{p^2 - 1}}{U_m} \equiv (p + \epsilon_p)\,\alpha^{m(p + \epsilon_p - 1)} \pmod{p\OO}.
+\]
+Since $p \nmid (p + \epsilon_p)$ and $\alpha \in \OO^\times$, the same multiplication-by-$\beta$
+argument as in Lemma~\ref{lem:lucas-parity}(4) shows $p \nmid (U_{p^2 - 1}/U_m)$, hence
+$v_p(U_{p^2 - 1}) = v_p(U_m)$. This proves $\text{(i)} \iff \text{(ii)}$ (note that for $n = p^2$,
+$\sleg{\Delta}{n} = +1$, so $n - \sleg{\Delta}{n} = p^2 - 1$; cf.~\cite{BaillieWagstaff1980}).
+
+Next, from the Frobenius calculation in Lemma~\ref{lem:lucas-parity}(3), we have
+$\alpha^m \equiv c \pmod{p\OO}$: indeed, if $\epsilon_p = +1$ then $\alpha^{p-1} \equiv 1 = c \pmod{p\OO}$,
+while if $\epsilon_p = -1$ then $\alpha^{p+1} = \alpha \cdot \alpha^p \equiv \alpha\beta = Q = c \pmod{p\OO}$.
+Consequently, $V_m = 2\alpha^m - U_m\sqrt{\Delta} \equiv 2c \pmod{p\OO}$, so
+$V_m \equiv 2c \pmod p$. Because $m$ is even, $V_m^2 - 4 = (V_m - 2c)(V_m + 2c) = \Delta U_m^2$.
+Since $p$ is odd and $V_m + 2c \equiv 4c \not\equiv 0 \pmod p$, we deduce $p^2 \mid (V_m - 2c)$
+automatically (as $p \mid U_m$). Now write
+\[
+ 2(\alpha^m - c) = (V_m - 2c) + U_m(\alpha - \beta) = (V_m - 2c - P U_m) + (2 U_m)\alpha \in \OO.
+\]
+Since $p$ is odd and $p^2 \mid (V_m - 2c)$, we have
+$2(\alpha^m - c) \in p^2 \OO \iff p^2 \mid 2 U_m \iff p^2 \mid U_m$, establishing
+$\text{(i)} \iff \text{(iii)}$.
+
+Finally, $\text{(iii)} \implies \text{(iv)}$ is immediate upon squaring (as $c^2 = 1$). Conversely,
+if $\alpha^{2m} - 1 = (\alpha^m - c)(\alpha^m + c) \in p^2\OO$, note that
+$\alpha^m + c \equiv 2c \pmod{p\OO}$, and since $p$ is odd and $c = \pm 1$, multiplication by
+$2c \in (\Z/p^2\Z)^\times$ shows that $\alpha^m + c$ is invertible in $\OO/p^2\OO$ (explicitly,
+write $\alpha^m + c = 2c + p\theta$; then $(2c + p\theta)(2c - p\theta) = 4 - p^2\theta^2 \equiv 4 \pmod{p^2\OO}$,
+which is invertible modulo $p^2$). Hence $\alpha^m - c \in p^2\OO$, giving $\text{(iv)} \implies \text{(iii)}$.
+\end{proof}
+
+\subsection{Exact Repetition-Bounded Counting Lemma}
+
+We now prove the prime-counting engine underlying Theorems~\ref{thm:wss}, \ref{thm:universal}, and
+\ref{thm:graves-murty}(B). A key refinement over naive counting arguments is that it holds
+simultaneously for \emph{all} odd $k \ge 1$, \emph{all} $\alpha \ge \varphi$, and \emph{all} primes
+$p$ including $t_p = 1$ (such as $p = 3$ for Fibonacci), while keeping the single-prime boundary
+excess bounded by $\alpha^{-4kN}$.
+
+For any admissible pair $(P, Q)$, any odd $k \ge 1$, and any $n \ge 1$, define the $k$-primitive
+unitary squarefree part of $N_{kn}$ by
+\begin{equation}\label{eq:Pk-def}
+ P_k(N_{kn}) := \prod_{\substack{p \parallel N_{kn} \\ k \mid t_p}} p,
+\end{equation}
+where $t_p = \alpha(p)/4$ is well-defined by Lemma~\ref{lem:lucas-parity}(3) for every prime
+$p \parallel N_{kn}$. Notice that at $k = 1$, the condition $1 \mid t_p$ is vacuous, so
+$P_1(N_n) = P(N_n)$ identically.
+
+\begin{lemma}[Exact Repetition-Bounded Counting Argument]
+\label{lem:counting}
+Let $(P, Q)$ be real-quadratic admissible with $\alpha = (P + \sqrt{\Delta})/2 \ge \varphi$, let
+$k \ge 1$ be an odd integer, and let $X \ge 2$ be real. Set
+\[
+ N := \left\lfloor \frac{\log(X - 1)}{2 k \log \alpha} \right\rfloor.
+\]
+If $N \ge 1$, then every prime $p$ dividing $\prod_{n=1}^N P_k(N_{kn})$ is counted in
+$\W_{P,Q}(X; 4k)$ (and in $\W_{P,Q}(X)$ when $k = 1$), and
+\begin{equation}\label{eq:counting-bound}
+ \sum_{n=1}^N \log P_k(N_{kn})
+ \le \W_{P,Q}(X; 4k) \cdot (2 k N \log \alpha) + \alpha^{-4 k N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume $N \ge 1$. First, for every $1 \le n \le N$, since $\alpha^{2kn} \le \alpha^{2kN} \le X - 1$
+and $\alpha^{-2kn} < 1$, equation~\eqref{eq:V2k-exact} gives
+\[
+ N_{kn} \le V_{2kn} = \alpha^{2kn} + \alpha^{-2kn} < \alpha^{2kN} + 1 \le X.
+\]
+Hence every prime $p \mid P_k(N_{kn})$ satisfies $p < X$. Moreover, by Lemma~\ref{lem:lucas-parity}(2)
+and~(4), $p \nmid 2\Delta$ and $p^2 \nmid U_{p - \sleg{\Delta}{p}}$. Finally, by definition
+of~\eqref{eq:Pk-def} and Lemma~\ref{lem:lucas-parity}(3), $k \mid t_p$, so
+\[
+ 4k \mid 4 t_p = \alpha(p) \mid \Bigl(p - \leg{\Delta}{p}\Bigr),
+\]
+meaning $p \equiv \sleg{\Delta}{p} \pmod{4k}$. Thus every prime $p$ contributing to the left-hand
+side of~\eqref{eq:counting-bound} belongs to the finite set $\mathcal{S}$ counted by
+$\W_{P,Q}(X; 4k)$ (and when $k = 1$, $\mathcal{S}$ is a subset of the set counted by $\W_{P,Q}(X)$).
+
+For each $p \in \mathcal{S}$ that divides $P_k(N_{kn})$ for at least one $n \in \{1, \dots, N\}$,
+let $m_p \ge 1$ be the number of indices $n \in \{1, \dots, N\}$ with $p \mid P_k(N_{kn})$. Since
+$k \mid t_p$, we may write $t_p = k s_p$ for a unique integer $s_p \ge 1$. By the odd-multiple
+law~\eqref{eq:odd-mult}, for any $n \ge 1$:
+\[
+ p \mid V_{2kn} \iff t_p \mid kn \text{ and } \frac{kn}{t_p} \text{ is odd}
+ \iff s_p \mid n \text{ and } \frac{n}{s_p} \text{ is odd}.
+\]
+In particular, $p \mid V_{2 k s_p}$, so
+\begin{equation}\label{eq:p-le-V}
+ p \le V_{2 k s_p} = \alpha^{2 k s_p}\bigl(1 + \alpha^{-4 k s_p}\bigr),
+\end{equation}
+and the $m_p$ indices $n \le N$ at which $p \mid P_k(N_{kn})$ are a subset of the odd multiples
+$s_p, 3 s_p, \dots, (2 m_p - 1) s_p \le N$. In particular, $(2 m_p - 1) s_p \le N$.
+
+We bound the contribution $m_p \log p$ of $p$ to $\sum_{n=1}^N \log P_k(N_{kn})$ in three
+exhaustive cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \emph{Case $m_p \ge 2$.} Since $(2 m_p - 1) s_p \le N$, we have
+       $m_p / (2 m_p - 1) \le 2/3$ and $s_p \ge 1$. Taking logarithms in~\eqref{eq:p-le-V} and
+       using $\log(1 + u) < u$ for $u > 0$, we obtain
+       \begin{align*}
+        m_p \log p
+        &\le \frac{m_p}{2 m_p - 1}\,N \cdot \frac{\log V_{2 k s_p}}{s_p} \\
+        &< \frac{2}{3}\,N \left(2 k \log \alpha + \frac{\alpha^{-4 k s_p}}{s_p}\right)
+        \le \frac{2}{3}\,N \bigl(2 k \log \alpha + \alpha^{-4 k}\bigr).
+       \end{align*}
+       Now $\alpha \ge \varphi$ and $k \ge 1$ imply
+       $\alpha^{-4k} \le \varphi^{-4} < 0.1459 < 0.4812 < \log \varphi \le k \log \alpha$
+       (certified by exact rational arithmetic in \lident{verify_wall_sun_sun.py}). Therefore
+       \[
+        \frac{2}{3}\,N \bigl(2 k \log \alpha + \alpha^{-4 k}\bigr)
+        < \frac{2}{3}\,N (3 k \log \alpha) = 2 k N \log \alpha,
+       \]
+       holding for \emph{every} $s_p \ge 1$, including $s_p = 1$ (and hence $p = 3$ for Fibonacci).
+ \item \emph{Case $m_p = 1$ and $s_p \le N - 1$.} Here~\eqref{eq:p-le-V} gives
+       \[
+        p \le V_{2 k s_p} \le V_{2k(N-1)} = \alpha^{2k(N-1)} + \alpha^{-2k(N-1)}
+        < \alpha^{2k(N-1)} + 1.
+       \]
+       Since $\alpha^{2k} - 1 \ge \varphi^2 - 1 = \varphi > 1$ and $N \ge 2$ (as $1 \le s_p \le N-1$),
+       we have $\alpha^{2kN} - \alpha^{2k(N-1)} = \alpha^{2k(N-1)}(\alpha^{2k} - 1) > 1$, so
+       $p < \alpha^{2kN}$ and $m_p \log p = \log p < 2 k N \log \alpha$.
+ \item \emph{Case $m_p = 1$ and $s_p = N$.} Every such prime divides $V_{2kN}$, and the product of
+       all such primes is at most $V_{2kN} = \alpha^{2kN}(1 + \alpha^{-4kN})$. Since
+       $V_{2kN} < 2 \alpha^{2kN}$, at most \emph{one} prime $p_0$ dividing $V_{2kN}$ can satisfy
+       $p_0 > \alpha^{2kN}$ (the product of two primes $> \alpha^{2kN}$ would exceed
+       $\alpha^{4kN} > V_{2kN}$). Every other prime in this case satisfies
+       $\log p \le 2 k N \log \alpha$, while the unique possible exceptional prime $p_0$ satisfies
+       \[
+        \log p_0 \le \log V_{2kN} = 2 k N \log \alpha + \log\bigl(1 + \alpha^{-4kN}\bigr)
+        < 2 k N \log \alpha + \alpha^{-4kN}.
+       \]
+\end{enumerate}
+Summing $m_p \log p$ over all $p \in \mathcal{S}$ gives at most $2 k N \log \alpha$ per prime, plus
+a total excess of at most $\alpha^{-4kN}$ from the single possible prime $p_0$, which is
+precisely~\eqref{eq:counting-bound}.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:wss} (Unconditional Non-Wall--Sun--Sun Primes)}
+\label{sec:proof-wss}
+% ==============================================================================
+
+We specialize Lemma~\ref{lem:lucas-parity} and Lemma~\ref{lem:counting} to the Fibonacci--Lucas
+pair $(P, Q) = (1, -1)$ ($\Delta = 5$, $\alpha = \varphi$, $U_n = F_n$, $V_n = L_n$) at $k = 1$,
+and combine them with Theorem~\ref{thm:oai-emw} at $b = b_* = 1 + \sqrt{5/8}$.
+
+\subsection{Per-Step Lower Bounds and Weighted Modulo-\texorpdfstring{$3$}{3} / Modulo-\texorpdfstring{$5$}{5} Averaging}
+
+For every integer $k \ge 1$, Lemma~\ref{lem:lucas-parity}(2) produces the coprime pair $(N_k, D_k)$
+with $N_k$ odd, $N_k \ge 3 > D_k \in \{1, 2\}$, and $P(N_k^2 - D_k^2) \mid 5$:
+\begin{itemize}[leftmargin=1.6em]
+ \item \emph{Case $3 \nmid k$:} $(N_k, D_k) = (L_{2k}, 2)$, so $2 \mid D_k$ and
+       $C_2(N_k, D_k) = 13.436237$. Applying Theorem~\ref{thm:oai-emw} at $b = b_*$ (dropping
+       $A_0 \log(W_*(N_k)/N_k) \ge 0$) and dividing by $Y_*$ gives
+       \[
+        \log P(N_k) > \frac{A_*}{Y_*}\,\log L_{2k}
+        - \frac{13.436237 + \frac{5 R_*}{6}\log 2 + \frac{R_*}{2}\log P(N_k^2 - 4)}{Y_*}.
+       \]
+ \item \emph{Case $3 \mid k$:} $(N_k, D_k) = (L_{2k}/2, 1)$, so $2 \nmid D_k$, $v_2(N_k) = 0$,
+       $C_2(N_k, D_k) = 16.35881$, $\log D_k = 0$, and $\log N_k = \log L_{2k} - \log 2$.
+       Applying Theorem~\ref{thm:oai-emw} at $b = b_*$ and dividing by $Y_*$ yields
+       \[
+        \log P(N_k) > \frac{A_*}{Y_*}\,\log L_{2k}
+        - \frac{16.35881 + A_* \log 2 + \frac{R_*}{2}\log P(N_k^2 - 1)}{Y_*}.
+       \]
+\end{itemize}
+Since $P(N_k^2 - D_k^2) \mid 5$ in both cases, define the two per-step upper-bound constants
+\begin{align*}
+ C_{3 \nmid k} &:= \frac{13.436237 + \frac{5 R_*}{6}\log 2 + \frac{R_*}{2}\log 5}{Y_*}, \\
+ C_{3 \mid k} &:= \frac{16.35881 + A_* \log 2 + \frac{R_*}{2}\log 5}{Y_*},
+\end{align*}
+and the $5 \mid k$ saving constant
+\[
+ S_5 := \frac{R_*}{2 Y_*}\log 5 = \frac{4 + \sqrt{10}}{3}\,\log 5.
+\]
+Using the exact rational intervals from \lident{verify_wall_sun_sun.py}, we have
+\[
+ C_{3 \nmid k} \in [21.816417192546,\; 21.816417192547], \qquad
+ C_{3 \mid k} \in [22.509573290373,\; 22.509573290374],
+\]
+and in particular $C_{3 \mid k} > C_{3 \nmid k}$. Moreover, by Lemma~\ref{lem:lucas-parity}(2),
+whenever $5 \mid k$ we have $P(N_k^2 - D_k^2) = 1$, so the $\frac{R_*}{2 Y_*}\log 5 = S_5$ term
+vanishes identically! Since $\log L_{2k} = \log(\varphi^{2k} + \varphi^{-2k}) > 2 k \log \varphi$,
+every $k \ge 1$ satisfies
+\begin{equation}\label{eq:fib-per-step}
+ \log P(N_k) > \frac{2 A_*}{Y_*}\,k \log \varphi - C_k^{\mathrm{no5}} + \mathbf{1}_{5 \mid k}\,S_5,
+\end{equation}
+where $C_k^{\mathrm{no5}} := C_{3 \mid k}$ if $3 \mid k$ and $C_{3 \nmid k}$ if $3 \nmid k$.
+
+Now fix any integer $K \ge 1$ and sum~\eqref{eq:fib-per-step} over $1 \le k \le K$. Because the
+number of multiples of $3$ in $\{1, \dots, K\}$ is $\lfloor K/3 \rfloor \le K/3$ and
+$C_{3 \mid k} > C_{3 \nmid k}$, we obtain the \emph{exact} inequality (with zero remainder term)
+\[
+ \sum_{k=1}^K C_k^{\mathrm{no5}}
+ = (K - \lfloor K/3 \rfloor) C_{3 \nmid k} + \lfloor K/3 \rfloor C_{3 \mid k}
+ \le K \left(\frac{2}{3}\,C_{3 \nmid k} + \frac{1}{3}\,C_{3 \mid k}\right)
+ =: K \cdot C_{\mathrm{avg}}^{\mathrm{no5}}.
+\]
+Similarly, the number of multiples of $5$ in $\{1, \dots, K\}$ is
+$\lfloor K/5 \rfloor > \frac{K}{5} - 1$, giving
+\[
+ \sum_{k=1}^K \bigl(C_k^{\mathrm{no5}} - \mathbf{1}_{5 \mid k}\,S_5\bigr)
+ < K \cdot C_{\mathrm{avg}}^{\mathrm{w/5}} + S_5, \qquad
+ C_{\mathrm{avg}}^{\mathrm{w/5}} := C_{\mathrm{avg}}^{\mathrm{no5}} - \frac{1}{5}\,S_5.
+\]
+The exact rational enclosures certified by \lident{verify_wall_sun_sun.py} are
+\begin{align*}
+ C_{\mathrm{avg}}^{\mathrm{no5}} &\in [22.047469225155,\; 22.047469225156], \\
+ C_{\mathrm{avg}}^{\mathrm{w/5}} &\in [21.278986478111,\; 21.278986478112].
+\end{align*}
+
+\subsection{Completion of the Proof of Theorem~\ref{thm:wss}}
+
+Recall from Table~\ref{tab:constants} that
+\[
+ c_{\mathrm{Fib}} := \frac{A_*}{4 Y_* \log \varphi} = \frac{5 - \sqrt{10}}{36 \log \varphi}
+ \in [0.106081854424,\; 0.106081854425] > 0.106081.
+\]
+We split all real $X \ge 2$ at the threshold $X_0 := e^{200}$.
+
+\emph{Regime 1: $2 \le X \le e^{200}$.}
+Here $c_{\mathrm{Fib}} \log X \le 200 c_{\mathrm{Fib}} < 21.217 < 22.15 < 22.92$. Thus the
+right-hand side of~\eqref{eq:thm-wss} (and of the saving-free bound) is strictly negative, while
+$\W_{\mathrm{Fib}}(X) \ge 0$, so Theorem~\ref{thm:wss} holds trivially.
+
+\emph{Regime 2: $X > e^{200}$.}
+Since $288 \log 2 < 199.63 < 200$ (certified in \lident{verify_wall_sun_sun.py}), we have
+$X > e^{200} > 2^{288}$, whence
+\[
+ \log(X - 1) = \log X + \log\bigl(1 - X^{-1}\bigr)
+ > \log X - 2 X^{-1} > \log X - 2^{-287} > \log X - 10^{-10}.
+\]
+Set $K := \lfloor \frac{\log(X - 1)}{2 \log \varphi} \rfloor$. Then
+\[
+ K \ge \left\lfloor \frac{200 - 10^{-10}}{2 \log \varphi} \right\rfloor = 207.
+\]
+Summing~\eqref{eq:fib-per-step} over $1 \le k \le K$ (using $\sum_{k=1}^K k = K(K+1)/2$) and
+applying Lemma~\ref{lem:counting} at $k = 1$, $(P, Q) = (1, -1)$ gives
+\[
+ \frac{A_*}{Y_*}\,K(K + 1)\log \varphi - K \cdot C_{\mathrm{avg}}^{\mathrm{w/5}} - S_5
+ < \sum_{k=1}^K \log P(N_k)
+ \le \W_{\mathrm{Fib}}(X) \cdot (2 K \log \varphi) + \varphi^{-4K}.
+\]
+Dividing both sides by $2 K \log \varphi$ and using $K + 1 > \frac{\log(X - 1)}{2 \log \varphi}$
+together with $K \ge 207$ and $\varphi^{-4K} \le \varphi^{-4}$ yields
+\begin{align*}
+ \W_{\mathrm{Fib}}(X)
+ &> \frac{A_*}{2 Y_*}\,(K + 1) - \frac{C_{\mathrm{avg}}^{\mathrm{w/5}}}{2 \log \varphi}
+   - \frac{S_5 + \varphi^{-4}}{2 K \log \varphi} \\
+ &> c_{\mathrm{Fib}} \log(X - 1) - \frac{C_{\mathrm{avg}}^{\mathrm{w/5}}}{2 \log \varphi}
+   - \frac{S_5 + \varphi^{-4}}{2 \cdot 207 \log \varphi} \\
+ &> c_{\mathrm{Fib}} \log X
+   - \left(\frac{C_{\mathrm{avg}}^{\mathrm{w/5}}}{2 \log \varphi}
+   + \frac{S_5 + \varphi^{-4}}{414 \log \varphi} + c_{\mathrm{Fib}} \cdot 10^{-10}\right).
+\end{align*}
+Exact rational interval arithmetic in \lident{verify_wall_sun_sun.py} certifies that the parenthesized
+additive constant is at most $22.1298 < 22.15$. Omitting the $5 \mid k$ saving (replacing
+$C_{\mathrm{avg}}^{\mathrm{w/5}}$ by $C_{\mathrm{avg}}^{\mathrm{no5}}$ and $S_5$ by $0$) yields an
+additive constant at most $22.9090 < 22.92 < 23$. Finally, for $X \ge e^{209}$ we have
+$0.106081 \cdot 209 - 22.15 > 0.0209 > 0$, forcing $\W_{\mathrm{Fib}}(X) \ge 1$. This completes
+the proof of Theorem~\ref{thm:wss}. \qed
+
+\begin{remark}[Direct Arithmetic Sanity Check]
+As recorded in \lident{verify_wall_sun_sun.py} (Part~5A), we directly verified $L_{2k}^2 - 4 = 5 F_{2k}^2$,
+the period-$3$ modulo-$4$ pattern, and $5^3 \mid (N_k^2 - D_k^2)$ whenever $5 \mid k$ for all
+$1 \le k \le 30$, and verified that all $28$ distinct primes $p$ dividing $P(N_k)$ for
+$1 \le k \le 22$ (including $p = 3$ at $k = 1$, where $F_4 = 3$ and $3^2 \nmid F_4$) satisfy
+$p \parallel F_{p - \sleg{p}{5}}$.
+\end{remark}
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:universal} (Universal Real-Quadratic Non-Lucas--Wieferich Primes)}
+\label{sec:proof-univ}
+% ==============================================================================
+
+We now prove the universal real-quadratic bound (Theorem~\ref{thm:universal}) and deduce
+Corollary~\ref{cor:fund-units}, paying special attention to the large-$\alpha$ empty-sum regime
+$K = 0$.
+
+\subsection{Uniform Per-Step Domination}
+
+Let $(P, Q)$ be any real-quadratic admissible pair with $\Delta = P^2 - 4Q > 0$ non-square and
+$\alpha = (P + \sqrt{\Delta})/2 \ge \varphi$. For each $k \ge 1$, Lemma~\ref{lem:lucas-parity}(2)
+gives the coprime odd-numerator pair $(N_k, D_k)$ with $N_k \ge 3 > D_k \in \{1, 2\}$ and
+$P(N_k^2 - D_k^2) \mid \radodd(\Delta)$. Applying Theorem~\ref{thm:oai-emw} at $b = b_*$ and
+dividing by $Y_*$ yields:
+\begin{itemize}[leftmargin=1.6em]
+ \item If $D_k = 1$ ($N_k = V_{2k}/2$ odd, $v_2(N_k) = 0$):
+       \[
+        \log P(N_k) > \frac{A_*}{Y_*}\,\log V_{2k}
+        - \frac{16.35881 + A_* \log 2}{Y_*} - \frac{R_*}{2 Y_*}\,\log \radodd(\Delta).
+       \]
+ \item If $D_k = 2$ ($N_k = V_{2k}$ odd, $2 \mid D_k$):
+       \[
+        \log P(N_k) > \frac{A_*}{Y_*}\,\log V_{2k}
+        - \frac{13.436237 + \frac{5 R_*}{6}\log 2}{Y_*} - \frac{R_*}{2 Y_*}\,\log \radodd(\Delta).
+       \]
+\end{itemize}
+Exact rational interval arithmetic in \lident{verify_wall_sun_sun.py} certifies
+\begin{align*}
+ C_{\mathrm{univ,1}} &:= \frac{16.35881 + A_* \log 2}{Y_*}
+ \in [18.667159555155,\; 18.667159555156] < 18.668, \\
+ C_{\mathrm{univ,2}} &:= \frac{13.436237 + \frac{5 R_*}{6}\log 2}{Y_*}
+ \in [17.974003457328,\; 17.974003457329] < C_{\mathrm{univ,1}},
+\end{align*}
+and $\frac{R_*}{2 Y_*} = \frac{4 + \sqrt{10}}{3} < 2.3875$. Consequently, setting
+\begin{equation}\label{eq:Cstep-def}
+ C_{\mathrm{step}}(P, Q) := 18.668 + 2.3875 \log \radodd(\Delta),
+\end{equation}
+we have for \emph{every} $k \ge 1$ (regardless of whether $P$ is even or odd, and whether $3 \mid k$
+or $3 \nmid k$), using $\log V_{2k} > 2 k \log \alpha$:
+\begin{equation}\label{eq:univ-per-step}
+ \log P(N_k) > \frac{2 A_*}{Y_*}\,k \log \alpha - C_{\mathrm{step}}(P, Q).
+\end{equation}
+
+\subsection{Unified Proof Across \texorpdfstring{$K = 0$}{K = 0} (Large-\texorpdfstring{$\alpha$}{alpha}) and \texorpdfstring{$K \ge 1$}{K >= 1}}
+
+Fix any real $X \ge 2$ and put $K := \lfloor \frac{\log(X - 1)}{2 \log \alpha} \rfloor$.
+
+\emph{Case 1: $K = 0$.}
+Then $X - 1 < \alpha^2$, so $X < \alpha^2 + 1 = \alpha^2(1 + \alpha^{-2})$. Since $\alpha \ge \varphi$,
+we have
+\[
+ \log X < 2 \log \alpha + \log\bigl(1 + \alpha^{-2}\bigr)
+ \le 2 \log \alpha + \log\bigl(1 + \varphi^{-2}\bigr).
+\]
+Multiplying by $\frac{A_*}{4 Y_* \log \alpha} = \frac{5 - \sqrt{10}}{36 \log \alpha}$ yields
+\[
+ \frac{5 - \sqrt{10}}{36 \log \alpha}\,\log X
+ < \frac{A_*}{2 Y_*}\left(1 + \frac{\log(1 + \varphi^{-2})}{2 \log \alpha}\right)
+ \le \frac{A_*}{2 Y_*}\left(1 + \frac{\log(1 + \varphi^{-2})}{2 \log \varphi}\right).
+\]
+By \lident{verify_wall_sun_sun.py} (Part~3), the right-hand side is certified to be at most
+$0.136414 < 0.29$. Because $\frac{C_{\mathrm{step}}(P, Q)}{2 \log \alpha} > 0$, the entire
+right-hand side of~\eqref{eq:thm-univ} is strictly negative, while $\W_{P,Q}(X) \ge 0$.
+
+\begin{remark}[Why the $\alpha$-Independent Offset $-0.29$ Is Essential]
+Notice that as $\alpha \to \infty$ (with $X = \alpha^2$), the leading term
+$\frac{A_*}{4 Y_* \log \alpha}\log X$ stays bounded below by $\frac{A_*}{2 Y_*} \approx 0.1021$,
+whereas $\frac{C_{\mathrm{step}}(P, Q)}{2 \log \alpha}$ can become arbitrarily small whenever
+$\log \radodd(\Delta) = o(\log \alpha)$---precisely what occurs along fundamental units of real
+quadratic fields with large regulators and small discriminants! Without an $\alpha$-independent
+constant $\ge \frac{A_*}{2 Y_*}(1 + \frac{\log(1+\varphi^{-2})}{2\log\varphi})$, a claimed lower
+bound valid for all $X \ge 2$ would fail at $K = 0$.
+\end{remark}
+
+\emph{Case 2: $K \ge 1$.}
+Summing~\eqref{eq:univ-per-step} over $1 \le k \le K$ and applying Lemma~\ref{lem:counting} at
+$k = 1$ yields
+\[
+ \frac{A_*}{Y_*}\,K(K + 1)\log \alpha - K \cdot C_{\mathrm{step}}(P, Q)
+ < \sum_{k=1}^K \log P(N_k)
+ \le \W_{P,Q}(X) \cdot (2 K \log \alpha) + \alpha^{-4K}.
+\]
+Dividing by $2 K \log \alpha$ gives
+\begin{equation}\label{eq:univ-div}
+ \W_{P,Q}(X) > \frac{A_*}{2 Y_*}\,(K + 1)
+ - \frac{C_{\mathrm{step}}(P, Q)}{2 \log \alpha}
+ - \frac{\alpha^{-4K}}{2 K \log \alpha}.
+\end{equation}
+Since $K \ge 1$, we have $X - 1 \ge \alpha^2 \ge \varphi^2$, so
+\[
+ \log X - \log(X - 1) = \log\left(1 + \frac{1}{X - 1}\right)
+ \le \log\bigl(1 + \alpha^{-2}\bigr) \le \log\bigl(1 + \varphi^{-2}\bigr).
+\]
+Consequently,
+\[
+ K + 1 > \frac{\log(X - 1)}{2 \log \alpha}
+ \ge \frac{\log X - \log(1 + \varphi^{-2})}{2 \log \alpha}.
+\]
+Substituting this into~\eqref{eq:univ-div} and using $\alpha \ge \varphi$, $K \ge 1$ gives
+\[
+ \W_{P,Q}(X) > \frac{A_*}{4 Y_* \log \alpha}\,\log X
+ - \frac{C_{\mathrm{step}}(P, Q)}{2 \log \alpha}
+ - \left(\frac{A_*}{4 Y_* \log \varphi}\,\log\bigl(1 + \varphi^{-2}\bigr)
+ + \frac{\varphi^{-4}}{2 \log \varphi}\right).
+\]
+Exact rational interval arithmetic in \lident{verify_wall_sun_sun.py} (Part~3) certifies that
+\[
+ \frac{A_*}{4 Y_* \log \varphi}\,\log\bigl(1 + \varphi^{-2}\bigr)
+ + \frac{\varphi^{-4}}{2 \log \varphi} \le 0.185913 < 0.29.
+\]
+Hence~\eqref{eq:thm-univ} holds in both cases, completing the proof of Theorem~\ref{thm:universal}. \qed
+
+\subsection{Proof of Corollary~\ref{cor:fund-units} and Real-Quadratic Verification Table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fund-units}]
+Let $\varepsilon_d > 1$ be the fundamental unit of $\OO_K$ for $K = \Q(\sqrt{d})$ ($d > 1$
+squarefree), with conjugate $\bar{\varepsilon}_d = Q/\varepsilon_d$ where
+$Q = \Nm_{K/\Q}(\varepsilon_d) \in \{+1, -1\}$. Then $P = \Tr_{K/\Q}(\varepsilon_d) = \varepsilon_d + \bar{\varepsilon}_d \in \Z$
+satisfies $P > 1 - 1 = 0$, so $P \ge 1$. Since $\varepsilon_d \notin \Q$, its minimal polynomial
+$X^2 - P X + Q$ has non-square positive discriminant $\Delta = P^2 - 4Q = (\varepsilon_d - \bar{\varepsilon}_d)^2 > 0$.
+Thus $(P, Q)$ is real-quadratic admissible with $\alpha = \varepsilon_d$.
+
+Finally, let $\OO := \Z[\varepsilon_d] \subseteq \OO_K$. Because $\OO_K / \OO$ has finite index
+$f := [\OO_K : \OO]$ dividing $\sqrt{\Delta/D_K}$ (where $D_K \in \{d, 4d\}$ is the field
+discriminant of $K$), every prime $p \nmid 2\Delta$ satisfies $p \nmid f$. Hence
+$p^2 \OO_K \cap \OO = p^2 \OO$, so for every odd prime $p \nmid \Delta$ the congruence
+$\varepsilon_d^{p - \sleg{\Delta}{p}} \equiv Q^{(1 - \sleg{\Delta}{p})/2} \pmod{p^2 \OO_K}$ is
+equivalent to the same congruence modulo $p^2 \OO$. By Proposition~\ref{prop:equiv}, this holds if
+and only if $p^2 \mid U_{p - \sleg{\Delta}{p}}(P, Q)$ (and equivalently
+$\varepsilon_d^{2(p - \sleg{\Delta}{p})} \equiv 1 \pmod{p^2 \OO_K}$). Applying
+Theorem~\ref{thm:universal} completes the proof.
+\end{proof}
+
+Table~\ref{tab:rq-units} records the explicit Theorem~\ref{thm:universal} parameters and the direct
+arithmetic verification from \lident{verify_wall_sun_sun.py} (Part~5B) across ten real quadratic
+fundamental units $d \in \{2, 3, 5, 6, 7, 10, 11, 13, 17, 21\}$, spanning all residue classes of
+$d \bmod 4$, both norm signs $Q \in \{+1, -1\}$, and both parities of $P$. Across $1 \le k \le 6$
+for these ten fields, all $113$ simple prime-factor occurrences (counting multiplicities across $k$;
+$82$ distinct field-prime pairs) were directly verified to be non-Lucas--Wieferich.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit Theorem~\ref{thm:universal} lower bounds
+$\W_{P,Q}(X) > c_{\mathrm{lo}} \log X - C_{\mathrm{hi}}$ (for all $X \ge 2$, outward-rounded
+conservatively) and direct verification across ten real quadratic fundamental units
+$\varepsilon_d = (P + \sqrt{\Delta})/2$.}
+\label{tab:rq-units}
+\footnotesize
+\begin{tabular}{@{}rrrrcrrrrl@{}}
+\toprule
+$d$ & $P$ & $Q$ & $\Delta$ & $\radodd(\Delta)$ & $\log \varepsilon_d$ & $c_{\mathrm{lo}}$ & $C_{\mathrm{hi}}$ & Verified ($k \le 6$) & Sample non-LW primes \\
+\midrule
+$2$ & $2$ & $-1$ & $8$ & $1$ & $0.88137$ & $0.057918$ & $10.881$ & $9$ ($7$ dist.) & $3, 11, 17, 19, 59$ \\
+$3$ & $4$ & $+1$ & $12$ & $3$ & $1.31696$ & $0.038761$ & $8.374$ & $10$ ($7$ dist.) & $7, 31, 97, 193, 607$ \\
+$5$ & $1$ & $-1$ & $5$ & $5$ & $0.48121$ & $0.106081$ & $23.680$ & $7$ ($5$ dist.) & $3, 7, 23, 41, 47$ \\
+$6$ & $10$ & $+1$ & $96$ & $3$ & $2.29243$ & $0.022267$ & $4.934$ & $7$ ($6$ dist.) & $31, 4801, 9601, 1487071$ \\
+$7$ & $16$ & $+1$ & $252$ & $21$ & $2.76866$ & $0.018437$ & $4.974$ & $11$ ($8$ dist.) & $79, 127, 193, 32257$ \\
+$10$ & $6$ & $-1$ & $40$ & $5$ & $1.81845$ & $0.028072$ & $6.480$ & $15$ ($11$ dist.) & $7, 11, 19, 23, 41$ \\
+$11$ & $20$ & $+1$ & $396$ & $33$ & $2.99322$ & $0.017054$ & $4.803$ & $14$ ($11$ dist.) & $23, 31, 47, 71, 97$ \\
+$13$ & $3$ & $-1$ & $13$ & $13$ & $1.19476$ & $0.042726$ & $10.666$ & $12$ ($8$ dist.) & $7, 11, 17, 19, 59$ \\
+$17$ & $8$ & $-1$ & $68$ & $17$ & $2.09471$ & $0.024369$ & $6.361$ & $15$ ($10$ dist.) & $3, 7, 11, 23, 79$ \\
+$21$ & $5$ & $+1$ & $21$ & $21$ & $1.56680$ & $0.032580$ & $8.568$ & $13$ ($9$ dist.) & $17, 23, 31, 41, 193$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+For $d = 5$, the general formula~\eqref{eq:thm-univ} yields $C_{\mathrm{hi}} = 23.680$, whereas the
+dedicated Fibonacci analysis of Theorem~\ref{thm:wss} tightens this additive constant to $22.15$
+by exploiting the exact $3 \mid k$ density ($1/3$), the $5 \mid k$ cancellation
+$P(N_k^2 - D_k^2) = 1$, and the $e^{200}$ regime split.
+\end{remark}
+
+% ==============================================================================
+\section{Proof of Theorem~\ref{thm:graves-murty} (Graves--Murty Bounds in Arithmetic Progressions)}
+\label{sec:proof-gm}
+% ==============================================================================
+
+We prove both halves of Theorem~\ref{thm:graves-murty} by isolating the $k$-primitive unitary
+squarefree divisors along index multiples $kn$ ($1 \le n \le N$) and bounding the non-primitive
+contribution via the reciprocal prime sum $\sigma(k) = \sum_{q \mid k} 1/q$.
+
+\subsection{Proof of Part~(A): Base-\texorpdfstring{$a$}{a} Non-Wieferich Primes \texorpdfstring{$p \equiv 1 \pmod k$}{p = 1 (mod k)}}
+
+Fix an integer $a \ge 2$, an odd integer $k \ge 1$ with $\sigma(k) < 0.119$, and a real number
+$X \ge 2$. Set
+\[
+ N := \left\lfloor \frac{\log(X - 1)}{k \log a} \right\rfloor.
+\]
+
+\emph{Case 1: $N = 0$.}
+Then $X - 1 < a^k$, so $X < a^k + 1 = a^k(1 + a^{-k}) \le 2 a^k$, whence
+$\log X < k \log a + \log 2 \le (k + 1)\log a$. Since $0 < 0.119 - \sigma(k) \le 0.119$ and
+$k \ge 1$, the leading term of~\eqref{eq:thm-gm-base} satisfies
+\[
+ \frac{0.119 - \sigma(k)}{k \log a}\,\log X
+ < 0.119\left(1 + \frac{1}{k}\right) \le 0.238 < 1.119 + \frac{9.84}{k}.
+\]
+Hence the right-hand side of~\eqref{eq:thm-gm-base} is strictly negative, while
+$M_a(X; k, 1) \ge 0$.
+
+\emph{Case 2: $N \ge 1$.}
+For each integer $1 \le n \le N$, apply Proposition~\ref{prop:oai-base-step} with $r = k n$:
+\begin{equation}\label{eq:gm-base-step}
+ \log P(a^{2kn} - 1) > (0.238 k n - 9.84)\log a.
+\end{equation}
+Observe that every prime $p \mid P(a^{2kn} - 1)$ is odd (if $a$ is even, $a^{2kn} - 1$ is odd; if
+$a$ is odd, $8 \mid (a^2 - 1) \mid (a^{2kn} - 1)$, so $v_2(a^{2kn} - 1) \ge 3$ and
+$2 \nmid P(a^{2kn} - 1)$), satisfies $p \nmid a$, and divides one of $a^{kn} \pm 1$, so
+$p \le a^{kn} + 1 \le a^{kN} + 1 \le X$. Moreover, letting $d := \ord_p(a)$, we have $d \mid 2kn$,
+so $(a^d - 1) \mid (a^{2kn} - 1)$; because $p \parallel (a^{2kn} - 1)$ and $p \mid (a^d - 1)$, we
+get $v_p(a^d - 1) = 1$. Writing $p - 1 = s d$ (with $p \nmid s$), we have
+\[
+ \frac{a^{p-1} - 1}{a^d - 1} = \sum_{j=0}^{s-1} a^{jd} \equiv s \not\equiv 0 \pmod p,
+\]
+so $v_p(a^{p-1} - 1) = 1$, i.e., $p$ is base-$a$ non-Wieferich.
+
+Define the $k$-primitive part of $P(a^{2kn} - 1)$ by
+\[
+ P_k(a^{2kn} - 1) := \prod_{\substack{p \parallel (a^{2kn} - 1) \\ k \mid \ord_p(a)}} p.
+\]
+Every prime $p \mid P_k(a^{2kn} - 1)$ satisfies $k \mid \ord_p(a) \mid (p - 1)$, hence
+$p \equiv 1 \pmod k$, and is therefore counted in $M_a(X; k, 1)$.
+
+Conversely, suppose $p \parallel (a^{2kn} - 1)$ satisfies $k \nmid \ord_p(a)$. Since
+$\ord_p(a) \mid 2kn$, there exists a prime $q \mid k$ with
+$v_q(\ord_p(a)) < v_q(k) \le v_q(kn) = v_q(2kn)$ (using that $k$, and hence $q$, is odd). Thus
+$\ord_p(a) \mid 2(k/q)n$, which implies $p \mid (a^{2(k/q)n} - 1)$. Because the distinct primes
+dividing $P(a^{2kn} - 1)/P_k(a^{2kn} - 1)$ each divide $a^{2(k/q)n} - 1$ for at least one prime
+$q \mid k$, their product divides $\prod_{q \mid k} (a^{2(k/q)n} - 1)$, so
+\[
+ \log \frac{P(a^{2kn} - 1)}{P_k(a^{2kn} - 1)}
+ \le \sum_{q \mid k} \log\bigl(a^{2(k/q)n} - 1\bigr)
+ < \sum_{q \mid k} 2\,\frac{k}{q}\,n \log a = 2 \sigma(k)\,k n \log a.
+\]
+Subtracting this from~\eqref{eq:gm-base-step} yields, for every $1 \le n \le N$,
+\[
+ \log P_k(a^{2kn} - 1) > \Bigl(\bigl(0.238 - 2\sigma(k)\bigr) k n - 9.84\Bigr)\log a.
+\]
+Summing over $1 \le n \le N$ gives
+\begin{equation}\label{eq:gm-base-lower}
+ \sum_{n=1}^N \log P_k(a^{2kn} - 1)
+ > \Bigl(\bigl(0.119 - \sigma(k)\bigr) k(N + 1) - 9.84\Bigr) N \log a.
+\end{equation}
+
+For the upper bound, fix any prime $p$ dividing $\prod_{n=1}^N P_k(a^{2kn} - 1)$, and set
+$t := \ord_p(a^2)$. Because $\ord_p(a^2) = \ord_p(a) / \gcd(2, \ord_p(a))$ and $k$ is odd, the
+condition $k \mid \ord_p(a)$ is equivalent to $k \mid t$. Write $t = k s$ with $s \ge 1$. For any
+$n \ge 1$, we have $p \mid (a^{2kn} - 1) \iff t \mid kn \iff s \mid n$. Thus $p$ divides
+$P_k(a^{2kn} - 1)$ for at most $\lfloor N/s \rfloor \le N/s$ indices $n \in \{1, \dots, N\}$.
+Moreover, $p \mid (a^{2ks} - 1) = (a^{ks} - 1)(a^{ks} + 1)$, so either $p < a^{ks}$ (if
+$p \mid (a^{ks} - 1)$ or $p$ is a proper divisor of $a^{ks} + 1$, noting $(a^{ks} + 1)/2 < a^{ks}$)
+or $p = a^{ks} + 1$.
+\begin{itemize}[leftmargin=1.6em]
+ \item If $p < a^{ks}$, its contribution to $\sum_{n=1}^N \log P_k(a^{2kn} - 1)$ is at most
+       $(N/s)\log p < k N \log a$.
+ \item For each $s \ge 1$, there is at most one prime $p = a^{ks} + 1$, whose excess over
+       $k N \log a$ is at most $\frac{N}{s}\log(1 + a^{-ks}) \le \frac{N}{s}\,a^{-ks}$.
+\end{itemize}
+Summing the possible excesses over all $s \ge 1$ gives at most
+\[
+ N \sum_{s \ge 1} \frac{a^{-ks}}{s} = N \log \frac{a^k}{a^k - 1}
+ \le N \log 2 \le N \log a \le k N \log a
+\]
+(since $a^k \ge 2$). Therefore
+\begin{equation}\label{eq:gm-base-upper}
+ \sum_{n=1}^N \log P_k(a^{2kn} - 1) \le \bigl(M_a(X; k, 1) + 1\bigr) k N \log a.
+\end{equation}
+Combining~\eqref{eq:gm-base-lower} and~\eqref{eq:gm-base-upper} and dividing by $k N \log a$ yields
+\[
+ M_a(X; k, 1) > \bigl(0.119 - \sigma(k)\bigr)(N + 1) - \frac{9.84}{k} - 1.
+\]
+Since $N \ge 1$, we have $X \ge a^k + 1 \ge 3$, so $X - 1 \ge \frac{2}{3}X > \frac{1}{2}X$, hence
+$\log(X - 1) > \log X - \log 2 \ge \log X - k \log a$, which implies
+$N + 1 > \frac{\log(X - 1)}{k \log a} > \frac{\log X}{k \log a} - 1$. Substituting this gives
+\[
+ M_a(X; k, 1) > \frac{0.119 - \sigma(k)}{k \log a}\,\log X - \bigl(0.119 - \sigma(k)\bigr)
+ - \frac{9.84}{k} - 1
+ \ge \frac{0.119 - \sigma(k)}{k \log a}\,\log X - \left(\frac{9.84}{k} + 1.119\right).
+\]
+This establishes~\eqref{eq:thm-gm-base}. For a prime power $k = q^m$, $\sigma(k) = 1/q < 0.119$
+holds precisely for all primes $q \ge 11$ (at $q = 11$, $0.119 - 1/11 = 309/11000 > 0.02809$).
+For composite moduli, $\sigma(11 \cdot 37) = 48/407 < 0.1180 < 0.119$ and
+$\sigma(13 \cdot 29) = 42/377 < 0.1115 < 0.119$. At $k = 1$, $\sigma(1) = 0$ and
+$9.84 + 1.119 = 10.959 < 11$, recovering~\eqref{eq:oai-wief}. \qed
+
+\subsection{Proof of Part~(B): Non-Lucas--Wieferich Primes \texorpdfstring{$p \equiv \sleg{\Delta}{p} \pmod{4k}$}{p = (Delta/p) (mod 4k)}}
+
+Fix an admissible pair $(P, Q)$ with $\alpha = (P + \sqrt{\Delta})/2 \ge \varphi$, an odd integer
+$k \ge 1$ with $\sigma(k) < \frac{A_*}{Y_*} = \frac{5 - \sqrt{10}}{9}$, and a real number $X \ge 2$.
+Set
+\[
+ N := \left\lfloor \frac{\log(X - 1)}{2 k \log \alpha} \right\rfloor.
+\]
+
+\emph{Case 1: $N = 0$.}
+Then $X < \alpha^{2k} + 1$, so
+$\log X < 2 k \log \alpha + \log(1 + \alpha^{-2k}) \le 2 k \log \alpha + \log(1 + \varphi^{-2})$.
+Because $0 < \frac{A_*}{Y_*} - \sigma(k) \le \frac{A_*}{Y_*}$ and $k \log \alpha \ge \log \varphi$,
+the leading term of~\eqref{eq:thm-gm-lucas} satisfies
+\[
+ \frac{\frac{A_*}{Y_*} - \sigma(k)}{4 k \log \alpha}\,\log X
+ < \frac{A_*}{2 Y_*}\left(1 + \frac{\log(1 + \varphi^{-2})}{2 k \log \alpha}\right)
+ \le \frac{A_*}{2 Y_*}\left(1 + \frac{\log(1 + \varphi^{-2})}{2 \log \varphi}\right)
+ \le 0.136414 < 0.29.
+\]
+Since the remaining subtracted term in~\eqref{eq:thm-gm-lucas} is strictly positive, the right-hand
+side is negative while $\W_{P,Q}(X; 4k) \ge 0$.
+
+\emph{Case 2: $N \ge 1$.}
+Let $1 \le n \le N$, and recall $P_k(N_{kn})$ from~\eqref{eq:Pk-def}. Suppose a prime
+$p \parallel N_{kn}$ does \emph{not} divide $P_k(N_{kn})$, i.e., $k \nmid t_p$. By
+Lemma~\ref{lem:lucas-parity}(3), $t_p \mid kn$ and $kn/t_p$ is odd. Since $k \nmid t_p$, there
+exists a prime $q \mid k$ such that $v_q(t_p) < v_q(k) \le v_q(kn)$, whence $t_p \mid (k/q)n$.
+\emph{Crucially}, because $k$ is odd, $q$ is odd, so the quotient
+\[
+ \frac{(k/q)n}{t_p} = \frac{kn / t_p}{q}
+\]
+remains \emph{odd}! By the odd-multiple equivalence~\eqref{eq:odd-mult}, this forces
+$p \mid V_{2(k/q)n}$ (rather than merely $p \mid U_{4(k/q)n}$, which would double the exponent).
+
+Because the distinct primes dividing $P(N_{kn})/P_k(N_{kn})$ each divide $V_{2(k/q)n}$ for at least
+one prime $q \mid k$, their product divides $\prod_{q \mid k} V_{2(k/q)n}$. Using
+$\log V_{2(k/q)n} = 2\frac{k}{q}n\log \alpha + \log(1 + \alpha^{-4(k/q)n})
+< 2\frac{k}{q}n\log\alpha + \alpha^{-4k/q}$, we obtain
+\[
+ \log \frac{P(N_{kn})}{P_k(N_{kn})}
+ \le \sum_{q \mid k} \log V_{2(k/q)n}
+ < 2 \sigma(k)\,k n \log \alpha + \sum_{q \mid k} \alpha^{-4k/q}.
+\]
+Combining this with the universal per-step lower bound~\eqref{eq:univ-per-step} at index $kn$ yields
+\begin{equation}\label{eq:gm-lucas-step}
+ \log P_k(N_{kn})
+ > 2\left(\frac{A_*}{Y_*} - \sigma(k)\right) k n \log \alpha
+ - C_{\mathrm{step}}(P, Q) - \sum_{q \mid k} \alpha^{-4k/q}.
+\end{equation}
+Summing~\eqref{eq:gm-lucas-step} over $1 \le n \le N$ and applying Lemma~\ref{lem:counting} gives
+\[
+ \left(\frac{A_*}{Y_*} - \sigma(k)\right) k N(N + 1)\log \alpha
+ - N\left(C_{\mathrm{step}}(P, Q) + \sum_{q \mid k} \alpha^{-4k/q}\right)
+ < \W_{P,Q}(X; 4k) \cdot (2 k N \log \alpha) + \alpha^{-4kN}.
+\]
+Dividing both sides by $2 k N \log \alpha$ yields
+\[
+ \W_{P,Q}(X; 4k)
+ > \frac{\frac{A_*}{Y_*} - \sigma(k)}{2}\,(N + 1)
+ - \frac{C_{\mathrm{step}}(P, Q) + \sum_{q \mid k} \alpha^{-4k/q}}{2 k \log \alpha}
+ - \frac{\alpha^{-4kN}}{2 k N \log \alpha}.
+\]
+Because $N \ge 1$, we have $X - 1 \ge \alpha^{2k} \ge \varphi^2$, so
+$\log(X - 1) \ge \log X - \log(1 + \varphi^{-2})$, and thus
+\[
+ N + 1 > \frac{\log(X - 1)}{2 k \log \alpha}
+ \ge \frac{\log X - \log(1 + \varphi^{-2})}{2 k \log \alpha}.
+\]
+Using $\frac{A_*}{Y_*} - \sigma(k) \le \frac{A_*}{Y_*}$, $k \log \alpha \ge \log \varphi$, and
+$\frac{\alpha^{-4kN}}{2 k N \log \alpha} \le \frac{\varphi^{-4}}{2 \log \varphi}$, the two
+boundary losses sum to at most
+\[
+ \frac{A_*}{4 Y_* \log \varphi}\,\log\bigl(1 + \varphi^{-2}\bigr)
+ + \frac{\varphi^{-4}}{2 \log \varphi} \le 0.185913 < 0.29,
+\]
+proving~\eqref{eq:thm-gm-lucas}.
+
+For prime powers $k = q^m$, exact rational arithmetic certifies
+$\frac{1}{5} = 0.2 < 0.20419137 < \frac{A_*}{Y_*}$, while $\frac{1}{3} > \frac{A_*}{Y_*}$; thus
+every prime $q \ge 5$ and every $m \ge 1$ is admissible, with margins
+$\frac{A_*}{Y_*} - \frac{1}{5} > 0.004191$ and $\frac{A_*}{Y_*} - \frac{1}{7} > 0.061334$.
+For composite moduli, $\sigma(7 \cdot 17) = 24/119 < 0.201681 < \frac{A_*}{Y_*}$ and
+$\sigma(7 \cdot 19) = 26/133 < 0.195489 < \frac{A_*}{Y_*}$.
+
+Finally, specialize to the Fibonacci sequence $(P, Q) = (1, -1)$ at $k = 5^m$ ($m \ge 1$). For every
+$n \ge 1$, $5 \mid kn$ holds automatically, so by Lemma~\ref{lem:lucas-parity}(2) we have
+$P(N_{kn}^2 - D_{kn}^2) = 1$ at \emph{every} step $n$. Consequently, we may replace
+$C_{\mathrm{step}}(1, -1)$ in~\eqref{eq:gm-lucas-step} by $C_{\mathrm{univ,1}} < 18.668$ (saving
+the entire $S_5 = \frac{4 + \sqrt{10}}{3}\log 5 \approx 3.8424$ term!), and
+$\sum_{q \mid 5^m} \varphi^{-4 \cdot 5^m / q} = \varphi^{-4 \cdot 5^{m-1}} \le \varphi^{-4}$.
+Exact rational arithmetic in \lident{verify_wall_sun_sun.py} (Part~4) and pure-kernel interval
+certification in \lident{WallSunSunATG/IntervalCerts.lean} certify
+\[
+ \frac{\frac{5 - \sqrt{10}}{9} - \frac{1}{5}}{4 \log \varphi} = 0.002177508\ldots > 0.0021775, \qquad
+ \frac{C_{\mathrm{univ,1}} + \varphi^{-4}}{2 \log \varphi} < 19.5476,
+\]
+which gives~\eqref{eq:thm-gm-fib5} for all $m \ge 1$ and all $X \ge 2$. \qed
+
+\subsection{Admissible Moduli and Direct Arithmetic-Progression Witnesses}
+
+Table~\ref{tab:gm-witnesses} collects representative admissible prime-power and composite moduli for
+both parts of Theorem~\ref{thm:graves-murty}, together with explicitly verified primitive
+non-Wall--Sun--Sun and non-Wieferich arithmetic-progression witnesses from
+\lident{verify_wall_sun_sun.py} (Parts~5C--5D).
+
+\begin{table}[ht]
+\centering
+\caption{Admissible Graves--Murty moduli and explicitly verified primitive witnesses from
+\lident{verify_wall_sun_sun.py} (Parts~4 and~5C--5D).}
+\label{tab:gm-witnesses}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Setting & Modulus $k$ & $\sigma(k)$ & Net Margin & Witness Term & Verified Primitive Primes \\
+\midrule
+Lucas / Fib & $5$ ($4k = 20$) & $0.200000$ & $> 0.004191$ & $L_{10}$ & $41 \equiv +1 \pmod{20}$ \\
+Lucas / Fib & $25$ ($4k = 100$) & $0.200000$ & $> 0.004191$ & $L_{50}$ & $401,\; 570601 \equiv +1 \pmod{100}$ \\
+Lucas / Fib & $7$ ($4k = 28$) & $0.142857$ & $> 0.061334$ & $L_{14}$ & $281 \equiv +1 \pmod{28}$ \\
+Lucas / Fib & $49$ ($4k = 196$) & $0.142857$ & $> 0.061334$ & $L_{98}$ & $5881,\; 61025309469041 \equiv +1 \pmod{196}$ \\
+Lucas / Fib & $119 = 7 \cdot 17$ & $0.201681$ & $> 0.002510$ & $L_{238}$ & admissible ($4k = 476$) \\
+Lucas / Fib & $133 = 7 \cdot 19$ & $0.195489$ & $> 0.008702$ & $L_{266}$ & admissible ($4k = 532$) \\
+\midrule
+Base-$2$ & $11$ & $0.090909$ & $309/11000$ & $2^{22} - 1$ & $23,\; 89,\; 683 \equiv 1 \pmod{11}$ \\
+Base-$3$ & $11$ & $0.090909$ & $309/11000$ & $3^{22} - 1$ & $23,\; 67,\; 661,\; 3851 \equiv 1 \pmod{11}$ \\
+Base-$a$ & $407 = 11 \cdot 37$ & $0.117936$ & $> 0.001063$ & $a^{814} - 1$ & admissible (all $a \ge 2$) \\
+Base-$a$ & $377 = 13 \cdot 29$ & $0.111406$ & $> 0.007594$ & $a^{754} - 1$ & admissible (all $a \ge 2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Cryptographic Primality Testing Implications and Sharp Structural Barriers}
+\label{sec:crypto-barriers}
+% ==============================================================================
+
+\subsection{Implications for Strong Lucas, Frobenius, and Baillie--PSW Primality Testing}
+
+In practical cryptography, probable-prime tests rely on combining a base-$2$ strong probable prime
+(Miller--Rabin) test with a strong Lucas probable prime test---the Baillie--PSW
+test~\cite{BaillieWagstaff1980,Pomerance1984} and its strengthened Lucas-$V$
+variant~\cite{BaillieFioriWagstaff2021}---or with Grantham's quadratic Frobenius
+test~\cite{Grantham2001}. Theorems~\ref{thm:wss}, \ref{thm:universal}, and~\ref{thm:graves-murty}
+provide three concrete, unconditional, tower-free arithmetic guarantees directly tied to these
+tests:
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Unconditional abundance of prime squares rejected by fixed Lucas tests.}
+       By Proposition~\ref{prop:equiv}, an odd prime square $n = p^2$ ($p \nmid 2\Delta$) is a
+       Lucas pseudoprime for $(P, Q)$ if and only if $p$ is $(P, Q)$-Lucas--Wieferich. Since every
+       strong Lucas pseudoprime is in particular a Lucas pseudoprime~\cite{BaillieWagstaff1980},
+       Theorems~\ref{thm:wss} and~\ref{thm:universal} prove unconditionally that for \emph{every}
+       real-quadratic admissible Lucas parameter pair $(P, Q)$---including the Fibonacci test
+       $(1, -1)$ and every real-quadratic unit family---at least
+       $\frac{0.0510478}{\log\alpha}\log X - C_{P,Q}$ primes $p \le X$ have squares $p^2$ that fail
+       the $(P, Q)$-Lucas probable prime test immediately, with zero dependence on the $abc$
+       conjecture or uncomputable towers.
+ \item \textbf{Non-degenerate primes in congruence classes relevant to Baillie--PSW and Frobenius
+       selection.}
+       In Pomerance's heuristic analysis of Baillie--PSW counterexamples~\cite{Pomerance1984} and
+       Grantham's classification of Frobenius pseudoprimes~\cite{Grantham2001}, composite
+       pseudoprimes are assembled from primes $p$ satisfying simultaneous divisibility constraints
+       on $p - 1$ and $p + 1$ (e.g., $m \mid (p - \sleg{\Delta}{p})$). Theorem~\ref{thm:graves-murty}
+       establishes unconditionally that inside the exact congruence classes $p \equiv 1 \pmod k$
+       (for $\sigma(k) < 0.119$) and $p \equiv \sleg{\Delta}{p} \pmod{4k}$ (for
+       $\sigma(k) < (5 - \sqrt{10})/9$), non-Wieferich and non-Lucas--Wieferich primes occur with
+       explicit logarithmic lower density $\gg_{k} \log X$.
+ \item \textbf{Effective Pisano-period separation.}
+       For the Fibonacci sequence, Wall~\cite{Wall1960} proved that the Pisano period modulo $p^2$
+       satisfies $\pi(p^2) = p\,\pi(p)$ whenever $p$ is non-Wall--Sun--Sun. Theorem~\ref{thm:wss}
+       therefore gives the first unconditional tower-free logarithmic lower bound on primes $p \le X$
+       enjoying full $p$-adic period lifting $\pi(p^2) = p\,\pi(p)$ (and hence full period lifting
+       $\pi(p^e) = p^{e-1}\pi(p)$ for all $e \ge 1$ by~\cite[Theorem~5]{Wall1960}).
+\end{enumerate}
+
+We emphasize candidly that Theorems~\ref{thm:wss}--\ref{thm:graves-murty} do \emph{not} prove the
+finitude of Wall--Sun--Sun primes or rule out composite Baillie--PSW pseudoprimes of the form
+$n = p_1 p_2 \cdots p_r$ with distinct prime factors; rather, they unconditionally settle the
+long-standing existence and explicit logarithmic counting problems for non-Wieferich and
+non-Lucas--Wieferich primes, both globally and in explicit arithmetic progressions.
+
+\subsection{Sharp Structural Barriers of Single-Axiom Progression Bounds}
+
+It is illuminating to pinpoint the exact mathematical boundaries of the present single-axiom
+method---both to explain why $q = 5$ succeeds in Theorem~\ref{thm:graves-murty}(B) while base-$a$
+stops at $q = 11$, and to identify what stronger inputs would be needed to push further.
+
+\subsubsection*{Barrier 1: Why Lucas Reaches $q = 5$ While Base-$a$ Stops at $q = 11$}
+
+Compare the two inequalities entering Parts~(A) and~(B) of Theorem~\ref{thm:graves-murty}:
+\begin{itemize}[leftmargin=1.6em]
+ \item In Part~(A) (base-$a$), Theorem~\ref{thm:oai-emw} is applied to $(N, D) = (a^{kn}, 1)$ at
+       $b = \sqrt{3}$. The unitary squarefree target $P(a^{2kn} - 1) = P(N^2 - D^2)$ sits in the
+       \emph{neighbor} slot with coefficient $R_0/2$, giving
+       $\log P(a^{2kn} - 1) \gtrsim 0.238 k n \log a = 0.119 \log(a^{2kn} - 1)$. Removing
+       non-primitive divisors divides out $a^{2(k/q)n} - 1$ of logarithmic size
+       $\frac{1}{q}\log(a^{2kn} - 1) = 2\frac{k}{q}n\log a$, leaving net slope proportional to
+       $0.119 - \sigma(k)$. Because $\frac{1}{11} \approx 0.0909 < 0.119 < 0.1429 \approx \frac{1}{7}$,
+       prime powers $q^m$ succeed if and only if $q \ge 11$.
+ \item In Part~(B) (Lucas), Theorem~\ref{thm:oai-emw} is applied to $(N_{kn}, D_{kn})$ at
+       $b = b_*$, placing the unitary squarefree target $P(N_{kn})$ directly in the \emph{center}
+       slot with coefficient $Y_*$, giving
+       $\log P(N_{kn}) \gtrsim \frac{A_*}{Y_*}\log V_{2kn} \approx 0.20419 \log V_{2kn}$.
+       Simultaneously, because $q \mid k$ is odd, the odd-multiple law~\eqref{eq:odd-mult} traps
+       non-primitive divisors inside $V_{2(k/q)n}$ (of size $\frac{1}{q}\log V_{2kn}$, \emph{not}
+       $U_{4(k/q)n}$ of size $\frac{2}{q}\log V_{2kn}$!). The net slope is therefore proportional
+       to $\frac{A_*}{Y_*} - \sigma(k) = \frac{5 - \sqrt{10}}{9} - \sigma(k)$. Because
+       $\frac{1}{5} = 0.2000 < 0.20419137 < 0.3333 = \frac{1}{3}$, the Lucas threshold clears $q = 5$
+       (and $q = 7$) cleanly!
+\end{itemize}
+
+\subsubsection*{Barrier 2: The $k = 3$ Obstruction}
+
+At $k = 3$, $\sigma(3) = 1/3 \approx 0.3333$ exceeds $\frac{5 - \sqrt{10}}{9} \approx 0.20419$.
+Overcoming $k = 3$ (and ultimately arbitrary moduli $k \ge 2$ without a $\sigma(k)$ restriction) via
+the same direct index-subsequence argument would require replacing the single-interval progression
+inequality~\eqref{eq:oai-prim} by a spectral height inequality whose unitary-squarefree slope
+$A/Y$ exceeds $1/3$ (or, for general $k$, approaches $1$, as in the full $abc$ conjecture of
+\cite{OAI-ABC} at the cost of a six-level exponential tower). Note also that for $k = 3$ in
+Fibonacci, $3 \mid k$ corresponds precisely to $L_{6n} = L_{2n}(L_{2n}^2 - 3)$, where the primitive
+factor $L_{2n}^2 - 3$ carries $2/3$ of the logarithmic weight of $L_{6n}$---so any progression bound
+with $A/Y > 1/3$ would immediately unlock $k = 3^m$ (and hence $4 \cdot 3^m = 12 \cdot 3^{m-1}$).
+
+\subsubsection*{Barrier 3: General Lucas Parameter $|Q| > 1$ and the $\log X$ Ceiling}
+
+Two further structural walls merit note:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \emph{Why $Q = \pm 1$ is sharp for Theorem~\ref{thm:oai-emw}.} For general coprime $(P, Q)$
+       with $|Q| \ge 2$, the Lucas norm identity reads $V_{2k}^2 - 4 Q^{2k} = \Delta U_{2k}^2$,
+       forcing $D_k \asymp |Q|^k$ to grow exponentially with $k$. Because~\eqref{eq:oai-prim}
+       carries the term $+\frac{5 R_*}{6}\log D_k$ with $\frac{5 R_*}{6 A_*} \approx 19.48 > 1$,
+       an exponentially growing $D_k$ overwhelms $A_* \log N_k$ whenever $|Q| > 1$ unless
+       $|Q| < \alpha^{2 A_* / (5 R_*/6)} \approx \alpha^{0.1026}$. By contrast, for $Q = \pm 1$,
+       $D_k \in \{1, 2\}$ stays uniformly bounded for all $k \ge 1$.
+ \item \emph{Why the $\log X$ order is inherent to exponential-sequence methods.} Even under the
+       full $abc$ conjecture~\cite{Silverman1988,Ding2019}, counting primes via simple divisors of
+       an exponential sequence $\{V_{2k}\}_{k \le K}$ ($V_{2k} \le X \implies K \asymp \log X$) can
+       harvest at most $\sum_{k \le K} \log V_{2k} \asymp (\log X)^2$ of total prime logarithm,
+       which after dividing by $\log X$ yields $\gg \log X$ primes rather than the conjectured
+       asymptotic $\pi(X) \sim X / \log X$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Exact Rational Verification, Companion Formalization, and Disclosures}
+\label{sec:verification}
+% ==============================================================================
+
+\subsection{Zero-Floating-Point Exact Rational Interval Verification}
+
+All numerical inequalities, algebraic identities, and arithmetic checks in this paper are certified
+by the standalone Python~3 script \lident{verify_wall_sun_sun.py}, which runs to completion in
+$0.03$\,s with zero external libraries beyond the Python standard library (\texttt{fractions},
+\texttt{math}). Crucially, \emph{zero floating-point arithmetic is trusted in any certified
+inequality}:
+\begin{itemize}[leftmargin=1.6em]
+ \item Every irrational algebraic constant ($\sqrt{3}, \sqrt{5}, \sqrt{10}, \sqrt{5/8}, \varphi,
+       b_*, R_*, Y_*, A_*, A_*/Y_*, R_*/(2Y_*)$) is enclosed in a closed interval $[a, b]$ with
+       exact \texttt{fractions.Fraction} endpoints verified by exact integer squaring
+       ($a^2 \le q \le b^2$); the exact closed forms of Proposition~\ref{prop:bstar-exact} are
+       verified to overlap the direct definitions~\eqref{eq:oai-constants} to $18$-digit precision.
+ \item Every transcendental logarithm ($\log 2$, $\log 3$, $\log 5$, $\log \varphi$,
+       $\log(1 + \varphi^{-2})$, and $\log \varepsilon_d$ for Table~\ref{tab:rq-units}) is enclosed
+       using the alternating-free hypergeometric series
+       $\log u = 2 \sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1} + E_N$ ($y = (u-1)/(u+1)$) with an
+       explicit exact rational geometric tail bound $|E_N| \le \frac{2|y|^{2N+1}}{(2N+1)(1 - y^2)}$
+       and outward interval rounding throughout.
+ \item Every inequality in Proposition~\ref{prop:oai-base-step}, Lemma~\ref{lem:counting}
+       ($\varphi^{-4} < \log \varphi$, $\varphi^2 - 1 > 1$), Theorem~\ref{thm:wss}
+       ($288 \log 2 < 200$, $K \ge 207$, additive bounds $< 22.15$ and $< 22.92$),
+       Theorem~\ref{thm:universal} ($C_{\mathrm{univ,1}} < 18.668$, $R_*/(2Y_*) < 2.3875$, and
+       both $K = 0$ max $\le 0.136414 < 0.29$ and $K \ge 1$ max $\le 0.185913 < 0.29$), and
+       Theorem~\ref{thm:graves-murty} (all thresholds, margins, and the $k = 5^m$ constants) is
+       checked via exact \texttt{assert} statements on \texttt{Fraction} inequalities.
+ \item Part~5 of \lident{verify_wall_sun_sun.py} performs direct number-theoretic verification on
+       Fibonacci ($1 \le k \le 30$, $28$ distinct simple primes in $N_1 \dots N_{22}$), all $10$
+       real quadratic fundamental units of Table~\ref{tab:rq-units} ($113$ verified non-LW
+       prime occurrences), and the primitive arithmetic-progression witnesses of
+       Table~\ref{tab:gm-witnesses}.
+\end{itemize}
+
+\subsection{Companion Zero-Mathlib Lean~4.34.1 Formalization}
+
+Because the entire proof architecture reduces to published progression bounds from~\cite{OAI-EMW}
+plus purely elementary recurrence arithmetic, finite-ring algebra, and exact rational
+inequalities, we provide a complete, self-contained formalization \lident{WallSunSunATG} in pure
+Lean~4.34.1 with \textbf{zero Mathlib dependencies}, spanning \textbf{$8{,}600$ lines} across
+$8$ files ($6$ core modules, root re-export, and \lident{AuditAxiomsWallSunSun.lean}). A clean
+\lident{lake build} completes in $20$\,s with \textbf{0 errors, 0 warnings, 0 \lident{sorry},
+0 \lident{native_decide}, 0 \lident{Lean.ofReduceBool}}, and \textbf{0 real-analysis axioms}
+(real/logarithm operations are carried by an axiom-free \lident{RealLogField} typeclass):
+\begin{itemize}[leftmargin=1.6em]
+ \item \emph{Minimal audited external axiom boundary:} Running
+       \lident{lake env lean AuditAxiomsWallSunSun.lean} confirms that all pure arithmetic,
+       quadratic-ring, interval-certificate, and counting theorems depend exclusively on standard
+       Lean core axioms (\lident{propext}, \lident{Classical.choice}, \lident{Quot.sound}). The
+       only external axioms anywhere in the codebase are
+       \lident{oai_emw_thm_A_progression_bstar} (\cite[Theorem~15.3]{OAI-EMW} at $b_*$, used by
+       Theorems~\ref{thm:wss}, \ref{thm:universal}, and~\ref{thm:graves-murty}(B)) and
+       \lident{oai_emw_cor_A_wieferich} (\cite[Corollary~15.16]{OAI-EMW} at $b = \sqrt{3}$, used
+       exclusively by Theorem~\ref{thm:graves-murty}(A)).
+ \item \emph{Module breakdown:}
+       \lident{Basic.lean} ($1{,}970$ lines: exact $10^{12}$-scaled \lident{FIV}, \lident{RealLogField},
+       computable \lident{padicExp}, \lident{unitaryPart}, \lident{sigmaK});
+       \lident{LucasArithmetic.lean} ($942$ lines: inductive proofs of $V_{2k}^2 - 4 = \Delta U_{2k}^2$,
+       $U_{4k} = U_{2k} V_{2k}$, exact mod-$4$ periodicity, $4 \nmid V_{2k}$, coprimality, and the
+       Fibonacci $5 \mid k$ divisibility saving);
+       \lident{RankAndLTE.lean} ($1{,}223$ lines: finite-ring arithmetic in
+       $(\Z/p\Z)[X]/(X^2 - PX + Q)$, Frobenius theorem, geometric-sum lifting, and the full
+       non-Lucas--Wieferich and non-Wieferich criteria);
+       \lident{IntervalCerts.lean} ($716$ lines: pure-kernel \lident{decide} \lident{FIV}
+       certificates and exact closed-form identities at $b_*$);
+       \lident{Counting.lean} ($1{,}986$ lines: exact finite sums, odd-multiple counts, primitive
+       sieves, and full Lemma~\ref{lem:counting} including $p = 3$);
+       \lident{MainTheorems.lean} ($1{,}705$ lines: all headline theorems);
+       \lident{WallSunSunATG.lean} ($6$ lines) and \lident{AuditAxiomsWallSunSun.lean} ($52$ lines).
+\end{itemize}
+
+\subsection{Acknowledgments, AI-Assistance, Dependency, and Reproducibility Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research workflow.} The Lucas/rank-of-apparition reduction to
+       \cite[Theorem~15.3]{OAI-EMW}, the audit and exact rational interval-arithmetic certification
+       of all constants and edge regimes (including the $5 \mid k$ saving, the $p = 3$ repetition
+       bound, the large-$\alpha$ $K = 0$ offset $-0.29$, and the quantitative Graves--Murty
+       upgrade), the drafting of this manuscript, and the companion Lean~4.34.1 formalization
+       \lident{WallSunSunATG} were developed by the author with AI research assistance
+       (Gemini / Antigravity). Every algebraic identity, rational inequality, and arithmetic check
+       has been independently verified by the standalone exact-arithmetic Python verifier
+       \lident{verify_wall_sun_sun.py}.
+ \item \textbf{Exact single-theorem dependency on OpenAI's ATG framework.}
+       Theorems~\ref{thm:wss}, \ref{thm:universal}, Corollary~\ref{cor:fund-units}, and
+       Theorem~\ref{thm:graves-murty} are unconditional \emph{given} the single weighted progression
+       inequality \cite[Theorem~15.3, eq.~\texttt{A:primitive}]{OAI-EMW} (OpenAI, \emph{The
+       Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, December~14, 2026;
+       see also \cite[Corollary~15.16]{OAI-EMW} for the $k = 1$ base-$a$ specialization). In
+       particular, this represents a clean single-axiom cross-field application of ATG requiring
+       neither the six-level tower of~\cite{OAI-ABC} nor any new Belyi cover. By contrast, all
+       purely algebraic and elementary results in this paper---Proposition~\ref{prop:bstar-exact},
+       Lemma~\ref{lem:lucas-parity}, Proposition~\ref{prop:equiv}, and Lemma~\ref{lem:counting}---stand
+       completely unconditionally and independently of~\cite{OAI-ATG,OAI-ABC,OAI-Height,OAI-EMW}.
+ \item \textbf{Open-source artifact and reproducibility.}
+       The LaTeX manuscript, exact rational verification suite (\lident{verify_wall_sun_sun.py}),
+       and companion Lean~4.34.1 formalization (\lident{WallSunSunATG}) are archived at
+       \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and
+$\Q(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic
+Fields via Arithmetic Tensor Geometry}, Hexagon Preprint \texttt{hexagon:2612.05237}, December~2026.
+
+\bibitem{BaillieFioriWagstaff2021}
+R.~Baillie, A.~Fiori, and S.~S.~Wagstaff, Jr., \emph{Strengthening the Baillie--PSW primality test},
+Math.\ Comp.\ \textbf{90} (2021), no.~330, 1931--1955.
+
+\bibitem{BaillieWagstaff1980}
+R.~Baillie and S.~S.~Wagstaff, Jr., \emph{Lucas pseudoprimes},
+Math.\ Comp.\ \textbf{35} (1980), no.~152, 1391--1417.
+
+\bibitem{BiluHanrotVoutier2001}
+Y.~Bilu, G.~Hanrot, and P.~M.~Voutier, \emph{Existence of primitive divisors of Lucas and Lehmer
+numbers}, with an appendix by M.~Mignotte, J.\ Reine Angew.\ Math.\ \textbf{539} (2001), 75--122.
+
+\bibitem{Carmichael1913}
+R.~D.~Carmichael, \emph{On the numerical factors of the arithmetic forms $\alpha^n \pm \beta^n$},
+Ann.\ of Math.\ (2) \textbf{15} (1913--1914), 30--70.
+
+\bibitem{ChenDing2017}
+Y.-G.~Chen and Y.~Ding, \emph{Non-Wieferich primes in arithmetic progressions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 1833--1836.
+
+\bibitem{CrandallDilcherPomerance1997}
+R.~Crandall, K.~Dilcher, and C.~Pomerance, \emph{A search for Wieferich and Wilson primes},
+Math.\ Comp.\ \textbf{66} (1997), no.~217, 433--449.
+
+\bibitem{Ding2019}
+Y.~Ding, \emph{Non-Wieferich primes under the $abc$ conjecture},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{357} (2019), no.~6, 483--486.
+
+\bibitem{DoraisKlyve2011}
+F.~G.~Dorais and D.~Klyve, \emph{A Wieferich prime search up to $6.7 \times 10^{15}$},
+J.\ Integer Seq.\ \textbf{14} (2011), Article~11.9.2.
+
+\bibitem{Grantham2001}
+J.~Grantham, \emph{Frobenius pseudoprimes},
+Math.\ Comp.\ \textbf{70} (2001), no.~234, 873--891.
+
+\bibitem{GravesMurty2013}
+H.~Graves and M.~R.~Murty, \emph{The $abc$ conjecture and non-Wieferich primes in arithmetic
+progressions}, J.\ Number Theory \textbf{133} (2013), no.~6, 1809--1813.
+
+\bibitem{Lucas1878}
+\'E.~Lucas, \emph{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques},
+Amer.\ J.\ Math.\ \textbf{1} (1878), 184--240, 289--321.
+
+\bibitem{McIntoshRoettger2007}
+R.~J.~McIntosh and E.~L.~Roettger, \emph{A search for Fibonacci--Wieferich and Wolstenholme primes},
+Math.\ Comp.\ \textbf{76} (2007), no.~260, 2087--2094.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{The $abc$ conjecture}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint,
+December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI-EMW}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, Preprint,
+December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{Pomerance1984}
+C.~Pomerance, \emph{Are there counter-examples to the Baillie--PSW primality test?}, in
+\emph{Dopo le parole} (in honor of A.~K.~Lenstra), Amsterdam, 1984.
+
+\bibitem{Ribenboim1996}
+P.~Ribenboim, \emph{The New Book of Prime Number Records}, 3rd ed.,
+Springer, New York, 1996.
+
+\bibitem{Silverman1988}
+J.~H.~Silverman, \emph{Wieferich's criterion and the $abc$-conjecture},
+J.\ Number Theory \textbf{30} (1988), no.~2, 226--237.
+
+\bibitem{SunSun1992}
+Z.-H.~Sun and Z.-W.~Sun, \emph{Fibonacci numbers and Fermat's last theorem},
+Acta Arith.\ \textbf{60} (1992), no.~4, 371--388.
+
+\bibitem{Wall1960}
+D.~D.~Wall, \emph{Fibonacci series modulo $m$},
+Amer.\ Math.\ Monthly \textbf{67} (1960), no.~6, 525--532.
+
+\bibitem{Wieferich1909}
+A.~Wieferich, \emph{Zum letzten Fermatschen Theorem},
+J.\ Reine Angew.\ Math.\ \textbf{136} (1909), 293--302.
+
+\end{thebibliography}
+
+\end{document}

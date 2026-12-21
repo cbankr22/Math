@@ -1,6 +1,15 @@
 name = "Math"
-version = "0.2.0"
-defaultTargets = ["GaussianFLT", "GenFermat23pSzpiro", "BinomialIrrThue", "UniversalFLT"]
+version = "0.3.0"
+defaultTargets = [
+  "GaussianFLT",
+  "GenFermat23pSzpiro",
+  "BinomialIrrThue",
+  "UniversalFLT",
+  "QuantumGateATG",
+  "ArithDynamicsATG",
+  "DiophantineCombATG",
+  "WallSunSunATG",
+]
 
 [[lean_lib]]
 name = "GaussianFLT"
@@ -13,3 +22,15 @@ name = "BinomialIrrThue"
 
 [[lean_lib]]
 name = "UniversalFLT"
+
+[[lean_lib]]
+name = "QuantumGateATG"
+
+[[lean_lib]]
+name = "ArithDynamicsATG"
+
+[[lean_lib]]
+name = "DiophantineCombATG"
+
+[[lean_lib]]
+name = "WallSunSunATG"

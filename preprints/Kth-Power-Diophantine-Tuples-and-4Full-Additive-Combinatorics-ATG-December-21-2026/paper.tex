@@ -1,0 +1,2431 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=0.8in,bottom=0.8in,left=0.82in,right=0.82in]{geometry}
+\usepackage{booktabs,array,tabularx,enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\newcommand{\lident}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Pk}{\mathcal{P}_k}
+\newcommand{\Pfour}{\mathcal{P}_4}
+\newcommand{\vv}{\mathrm{v}}
+\newcommand{\exc}{\operatorname{exc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Higher-Power Diophantine Tuples, $k$-Full Extensions, and $4$-Full Combinatorics]{%
+Unconditional Non-Existence of $k$-th Power Diophantine Quadruples for All $k \ge 12$
+(Zero Computer Search), Quintuples for All $k \ge 6$, Tower-Free Polynomial $k$-Full
+Diophantine Bounds, and Additive Indecomposability of $4$-Full Integers via
+Arithmetic Tensor Geometry}
+
+\author{Colin Acker}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-7750-305X}{\texttt{0009-0004-7750-305X}}}
+\urladdr{https://github.com/cbankr22/Math}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve four open problems at the intersection of Diophantine combinatorics and additive
+combinatorics using only the published two-layer absolute spectral height inequality of
+Arithmetic Tensor Geometry~\cite{OAI-Height} and the single-cover hexagon covers $D$ (degree~$6$)
+and $X$ (degree~$12$) of~\cite{OAI-Beal}, with zero tower-of-covers machinery, zero Baker's
+method, and zero finite computer search.
+
+First, we establish an exact prime-by-prime local valuation and greatest-common-divisor
+accounting on Cover~$D$ under any $2+1$-layer order profile
+$a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$, proving that the extra small-prime loss at $p = 2$
+vanishes identically ($\lambda_2^{\mathrm{extra}} = 0$ for every order $m \ge 1$, including the
+ramified dyadic orders $m = 1, 2$ in the unmeasured term) and that at $p = 3$ it satisfies
+$\lambda_3^{\mathrm{extra}} \le \frac{1}{2}\rho_2$ for our chosen profile
+$a_D(z) = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ ($\lambda_3^{\mathrm{extra}} \le \frac{7}{29} < 0.241380$).
+Combined with an elementary six-line, zero-calculus algebraic gap principle, this yields a uniform
+one-line contradiction crushing the $23$-year-old Bugeaud--Dujella threshold~\cite{BugeaudDujella2003}
+for $k$-th power Diophantine quadruples from $k \ge 177$ down to \textbf{all $k \ge 12$} with
+\textbf{zero computer search}: indeed, if $1 \le a < b < c < d$ and $ac+1, bc+1, ad+1, bd+1$ are
+all $k$-th powers, then $k \le 11$, and in particular $C_k \le 3$ for every $k \ge 12$.
+Second, evaluating the exact same single Cover~$D$ profile $a_D$ at $k = 6$ gives a new one-line,
+zero-Baker, zero-search proof that no $k$-th power Diophantine quintuple (and no bipartite
+$2 \times 3$ shifted $k$-th power configuration $\{a,b\} \times \{c,d,e\}$) exists for
+\textbf{any $k \ge 6$} ($C_k \le 4$ for all $k \ge 6$).
+
+Third, we extend these height inequalities to $k$-full Diophantine extensions---completely beyond
+the reach of Baker's linear forms in logarithms---proving explicit, tower-free polynomial bounds
+$d \le e^{C_{\mathrm{div}}(k)} a^{c_a(k)} b^{c_b(k)}$ for all $k \ge 4$ and all positive integers
+$1 \le a < b < d$ such that $ad + 1$ and $bd + 1$ are $k$-full, via Cover~$X$ for $k = 4$
+(honoring its true $(1^6,3^2)/(4^3)/(4^3)$ ramification) and Cover~$D$ for $k \ge 5$.
+Fourth, applying Cover~$X$ with profile $a_X(z) = 2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$ and
+exploiting the forced divisibility $\min(v_p(X), v_p(Y)) \ge 4$ at every common prime divisor
+$p \mid \gcd(X, Y)$, we prove an unconditional, tower-free polynomial gap theorem for all pairs
+of $4$-full integers $1 \le X < Y \in \Pfour$:
+\[
+ \log Y \;\le\; 58.1173 + 15.3014 \log(Y - X)
+ \qquad\Longleftrightarrow\qquad
+ Y - X \;\ge\; 0.022411 \cdot Y^{0.065353}
+\]
+(in clean rounded form, $Y - X > 0.018 \cdot Y^{0.0653}$ and
+$Y \le 1.74 \times 10^{25} (Y - X)^{15.31}$). Three-line corollaries settle Ostmann-type additive
+indecomposability for $\Pfour$ (no sumset $A + B \subseteq \Pfour$ exists with $|A| \ge 2$ and
+$B$ infinite, with explicit polynomial diameter $\max B \le 1.74 \times 10^{25}(a_2-a_1)^{15.31} - a_2$)
+and rule out infinite Dietmann--Elsholtz Hilbert cubes in $\Pfour$ (every finite cube
+$H(a_0; a_1, \dots, a_m) \subseteq \Pfour$ with $1 \le a_1 \le \dots \le a_m$ and top vertex $Y$
+satisfies $a_1 \ge 0.022411\,Y^{0.065353}$ and $m < 44.62\,Y^{0.934647}$). Every numerical bound
+is certified in exact rational interval arithmetic (\texttt{fractions.Fraction}) with zero
+floating-point assertions, paired with a $7{,}014$-line zero-Mathlib Lean~4.34.1 formalization
+(\lident{DiophantineCombATG}, zero \lident{sorry}, zero \lident{native_decide}, zero warnings).
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% ==============================================================================
+
+\subsection{Higher-Power Diophantine Tuples and the \texorpdfstring{$k$}{k}-Full Barrier}
+
+A classical problem going back to Diophantus of Alexandria and Fermat asks for sets of positive
+integers $\{a_1, a_2, \dots, a_m\}$ such that $a_i a_j + 1$ is a perfect square for all
+$1 \le i < j \le m$. Fermat discovered the quadruple $\{1, 3, 8, 120\}$, Baker and
+Davenport~\cite{BakerDavenport1969} showed that $\{1, 3, 8, 120\}$ cannot be extended to a
+quintuple, Dujella~\cite{Dujella2004} proved that there are no Diophantine sextuples and at most
+finitely many quintuples, and He, Togb\'e, and Ziegler~\cite{HeTogbeZiegler2019} ultimately
+resolved the classical folklore conjecture by proving that no Diophantine quintuple exists
+(see~\cite{Dujella2024} for a comprehensive modern survey).
+
+For higher powers $k \ge 3$, call a set of positive integers $\{a_1, \dots, a_m\}$ a
+\emph{$k$-th power Diophantine $m$-tuple} if $a_i a_j + 1$ is a perfect $k$-th power for every
+pair $1 \le i < j \le m$, and write $C_k$ for the maximal cardinality of such a set. By contrast
+with the square case $k = 2$, even triples are rare for $k \ge 3$: the first cubic triple
+$\{2, 171, 25326\}$ and biquadratic triple $\{1352, 9539880, 9768370\}$ are well known, while it
+has been conjectured since the foundational work of Gyarmati~\cite{Gyarmati2001}, Gyarmati,
+S\'ark\"ozy, and Stewart~\cite{GyarmatiSarkozyStewart2002}, Bugeaud and
+Dujella~\cite{BugeaudDujella2003}, and Bugeaud and Gyarmati~\cite{BugeaudGyarmati2004} that no
+$k$-th power Diophantine quadruple exists for any $k \ge 3$ (and indeed that $C_k$ should vanish
+for sufficiently large $k$).
+
+In their landmark 2003 paper~\cite{BugeaudDujella2003}, Bugeaud and Dujella combined Bennett's
+hypergeometric irrationality measures for $k$-th roots of rationals~\cite{Bennett2001} with
+Matveev's lower bounds for linear forms in logarithms~\cite{Matveev2000} (building on Baker's
+theory~\cite{Baker1968,BakerWustholz1993}) to establish the first absolute upper bounds for all
+$k \ge 3$:
+\[
+ C_3 \le 7, \qquad C_4 \le 5, \qquad C_5 \le 5, \qquad
+ C_k \le 4 \text{ for } 6 \le k \le 176, \qquad
+ C_k \le 3 \text{ for } k \ge 177.
+\]
+More strongly, \cite[Theorem~1]{BugeaudDujella2003} showed that if $1 \le a < b < c < d$ are
+integers such that the four bipartite shifted products $ac+1, bc+1, ad+1, bd+1$ are all perfect
+$k$-th powers, then $k \le 176$. For over two decades, the threshold $k \ge 177$ for
+non-existence of $k$-th power Diophantine quadruples has stood unbroken.
+
+A far deeper structural barrier arises when one relaxes ``perfect $k$-th power'' to
+``\emph{$k$-full integer}''. Following Golomb~\cite{Golomb1970} and Erd\H{o}s~\cite{Erdos1976},
+for an integer $k \ge 2$ we denote by
+\[
+ \Pk \;=\; \{\, n \in \Z_{\ge 1} : p \mid n \implies p^k \mid n \text{ for every prime } p \,\}
+\]
+the set of \emph{$k$-full} (or $k$-powerful) positive integers (with $1 \in \Pk$ vacuously).
+Every element of $\Pk$ can be written as $x_k^k x_{k+1}^{k+1} \cdots x_{2k-1}^{2k-1}$ with
+unbounded prime factorizations in the auxiliary components. Consequently, the system
+\[
+ ad + 1 \in \Pk, \qquad bd + 1 \in \Pk \qquad (1 \le a < b < d)
+\]
+eliminates the fixed $k$-th root structure required by Baker's linear forms in
+logarithms~\cite{Baker1968,BakerWustholz1993,Matveev2000} and hypergeometric Pad\'e
+approximations~\cite{Bennett2001}: one cannot form a two-term or three-term linear form in
+logarithms of algebraic numbers of bounded degree, nor invoke Stewart--Yu's subexponential $abc$
+bounds~\cite{StewartYu2001} without suffering exponential/stretched-exponential dependence on
+$\rad(abd(b-a))$. Prior to December~2026, no unconditional polynomial bound $d \ll_k (ab)^{O_k(1)}$
+was known for $k$-full Diophantine extensions for \emph{any} $k$.
+
+\subsection{Additive Combinatorics of \texorpdfstring{$4$}{4}-Full Integers: Gaps, Sumsets, and Hilbert Cubes}
+
+The same obstruction has governed additive combinatorics on the sets $\Pk$. For $2$-full
+(powerful) integers $\mathcal{P}_2$, gaps of size $1$ occur infinitely often via Pell equations
+such as $x^2 - 8y^2 = 1$ (beginning with $8, 9$), and Erd\H{o}s~\cite{Erdos1976} conjectured that
+no three consecutive integers are powerful---a conjecture resolved in December~2026 by
+OpenAI~\cite{OAI-EMW}, who proved polynomial gaps $d > n^{1 - 3/\sqrt{10}}/52$ for three-term
+arithmetic progressions $n-d, n, n+d \in \mathcal{P}_2$. For $k \ge 3$, by contrast, even
+\emph{two-term} gaps $Y - X$ between consecutive elements $X < Y$ of $\Pk$ are conjectured under
+the $abc$ conjecture to grow polynomially in $Y$: specifically, if $X, Y \in \Pk$ are coprime,
+then $\rad(XY(Y-X)) \le (XY)^{1/k}(Y-X)$, predicting $Y - X \gg_{k,\varepsilon} Y^{1 - 2/k - \varepsilon}$
+for $k \ge 3$.
+
+Two celebrated inverse problems in additive combinatorics are directly controlled by lower bounds
+on gaps in a set $\mathcal{S} \subseteq \Z_{\ge 1}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \emph{Ostmann-type additive indecomposability}~\cite{Ostmann1956,Elsholtz2006,ElsholtzHarper2015,Sarkozy2012}:
+       Can an infinite sumset $A + B = \{a + b : a \in A, b \in B\}$ with $|A| \ge 2$ and $B$
+       infinite be contained in $\mathcal{S}$? For any fixed $a_1 < a_2 \in A$ and arbitrary
+       $b \in B$, both $X = a_1 + b$ and $Y = a_2 + b$ lie in $\mathcal{S}$ with constant gap
+       $Y - X = a_2 - a_1$.
+ \item \emph{Dietmann--Elsholtz Hilbert cubes}~\cite{DietmannElsholtz2012,DietmannElsholtz2015}:
+       Given $a_0 \ge 1$ and positive steps $a_1, \dots, a_m \ge 1$, the $m$-dimensional
+       \emph{Hilbert cube} is the subset-sum configuration
+       \[
+        H(a_0; a_1, \dots, a_m) \;=\; a_0 + \{0, a_1\} + \{0, a_2\} + \dots + \{0, a_m\}
+        \;=\; \left\{ a_0 + \sum_{i=1}^m \varepsilon_i a_i : \varepsilon_i \in \{0, 1\} \right\},
+       \]
+       and an \emph{infinite Hilbert cube} is $H(a_0; a_1, a_2, \dots) = \bigcup_{m \ge 1} H(a_0; a_1, \dots, a_m)$.
+       Dietmann and Elsholtz~\cite{DietmannElsholtz2015} proved that the set of pure powers
+       contains no infinite Hilbert cube and gave $m = O((\log N)^2)$ for finite cubes in
+       $\mathcal{P}_2 \cap [1, N]$, while explicit polynomial step constraints in $\Pk$ remained
+       out of reach without a polynomial gap theorem.
+\end{enumerate}
+
+\subsection{The Arithmetic Tensor Geometry Breakthrough and Our Main Theorems}
+
+In December~2026, OpenAI introduced \emph{Arithmetic Tensor Geometry}
+(ATG)~\cite{OAI-ATG,OAI-Height}, establishing unconditional explicit spectral height inequalities
+on $\PP^1$ by comparing adelic tensor norms with $A_{\inf}$ Hodge filtrations. While towers of
+covers yield the full $abc$ conjecture~\cite{OAI-ABC}, OpenAI's Beal paper~\cite{OAI-Beal} showed
+that two \emph{single} explicit hexagon Belyi covers---the degree-$6$ dihedral cover $D$ and the
+degree-$12$ cover $X$---suffice to produce completely explicit, \emph{tower-free} height bounds
+for $3$-full and $4$-full sums over $\Z$ and $\Z[\zeta_3]$ (see also~\cite{Acker2026} for
+imaginary quadratic extensions).
+
+In this paper we harness \emph{only} those two published covers $D$ and $X$ together with the
+published two-layer spectral height inequality of~\cite{OAI-Height}, re-engineered with sharp
+non-uniform $2+1$-layer order profiles, an exact greatest-common-divisor prime-by-prime accounting,
+and a complete dyadic and triadic valuation analysis covering all small orders $m \ge 1$ (in
+particular establishing $\lambda_2^{\mathrm{extra}} = 0$ identically on Cover~$D$ and honoring the
+exact $(1^6, 3^2)/(4^3)/(4^3)$ ramification of Cover~$X$). This yields four unconditional,
+tower-free, zero-search theorems.
+
+\begin{theorem}[Bugeaud--Dujella Quadruples for All $k \ge 12$, Zero Computer Search]\label{thm:main-quad}
+Let $k \ge 12$ be an integer. There exist no positive integers $1 \le a < b < c < d$ such that
+$ac + 1$, $bc + 1$, $ad + 1$, and $bd + 1$ are all perfect $k$-th powers. In particular, no
+$k$-th power Diophantine quadruple exists for any $k \ge 12$:
+\[
+ C_k \;\le\; 3 \qquad \text{for all } k \ge 12.
+\]
+The proof uses zero linear forms in logarithms, zero tower-of-covers machinery, and zero finite
+computer search.
+\end{theorem}
+
+\begin{theorem}[Bugeaud--Dujella Quintuples for All $k \ge 6$, Zero Baker and Zero Search]\label{thm:main-quint}
+Let $k \ge 6$ be an integer. There exist no positive integers $1 \le a < b < c < d < e$ such that
+the six shifted products $ac+1, bc+1, ad+1, bd+1, ae+1, be+1$ are all perfect $k$-th powers. In
+particular, no $k$-th power Diophantine quintuple exists for any $k \ge 6$:
+\[
+ C_k \;\le\; 4 \qquad \text{for all } k \ge 6.
+\]
+The proof requires only the same single Cover~$D$ order profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$
+used in Theorem~\ref{thm:main-quad}, with zero Baker's method and zero computer search.
+\end{theorem}
+
+Both Theorems~\ref{thm:main-quad} and~\ref{thm:main-quint} follow in a single line by comparing
+our zero-calculus algebraic gap principle (Lemma~\ref{lem:gap}) with our uniform polynomial height
+bounds for $k$-full Diophantine extensions:
+
+\begin{theorem}[Explicit Tower-Free Polynomial Bounds for $k$-Full Diophantine Extensions, $k \ge 4$]\label{thm:main-kfull}
+Let $k \ge 4$ be an integer, and let $1 \le a < b < d$ be positive integers such that both
+$ad + 1$ and $bd + 1$ are $k$-full ($ad + 1, bd + 1 \in \Pk$). Then
+\begin{equation}\label{eq:main-kfull}
+ \log d \;\le\; C_{\mathrm{div}}(k) + c_a(k)\log a + c_b(k)\log b,
+ \qquad\text{i.e.}\qquad
+ d \;\le\; e^{C_{\mathrm{div}}(k)}\, a^{c_a(k)}\, b^{c_b(k)},
+\end{equation}
+with the unconditionally certified, strictly outward-rounded constants listed in
+Table~\ref{tab:kfull-bounds}. In particular, the $k = 12$ row holds uniformly for every $k \ge 12$:
+\[
+ \log d \;\le\; 7.20 + 5.843\log a + 9.778\log b \qquad (\text{all } k \ge 12).
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified tower-free polynomial bounds $\log d \le C_{\mathrm{div}}(k) + c_a(k)\log a + c_b(k)\log b$
+for $k$-full Diophantine extensions $ad + 1, bd + 1 \in \Pk$ ($1 \le a < b < d$). Lower bounds
+$\exc(k)$ are strictly rounded downward; upper bounds $C_{\mathrm{div}}(k), c_a(k), c_b(k)$ are
+strictly rounded upward from the exact rational intervals of \lident{verify_dioph_comb.py}.}
+\label{tab:kfull-bounds}
+\small
+\begin{tabular}{@{}c l c c c c l@{}}
+\toprule
+$k$ & Cover and Profile $a(z)$ & $\exc(k) \ge$ & $C_{\mathrm{div}}(k) \le$ & $c_a(k) \le$ & $c_b(k) \le$ & Scope \\ \midrule
+$4$ & Cover~$X$, $2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$ & $0.023909$ & $59.01$ & $10.286$ & $29.603$ & True $(1^6,3^2)/(4^3)/(4^3)$ \\
+$5$ & Cover~$D$, $2\,\ind_{[1,11/5)} + \ind_{[11/5,5)}$ & $0.018659$ & $27.43$ & $16.793$ & $27.352$ & Beyond Baker's method \\
+$6$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.031918$ & $13.23$ & $11.003$ & $18.427$ & Uniform for all $k \ge 6$ \\
+$7$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.040765$ & $10.34$ & $8.546$ & $14.280$ & Uniform for all $k \ge 7$ \\
+$8$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.046741$ & $9.01$ & $7.408$ & $12.372$ & Uniform for all $k \ge 8$ \\
+$9$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.051011$ & $8.25$ & $6.756$ & $11.285$ & Uniform for all $k \ge 9$ \\
+$10$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.054194$ & $7.76$ & $6.335$ & $10.588$ & Uniform for all $k \ge 10$ \\
+$11$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.056608$ & $7.43$ & $6.046$ & $10.112$ & Uniform for all $k \ge 11$ \\
+$\ge 12$ & Cover~$D$, $2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ & $0.058439$ & $7.20$ & $5.843$ & $9.778$ & Uniform for all $k \ge 12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, specializing Cover~$X$ to arbitrary differences $Y - X$ of $4$-full integers yields our
+fourth main theorem, unifying explicit $4$-full gaps, Ostmann additive indecomposability, and
+Dietmann--Elsholtz Hilbert-cube obstructions.
+
+\begin{theorem}[Explicit Polynomial Gaps, Ostmann Indecomposability, and Hilbert Cubes in $\Pfour$]\label{thm:main-4full}
+Let $\Pfour$ denote the set of $4$-full positive integers.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{Explicit polynomial gap bound.} For every pair of $4$-full integers
+       $1 \le X < Y \in \Pfour$,
+       \begin{equation}\label{eq:4full-gap}
+        \log Y \;\le\; 58.1173 + 15.3014 \log(Y - X),
+        \qquad\text{equivalently}\qquad
+        Y - X \;\ge\; 0.022411 \cdot Y^{0.065353}.
+       \end{equation}
+       In clean conservative form, with $C_4^* := 1.74 \times 10^{25} > e^{58.1173}$,
+       \begin{equation}\label{eq:4full-gap-clean}
+        Y - X \;>\; 0.018 \cdot Y^{0.0653}
+        \qquad\text{and}\qquad
+        Y \;\le\; C_4^* \cdot (Y - X)^{15.31}.
+       \end{equation}
+ \item \textbf{Ostmann-type additive indecomposability of $\Pfour$.} There exist no subsets
+       $A, B \subseteq \Z_{\ge 0}$ with $|A| \ge 2$ and $B$ infinite such that
+       $A + B \subseteq \Pfour$. More explicitly, whenever $A, B \subseteq \Z_{\ge 0}$ satisfy
+       $A + B \subseteq \Pfour$ and $a_1 < a_2$ lie in $A$, the set $B$ is finite and satisfies
+       \begin{equation}\label{eq:ostmann-bound}
+        \max B \;\le\; C_4^* \cdot (a_2 - a_1)^{15.31} - a_2.
+       \end{equation}
+ \item \textbf{Dietmann--Elsholtz Hilbert cubes in $\Pfour$.} There exists no infinite Hilbert
+       cube $H(a_0; a_1, a_2, \dots) \subseteq \Pfour$. Moreover, for every finite Hilbert cube
+       $H(a_0; a_1, \dots, a_m) \subseteq \Pfour$ with $a_0 \ge 1$ and positive steps ordered as
+       $1 \le a_1 \le a_2 \le \dots \le a_m$, setting $Y := a_0 + \sum_{i=1}^m a_i$, one has
+       \begin{equation}\label{eq:hilbert-bound}
+        a_1 \;\ge\; 0.022411 \cdot Y^{0.065353}, \qquad
+        Y \;\le\; C_4^* \cdot a_1^{15.31}, \qquad
+        m \;<\; 44.62 \cdot Y^{0.934647}.
+       \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Key Technical Innovations and Organization of the Paper}
+
+Three technical ingredients make these results both remarkably clean and completely search-free:
+\begin{itemize}
+ \item \textbf{Exact dyadic annihilation ($\lambda_2^{\mathrm{extra}} = 0$) and sharp triadic
+       analysis on Cover~$D$.} Naive applications of Cover~$D$ assign a coarse constant penalty
+       at $p = 2, 3$ (e.g.\ $C_{2,3} \approx 6.5$), inflating $C_{\mathrm{div}}(12)$ well past
+       $12\log 12 \approx 29.82$ and forcing finite computer searches over $12 \le k \le 16$.
+       By deriving the exact isolated-test local gains at $p = 2$ for \emph{all} orders $m \ge 1$
+       (including the ramified $m = 1$ and unramified $m = 2$ dyadic orders in $A'$, where
+       $b_2/3 = 1/6$ and $1/3$ absorb the entire derivative cost) and at $p = 3$ for all $m \ge 0$,
+       we prove $\lambda_2^{\mathrm{extra}} = 0$ identically and
+       $\lambda_3^{\mathrm{extra}} \le \frac{7}{29} < 0.241380$. This collapses the total
+       additive constant from $\sim 6.5$ down to $C_{\mathrm{tot}} \le 0.421375$, yielding
+       $C_{\mathrm{div}}(12) \le 7.2105 \ll 29.8188 < 12\log 12$ and eradicating all finite search.
+ \item \textbf{Zero-double-counting $\gcd$-aware prime accounting.} For Diophantine extensions
+       $y_1 = ad+1$, $y_2 = bd+1$, reducing the triple $(ay_2, -by_1, -(b-a))$ by
+       $g_0 = \gcd(ay_2, by_1) \mid (b-a)$ can drop the valuation of $y_1$ or $y_2$ below $k$.
+       We track $\nu = v_p(g_0)$ simultaneously with the residual valuations $m_A, m_B, m_C$,
+       exploiting the forced lower bound $\nu \ge k - m_B$ (resp.\ $\nu \ge k - m_C$) whenever
+       $1 \le m_B < k$ and $\gamma_2 \ge k$. For $4$-full gaps $Y - X = d$, every prime
+       $p \mid g = \gcd(X, Y)$ automatically satisfies $\nu = \min(v_p(X), v_p(Y)) \ge 4$,
+       keeping the $\gcd$ slope $K_g \le 0.115374$ strictly below the unmeasured ramification
+       slope $L_C = \frac{3}{4}\rho_2 = \frac{15}{41} < 0.365854$.
+ \item \textbf{True Cover~$X$ ramification and zero-weight small-order architecture.} Cover~$X$
+       has ramification $(1^6, 3^2)$ over $A' = 0$ and $(4^3)$ over \emph{both} $B' = 0$ and
+       $C' = 0$ (matching Riemann--Hurwitz $4 + 9 + 9 = 22 = 2 \cdot 12 - 2$). Setting $w = 0$
+       for all low orders $m \in \{1, 2, 3\}$ eliminates lower-order weight optimization while
+       preserving every single inequality in exact rational arithmetic.
+\end{itemize}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:atg} collects the exact
+published ATG ingredients from~\cite{OAI-Height,OAI-Beal}, documents the geometry and true
+ramification of Covers~$D$ and~$X$, and certifies all transcendental and Archimedean constants.
+Section~\ref{sec:gap} proves the elementary zero-calculus algebraic gap principle
+(Lemma~\ref{lem:gap}). Section~\ref{sec:coverD-local} carries out the complete prime-by-prime
+$\Lambda_p$ accounting and exact $p = 2, 3$ valuation analyses on Cover~$D$, culminating in our
+master Cover~$D$ theorem (Theorem~\ref{thm:master-D}). Section~\ref{sec:proofs-123} deduces
+Theorems~\ref{thm:main-quad}, \ref{thm:main-quint}, and the $k \ge 5$ cases of
+Theorem~\ref{thm:main-kfull}. Section~\ref{sec:coverX} performs the complete $p = 2, 3$ and
+prime-by-prime analyses on Cover~$X$ and proves Theorem~\ref{thm:main-kfull} ($k = 4$) and
+Theorem~\ref{thm:main-4full}, including an empirical comparison across all $235$ integers in
+$\Pfour \cap [1, 10^7]$. Section~\ref{sec:walls} analyzes the sharp geometric walls at
+$k \le 11$ (Cover~$D$ quadruples) and $k = 3$ ($3$-full gaps) and outlines future directions.
+Finally, Section~\ref{sec:cert-disclosure} documents the exact rational certification script
+\lident{verify_dioph_comb.py}, the companion Lean~4 formalization, and full AI-assistance,
+dependency, and reproducibility disclosures.
+
+% ==============================================================================
+\section{Arithmetic Tensor Geometry Foundations: Spectral Bounds and Covers \texorpdfstring{$D$}{D} and \texorpdfstring{$X$}{X}}\label{sec:atg}
+% ==============================================================================
+
+We recall precisely the published theorems of~\cite{OAI-Height} and~\cite{OAI-Beal} on which our
+proofs depend, fixing all notation so that the subsequent local and global arguments are completely
+self-contained.
+
+\subsection{The Two-Layer Absolute Spectral Height Inequality}
+
+Let $E/\Q$ be a finite Galois extension, and let $P \in \PP^1(E) \setminus \PP^1(\Q)$ be a
+\emph{nonrational mark}. For each finite place $v \mid p$ of $E$, fix an embedding
+$E \hookrightarrow \C_p$ inducing $v$, write $n_v = [E_v : \Q_p]/[E : \Q]$ for the local degree
+weight, and normalize the $p$-adic valuation by $\vv(p) = 1$ (so $\nu_v = -\log|\cdot|_v = \vv \log p$).
+Equip $\R^2$ with a unimodular Euclidean norm $\|x\|_\infty = \|x L_\infty\|_2$
+($L_\infty \in \mathrm{SL}_2(\R)$), and define the height of a projective point
+$[x] \in \PP^1(E)$ by
+\[
+ h([x]) \;=\; \frac{1}{[E:\Q]} \sum_{\sigma : E \hookrightarrow \C} \log\|\sigma(x)\|_\infty
+              + \sum_p \sum_{v \mid p} n_v \log \max(|x_1|_v, |x_2|_v),
+\]
+which is well defined by the product formula (cf.~\cite{BombieriGubler2006}).
+
+We work exclusively with \emph{$2+1$-layer order profiles} on the frequency half-line $[1, \infty)$:
+for rational cutoffs $1 < T_1 \le T_2$, define the step function
+\begin{equation}\label{eq:profile}
+ a(z) \;=\; 2\,\ind_{[1, T_1)}(z) + \ind_{[T_1, T_2)}(z),
+\end{equation}
+measured against the invariant scale measure $dR(z) = dz/z^2$. Its total mass $R$ and
+second-layer density $\rho_2$ are
+\begin{equation}\label{eq:R-rho2}
+ R \;=\; \int_1^\infty a(z)\,\frac{dz}{z^2} \;=\; 2\left(1 - \frac{1}{T_1}\right)
+         + \left(\frac{1}{T_1} - \frac{1}{T_2}\right) \;=\; 2 - \frac{1}{T_1} - \frac{1}{T_2},
+ \qquad
+ \rho_2 \;=\; \frac{1 - 1/T_1}{R}.
+\end{equation}
+Notice that $R = 2(1 - 1/T_1) + (1/T_1 - 1/T_2) \ge 2(1 - 1/T_1)$, so
+\begin{equation}\label{eq:rho2-half}
+ 0 \;<\; \rho_2 \;\le\; \frac{1}{2}
+\end{equation}
+for \emph{every} $2+1$-layer profile (with equality $\rho_2 = 1/2$ if and only if $T_1 = T_2$).
+
+Write $F(t) := t\log t$ for $t > 0$ and $F(0) := 0$, and let $\Gamma_0 := \gamma + \log(2\pi)$,
+where $\gamma$ is the Euler--Mascheroni constant. In the reciprocal variable $s = 1/z$, the
+profile~\eqref{eq:profile} is supported on the interval $[1/T_1, 1]$ with height $b_1 = 2$ and
+(when $T_2 > T_1$) on $[1/T_2, 1/T_1]$ with height $b_2 = 1$. Writing this partition as
+$\{([l_i, h_i], b_i)\}_{i=1}^{r}$ ($r \in \{1, 2\}$), the archimedean quadratic forms $C_P(a)$,
+$D_+(a)$ and the scalar prime-contact sum $\sum_p C_p^0(a)$ of~\cite[Section~2]{OAI-Height}
+and~\cite[Section~4.2]{OAI-Beal} admit the exact closed forms
+\begin{align}
+ C_P(a) &= \frac{1}{2}\sum_{i=1}^r b_i^2\bigl(F(h_i) - F(l_i) - F(h_i - l_i) - (h_i - l_i)\Gamma_0\bigr) \nonumber \\
+        &\quad - \ind_{r=2}\,\frac{b_1 b_2}{2}\bigl(F(h_1 - l_2) - F(l_1 - l_2) - F(h_1 - h_2) + F(l_1 - h_2)\bigr), \label{eq:CP} \\
+ D_+(a) &= \frac{1}{4}\sum_{i,j=1}^r b_i b_j\bigl(F(h_i + h_j) - F(h_i + l_j) - F(l_i + h_j) + F(l_i + l_j)\bigr), \label{eq:Dplus} \\
+ C_p^0(a) &= \log p \sum_{n \ge 1} \sum_{i,j=1}^r b_i b_j \,\bigl|\,[l_i, h_i] \cap [l_j/p^n, h_j/p^n]\,\bigr|, \label{eq:Cp0}
+\end{align}
+where the prime sum $\sum_p C_p^0(a)$ is finite because $C_p^0(a) = 0$ whenever $p \ge T_2$.
+Define the \emph{profile constant}
+\begin{equation}\label{eq:Phi}
+ \Phi(a) \;=\; \frac{C_P(a) + D_+(a) + \sum_p C_p^0(a)}{2R}.
+\end{equation}
+
+At a finite place $v \mid p$, choose a primitive rational \emph{flag} $\alpha_v \in \Z^2$ of
+height $S_v = h([\alpha_v])$, completed to a unimodular basis $\alpha_v, \beta_v$ of $\Z^2$, so
+that the mark has an integral chart coordinate $s \in \OO_{\C_p}$ with
+$P = [\alpha_v + s\beta_v]$. Recall from~\cite[Section~2.3]{OAI-Height}
+and~\cite[Section~4.3]{OAI-Beal} that for any algebraic $t \in \overline{\Q}_p \cap \OO_{\C_p}$,
+its canonical first-order $A_{\inf}$-lift discrepancy
+$\partial t = \theta((\widetilde{t} - \langle t \rangle)/\xi) \in \C_p$ satisfies the following
+calculus rules (\cite[Lemma~4.1]{OAI-Beal}):
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item For compatible brackets, $\partial$ obeys the product rule, and
+       $\partial\log t := (\partial t)/t$ is well defined modulo $\OO_{\C_p}$.
+ \item \textbf{Polynomial rule:} If $Q \in \Z_p[X_1, \dots, X_r]$ and
+       $Q(t_1, \dots, t_r) = 0$ with $t_i \in \OO_{\C_p}$, then
+       $\sum_{i=1}^r Q_{X_i}(\mathbf{t})\,\partial t_i \in \OO_{\C_p}$.
+ \item \textbf{Tame bound:} In a finite tame extension of $\Q_p$ of ramification index $e_0$
+       ($p \nmid e_0$), every nonzero $t$ satisfies $\vv(\partial\log t) \ge -1$, and every
+       integral $t$ satisfies $\vv(\partial t) \ge \max(-1 + 1/e_0,\, \vv(t) - 1)$.
+ \item For an unramified unit $u$ and $m \in \Z$, $\partial\log(p^m u) \equiv m/p \pmod{\OO_{\C_p}}$.
+\end{enumerate}
+
+For real parameters $c \ge 0$ and $d \le c$ with $\vv(s) \ge c$ and $\vv(\partial s) \ge d$, and
+any nonnegative flag weight $w \ge 0$, define the isolated-layer integrands
+\begin{equation}\label{eq:I1-I2}
+ I_2(x; c, d) \;=\; \min\{x,\, d,\, 2c - x\}, \qquad
+ I_1(x; c) \;=\; \min\left\{\frac{x}{2},\, c - \frac{x}{2}\right\},
+\end{equation}
+and the \emph{isolated local gain}
+\begin{equation}\label{eq:g-isolated}
+ g_{\mathrm{iso}}(c, d, S_v; a, w) \;=\; \frac{1}{R}\left(
+   \int_1^{T_1} I_2(wz; c, d)\,\frac{dz}{z^2}
+   + \int_{T_1}^{T_2} I_1(wz; c)\,\frac{dz}{z^2}
+   - S_v w \right).
+\end{equation}
+Combining~\cite[Theorem~2.1, Lemma~2.4, and Theorem~3.3]{OAI-Height} with the isolated-slot
+reduction~\cite[Section~4.1]{OAI-Beal} yields the exact spectral inequality used throughout this
+paper:
+
+\begin{theorem}[Isolated Two-Layer Spectral Height Inequality~{\cite[Thm.~2.1, Lem.~2.4, Thm.~3.3]{OAI-Height}}]\label{thm:atg-spectral}
+Let $E/\Q$ be a finite Galois extension, let $P \in \PP^1(E) \setminus \PP^1(\Q)$ be a nonrational
+mark, and let $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$ be a $2+1$-layer order profile with
+mass $R$ and constant $\Phi(a)$ as in~\eqref{eq:R-rho2}--\eqref{eq:Phi}. At each finite place
+$v \mid p$ of $E$, choose a flag $\alpha_v$ of height $S_v$, data $(c_v, d_v)$ with $c_v \ge 0$,
+$d_v \le c_v$, $\vv(s_v) \ge c_v$, $\vv(\partial s_v) \ge d_v$, and a nonnegative weight
+$w_v \ge 0$ (with $w_v = 0$ for all but finitely many $v$). Setting
+$g_v := g_{\mathrm{iso}}(c_v, d_v, S_v; a, w_v)$, one has
+\begin{equation}\label{eq:spectral-isolated}
+ \sum_p \sum_{v \mid p} n_v\, g_v \log p \;\le\; h(P) + \Phi(a).
+\end{equation}
+\end{theorem}
+
+Two immediate elementary consequences of~\eqref{eq:I1-I2}--\eqref{eq:g-isolated} are used
+repeatedly in our local arguments:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Zero-weight floor:} Setting $w = 0$ for any $c \ge 0$ and $d \le c$ gives
+       $I_2(0; c, d) = \min(0, d)$ and $I_1(0; c) = 0$, hence
+       \begin{equation}\label{eq:zero-weight}
+        g_{\mathrm{iso}}(c, d, S_v; a, 0) \;=\; \min(0, d) \cdot \rho_2.
+       \end{equation}
+ \item \textbf{Monotonicity and superadditivity (Unit-Increment Lemma~{\cite[Lemma~5.1]{OAI-Beal}}):}
+       Both $I_2(wz; c, d)$ and $I_1(wz; c)$ are nondecreasing in $(c, d)$ and positively
+       homogeneous, superadditive functions of $(c, d, w)$ (being pointwise minima of linear
+       forms). Consequently, for any increment $s' \ge 0$ and any auxiliary weight $w_{\mathrm{inc}} \ge 0$,
+       \begin{equation}\label{eq:increment}
+        g_{\mathrm{iso}}(c + s', d + s', S_v; a, w + s' w_{\mathrm{inc}})
+        \;\ge\; g_{\mathrm{iso}}(c, d, S_v; a, w) + s'\, g_{\mathrm{iso}}(1, 1, S_v; a, w_{\mathrm{inc}}).
+       \end{equation}
+\end{enumerate}
+
+\subsection{The Hexagon Belyi Covers \texorpdfstring{$D$}{D} and \texorpdfstring{$X$}{X} and Their True Ramification}
+
+Let $A' = B' + C'$ be a primitive sum of nonzero rational integers ($\gcd(A', B', C') = 1$), let
+$M := \max(|A'|, |B'|, |C'|)$, $H := \log M$, and denote the normalized magnitudes by
+$(a_T, b_T, c_T) := (|A'|, |B'|, |C'|)/M$. Let $\zeta = e^{2\pi i/3}$ be a primitive cube root of
+unity, $K = \Q(\zeta)$, and $\rho = \zeta - \zeta^2 = \sqrt{-3}$. Following~\cite[Section~3.1, eq.~(3.1)]{OAI-Beal},
+the fibres above $-B'/C' \in \PP^1(\Q) \setminus \{0, 1, \infty\}$ on the degree-$6$ dihedral
+cover $D$ and the degree-$12$ cover $X$ are defined in the source coordinate $U$ by
+\begin{equation}\label{eq:covers-DX}
+ \begin{aligned}
+  D \text{ (degree } 6\text{):} &\qquad r^2 = -\frac{B'}{C'}, \qquad U^3 = \frac{1 + r}{1 - r}, \\
+  X \text{ (degree } 12\text{):} &\qquad t^4 = -\frac{B'}{C'}, \qquad U^3 = r = i\,\frac{1 + t}{1 - t}.
+ \end{aligned}
+\end{equation}
+Both covers map to $\PP^1$ via the same projective transformation~\cite[eq.~(3.2)]{OAI-Beal}
+\begin{equation}\label{eq:L-map}
+ L(U) \;=\; (1, U)\begin{pmatrix} 1 & \zeta \\ -1 & -\zeta^2 \end{pmatrix}
+       \;=\; (1 - U,\; \zeta - \zeta^2 U), \qquad P_U \;=\; [L(U)],
+\end{equation}
+which sends the six vertices of the regular hexagon $U^6 = 1$ to six rational flags $P_\omega \in \PP^1(\Q)$
+($\omega^6 = 1$). Under the unimodular Euclidean norm $\|x\|_\infty = \|x L_\infty\|_2$ with Gram
+matrix $L_\infty L_\infty^{\mathsf{T}} = \frac{2}{\sqrt{3}}\bigl(\begin{smallmatrix} 1 & 1/2 \\ 1/2 & 1 \end{smallmatrix}\bigr)$,
+the three \emph{short flags} ($\omega^3 = 1$) and three \emph{long flags} ($\omega^3 = -1$) have
+exact heights~\cite[Section~3.2]{OAI-Beal}
+\begin{equation}\label{eq:S0-S1}
+ S_0 \;=\; \frac{1}{2}\log\frac{2}{\sqrt{3}} \;=\; \frac{1}{2}\log 2 - \frac{1}{4}\log 3,
+ \qquad
+ S_1 \;=\; S_0 + \frac{1}{2}\log 3 \;=\; \frac{1}{2}\log 2 + \frac{1}{4}\log 3.
+\end{equation}
+
+Crucially, we record the exact ramification profiles of both covers over the three branch points
+$A' = 0$ ($-B'/C' = 1$), $B' = 0$ ($-B'/C' = 0$), and $C' = 0$ ($-B'/C' = \infty$):
+\begin{itemize}
+ \item \textbf{Cover $D$ (degree $6$):} Over $B' = 0$ ($r = 0$), the three vertices $U^3 = 1$
+       each have ramification index $2$ (profile $(2^3)$, short flags $S_0$). Over $C' = 0$
+       ($r = \infty$), the three vertices $U^3 = -1$ each have ramification index $2$ (profile
+       $(2^3)$, long flags $S_1$). Over $A' = 0$ ($r = \pm 1$), the two points $U = 0, \infty$
+       each have ramification index $3$ (profile $(3^2)$). Riemann--Hurwitz checks:
+       $(3-1) \cdot 2 + (2-1) \cdot 3 + (2-1) \cdot 3 = 4 + 3 + 3 = 10 = 2 \cdot 6 - 2$.
+ \item \textbf{Cover $X$ (degree $12$):} Over $A' = 0$ ($t^4 = 1$, $t \in \{1, -1, i, -i\}$), the
+       roots $t = -i$ and $t = i$ map to $r = i(1-i)/(1+i) = 1$ (three unramified short flags
+       $U^3 = 1$) and $r = i(1+i)/(1-i) = -1$ (three unramified long flags $U^3 = -1$),
+       respectively, while $t = -1$ ($U = 0$) and $t = 1$ ($U = \infty$) each have ramification
+       index $3$; hence the profile over $A' = 0$ is $(1^6, 3^2)$. Over $B' = 0$ ($t = 0$),
+       $r = i$ has three cube roots $U^3 = i$, each of ramification index $4$ from
+       $t^4 = -B'/C'$ (profile $(4^3)$). Over $C' = 0$ ($t = \infty$), $r = -i$ has three cube
+       roots $U^3 = -i$, each likewise of ramification index $4$ (profile $(4^3)$).
+       Riemann--Hurwitz checks: $2(3-1) + 3(4-1) + 3(4-1) = 4 + 9 + 9 = 22 = 2 \cdot 12 - 2$.
+\end{itemize}
+
+\begin{remark}[True Ramification of Cover~$X$ Over $C' = 0$]\label{rem:coverX-ram}
+Notice that a putative ramification profile $(3^4)$ over $C' = 0$ on a degree-$12$ cover with
+profiles $(1^6, 3^2)$ over $A' = 0$ and $(4^3)$ over $B' = 0$ is topologically impossible, as its
+total ramification degree $4 + 9 + 8 = 21$ is odd and violates the Riemann--Hurwitz formula.
+The true profile over $C' = 0$ is $(4^3)$, symmetrical with $B' = 0$ under $t \mapsto 1/t$.
+Consequently, at every prime $p \ge 5$ dividing $C'$ to order $m \ge 1$, the local zero-weight
+loss on Cover~$X$ is $\max(0, 1 - m/4)\rho_2 \le \frac{3}{4}\rho_2$ (not $\frac{2}{3}\rho_2$).
+All bounds in Theorems~\ref{thm:main-kfull} ($k = 4$) and~\ref{thm:main-4full} strictly respect
+this exact $\frac{3}{4}\rho_2$ ramification constant.
+\end{remark}
+
+Table~\ref{tab:covers} summarizes the geometric invariants of both covers.
+
+\begin{table}[htbp]
+\centering
+\caption{Geometric invariants of Covers~$D$ and~$X$~\cite[Section~3]{OAI-Beal}.}
+\label{tab:covers}
+\small
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+Cover & Degree $3m$ & $A' = 0$ & $B' = 0$ & $C' = 0$ & Flags Measured & Nonrationality Hypothesis \\ \midrule
+$D$ & $6$ ($m=2$) & $(3^2)$ & $(2^3)$ & $(2^3)$ & $B'$ (short $S_0$), $C'$ (long $S_1$) & $A', B', C' \in \Z$, $|A'| \le \min(|B'|, |C'|)$ \\
+$X$ & $12$ ($m=4$) & $(1^6, 3^2)$ & $(4^3)$ & $(4^3)$ & $A'$ ($\frac{1}{4}$ short $S_0$, $\frac{1}{4}$ long $S_1$) & Any primitive $A' = B' + C'$ in $\Z$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We now assemble the exact nonrationality, mean-height, and master fibre-average inequalities
+from~\cite[Lemmas~3.1, 3.2, 7.2 and eq.~(4.6)]{OAI-Beal}. For any $Q > 0$ and $y \ge 0$, let
+$Z_Q(y)$ denote the unique positive root of the cubic $Z^3 = 3yZ + Q$. Putting
+$s_D := b_T + c_T$, $q_X := 2(\sqrt{b_T} + \sqrt{c_T})$, and letting $x_\pm$ be the roots of
+$x^2 - 2(b_T + c_T)x + a_T^2 = 0$, define
+\[
+ R_D(a_T, b_T, c_T) \;=\; \frac{1}{2}\log Z_{2 s_D}(a_T^{2/3}), \qquad
+ R_X^*(a_T, b_T, c_T) \;=\; \frac{1}{4}\sum_{\pm} \log Z_{q_X}(x_\pm^{1/3}).
+\]
+At finite places $v \mid 2$ and $v \mid 3$, recall the height-reduction corrections
+$\delta_v$ of~\cite[Section~3.3, Lemma~3.2]{OAI-Beal}:
+\begin{align}
+ \delta_v &= \frac{b_2}{3}, \qquad b_2 := \min\{\vv(1+z),\, \vv(1-z)\} - \min\{0,\, \vv(z)\} \qquad (v \mid 2), \label{eq:delta2} \\
+ \delta_v &= e(U) := \begin{cases} \min\{1/2,\, \vv(1-U)\} & \text{if } \vv(U) \ge 0, \\ 0 & \text{otherwise} \end{cases} \qquad\qquad\qquad (v \mid 3), \label{eq:delta3}
+\end{align}
+where $z = r$ on Cover~$D$ and $z = t$ on Cover~$X$, while $\delta_v = 0$ for all $v \mid p$
+with $p \ge 5$. Writing a bar for the arithmetic mean over all $3m$ points of the fibre in a
+finite Galois splitting field $E/\Q$ containing $K, i$ and the fibre coordinates, averaging
+Theorem~\ref{thm:atg-spectral} over the fibre and substituting~\cite[Lemma~3.2]{OAI-Beal} gives:
+
+\begin{proposition}[Master Fibre-Average Inequality~{\cite[Lemmas~3.1, 3.2 and eq.~(4.6)]{OAI-Beal}}]\label{prop:master-atg}
+Let $A' = B' + C'$ be a primitive sum of nonzero integers with $H = \log\max(|A'|, |B'|, |C'|)$,
+and assume $|A'| \le \min(|B'|, |C'|)$ when working on Cover~$D$. Then every mark $P_U$ in the
+fibre of~\eqref{eq:covers-DX} is nonrational ($P_U \notin \PP^1(\Q)$). For any $2+1$-layer order
+profile $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$ and any choice of isolated local test
+gains $g_v$ at every finite place $v \mid p$ and every point $U$ of the fibre,
+\begin{equation}\label{eq:master-fibre}
+ \sum_p \langle\,\overline{g_v + \delta_v}\,\rangle_p \log p
+ \;\le\; \frac{H}{3m} + \frac{1}{4}\log 3 + \mathcal{R}(a_T, b_T, c_T) + \Phi(a),
+\end{equation}
+where $\langle\cdot\rangle_p = \sum_{v \mid p} n_v (\cdot)$ and $(3m, \mathcal{R}) = (6, R_D)$ on
+Cover~$D$ or $(12, R_X^*)$ on Cover~$X$. Since all local gain lower bounds we prove hold
+uniformly at every place $v \mid p$, we abbreviate $\overline{g_p + \delta_p} := \langle\,\overline{g_v + \delta_v}\,\rangle_p$.
+\end{proposition}
+
+\subsection{Exact Rational Transcendental and Archimedean Certificates}
+
+Every transcendental constant entering~\eqref{eq:CP}--\eqref{eq:Phi}, \eqref{eq:S0-S1}, and
+Proposition~\ref{prop:master-atg} is enclosed in exact \texttt{fractions.Fraction} intervals by
+\lident{verify_dioph_comb.py} (Part~1), using the rapidly convergent identity
+$\log u = 2\sum_{j=0}^{N-1} \frac{y^{2j+1}}{2j+1} + R_N$ ($y = \frac{u-1}{u+1}$) with exact
+geometric tail, Machin's formula $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ with alternating
+remainders, the Euler--Maclaurin enclosure of $\gamma$ at $n = 20$~\cite[Section~4.2]{OAI-Beal},
+and exact cubic test certificates for $Z_Q(y)$ (\cite[Lemma~7.2]{OAI-Beal}).
+
+\begin{proposition}[Certified Transcendental and Archimedean Bounds]\label{prop:arch-certs}
+The following inequalities hold unconditionally and are certified in exact rational interval
+arithmetic (\lident{verify_dioph_comb.py}, Part~1):
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Exact transcendental enclosures:
+       \begin{align*}
+        0.69314718 < \log 2 < 0.69314719, &\qquad 1.09861228 < \log 3 < 1.09861229, \\
+        3.1415926535 < \pi < 3.1415926536, &\qquad 2.41509272 < \Gamma_0 < 2.41509275.
+       \end{align*}
+ \item For any primitive integer sum $A' = B' + C'$ with $a_T = |A'|/M$:
+       \begin{align*}
+        R_D(a_T, b_T, c_T) &< 0.276943 \quad (a_T \le 1/6), &
+        R_D(a_T, b_T, c_T) &< 0.312970 \quad (a_T \le 1/2), \\
+        R_X^*(a_T, b_T, c_T) &< 0.365169 \quad (a_T < 1), &
+        R_X^*(a_T, b_T, c_T) &< 0.367864 \quad (a_T = 1).
+       \end{align*}
+ \item Cross-check against~\cite[Section~4.2 and eq.~(5.3)]{OAI-Beal}: for the benchmark profiles
+       $a(z) = 2\,\ind_{[1,2)} + \ind_{[2,5)}$ ($R = 13/10$) and $a(z) = 2\,\ind_{[1,4)}$ ($R = 3/2$),
+       our engine reproduces $\Phi_D(2, 5) < -0.256040$ and $\Phi_X(4, 4) < -0.318918 < -0.31891$,
+       together with the isolated $m = 4$ Cover~$X$ gains $g_{\mathrm{iso}}(4, 3, S_0) > 1.157454$
+       and $g_{\mathrm{iso}}(4, 3, S_1) > 0.559256$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (ii), recall from~\cite[Lemma~7.2]{OAI-Beal} that on Cover~$D$, $Z = Z_{4-2a_T}(a_T^{2/3}) > 1$
+increases with $a_T \in (0, 1/2]$ because $\frac{\partial}{\partial a_T}(3a_T^{2/3}Z + 4 - 2a_T) = 2a_T^{-1/3}Z - 2 > 0$.
+At $a_T \le 1/6$, we have $(303/1000)^3 > 1/36 = (1/6)^2$, $Q = 4 - 2(1/6) = 11/3$, and
+$(174/100)^3 > 3(303/1000)(174/100) + 11/3$, certifying $Z < 1.74$ and
+$R_D < \frac{1}{2}\log(174/100) < 0.276943$. At $a_T \le 1/2$, $(63/100)^3 > 1/4$, $Q = 3$, and
+$(187/100)^3 > 3(63/100)(187/100) + 3$, certifying $R_D < \frac{1}{2}\log(187/100) < 0.312970$.
+On Cover~$X$ with $a_T = 1$, $b_T + c_T = 1$ gives $x_\pm = 1$ and
+$q_X = 2(\sqrt{b_T} + \sqrt{c_T}) \le 2\sqrt{2} < 28285/10000$, and
+$(2087/1000)^3 > 3(2087/1000) + 28285/10000$ certifies $R_X^* < \frac{1}{2}\log(2087/1000) < 0.367864$.
+Finally, for $a_T < 1$, the algebraic identity of~\cite[Lemma~7.2]{OAI-Beal} proves
+$\exp(12 R_X^*) < 80$, whence $R_X^* < \frac{1}{12}\log 80 < 0.365169$.
+\end{proof}
+
+Table~\ref{tab:profiles} records the exact spectral decomposition~\eqref{eq:CP}--\eqref{eq:Phi}
+for all three order profiles introduced in this paper together with the two benchmark profiles
+of~\cite{OAI-Beal}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact mass $R$, second-layer density $\rho_2$, approximate components $C_P, D_+, \sum_p C_p^0$,
+and strictly outward-rounded certified upper bounds on $\Phi(a)$ for all $2+1$-layer profiles used
+in this paper and the two~\cite{OAI-Beal} cross-check benchmarks (\lident{verify_dioph_comb.py}).}
+\label{tab:profiles}
+\small
+\begin{tabular}{@{}l l c c r r r c@{}}
+\toprule
+Profile & Role & $R$ & $\rho_2$ & $C_P(a)\approx$ & $D_+(a)\approx$ & $\sum_p C_p^0\approx$ & Certified $\Phi(a) \le$ \\ \midrule
+$a_D(3, 7/2)$ & Thms.~\ref{thm:main-quad}, \ref{thm:main-quint}, \ref{thm:main-kfull} ($k \ge 6$) & $29/21$ & $14/29$ & $-2.1112$ & $+0.3836$ & $+0.6327$ & $-0.396398$ \\
+$a_{D,5}(11/5, 5)$ & Thm.~\ref{thm:main-kfull} ($k = 5$) & $74/55$ & $15/37$ & $-1.9085$ & $+0.3705$ & $+0.8223$ & $-0.265977$ \\
+$a_X(7/2, 4)$ & Thms.~\ref{thm:main-kfull} ($k = 4$), \ref{thm:main-4full} & $41/28$ & $20/41$ & $-2.3865$ & $+0.4505$ & $+0.9314$ & $-0.343046$ \\ \midrule
+$a_{D,\mathrm{OAI}}(2, 5)$ & Benchmark~\cite[Sec.~4.2]{OAI-Beal} & $13/10$ & $5/13$ & $-1.7521$ & $+0.3428$ & $+0.7435$ & $-0.256040$ \\
+$a_{X,\mathrm{OAI}}(4, 4)$ & Benchmark~\cite[Sec.~4.2]{OAI-Beal} & $3/2$ & $1/2$ & $-2.4980$ & $+0.4819$ & $+1.0594$ & $-0.318918$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{The Elementary Algebraic Gap Principle}\label{sec:gap}
+% ==============================================================================
+
+To convert polynomial upper bounds on $d$ (or $e$) in terms of $a, b$ into unconditional
+non-existence theorems for $k$-th power Diophantine quadruples and quintuples, we need a sharp
+lower bound on $d$ (and $e$) in terms of $a, b, k$. Rather than invoking differential calculus or
+the mean value theorem, we give a completely elementary six-line algebraic proof relying solely
+on polynomial telescoping and Bernoulli's inequality.
+
+\begin{lemma}[Elementary Algebraic Gap Principle --- Zero Calculus]\label{lem:gap}
+Let $k \ge 3$ be an integer.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \textbf{Quadruples / bipartite $2 \times 2$ pairs.} Suppose $1 \le a < b < c < d$ are
+       positive integers such that
+       \[
+        ac + 1 = x_2^k, \qquad bc + 1 = x_3^k, \qquad
+        ad + 1 = y_1^k, \qquad bd + 1 = y_2^k
+       \]
+       for positive integers $x_2, x_3, y_1, y_2$. Then
+       \begin{equation}\label{eq:gap-quad}
+        bd \;>\; k^k a^{k-1} c^{k-1},
+        \qquad\text{and hence}\qquad
+        d \;>\; \frac{k^k a^{k-1} c^{k-1}}{b} \;>\; k^k a^{k-1} b^{k-2}.
+       \end{equation}
+ \item \textbf{Quintuples / bipartite $2 \times 3$ pairs.} Suppose $1 \le a < b < c < d < e$ are
+       positive integers such that $ac+1, bc+1, ad+1, bd+1, ae+1, be+1$ are all perfect $k$-th
+       powers. Then
+       \begin{equation}\label{eq:gap-quint}
+        e \;>\; k^{k^2}\, a^{k^2 - k}\, b^{k^2 - 3k + 1}.
+       \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Eliminating $c$ and $d$ gives the identities
+\[
+ b x_2^k - a x_3^k \;=\; b(ac + 1) - a(bc + 1) \;=\; b - a \;=\; b(ad + 1) - a(bd + 1) \;=\; b y_1^k - a y_2^k.
+\]
+Since $c < d$ implies $x_3^k = bc + 1 < bd + 1 = y_2^k$, dividing by $b x_3^k$ and $b y_2^k$
+respectively yields
+\[
+ \left(\frac{x_2}{x_3}\right)^k - \frac{a}{b}
+ \;=\; \frac{b - a}{b x_3^k}
+ \;>\; \frac{b - a}{b y_2^k}
+ \;=\; \left(\frac{y_1}{y_2}\right)^k - \frac{a}{b}
+ \;>\; 0.
+\]
+Taking positive $k$-th roots immediately orders the fractions as
+\[
+ \left(\frac{a}{b}\right)^{1/k} \;<\; \frac{y_1}{y_2} \;<\; \frac{x_2}{x_3}.
+\]
+For any positive real numbers $u > v > 0$, the exact algebraic telescoping identity
+\[
+ u^k - v^k \;=\; (u - v)\sum_{j=0}^{k-1} u^j v^{k-1-j} \;>\; k v^{k-1}(u - v)
+\]
+holds term-by-term. Substituting $u = x_2/x_3$ and $v = (a/b)^{1/k}$ gives
+\[
+ \frac{x_2}{x_3} - \left(\frac{a}{b}\right)^{1/k}
+ \;<\; \frac{(x_2/x_3)^k - a/b}{k (a/b)^{(k-1)/k}}
+ \;=\; \frac{b - a}{k\, a^{(k-1)/k}\, b^{1/k}\, x_3^k}.
+\]
+On the other hand, $y_1/y_2 < x_2/x_3$ implies that $x_2 y_2 - x_3 y_1$ is a positive integer, so
+$x_2 y_2 - x_3 y_1 \ge 1$ and hence
+\[
+ \frac{1}{x_3 y_2} \;\le\; \frac{x_2}{x_3} - \frac{y_1}{y_2}
+ \;<\; \frac{x_2}{x_3} - \left(\frac{a}{b}\right)^{1/k}
+ \;<\; \frac{b - a}{k\, a^{(k-1)/k}\, b^{1/k}\, x_3^k}.
+\]
+Isolating $y_2$ and raising both sides to the $k$-th power produces
+\[
+ bd + 1 \;=\; y_2^k \;>\; \frac{k^k a^{k-1} b\, x_3^{k(k-1)}}{(b - a)^k}
+ \;=\; \frac{k^k a^{k-1} b\, (bc + 1)^{k-1}}{(b - a)^k}
+ \;>\; k^k a^{k-1} c^{k-1} \left(\frac{b}{b - 1}\right)^k,
+\]
+where the last inequality uses $bc + 1 > bc$ and $1 \le a \implies b - a \le b - 1$. By
+Bernoulli's inequality,
+\[
+ \left(\frac{b}{b - 1}\right)^k \;=\; \left(1 + \frac{1}{b - 1}\right)^k
+ \;\ge\; 1 + \frac{k}{b - 1} \;>\; 1 + \frac{k}{b},
+\]
+so
+\[
+ bd + 1 \;>\; k^k a^{k-1} c^{k-1} + \frac{k^{k+1} a^{k-1} c^{k-1}}{b}.
+\]
+Because $k \ge 3$, $a \ge 1$, and $c > b \ge 2$, the surplus term satisfies
+\[
+ \frac{k^{k+1} a^{k-1} c^{k-1}}{b} \;\ge\; \frac{3^4 \cdot 1 \cdot b^{2}}{b} \;=\; 81 b \;\ge\; 162 \;>\; 1.
+\]
+Subtracting $1$ from both sides yields $bd > k^k a^{k-1} c^{k-1}$. Dividing by $b$ and using
+$c > b$ proves~\eqref{eq:gap-quad}.
+
+\medskip
+\noindent(ii) Applying~\eqref{eq:gap-quad} first to the quadruple $\{a, b, c, d\}$ gives
+$d > k^k a^{k-1} b^{k-2}$, and applying~\eqref{eq:gap-quad} a second time to the quadruple
+$\{a, b, d, e\}$ yields
+\[
+ e \;>\; \frac{k^k a^{k-1} d^{k-1}}{b}
+ \;>\; \frac{k^k a^{k-1} \bigl(k^k a^{k-1} b^{k-2}\bigr)^{k-1}}{b}
+ \;=\; k^{k + k(k-1)}\, a^{(k-1) + (k-1)^2}\, b^{(k-2)(k-1) - 1}
+ \;=\; k^{k^2}\, a^{k^2 - k}\, b^{k^2 - 3k + 1},
+\]
+establishing~\eqref{eq:gap-quint}.
+\end{proof}
+
+\begin{remark}\label{rem:gap-notes}
+Three features of Lemma~\ref{lem:gap} deserve emphasis:
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Neither part assumes that $ab + 1$ or $cd + 1$ (nor $ce + 1, de + 1$) is a $k$-th power;
+       this matches the strongest bipartite formulation of~\cite[Theorem~1]{BugeaudDujella2003}.
+ \item Note carefully the exact exponent of $a$ in~\eqref{eq:gap-quint}: $(k-1) + (k-1)^2 = k(k-1) = k^2 - k$
+       (e.g.\ $30$ at $k = 6$), while the exponent of $b$ is $(k-2)(k-1) - 1 = k^2 - 3k + 1$
+       (e.g.\ $19$ at $k = 6$).
+ \item Every step of the proof is purely algebraic over $\Q$ (clearing roots by taking $k$-th
+       powers directly in $y_2^k$), making it immediately formalizable in zero-Mathlib Lean~4.
+       Part~2 of \lident{verify_dioph_comb.py} additionally cross-checks the strict Bernoulli step
+       on the classical triples $(k; a, b, c) = (3; 2, 171, 25326)$ and
+       $(4; 1352, 9539880, 9768370)$.
+\end{enumerate}
+\end{remark}
+
+% ==============================================================================
+\section{Exact Prime-by-Prime Accounting and Small-Prime Valuation Analysis on Cover \texorpdfstring{$D$}{D}}\label{sec:coverD-local}
+% ==============================================================================
+
+Fix an integer $k \ge 5$, and let $1 \le a < b < d$ be positive integers such that
+\[
+ y_1 \;:=\; ad + 1 \;\in\; \Pk, \qquad y_2 \;:=\; bd + 1 \;\in\; \Pk.
+\]
+Set
+\begin{equation}\label{eq:D-triple}
+ g_0 \;:=\; \gcd(a y_2,\, b y_1), \qquad
+ B' \;:=\; \frac{a y_2}{g_0}, \qquad
+ C' \;:=\; -\frac{b y_1}{g_0}, \qquad
+ A' \;:=\; -\frac{b - a}{g_0}.
+\end{equation}
+Then $B' + C' = \bigl(a(bd+1) - b(ad+1)\bigr)/g_0 = -(b-a)/g_0 = A'$, so $A' = B' + C'$ is a
+primitive sum of nonzero rational integers ($\gcd(B', C') = 1$ by definition of $g_0$, which forces
+$g_0 \mid (b - a)$ and pairwise coprimality of $A', B', C'$). Moreover,
+\[
+ |C'| \;=\; \frac{abd + b}{g_0} \;>\; \frac{abd + a}{g_0} \;=\; |B'| \;>\; \frac{b - a}{g_0} \;=\; |A'| \;>\; 0,
+\]
+so $|A'| < \min(|B'|, |C'|)$ holds automatically, certifying the nonrationality hypothesis of
+Proposition~\ref{prop:master-atg} on Cover~$D$. Furthermore, because $y_1 = ad + 1 > 1$ is
+$k$-full, we necessarily have $y_1 \ge 2^k \ge 32$ (and in fact $ad \ge 2^k - 1 \ge 31$), so the
+normalized magnitude $a_T = |A'|/|C'|$ satisfies
+\begin{equation}\label{eq:D-anorm}
+ a_T \;=\; \frac{b - a}{b(ad + 1)} \;<\; \frac{1}{ad + 1} \;\le\; \frac{1}{2^k} \;\le\; \frac{1}{32} \;<\; \frac{1}{6}.
+\end{equation}
+Hence Proposition~\ref{prop:arch-certs}(ii) guarantees $R_D(a_T, b_T, c_T) < 0.276943$ for
+\emph{every} $k$-full extension with $k \ge 5$. The logarithmic height of the triple is
+\begin{equation}\label{eq:D-height}
+ H \;=\; \log|C'| \;=\; \log(b y_1) - \log g_0
+   \;=\; \log a + \log b + \log d + \log\!\left(1 + \frac{1}{ad}\right) - \log g_0.
+\end{equation}
+
+\subsection{Setup of Isolated Rates and Master Prime-by-Prime Reduction (\texorpdfstring{$p \ge 5$}{p >= 5})}
+
+Fix a $2+1$-layer profile $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$ with total mass $R$ and
+second-layer density $\rho_2 \le 1/2$. For each integer order $m \in \{1, 2, \dots, k\}$, choose
+rational flag weights $w_B(m), w_C(m) \ge 0$ with $w_B(1) = w_B(2) = w_C(1) = w_C(2) = 0$, and
+write
+\[
+ g_B(m) \;:=\; g_{\mathrm{iso}}\!\left(\frac{m}{2},\, \frac{m}{2} - 1,\, S_0;\, a,\, w_B(m)\right),
+ \qquad
+ g_C(m) \;:=\; g_{\mathrm{iso}}\!\left(\frac{m}{2},\, \frac{m}{2} - 1,\, S_1;\, a,\, w_C(m)\right).
+\]
+By~\eqref{eq:zero-weight}, our zero-weight convention at $m = 1, 2$ gives the exact values
+\begin{equation}\label{eq:g12-exact}
+ g_B(1) \;=\; g_C(1) \;=\; -\frac{1}{2}\rho_2, \qquad g_B(2) \;=\; g_C(2) \;=\; 0.
+\end{equation}
+Let $g_B^{\mathrm{lo}}(m) \le g_B(m)$ and $g_C^{\mathrm{lo}}(m) \le g_C(m)$ be certified rational
+lower bounds (with $g_B^{\mathrm{lo}}(1) = g_C^{\mathrm{lo}}(1) = -\frac{1}{2}\rho_2$ and
+$g_B^{\mathrm{lo}}(2) = g_C^{\mathrm{lo}}(2) = 0$), and define the per-order rates and unit-increment
+rates
+\begin{equation}\label{eq:D-rates}
+ r_B \;:=\; \frac{g_B^{\mathrm{lo}}(k)}{k}, \qquad
+ r_C \;:=\; \frac{g_C^{\mathrm{lo}}(k)}{k}, \qquad
+ T_0 \;:=\; g_{\mathrm{iso}}^{\mathrm{lo}}(1, 1, S_0; a, w_{0,\mathrm{inc}}), \qquad
+ T_1 \;:=\; g_{\mathrm{iso}}^{\mathrm{lo}}(1, 1, S_1; a, w_{1,\mathrm{inc}}).
+\end{equation}
+Assume the profile and weights satisfy the three checkable conditions
+\begin{equation}\label{eq:D-conds}
+ \frac{T_0}{2} \;\ge\; r_B, \qquad
+ \frac{T_1}{2} \;\ge\; r_C, \qquad
+ \exc \;:=\; r_B + r_C - \frac{1}{6} \;>\; 0,
+\end{equation}
+together with $r_C < 1/6$ (which holds in all our profiles, as $r_B < 1/6$ as well). Define the
+bad-prime constants
+\begin{equation}\label{eq:D-bad-consts}
+ \begin{aligned}
+  L_A &\;:=\; \frac{2}{3}\rho_2, \qquad L_1 \;:=\; \frac{1}{2}\rho_2, \qquad
+  K_{ba} \;:=\; \max\bigl\{L_A,\; \exc + M_{\mathrm{def}}\bigr\}, \\
+  M_{\mathrm{def}} &\;:=\; \max_{1 \le m \le k-1} \max\left\{
+    \frac{r_B m - g_B^{\mathrm{lo}}(m)}{k - m},\;
+    \frac{r_C m - g_C^{\mathrm{lo}}(m)}{k - m}
+  \right\}.
+ \end{aligned}
+\end{equation}
+
+\begin{proposition}[Master Cover~$D$ Reduction and Exact $\Lambda_p$ Accounting for $p \ge 5$]\label{prop:D-good}
+Under~\eqref{eq:D-triple}--\eqref{eq:D-bad-consts}, the master fibre-average inequality~\eqref{eq:master-fibre}
+implies the exact inequality
+\begin{equation}\label{eq:D-rearranged}
+ \exc \cdot \log d
+ \;\le\; \left(\frac{1}{6} - r_C\right)\log a
+       + \left(\frac{1}{6} - r_B\right)\log b
+       + \left(\frac{1}{6} - r_C\right)\log\!\left(1 + \frac{1}{ad}\right)
+       + \frac{1}{4}\log 3 + R_D + \Phi(a)
+       + \sum_p \Lambda_p \log p,
+\end{equation}
+where for every prime $p$ we define the prime deficit
+\begin{equation}\label{eq:Lambda-p}
+ \Lambda_p \;:=\; r_B v_p(y_2) + r_C v_p(y_1) - \frac{1}{6} v_p(g_0) - \overline{g_p + \delta_p}.
+\end{equation}
+Moreover, for \emph{every} prime $p \ge 5$ (and uniformly for every $k' \ge k$ whenever
+$y_1, y_2 \in \mathcal{P}_{k'}$), there exist isolated local tests satisfying
+\begin{equation}\label{eq:Lambda-good}
+ \Lambda_p \;\le\; L_1\, v_p(a) + L_1\, v_p(b) + K_{ba}\, v_p(b - a).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $y_1 = ad + 1 > ad$ and $y_2 = bd + 1 > bd$, taking logarithms gives
+\[
+ r_B \log y_2 + r_C \log y_1 \;=\; \sum_p \bigl(r_B v_p(y_2) + r_C v_p(y_1)\bigr)\log p
+ \;>\; r_C \log a + r_B \log b + (r_B + r_C)\log d.
+\]
+Subtracting~\eqref{eq:master-fibre} (with $3m = 6$ and $H$ substituted from~\eqref{eq:D-height})
+from this identity yields
+\[
+ \left(r_B + r_C - \frac{1}{6}\right)\log d
+ \;<\; \left(\frac{1}{6} - r_C\right)\log a
+       + \left(\frac{1}{6} - r_B\right)\log b
+       + \frac{1}{6}\log\!\left(1 + \frac{1}{ad}\right)
+       + \frac{1}{4}\log 3 + R_D + \Phi(a)
+       + \sum_p \Lambda_p \log p.
+\]
+In fact, since we kept $r_C \log y_1 = r_C \log(ad) + r_C\log(1 + (ad)^{-1})$ and only dropped
+the strictly positive term $r_B\log(1 + (bd)^{-1}) > 0$, retaining $r_C\log(1 + (ad)^{-1})$ on
+the left-hand side sharpens the coefficient of $\log(1 + (ad)^{-1})$ from $\frac{1}{6}$ to
+$\frac{1}{6} - r_C > 0$, establishing~\eqref{eq:D-rearranged}.
+
+Now fix any prime $p \ge 5$, so $\delta_p = 0$. Write
+\[
+ \alpha = v_p(a), \quad \beta = v_p(b), \quad
+ \gamma_1 = v_p(y_1), \quad \gamma_2 = v_p(y_2), \quad
+ \nu = v_p(g_0) = \min(\alpha + \gamma_2,\, \beta + \gamma_1) \le v_p(b - a),
+\]
+and set
+\[
+ m_B = v_p(B') = \alpha + \gamma_2 - \nu, \qquad
+ m_C = v_p(C') = \beta + \gamma_1 - \nu, \qquad
+ m_A = v_p(A') = v_p(b - a) - \nu.
+\]
+Since $y_1, y_2 \in \mathcal{P}_{k'}$ with $k' \ge k$, each $\gamma_i$ lies in
+$\{0\} \cup \Z_{\ge k}$. Because $A', B', C'$ are pairwise coprime, at most one of
+$m_A, m_B, m_C$ is positive. We first recall the available isolated local gain $\overline{g_p}$ at
+$p \ge 5$ from~\cite[Lemma~5.3]{OAI-Beal}:
+\begin{itemize}
+ \item If $m_A = m_B = m_C = 0$, all roots are unramified over $\Q_p$, so $w = 0$ gives
+       $\overline{g_p} = 0$.
+ \item If $m_A \ge 1$, the factors $1 \pm r$ of $A'/C'$ have valuations $0, m_A$ in some order, so
+       $U$ or $1/U$ has valuation $m_A/3$ in a tame extension of ramification index dividing $3$.
+       By~\cite[Lemma~4.1]{OAI-Beal}, $\vv(\partial s) \ge \min(0, m_A/3 - 1)$, so $w = 0$
+       yields $\overline{g_p} \ge -\max(0, 1 - m_A/3)\rho_2 \ge -\frac{2}{3}\rho_2 = -L_A$.
+ \item If $m_B \ge 1$, then $\vv(r) = m_B/2$, $U^3 - 1 = 2r/(1-r)$ has valuation $m_B/2$, and
+       every point of the fibre has contact $c = m_B/2$ with a short flag $S_0$ and tame bound
+       $d = m_B/2 - 1$. Thus $\overline{g_p} \ge g_B^{\mathrm{lo}}(m_B)$ for $1 \le m_B < k$,
+       while for $m_B \ge k$ the unit-increment inequality~\eqref{eq:increment} and~\eqref{eq:D-conds}
+       give
+       \[
+        \overline{g_p} \;\ge\; g_B^{\mathrm{lo}}(k) + (m_B - k)\frac{T_0}{2}
+        \;\ge\; r_B k + (m_B - k) r_B \;=\; r_B m_B.
+       \]
+ \item Symmetrically, if $m_C \ge 1$, then every point has contact $c = m_C/2$ with a long flag
+       $S_1$ and $d = m_C/2 - 1$, giving $\overline{g_p} \ge g_C^{\mathrm{lo}}(m_C)$ for
+       $1 \le m_C < k$ and $\overline{g_p} \ge r_C m_C$ for $m_C \ge k$.
+\end{itemize}
+We now verify~\eqref{eq:Lambda-good} exhaustively across all four disjoint cases for
+$(\nu, m_A, m_B, m_C)$:
+
+\medskip
+\noindent\textbf{Case 1 ($\nu = m_A = m_B = m_C = 0$).}
+Here $\alpha = \beta = \gamma_1 = \gamma_2 = 0$ and $\overline{g_p} = 0$, so $\Lambda_p = 0$.
+
+\medskip
+\noindent\textbf{Case 2 ($\nu = 0$, $m_A \ge 1$).}
+Then $m_B = m_C = 0$, forcing $\gamma_1 = \gamma_2 = 0$, while $v_p(b - a) = m_A \ge 1$. Since
+$\overline{g_p} \ge -L_A$, we obtain
+\[
+ \Lambda_p \;=\; -\overline{g_p} \;\le\; L_A \;\le\; L_A\, m_A \;\le\; K_{ba}\, v_p(b - a).
+\]
+
+\medskip
+\noindent\textbf{Case 3 ($\nu = 0$, $m_B \ge 1$ or $m_C \ge 1$).}
+Suppose $m_B \ge 1$ (hence $m_C = 0$, so $\gamma_1 = 0$).
+\begin{itemize}
+ \item If $\gamma_2 \ge k$, then $m_B = \alpha + \gamma_2 \ge \gamma_2 \ge k$, so
+       $\overline{g_p} \ge r_B m_B \ge r_B \gamma_2$, yielding $\Lambda_p \le 0$.
+ \item If $\gamma_2 = 0$, then $m_B = \alpha \ge 1$. For $\alpha = 1$,
+       $\overline{g_p} \ge g_B^{\mathrm{lo}}(1) = -L_1$, so $\Lambda_p \le L_1 = L_1 v_p(a)$;
+       for $\alpha \ge 2$, $d = \alpha/2 - 1 \ge 0$ gives $\overline{g_p} \ge 0$, so $\Lambda_p \le 0$.
+\end{itemize}
+Symmetrically, if $m_C \ge 1$, then $\Lambda_p \le 0$ when $\gamma_1 \ge k$ and
+$\Lambda_p \le L_1 v_p(b)$ when $\gamma_1 = 0$.
+
+\medskip
+\noindent\textbf{Case 4 ($\nu \ge 1$, so $p \mid g_0 \mid (b - a)$).}
+Note that $\gamma_2 \le \alpha + \gamma_2 = \nu + m_B$ and $\gamma_1 \le \beta + \gamma_1 = \nu + m_C$.
+We divide into three exhaustive subcases:
+\begin{itemize}
+ \item \emph{Subcase 4a ($m_B = m_C = 0$, $m_A \ge 0$).}
+       Here $\gamma_1 \le \nu$, $\gamma_2 \le \nu$, and $v_p(b - a) = \nu + m_A$. If $m_A = 0$ then
+       $\overline{g_p} = 0$, while if $m_A \ge 1$ then $-\overline{g_p} \le L_A \le L_A m_A$. Thus
+       \[
+        \Lambda_p \;\le\; \left(r_B + r_C - \frac{1}{6}\right)\nu + L_A m_A
+        \;=\; \exc\cdot\nu + L_A m_A \;\le\; K_{ba}(\nu + m_A) \;=\; K_{ba}\, v_p(b - a).
+       \]
+ \item \emph{Subcase 4b ($m_B \ge 1$, $m_C = m_A = 0$).}
+       Here $\gamma_1 \le \nu \le v_p(b - a)$ and $\alpha + \gamma_2 = \nu + m_B$.
+       \begin{itemize}
+        \item If $\gamma_2 = 0$, then $\alpha = \nu + m_B \ge 2$ and
+              $\Lambda_p \le (r_C - \frac{1}{6})\nu - \overline{g_p} \le -\overline{g_p}$
+              (since $r_C < \frac{1}{6}$). Because $-\overline{g_p} \le L_1$ for $m_B = 1$ and
+              $-\overline{g_p} \le 0$ for $m_B \ge 2$, we obtain $\Lambda_p \le L_1 \le L_1 v_p(a)$.
+        \item If $\gamma_2 \ge k$, then $\gamma_2 \le \nu + m_B$ and crucially
+              $\nu + m_B = \alpha + \gamma_2 \ge k$. Thus
+              \[
+               \Lambda_p \;\le\; \left(r_B + r_C - \frac{1}{6}\right)\nu + \bigl(r_B m_B - \overline{g_p}\bigr)
+               \;=\; \exc\cdot\nu + \bigl(r_B m_B - \overline{g_p}\bigr).
+              \]
+              If $m_B \ge k$, then $\overline{g_p} \ge r_B m_B$, so
+              $\Lambda_p \le \exc\cdot\nu \le K_{ba} v_p(b - a)$. If $1 \le m_B \le k - 1$, then
+              $\nu \ge k - m_B \ge 1$, so by~\eqref{eq:D-bad-consts},
+              \[
+               r_B m_B - \overline{g_p} \;\le\; r_B m_B - g_B^{\mathrm{lo}}(m_B)
+               \;\le\; M_{\mathrm{def}}(k - m_B) \;\le\; M_{\mathrm{def}}\,\nu,
+              \]
+              giving $\Lambda_p \le (\exc + M_{\mathrm{def}})\nu \le K_{ba} v_p(b - a)$.
+       \end{itemize}
+ \item \emph{Subcase 4c ($m_C \ge 1$, $m_B = m_A = 0$).}
+       Here $\gamma_2 \le \nu \le v_p(b - a)$ and $\beta + \gamma_1 = \nu + m_C$.
+       \begin{itemize}
+        \item If $\gamma_1 = 0$, then $\beta = \nu + m_C \ge 2$ and
+              $\Lambda_p \le \max(0, r_B - \frac{1}{6})\nu - \overline{g_p} \le K_{ba} v_p(b - a) + L_1 v_p(b)$
+              (in fact $r_B - \frac{1}{6} \le \exc \le K_{ba}$, and $-\overline{g_p} \le L_1 \le L_1 v_p(b)$).
+        \item If $\gamma_1 \ge k$, then $\nu + m_C = \beta + \gamma_1 \ge k$, and the exact
+              symmetric argument to Subcase~4b yields
+              $\Lambda_p \le (\exc + M_{\mathrm{def}})\nu \le K_{ba} v_p(b - a)$.
+       \end{itemize}
+\end{itemize}
+In every case, \eqref{eq:Lambda-good} holds with zero double-counting of $\nu$, $v_p(a)$, or
+$v_p(b)$.
+\end{proof}
+
+\subsection{Exact Dyadic Analysis on Cover \texorpdfstring{$D$}{D}: \texorpdfstring{$\lambda_2^{\mathrm{extra}} = 0$}{lambda2 = 0}}
+
+We now prove one of the central technical upgrades of the paper: on Cover~$D$ with \emph{any}
+$2+1$-layer profile, the prime $p = 2$ introduces \emph{zero} extra loss beyond the $p \ge 5$
+bound~\eqref{eq:Lambda-good}.
+
+\begin{proposition}[Exact $p = 2$ Valuation Analysis on Cover~$D$]\label{prop:D-p2}
+Let $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$ be any $2+1$-layer profile satisfying
+\eqref{eq:D-conds}. For any primitive triple $A' = B' + C'$ arising from~\eqref{eq:D-triple} and
+every $v \mid 2$, there exist isolated local tests such that
+\begin{equation}\label{eq:Lambda-2}
+ \Lambda_2 \;\le\; L_1\, v_2(a) + L_1\, v_2(b) + K_{ba}\, v_2(b - a).
+\end{equation}
+In other words, the dyadic extra loss satisfies $\lambda_2^{\mathrm{extra}} = 0$ identically.
+\end{proposition}
+
+\begin{proof}
+Because $A' = B' + C'$ is a primitive sum in $\Z$, exactly one of $A', B', C'$ is even, so
+exactly one of $m_A, m_B, m_C$ is a positive integer $m \ge 1$. We analyze all three cases.
+
+\medskip
+\noindent\textbf{Case I ($2 \mid B'$ or $2 \mid C'$, $m \ge 1$).}
+Put $j = 0$ ($z = r$, $\epsilon = 1$) if $2 \mid B'$ and $j = 1$ ($z = 1/r$, $\epsilon = -1$) if
+$2 \mid C'$. Following~\cite[Section~6.1]{OAI-Beal}, for \emph{all} $m \ge 1$ we have
+\[
+ U^3 - \epsilon \;=\; \frac{2\epsilon z}{1 - z}, \qquad \vv(z) = \frac{m}{2}, \qquad b_2 = 0.
+\]
+Since $z^2 \in \Q_2^\times$, \cite[Lemma~4.1]{OAI-Beal} gives $\vv(\partial\log(z^2)) \ge -1$,
+whence $2\,\partial\log z = \partial\log(z^2)$ yields $\vv(\partial\log z) \ge -2$ and
+$\vv(\partial(1 - z)) \ge \min(0, m/2 - 2)$. Because $1 - z$ is a unit, the product rule gives
+$\vv(\partial\log(U^3 - \epsilon)) \ge -2$. By~\cite[eq.~(6.1)]{OAI-Beal}, in the chart at the
+unique flag $\omega$ ($\omega^3 = \epsilon$) matching the reduction of $U$, one obtains
+\[
+ c \;=\; 1 + \frac{m}{2}, \qquad d \;=\; c - 2 \;=\; \frac{m}{2} - 1.
+\]
+Comparing with the $p \ge 5$ parameters $(c_{\mathrm{good}}, d_{\mathrm{good}}) = (m/2,\, m/2 - 1)$,
+we have $c = c_{\mathrm{good}} + 1 > c_{\mathrm{good}}$ and $d = d_{\mathrm{good}}$ for \emph{every}
+$m \ge 1$. Since $I_2(x; c, d)$ and $I_1(x; c)$ are nondecreasing in $c$, the exact same weights
+used at $p \ge 5$ produce $\overline{g_2} \ge g_B^{\mathrm{lo}}(m)$ (resp.\ $g_C^{\mathrm{lo}}(m)$)
+for $1 \le m < k$, and by~\eqref{eq:increment} (since both $c$ and $d$ increase by $(m-k)/2$
+above $m = k$), $\overline{g_2} \ge r_B m$ (resp.\ $r_C m$) for all $m \ge k$. Substituting this
+dominance into Cases~3, 4b, and 4c of Proposition~\ref{prop:D-good} yields~\eqref{eq:Lambda-2}
+with zero extra loss.
+
+\medskip
+\noindent\textbf{Case II ($2 \mid A'$, $m = m_A \ge 1$).}
+Here $B'$ and $C'$ are odd, so $r^2 = -B'/C' = 1 - A'/C'$ with $\vv(A'/C') = m \ge 1$. In
+Cases~2 and~4a of Proposition~\ref{prop:D-good}, the $p \ge 5$ proof required only the single
+bound $\overline{g_2 + \delta_2} \ge -L_A = -\frac{2}{3}\rho_2$. We prove that this inequality
+holds for \emph{every} $m \ge 1$ (and is in fact $\ge 0$ for all $m \ge 2$):
+\begin{itemize}
+ \item \emph{Subcase IIa ($m \ge 3$).} By~\cite[Section~6.1]{OAI-Beal}, Hensel's lemma gives a
+       root $r \in \Q_2$ with $\vv(1 - r) > 1$. Since $(1 - r)(1 + r) = A'/C'$, the valuations of
+       $1 \pm r$ are $1$ and $m - 1$ in some order, so $b_2 = 1$ and $\delta_2 = b_2/3 = 1/3$.
+       Adjoining $\zeta$ (unramified at $2$) and extracting the cube root $U$ produces a tame
+       extension of ramification index dividing $3$, so~\cite[Lemma~4.1]{OAI-Beal} gives
+       $\vv(\partial s) \ge -1 + 1/3 = -2/3$ in an integral chart. Taking $w = 0$
+       in~\eqref{eq:zero-weight} and using $\rho_2 \le 1/2$ yields
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \frac{1}{3} - \frac{2}{3}\rho_2 \;\ge\; 0 \;>\; -L_A.
+       \]
+ \item \emph{Subcase IIb ($m = 2$).} Write $r = 1 + 2\eta$. Substituting into
+       $r^2 = 1 - A'/C'$ and dividing by $4$ yields
+       \[
+        \eta^2 + \eta \;=\; -\frac{A'}{4 C'} \;\in\; \Z_2^\times.
+       \]
+       The polynomial $X^2 + X + \bar{u}$ over $\F_2$ has derivative $1 \ne 0$, so $\eta$ lies
+       in the unramified quadratic extension of $\Q_2$ and is a unit ($\vv(\eta) = 0$). Hence
+       $\vv(1 - r) = \vv(-2\eta) = 1$ and $\vv(1 + r) = \vv(2 + 2\eta) = 1$ (since
+       $\eta \not\equiv 1 \pmod 2$), giving $b_2 = 1$ and $\delta_2 = 1/3$. Moreover,
+       $U^3 = (1 + r)/(1 - r) = -(1 + \eta)/\eta$ is an unramified unit, so $U$ itself is
+       unramified over $\Q_2$. By~\cite[Lemma~4.1]{OAI-Beal}, $\vv(\partial s) \ge 0$, whence
+       $w = 0$ gives
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \frac{1}{3} \;>\; 0 \;>\; -L_A.
+       \]
+ \item \emph{Subcase IIc ($m = 1$).} Write $r = 1 + \eta$, so
+       \begin{equation}\label{eq:D-p2-m1}
+        \eta^2 + 2\eta + \frac{A'}{C'} \;=\; 0, \qquad \vv\!\left(\frac{A'}{C'}\right) \;=\; 1.
+       \end{equation}
+       By the Newton polygon of~\eqref{eq:D-p2-m1}, $\vv(\eta) = 1/2$, whence
+       $\vv(1 - r) = \vv(-\eta) = 1/2$ and $\vv(1 + r) = \vv(2 + \eta) = 1/2$. Therefore
+       $b_2 = 1/2$ and $\delta_2 = b_2/3 = 1/6$ at every point of the fibre. Now apply the
+       polynomial rule~\cite[Lemma~4.1]{OAI-Beal} to~\eqref{eq:D-p2-m1}: since
+       $A'/C' \in 2\Z_2^\times$ is rational, $\vv(\partial(A'/C')) \ge 0$, so
+       $(2\eta + 2)\,\partial\eta + \partial(A'/C') \in \OO_{\C_2}$. Since $\vv(2\eta + 2) = 1$,
+       we obtain $\vv(\partial\eta) \ge -1$. Next, rewriting $U^3 = (1 + r)/(1 - r) = -(2 + \eta)/\eta$
+       as
+       \[
+        \eta(U^3 + 1) + 2 \;=\; 0,
+       \]
+       we see that $U^3 = -1 - 2/\eta$ is a unit (since $\vv(2/\eta) = 1/2 > 0$), so $U$ is an
+       integral unit and $\vv(U^3 + 1) = 1/2$. Applying the polynomial rule to
+       $\eta(U^3 + 1) + 2 = 0$ gives
+       \[
+        (U^3 + 1)\,\partial\eta + 3\eta U^2\,\partial U \;\in\; \OO_{\C_2}.
+       \]
+       Here $\vv((U^3 + 1)\,\partial\eta) \ge \frac{1}{2} - 1 = -\frac{1}{2}$, so
+       $\vv(3\eta U^2\,\partial U) \ge -\frac{1}{2}$, and dividing by $3\eta U^2$ (valuation
+       $1/2$) gives $\vv(\partial U) \ge -1$. Since the coordinate-change matrix in~\eqref{eq:L-map}
+       has unramified entries and unit determinant at $p = 2$, dividing $L(U)$ by a unit entry
+       yields an integral chart coordinate $s$ with $\vv(\partial s) \ge -1$. Taking $w = 0$
+       in~\eqref{eq:zero-weight} gives
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \frac{1}{6} - \rho_2.
+       \]
+       Finally, because $\rho_2 \le \frac{1}{2}$ by~\eqref{eq:rho2-half}, we have
+       $\frac{1}{3}\rho_2 \le \frac{1}{6}$, and therefore
+       \[
+        \frac{1}{6} - \rho_2 \;\ge\; \frac{1}{3}\rho_2 - \rho_2 \;=\; -\frac{2}{3}\rho_2 \;=\; -L_A!
+       \]
+\end{itemize}
+This confirms $\overline{g_2 + \delta_2} \ge -L_A$ for all $m \ge 1$ in Case~II and completes the
+proof of~\eqref{eq:Lambda-2}.
+\end{proof}
+
+\subsection{Exact Triadic Analysis on Cover \texorpdfstring{$D$}{D} (\texorpdfstring{$p = 3$}{p = 3})}
+
+Unlike $p = 2$, the prime $p = 3$ is wildly ramified in the cube-root extraction $U^3 = (1+r)/(1-r)$
+and induces a small nonzero extra loss $\lambda_3^{\mathrm{extra}}$. We compute its exact worst-case
+upper bound across all possible triadic orders $m \ge 0$ in $A', B', C'$.
+
+\begin{proposition}[Exact $p = 3$ Valuation Analysis on Cover~$D$]\label{prop:D-p3}
+Under the hypotheses of Proposition~\ref{prop:D-good}, for every primitive triple $A' = B' + C'$
+arising from~\eqref{eq:D-triple} there exist isolated local tests at $p = 3$ satisfying
+\begin{equation}\label{eq:Lambda-3}
+ \Lambda_3 \;\le\; L_1\, v_3(a) + L_1\, v_3(b) + K_{ba}\, v_3(b - a) + \lambda_3^{\mathrm{extra}},
+\end{equation}
+where $\lambda_3^{\mathrm{extra}}$ is the maximum of $0$ and the finite list of explicit rational
+quantities
+\begin{equation}\label{eq:lam3-D-list}
+ \begin{aligned}
+  &\frac{1}{2}\rho_2, \quad \frac{5}{6}\rho_2 - \frac{1}{6}, \quad
+   g_B^{\mathrm{lo}}(1) - \left(\frac{1}{6} - \frac{4}{3}\rho_2\right), \quad
+   g_B^{\mathrm{lo}}(2) - \left(\frac{1}{3} - \frac{7}{6}\rho_2\right), \quad
+   g_B^{\mathrm{lo}}(3) - \left(\frac{1}{2} - \frac{1}{2}\rho_2\right), \\
+  &g_C^{\mathrm{lo}}(1) + \rho_2, \quad
+   g_C^{\mathrm{lo}}(2) + \frac{1}{2}\rho_2, \quad
+   3 r_B - \frac{1}{2}, \quad
+   r_C, \quad
+   r_C k - g_C^{\mathrm{lo}}(k - 1), \\
+  &g_B^{\mathrm{lo}}(m) - g_B^{\mathrm{lo}}(m - 3) - \frac{1}{2} \;\; (4 \le m \le k - 1), \qquad
+   r_B m - g_B^{\mathrm{lo}}(m - 3) - \frac{1}{2} \;\; (k \le m \le k + 2), \\
+  &g_C^{\mathrm{lo}}(m) - g_C^{\mathrm{lo}}(m - 1) \;\; (3 \le m \le k - 1).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $v \mid 3$, so $\delta_3 = e(U) = \min(1/2, \vv(1 - U))$ when $\vv(U) \ge 0$ and $0$
+otherwise. Recall from~\cite[eq.~(6.2)]{OAI-Beal} that whenever $U_0 \in \{U, 1/U\}$ is integral
+and does not reduce to $1$, we have $e = 0$ and an integral chart coordinate $s$ satisfying
+\begin{equation}\label{eq:F4chart-recall}
+ \vv(\partial U_0) \;\ge\; d_0 \qquad\Longrightarrow\qquad
+ \vv(\partial s) \;\ge\; \min\left\{-\frac{1}{2},\; d_0 + \frac{1}{2}\right\}.
+\end{equation}
+We treat all four residue possibilities for $(A', B', C')$ at $p = 3$, comparing
+$\overline{g_3 + e}$ directly against the $p \ge 5$ lower bound used in
+Proposition~\ref{prop:D-good}.
+
+\medskip
+\noindent\textbf{Case 1 ($3 \nmid A' B' C'$).}
+By~\cite[Section~6.3]{OAI-Beal}, $r$ is unramified over $\Q_3$, $U^3$ is an unramified unit not
+reducing to $1$, $\vv(\partial\log(U^3)) \ge 0$ gives $\vv(\partial U_0) \ge -1$,
+and~\eqref{eq:F4chart-recall} gives $\vv(\partial s) \ge -1/2$. Taking $w = 0$ yields
+$\overline{g_3} \ge -\frac{1}{2}\rho_2$, an extra loss of at most $\frac{1}{2}\rho_2$ relative
+to the $p \ge 5$ bound $0$.
+
+\medskip
+\noindent\textbf{Case 2 ($3 \mid A'$, $m = m_A \ge 1$).}
+By~\cite[Section~6.3]{OAI-Beal}, $U_0^3$ lies in a tame field with valuation $m$, so
+$\vv(\partial U_0) \ge m/3 - 2$ and~\eqref{eq:F4chart-recall} yields
+$\vv(\partial s) \ge -\max(1/2, 3/2 - m/3)$ with $e = 0$, giving
+$\overline{g_3} \ge -\max(1/2, 3/2 - m/3)\rho_2$. Relative to the $p \ge 5$ allowance
+$L_A m = \frac{2}{3}\rho_2 m$ used in Cases~2 and~4a of Proposition~\ref{prop:D-good}, the extra
+loss is at most
+\[
+ \max\!\left(\frac{1}{2},\, \frac{3}{2} - \frac{m}{3}\right)\rho_2 - \frac{2}{3}\rho_2 m
+ \;=\; \begin{cases}
+  \frac{7}{6}\rho_2 - \frac{2}{3}\rho_2 = \frac{1}{2}\rho_2 & (m = 1), \\
+  \frac{5}{6}\rho_2 - \frac{4}{3}\rho_2 < 0 & (m = 2), \\
+  \frac{1}{2}\rho_2 - \frac{2}{3}m\rho_2 < 0 & (m \ge 3),
+ \end{cases}
+\]
+so at most $\frac{1}{2}\rho_2$ in all cases.
+
+\medskip
+\noindent\textbf{Case 3 ($3 \mid B'$, $m = m_B \ge 1$, short flags $j = 0$).}
+Here $U^3 - 1 = q := \frac{2r}{1-r}$ with $\vv(r) = m/2$, where $r$ lies in an unramified
+extension of $\Q_3(\rho)$ (tame ramification index $h = 2$).
+\begin{itemize}
+ \item \emph{Order $m = 1$ ($\vv(q) = 1/2$).} Put $U = 1 + u$, so $u^3 + 3u^2 + 3u = q$. Since
+       $\vv(3) = 1$, the Newton polygon connects $(0, 1/2)$ to $(3, 0)$, giving $\vv(u) = 1/6$ and
+       hence $e(U) = \min(1/2, 1/6) = 1/6$. By tameness ($h = 2$), $\vv(\partial r) \ge -1/2$, so
+       $\vv(\partial q) \ge -1/2$. Applying the polynomial rule~\cite[Lemma~4.1]{OAI-Beal} to
+       $u^3 + 3u^2 + 3u - q = 0$ gives $(3u^2 + 6u + 3)\,\partial u - \partial q \in \OO_{\C_3}$,
+       and since $\vv(3u^2 + 6u + 3) = 1$, we obtain $\vv(\partial u) \ge -3/2$. From~\eqref{eq:L-map},
+       $L(U) = (-u,\, \zeta^2(-u) + \rho)$; because $\vv(u) = 1/6 < 1/2 = \vv(\rho)$, dividing
+       by $-u$ produces the primitive row $(1, s)$ with integral chart coordinate
+       $s = \zeta^2 - y$, where $y := \rho/u$ satisfies $\vv(y) = 1/3$. Applying the polynomial
+       rule to $uy - \rho = 0$ gives $u\,\partial y + y\,\partial u - \partial\rho \in \OO_{\C_3}$;
+       since $\vv(\partial\rho) \ge -1/2$ and $\vv(y\,\partial u) \ge 1/3 - 3/2 = -7/6$, we get
+       $\vv(\partial y) \ge -7/6 - 1/6 = -4/3$, whence $\vv(\partial s) \ge -4/3$. Taking $w = 0$
+       yields
+       \[
+        \overline{g_3 + e} \;\ge\; \frac{1}{6} - \frac{4}{3}\rho_2.
+       \]
+ \item \emph{Order $m = 2$ ($\vv(q) = 1$).} Again put $U = 1 + u$. The Newton polygon of
+       $u^3 + 3u^2 + 3u = q$ connects $(0, 1)$ to $(3, 0)$, giving $\vv(u) = 1/3$ and
+       $e(U) = 1/3$. Now $\vv(r) = 1$ in the tame field ($h = 2$), so~\cite[Lemma~4.1]{OAI-Beal}
+       gives $\vv(\partial r) \ge \max(-1/2, 1 - 1) = 0$, hence $\vv(\partial q) \ge 0$ and
+       $\vv(\partial u) \ge -1$. Setting $y = \rho/u$ ($\vv(y) = 1/6$), the relation
+       $u\,\partial y + y\,\partial u - \partial\rho \in \OO_{\C_3}$ gives
+       $\vv(u\,\partial y) \ge 1/6 - 1 = -5/6$, hence $\vv(\partial y) \ge -5/6 - 1/3 = -7/6$ and
+       $\vv(\partial s) \ge -7/6$. Taking $w = 0$ yields
+       \[
+        \overline{g_3 + e} \;\ge\; \frac{1}{3} - \frac{7}{6}\rho_2.
+       \]
+ \item \emph{Orders $m \ge 3$ ($\vv(q) = m/2 \ge 3/2$).} Applying~\cite[Lemma~6.3]{OAI-Beal}
+       (Cube roots near a sign) with $F = \Q_3^{\mathrm{ur}}(\rho)$, $h = 2$, $j = 0$, and
+       $b = m/2$ gives
+       \[
+        c \;=\; \frac{m - 3}{2}, \qquad
+        d \;=\; \max\!\left(\frac{m - 5}{2},\, -\frac{1}{2}\right), \qquad
+        e \;=\; \frac{1}{2}.
+       \]
+       At $m = 3$, $c = 0$ and $d = -1/2$ give $\overline{g_3 + e} \ge \frac{1}{2} - \frac{1}{2}\rho_2$.
+       At $m \ge 4$, the data $(c, d) \ge (\frac{m-3}{2}, \frac{m-3}{2} - 1)$ dominate the
+       $p \ge 5$ short-flag data at order $m - 3 \ge 1$, yielding
+       \[
+        \overline{g_3 + e} \;\ge\;
+        \begin{cases}
+         g_B^{\mathrm{lo}}(m - 3) + \frac{1}{2} & (4 \le m \le k + 2), \\
+         r_B(m - 3) + \frac{1}{2} & (m \ge k + 3).
+        \end{cases}
+       \]
+\end{itemize}
+Comparing with the $p \ge 5$ target/allowance in Proposition~\ref{prop:D-good}:
+\begin{itemize}
+ \item When $\gamma_2 = 0$ (Cases~3 and~4b with $\alpha = \nu + m \ge m$): the $p \ge 5$ allowance
+       is $L_1 \alpha \ge L_1 m = \frac{m}{2}\rho_2$. The extra loss is
+       $(\frac{4}{3}\rho_2 - \frac{1}{6}) - \frac{1}{2}\rho_2 = \frac{5}{6}\rho_2 - \frac{1}{6}$
+       for $m = 1$, $(\frac{7}{6}\rho_2 - \frac{1}{3}) - \rho_2 = \frac{1}{6}\rho_2 - \frac{1}{3} < 0$
+       for $m = 2$, and $\le \frac{1}{2}\rho_2 - \frac{1}{2} < 0$ for $m \ge 3$.
+ \item When $\gamma_2 \ge k$ and $1 \le m < k$ (Subcase~4b): writing
+       \[
+        r_B m - \overline{g_3 + e}
+        \;=\; \bigl(r_B m - g_B^{\mathrm{lo}}(m)\bigr)
+              + \bigl(g_B^{\mathrm{lo}}(m) - \overline{g_3 + e}\bigr),
+       \]
+       the first term is absorbed by $M_{\mathrm{def}}\,\nu \le K_{ba} v_3(b-a)$ exactly as at
+       $p \ge 5$, leaving the extra loss $g_B^{\mathrm{lo}}(m) - \overline{g_3 + e}$, which is
+       bounded by the $m = 1, 2, 3$ and $4 \le m \le k-1$ terms in~\eqref{eq:lam3-D-list}.
+ \item When $\gamma_2 \ge k$ and $m \ge k$ (Case~3 or Subcase~4b): the target is $r_B m$,
+       leaving the extra loss $r_B m - \overline{g_3 + e}$, bounded by
+       $r_B m - g_B^{\mathrm{lo}}(m - 3) - \frac{1}{2}$ for $k \le m \le k + 2$ and
+       $3 r_B - \frac{1}{2}$ for $m \ge k + 3$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 4 ($3 \mid C'$, $m = m_C \ge 1$, long flags $j = 1$).}
+Here $(-U)^3 - 1 = q := \frac{2z}{1-z}$ with $z = 1/r$ and $\vv(z) = m/2$.
+\begin{itemize}
+ \item \emph{Orders $m = 1, 2$.} By~\cite[Lemma~6.4]{OAI-Beal}, $U$ reduces to $-1 \not\equiv 1$,
+       so $e = 0$. Tameness ($h = 2$) gives $\vv(\partial z) \ge m/2 - 1$, hence
+       $\vv(\partial(U^3)) \ge m/2 - 1$, $\vv(\partial U) \ge m/2 - 2$, and~\eqref{eq:F4chart-recall}
+       yields $\vv(\partial s) \ge m/2 - 3/2$. Taking $w = 0$ gives $\overline{g_3} \ge -\rho_2$
+       at $m = 1$ and $\overline{g_3} \ge -\frac{1}{2}\rho_2$ at $m = 2$.
+ \item \emph{Orders $m \ge 3$.} Applying~\cite[Lemma~6.3]{OAI-Beal} with $h = 2$, $j = 1$, and
+       $b = m/2 \ge 3/2$ gives
+       \[
+        c \;=\; \frac{m - 1}{2}, \qquad
+        d \;=\; \max\!\left(\frac{m - 3}{2},\, -\frac{1}{2}\right) \;=\; \frac{m - 1}{2} - 1, \qquad
+        e \;=\; 0,
+       \]
+       which matches the $p \ge 5$ long-flag data at order $m - 1 \ge 2$ identically. Hence
+       \[
+        \overline{g_3} \;\ge\;
+        \begin{cases}
+         g_C^{\mathrm{lo}}(m - 1) & (3 \le m \le k), \\
+         r_C(m - 1) & (m \ge k + 1).
+        \end{cases}
+       \]
+\end{itemize}
+Comparing with Proposition~\ref{prop:D-good}: when $\gamma_1 = 0$, the extra loss over
+$L_1 m = \frac{m}{2}\rho_2$ is $\rho_2 - \frac{1}{2}\rho_2 = \frac{1}{2}\rho_2$ at $m = 1$,
+$\frac{1}{2}\rho_2 - \rho_2 < 0$ at $m = 2$, and $\le 0$ for $m \ge 3$. When $\gamma_1 \ge k$,
+the extra loss is bounded by $g_C^{\mathrm{lo}}(1) + \rho_2$ ($m = 1$),
+$g_C^{\mathrm{lo}}(2) + \frac{1}{2}\rho_2$ ($m = 2$),
+$g_C^{\mathrm{lo}}(m) - g_C^{\mathrm{lo}}(m - 1)$ ($3 \le m \le k - 1$),
+$r_C k - g_C^{\mathrm{lo}}(k - 1)$ ($m = k$), and $r_C$ ($m \ge k + 1$). Every term appears
+in~\eqref{eq:lam3-D-list}, completing the proof.
+\end{proof}
+
+\subsection{Master Cover \texorpdfstring{$D$}{D} Uniform \texorpdfstring{$k$}{k}-Full Extension Theorem}
+
+Assembling Propositions~\ref{prop:arch-certs}, \ref{prop:D-good}, \ref{prop:D-p2}, and~\ref{prop:D-p3}
+yields our unified Cover~$D$ engine.
+
+\begin{theorem}[Master Cover~$D$ Uniform $k$-Full Extension Bound]\label{thm:master-D}
+Fix $k \ge 5$, a $2+1$-layer profile $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$, and rational
+weights satisfying~\eqref{eq:D-conds}. Let $d_0 \ge 1$ be a lower bound on $ad$ valid for the
+class of solutions under consideration, and set
+\begin{align}
+ C_{\mathrm{tot}} &\;:=\; \frac{1}{4}\log 3 + 0.276943 + \Phi(a)
+                          + \lambda_3^{\mathrm{extra}}\log 3
+                          + \left(\frac{1}{6} - r_C\right)\log\!\left(1 + \frac{1}{d_0}\right), \label{eq:Ctot-D} \\
+ C_{\mathrm{div}} &\;:=\; \frac{C_{\mathrm{tot}}}{\exc}, \qquad
+ c_a \;:=\; \frac{\frac{1}{6} - r_C + L_1}{\exc}, \qquad
+ c_b \;:=\; \frac{\frac{1}{6} - r_B + L_1 + K_{ba}}{\exc}. \label{eq:cacb-D}
+\end{align}
+Then for \emph{every} integer $k' \ge k$ and \emph{every} triple $1 \le a < b < d$ with
+$ad + 1, bd + 1 \in \mathcal{P}_{k'}$ and $ad \ge d_0$, one has
+\begin{equation}\label{eq:master-D-bound}
+ \log d \;\le\; C_{\mathrm{div}} + c_a \log a + c_b \log b.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Summing~\eqref{eq:Lambda-good} over all $p \ge 5$ together with~\eqref{eq:Lambda-2} at $p = 2$
+and~\eqref{eq:Lambda-3} at $p = 3$ gives
+\[
+ \sum_p \Lambda_p \log p \;\le\; L_1 \log a + L_1 \log b + K_{ba} \log(b - a) + \lambda_3^{\mathrm{extra}}\log 3.
+\]
+Since $K_{ba} > 0$ and $0 < b - a < b$, we may bound $K_{ba}\log(b - a) < K_{ba}\log b$.
+Substituting this estimate, $R_D < 0.276943$ (by~\eqref{eq:D-anorm} and
+Proposition~\ref{prop:arch-certs}), and $\log(1 + (ad)^{-1}) \le \log(1 + d_0^{-1})$
+into~\eqref{eq:D-rearranged}, and dividing by $\exc > 0$, yields~\eqref{eq:master-D-bound}.
+\end{proof}
+
+% ==============================================================================
+\section{Proofs of Theorems~\ref{thm:main-quad}, \ref{thm:main-quint}, and \ref{thm:main-kfull} (\texorpdfstring{$k \ge 5$}{k >= 5})}\label{sec:proofs-123}
+% ==============================================================================
+
+\subsection{The Universal Cover \texorpdfstring{$D$}{D} Profile \texorpdfstring{$a_D(z) = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$}{aD}}
+
+A striking feature of our method is that a \emph{single} fixed $2+1$-layer profile,
+\begin{equation}\label{eq:aD-univ}
+ a_D(z) \;=\; 2\,\ind_{[1, 3)}(z) + \ind_{[3, 7/2)}(z),
+\end{equation}
+simultaneously proves Theorem~\ref{thm:main-quad} (all $k \ge 12$), Theorem~\ref{thm:main-quint}
+(all $k \ge 6$), and all $k \ge 6$ rows of Theorem~\ref{thm:main-kfull}. Its exact structural
+constants are
+\begin{align*}
+ R &\;=\; 2 - \frac{1}{3} - \frac{2}{7} \;=\; \frac{29}{21}, &
+ \rho_2 &\;=\; \frac{2/3}{29/21} \;=\; \frac{14}{29}, \\
+ L_A &\;=\; \frac{2}{3}\rho_2 \;=\; \frac{28}{87} \;<\; 0.321840, &
+ L_1 &\;=\; \frac{1}{2}\rho_2 \;=\; \frac{7}{29} \;<\; 0.241380.
+\end{align*}
+Exact rational interval evaluation of~\eqref{eq:CP}--\eqref{eq:Phi} in
+\lident{verify_dioph_comb.py} (Part~3) certifies the strongly negative profile constant
+\[
+ \Phi(a_D) \;\le\; -0.396398
+\]
+(compared with $-0.256040$ for~\cite{OAI-Beal}'s $(2, 5)$ profile: moving $T_1$ from $2$ to $3$
+and trimming $T_2$ to $7/2$ dramatically reduces the scalar contact sum $\sum_p C_p^0(a_D)$).
+
+Table~\ref{tab:D-weights} lists the exact $3$-decimal rational weight witnesses
+$w_B(m), w_C(m)$ for $m = 1, \dots, 12$ and the unit-increment weights
+$w_{0,\mathrm{inc}} = 536/1000$, $w_{1,\mathrm{inc}} = 407/1000$, which certify
+\[
+ \frac{T_0}{2} \;\ge\; 0.163928, \qquad \frac{T_1}{2} \;\ge\; 0.070729.
+\]
+For $k = 5$ in Theorem~\ref{thm:main-kfull}, the wider profile
+$a_{D,5}(z) = 2\,\ind_{[1, 11/5)} + \ind_{[11/5, 5)}$ has $R = 74/55$, $\rho_2 = 15/37$,
+$\Phi(a_{D,5}) \le -0.265977$, $L_A = 10/37 < 0.270271$, $L_1 = 15/74 < 0.202703$, and
+increment witnesses $w_{0,\mathrm{inc}} = 530/1000$, $w_{1,\mathrm{inc}} = 356/1000$
+certifying $T_0/2 \ge 0.150456$ and $T_1/2 \ge 0.058119$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational weight witnesses ($w_B(m), w_C(m)$) and strictly downward-rounded
+certified isolated gains $g_B^{\mathrm{lo}}(m), g_C^{\mathrm{lo}}(m)$ for the universal
+Cover~$D$ profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$ ($k \ge 6$) and the $k = 5$ profile
+$a_{D,5} = 2\,\ind_{[1,11/5)} + \ind_{[11/5,5)}$ (\lident{verify_dioph_comb.py}, Parts~3--5).}
+\label{tab:D-weights}
+\scriptsize
+\begin{tabular}{@{}l cccccccccccc@{}}
+\toprule
+Order $m$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\ \midrule
+$1000\,w_B(m)$ ($a_D$) & $0$ & $0$ & $464$ & $862$ & $1228$ & $1516$ & $1797$ & $2076$ & $2351$ & $2625$ & $2898$ & $3170$ \\
+$g_B^{\mathrm{lo}}(m) \ge$ ($a_D$) & $-\frac{7}{29}$ & $0$ & $0.2411$ & $0.4514$ & $0.6576$ & $0.8504$ & $1.0342$ & $1.2128$ & $1.3880$ & $1.5608$ & $1.7320$ & $1.9020$ \\
+$1000\,w_C(m)$ ($a_D$) & $0$ & $0$ & $290$ & $576$ & $789$ & $997$ & $1244$ & $1492$ & $1741$ & $1990$ & $2202$ & $2409$ \\
+$g_C^{\mathrm{lo}}(m) \ge$ ($a_D$) & $-\frac{7}{29}$ & $0$ & $0.0894$ & $0.1788$ & $0.2627$ & $0.3410$ & $0.4177$ & $0.4944$ & $0.5710$ & $0.6477$ & $0.7239$ & $0.7992$ \\ \midrule
+$1000\,w_B(m)$ ($a_{D,5}$) & $0$ & $0$ & $459$ & $749$ & $1026$ & \multicolumn{7}{c}{---} \\
+$g_B^{\mathrm{lo}}(m) \ge$ ($a_{D,5}$) & $-\frac{15}{74}$ & $0$ & $0.2900$ & $0.4784$ & $0.6464$ & \multicolumn{7}{c}{---} \\
+$1000\,w_C(m)$ ($a_{D,5}$) & $0$ & $0$ & $349$ & $569$ & $779$ & \multicolumn{7}{c}{---} \\
+$g_C^{\mathrm{lo}}(m) \ge$ ($a_{D,5}$) & $-\frac{15}{74}$ & $0$ & $0.1262$ & $0.2109$ & $0.2802$ & \multicolumn{7}{c}{---} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:main-quad} (Quadruples, All \texorpdfstring{$k \ge 12$}{k >= 12}, Zero Search)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-quad}]
+Suppose for contradiction that there exist an integer $k \ge 12$ and positive integers
+$1 \le a < b < c < d$ such that $ac+1, bc+1, ad+1, bd+1$ are all perfect $k$-th powers. By
+Lemma~\ref{lem:gap}(i),
+\begin{equation}\label{eq:proof-quad-lb}
+ d \;>\; k^k a^{k-1} b^{k-2} \;\ge\; 12^{12} a^{11} b^{10} \;>\; 100,
+\end{equation}
+so in particular $ad \ge d_0 := 100$ and
+\begin{equation}\label{eq:proof-quad-loglb}
+ \log d \;>\; 11\log a + 10\log b + 12\log 12 \;>\; 11\log a + 10\log b + 29.8188,
+\end{equation}
+using the certified lower bound $12\log 12 \ge 29.818879 > 29.8188$.
+
+On the other hand, since $ad + 1$ and $bd + 1$ are $k$-th powers with $k \ge 12$, they lie in
+$\mathcal{P}_k \subseteq \mathcal{P}_{12}$. We apply Theorem~\ref{thm:master-D} at $k = 12$ with
+profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$, weights from Table~\ref{tab:D-weights}, and
+$d_0 = 100$. Exact rational interval certification (\lident{verify_dioph_comb.py}, Part~3)
+establishes:
+\begin{align*}
+ r_B(12) &\;\ge\; 0.158501 \;<\; 0.163928 \;\le\; \frac{T_0}{2}, &
+ r_C(12) &\;\ge\; 0.066604 \;<\; 0.070729 \;\le\; \frac{T_1}{2}, \\
+ \exc(12) &\;=\; r_B(12) + r_C(12) - \frac{1}{6} \;\ge\; 0.058439 \;>\; 0, &
+ M_{\mathrm{def}} &\;\le\; 0.036353, \\
+ \exc(12) + M_{\mathrm{def}} &\;\le\; 0.094793 \;<\; \frac{28}{87} \;=\; L_A \;=\; K_{ba}, &
+ \lambda_3^{\mathrm{extra}} &\;=\; \frac{1}{2}\rho_2 \;=\; \frac{7}{29} \;<\; 0.241380.
+\end{align*}
+Substituting into~\eqref{eq:Ctot-D}--\eqref{eq:cacb-D} gives
+\[
+ C_{\mathrm{tot}} \;\le\; 0.421375, \qquad
+ C_{\mathrm{div}} \;\le\; 7.2105 \;<\; 7.39, \qquad
+ c_a \;\le\; 5.8427 \;<\; 5.85, \qquad
+ c_b \;\le\; 9.7774 \;<\; 9.79.
+\]
+Hence Theorem~\ref{thm:master-D} guarantees uniformly for \emph{all} $k \ge 12$:
+\begin{equation}\label{eq:proof-quad-ub}
+ \log d \;\le\; 7.2105 + 5.8427\log a + 9.7774\log b.
+\end{equation}
+Subtracting~\eqref{eq:proof-quad-ub} from~\eqref{eq:proof-quad-loglb} gives the one-line
+contradiction
+\[
+ 0 \;<\; (11 - 5.8427)\log a + (10 - 9.7774)\log b + (29.8188 - 7.2105)
+   \;=\; 5.1573\log a + 0.2226\log b + 22.6083 \;\le\; 0,
+\]
+impossible because $1 \le a < b$ implies $\log a \ge 0$ and $\log b > 0$. Thus no such
+configuration exists for any $k \ge 12$, and in particular $C_k \le 3$ for every $k \ge 12$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-quint} (Quintuples, All \texorpdfstring{$k \ge 6$}{k >= 6}, Zero Baker and Zero Search)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-quint}]
+Suppose for contradiction that there exist an integer $k \ge 6$ and positive integers
+$1 \le a < b < c < d < e$ such that $ac+1, bc+1, ad+1, bd+1, ae+1, be+1$ are all perfect $k$-th
+powers. By Lemma~\ref{lem:gap}(ii),
+\[
+ e \;>\; k^{k^2} a^{k^2 - k} b^{k^2 - 3k + 1} \;\ge\; 6^{36} a^{30} b^{19} \;>\; 100,
+\]
+so $ae \ge d_0 := 100$ and, using the certified lower bound $36\log 6 \ge 64.503340 > 64.5033$,
+\begin{equation}\label{eq:proof-quint-loglb}
+ \log e \;>\; 30\log a + 19\log b + 36\log 6 \;>\; 30\log a + 19\log b + 64.5033.
+\end{equation}
+Now apply Theorem~\ref{thm:master-D} to the pair $ae + 1, be + 1 \in \mathcal{P}_k \subseteq \mathcal{P}_6$
+at $k = 6$ using the \emph{exact same} profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$, the first
+six weights of Table~\ref{tab:D-weights}, and $d_0 = 100$. Exact rational certification
+(\lident{verify_dioph_comb.py}, Part~4) establishes:
+\begin{align*}
+ r_B(6) &\;\ge\; 0.141735 \;<\; \frac{T_0}{2}, &
+ r_C(6) &\;\ge\; 0.056849 \;<\; \frac{T_1}{2}, &
+ \exc(6) &\;\ge\; 0.031918 \;>\; 0, \\
+ M_{\mathrm{def}} &\;\le\; 0.076623, &
+ \exc(6) + M_{\mathrm{def}} &\;\le\; 0.108542 \;<\; L_A \;=\; \frac{28}{87}, &
+ \lambda_3^{\mathrm{extra}} &\;=\; \frac{7}{29} \;<\; 0.241380,
+\end{align*}
+giving $C_{\mathrm{tot}} \le 0.421473$, $C_{\mathrm{div}} \le 13.2048 < 13.52$,
+$c_a \le 11.0030 < 11.02$, and $c_b \le 18.4268 < 18.45$. Hence uniformly for all $k \ge 6$,
+\begin{equation}\label{eq:proof-quint-ub}
+ \log e \;\le\; 13.2048 + 11.0030\log a + 18.4268\log b.
+\end{equation}
+Comparing~\eqref{eq:proof-quint-loglb} with~\eqref{eq:proof-quint-ub} yields
+\[
+ (30 - 11.0030)\log a + (19 - 18.4268)\log b + (64.5033 - 13.2048)
+ \;=\; 18.9970\log a + 0.5732\log b + 51.2985 \;<\; 0,
+\]
+an immediate contradiction for all $1 \le a < b$. Thus $C_k \le 4$ for every $k \ge 6$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-kfull} for \texorpdfstring{$k \ge 5$}{k >= 5}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-kfull} ($k \ge 5$)]
+Let $k \ge 5$ and $1 \le a < b < d$ with $ad + 1, bd + 1 \in \Pk$. Because $ad + 1 > 1$ is
+$k$-full, its smallest possible value is $2^k$, so $ad \ge d_0(k) := 2^k - 1 \ge 31$ and
+$a_T < 2^{-k} < 1/6$.
+\begin{itemize}
+ \item For $k = 5$, applying Theorem~\ref{thm:master-D} with profile
+       $a_{D,5} = 2\,\ind_{[1,11/5)} + \ind_{[11/5,5)}$, the bottom rows of
+       Table~\ref{tab:D-weights}, and $d_0(5) = 31$ certifies (\lident{verify_dioph_comb.py},
+       Part~5): $r_B(5) \ge 0.129283 < T_0/2$, $r_C(5) \ge 0.056042 < T_1/2$,
+       $\exc(5) \ge 0.018659$, $M_{\mathrm{def}} \le 0.086189$,
+       $\exc(5) + M_{\mathrm{def}} \le 0.104849 < 10/37 = L_A$,
+       $\lambda_3^{\mathrm{extra}} = 15/74 < 0.202703$, $C_{\mathrm{tot}} \le 0.511822$,
+       $C_{\mathrm{div}}(5) \le 27.43$, $c_a(5) \le 16.793$, and $c_b(5) \le 27.352$.
+ \item For each $k \in \{6, 7, 8, 9, 10, 11, 12\}$, applying Theorem~\ref{thm:master-D} with the
+       universal profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$, the first $k$ weights of
+       Table~\ref{tab:D-weights}, and $d_0(k) = 2^k - 1$ directly certifies every row $6 \le k \le 12$
+       of Table~\ref{tab:kfull-bounds}. Because $T_0/2 \ge r_B(k)$ and $T_1/2 \ge r_C(k)$ hold at
+       every row, each row $k$ is valid uniformly for all $k' \ge k$ (in particular, the $k = 12$
+       row with $d_0(12) = 4095$ gives $C_{\mathrm{div}} \le 7.1939 < 7.20$, slightly tighter
+       than the $d_0 = 100$ constant $7.2105$ used in Theorem~\ref{thm:main-quad}).
+\end{itemize}
+The remaining case $k = 4$ of Theorem~\ref{thm:main-kfull} is established via Cover~$X$ in
+Section~\ref{sec:coverX}.
+\end{proof}
+
+% ==============================================================================
+\section{Cover \texorpdfstring{$X$}{X} Local Analysis and Proofs of Theorem~\ref{thm:main-kfull} (\texorpdfstring{$k = 4$}{k = 4}) and Theorem~\ref{thm:main-4full}}\label{sec:coverX}
+% ==============================================================================
+
+Because Cover~$D$ requires $\exc(k) = r_B(k) + r_C(k) - \frac{1}{6} > 0$, it fails at $k = 4$
+(where $r_B + r_C$ cannot exceed $1/6$ with isolated tests) and cannot treat single-term
+differences $Y - X = d$ (where only $X, Y$ are $4$-full, while $d$ is arbitrary and $A' = Y/g$ is
+the largest term, violating $|A'| \le \min(|B'|, |C'|)$). We therefore pass to the degree-$12$
+Cover~$X$ of~\eqref{eq:covers-DX}, whose ramification $(1^6, 3^2)/(4^3)/(4^3)$ measures a
+\emph{single} $4$-full term $A'$ at full order $m$ on half the fibre while imposing zero loss on
+every $4$-full prime divisor of $B'$.
+
+\subsection{Isolated Rates and Zero-Weight Low-Order Setup on Cover \texorpdfstring{$X$}{X}}
+
+Fix a $2+1$-layer profile $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$ with mass $R$ and
+$\rho_2 \le 1/2$. On Cover~$X$ at any prime $p \ge 5$, recall~\cite[Lemma~5.3]{OAI-Beal}:
+\begin{itemize}
+ \item If $p \nmid A' B' C'$, all points are unramified and $w = 0$ gives $\overline{g_p} = 0$.
+ \item If $p \mid B'$ or $p \mid C'$ to order $m \ge 1$, then $T = t$ or $1/t$ has $\vv(T) = m/4$
+       in a tame field of ramification index dividing $4$, so $\vv(\partial T) \ge m/4 - 1$,
+       $\vv(\partial U) \ge \min(0, m/4 - 1)$, and $w = 0$ gives
+       \begin{equation}\label{eq:X-BC-good}
+        \overline{g_p} \;\ge\; -\max\!\left(0,\, 1 - \frac{m}{4}\right)\rho_2.
+       \end{equation}
+       In particular, $\overline{g_p} \ge 0$ for all $m \ge 4$, and
+       $\overline{g_p} \ge -\frac{3}{4}\rho_2 =: -L_C$ for all $m \ge 1$.
+ \item If $p \mid A'$ to order $m \ge 1$, the four roots of $t^4 = 1 - A'/C'$ lift simply to
+       depth $m$ around $1, -1, -i, i$ (each accounting for one quarter of the fibre). On the
+       half $t \equiv \pm 1$, $U_0^3$ has valuation $m$ in a tame cubic extension, so
+       $\vv(\partial s) \ge \min(0, m/3 - 1)$ and $w = 0$ contributes
+       $-\frac{1}{2}\max(0, 1 - m/3)\rho_2$ to the fibre mean. On the two quarters $t \equiv -i$
+       (short flags $S_0$) and $t \equiv i$ (long flags $S_1$), each mark has contact $c = m$ and
+       tame bound $d = m - 1$.
+\end{itemize}
+To keep the low-order analysis completely weight-free, we choose $w = 0$ for all $m \in \{1, 2, 3\}$
+on $A'$. Since $d = m - 1 \ge 0$ on the two flag quarters for every $m \ge 1$, those two quarters
+contribute $0$ at $w = 0$, while the half $t \equiv \pm 1$ yields the exact zero-weight lower
+bounds
+\begin{equation}\label{eq:gA-small}
+ g_A^{\mathrm{small}}(1) \;=\; -\frac{1}{3}\rho_2, \qquad
+ g_A^{\mathrm{small}}(2) \;=\; -\frac{1}{6}\rho_2, \qquad
+ g_A^{\mathrm{small}}(3) \;=\; 0.
+\end{equation}
+At $m = 4$, choose rational flag weights $w_{0,4}, w_{1,4} > 0$ and increment weights
+$w_{0,\mathrm{inc}}, w_{1,\mathrm{inc}} > 0$, and define
+\begin{equation}\label{eq:X-rates}
+ \begin{aligned}
+  g_A(4) &\;:=\; \frac{g_{\mathrm{iso}}^{\mathrm{lo}}(4, 3, S_0; a, w_{0,4})
+                     + g_{\mathrm{iso}}^{\mathrm{lo}}(4, 3, S_1; a, w_{1,4})}{4}, \qquad
+  r_A \;:=\; \frac{g_A(4)}{4}, \\
+  T_X &\;:=\; \frac{g_{\mathrm{iso}}^{\mathrm{lo}}(1, 1, S_0; a, w_{0,\mathrm{inc}})
+                  + g_{\mathrm{iso}}^{\mathrm{lo}}(1, 1, S_1; a, w_{1,\mathrm{inc}})}{4}, \qquad
+  \exc_X \;:=\; r_A - \frac{1}{12}.
+ \end{aligned}
+\end{equation}
+Whenever $T_X \ge r_A$ and $\exc_X > 0$, the unit-increment inequality~\eqref{eq:increment}
+implies that for every $p \ge 5$ and every $m = v_p(A') \ge 4$,
+\begin{equation}\label{eq:X-mge4}
+ \overline{g_p} \;\ge\; g_A(4) + (m - 4) T_X \;\ge\; 4 r_A + (m - 4) r_A \;=\; r_A m.
+\end{equation}
+
+\subsection{Exact Dyadic and Triadic Valuation Analyses on Cover \texorpdfstring{$X$}{X} (All \texorpdfstring{$m \ge 0$}{m >= 0})}
+
+Because $g_0 = \gcd(ay_2, by_1)$ or $g = \gcd(X, Y)$ can leave residual orders $m = 1, 2$ in
+$A', B'$, or $C'$ at $p = 2, 3$, we cannot merely invoke~\cite[Lemmas~6.2 and~6.5]{OAI-Beal}
+(which assume all positive orders at $2$ and $3$ are at least $3$). We therefore prove complete
+all-order local bounds on Cover~$X$ for every $m \ge 0$.
+
+\begin{proposition}[Exact $p = 2$ Valuation Analysis on Cover~$X$]\label{prop:X-p2}
+Let $A' = B' + C'$ be any primitive sum of nonzero integers, and let $a(z) = 2\,\ind_{[1,T_1)} + \ind_{[T_1,T_2)}$
+be a $2+1$-layer profile with $T_X \ge r_A$. Define
+\begin{equation}\label{eq:lam2-X}
+ \lambda_{2,X} \;:=\; \max\left\{\,
+   \rho_2,\;\;
+   \frac{7}{6}\rho_2 - \frac{1}{12},\;\;
+   \frac{11}{6}\rho_2 - \frac{1}{6},\;\;
+   5 r_A - \left(\frac{1}{4} - \frac{1}{2}\rho_2\right),\;\;
+   2 r_A - \left(\frac{1}{4} - \frac{1}{2}\rho_2\right)
+ \,\right\}.
+\end{equation}
+Then at every $v \mid 2$, there exist isolated local tests satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item If $2 \mid B'$ or $2 \mid C'$ to order $m \ge 1$, then
+       $\overline{g_2 + \delta_2} \ge -\max(0, 1 - m/4)\rho_2 - \lambda_{2,X}$.
+ \item If $2 \mid A'$ to order $m \in \{1, 2, 3\}$, then
+       $\overline{g_2 + \delta_2} \ge g_A^{\mathrm{small}}(m) - \lambda_{2,X}$, and also
+       $\overline{g_2 + \delta_2} \ge -\frac{m}{3}\rho_2 - \lambda_{2,X}$.
+ \item If $2 \mid A'$ to order $m \ge 4$, then
+       $\overline{g_2 + \delta_2} \ge r_A m - \lambda_{2,X}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $A' = B' + C'$ is primitive in $\Z$, exactly one of $A', B', C'$ is even of order $m \ge 1$.
+Recall from~\cite[Section~6.2]{OAI-Beal} that $i^2 + 1 = 0$ gives $\vv(\partial i) \ge -1$ and that
+a nonpositive lower bound on $\vv(\partial U)$ or $\vv(\partial(1/U))$ passes to $\vv(\partial s)$
+in an integral chart.
+
+\medskip
+\noindent(i) \textbf{$2 \mid B'$ or $2 \mid C'$ ($m \ge 1$).}
+Set $T = t$ or $1/t$ so that $T^4 \in \Q_2^\times$ has $\vv(T) = m/4 > 0$, $1 \pm T$ are units,
+and $b_2 = 0$. By~\cite[Lemma~4.1]{OAI-Beal}, $\vv(\partial\log(T^4)) \ge -1$, and compatible
+brackets give $4\,\partial\log T = \partial\log(T^4) \implies \vv(\partial\log T) \ge -3$, so
+$\vv(\partial T) \ge m/4 - 3$. In $r = \pm i(1+T)/(1-T)$, the coefficient of $\partial T$ modulo
+integral error is $\pm 2i/(1-T)^2$ (valuation $1$), while $\vv(\partial i) \ge -1$; thus
+\[
+ \vv(\partial r) \;\ge\; \min\left(-1,\; 1 + \frac{m}{4} - 3\right) \;=\; -\max\!\left(1,\, 2 - \frac{m}{4}\right).
+\]
+Since $U^3 = r$ and $3U^2$ are units, $\vv(\partial s) \ge -\max(1, 2 - m/4)$, so $w = 0$ gives
+$\overline{g_2} \ge -\max(1, 2 - m/4)\rho_2$. Because
+$\max(1, 2 - m/4) - \max(0, 1 - m/4) = 1$ for \emph{every} $m \ge 1$, the extra loss relative
+to~\eqref{eq:X-BC-good} is exactly $\rho_2 \le \lambda_{2,X}$.
+
+\medskip
+\noindent(ii)--(iii) \textbf{$2 \mid A'$ ($m \ge 1$).}
+Here $B', C'$ are odd and $t^4 = 1 - A'/C'$ with $\vv(A'/C') = m$.
+\begin{itemize}
+ \item \emph{Order $m = 1$.} Write $t = 1 + \eta$, so $\eta^4 + 4\eta^3 + 6\eta^2 + 4\eta = -A'/C'$.
+       The Newton polygon is a single segment from $(0, 1)$ to $(4, 0)$ of slope $-1/4$, so every
+       root satisfies $\vv(\eta) = 1/4$. Hence $\vv(1 - t) = 1/4$ and
+       $\vv(1 + t) = \vv(2 + \eta) = 1/4$, giving $b_2 = 1/4$ and $\delta_2 = b_2/3 = 1/12$ on
+       the entire fibre. From $4t^3\,\partial t + \partial(A'/C') \in \OO_{\C_2}$ with
+       $\vv(\partial(A'/C')) \ge 0$, we obtain $\vv(\partial t) \ge -2$. Rewriting
+       $r = i(1+t)/(1-t)$ as $(1-t)r - i(1+t) = 0$ and applying the polynomial rule yields
+       \begin{equation}\label{eq:X-p2-dr}
+        (1 - t)\,\partial r - (r + i)\,\partial t - (1 + t)\,\partial i \;\in\; \OO_{\C_2}.
+       \end{equation}
+       Here $r$ is a unit (since $\vv(1+t) = \vv(1-t) = 1/4$) and
+       $r + i = i\frac{1+t}{1-t} + i = \frac{2i}{1-t} = -\frac{2i}{\eta}$ has valuation
+       $1 - 1/4 = 3/4$. Thus $\vv((r + i)\,\partial t) \ge 3/4 - 2 = -5/4$ and
+       $\vv((1+t)\,\partial i) \ge 1/4 - 1 = -3/4$, so~\eqref{eq:X-p2-dr} gives
+       $\vv((1-t)\,\partial r) \ge -5/4$ and hence $\vv(\partial r) \ge -5/4 - 1/4 = -3/2$.
+       Since $3U^2$ is a unit, $\vv(\partial s) \ge -3/2$, so $w = 0$ gives
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \frac{1}{12} - \frac{3}{2}\rho_2.
+       \]
+       Relative to $g_A^{\mathrm{small}}(1) = -\frac{1}{3}\rho_2$, the deficit is
+       $-\frac{1}{3}\rho_2 - (\frac{1}{12} - \frac{3}{2}\rho_2) = \frac{7}{6}\rho_2 - \frac{1}{12} \le \lambda_{2,X}$.
+ \item \emph{Order $m = 2$.} Writing $t = 1 + \eta$, the Newton polygon of
+       $\eta^4 + 4\eta^3 + 6\eta^2 + 4\eta + A'/C' = 0$ connects $(0, 2)$ through $(2, 1)$ to
+       $(4, 0)$, so all four roots satisfy $\vv(\eta) = 1/2$. Therefore
+       $\vv(1 - t) = \vv(1 + t) = 1/2$, $b_2 = 1/2$, $\delta_2 = 1/6$, $r$ is a unit, and
+       $\vv(r + i) = \vv(-2i/\eta) = 1/2$. Again $\vv(\partial t) \ge -2$, so~\eqref{eq:X-p2-dr}
+       gives $\vv((1 - t)\,\partial r) \ge \min(1/2 - 2,\, 1/2 - 1,\, 0) = -3/2$ and hence
+       $\vv(\partial r) \ge -3/2 - 1/2 = -2$, yielding $\vv(\partial s) \ge -2$ and
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \frac{1}{6} - 2\rho_2.
+       \]
+       Relative to $g_A^{\mathrm{small}}(2) = -\frac{1}{6}\rho_2$, the deficit is
+       $\frac{11}{6}\rho_2 - \frac{1}{6} \le \lambda_{2,X}$ (and relative to $-\frac{2}{3}\rho_2$,
+       it is $\frac{4}{3}\rho_2 - \frac{1}{6} \le \frac{11}{6}\rho_2 - \frac{1}{6} \le \lambda_{2,X}$).
+ \item \emph{Orders $m \ge 3$.} By~\cite[proof of Lemma~6.2]{OAI-Beal}, there is a root
+       $t_0 = 1 + 2z$ in an unramified extension of $\Q_2$ with $\vv(z) = m - 3$.
+       \begin{itemize}
+        \item On the half $t = \pm t_0$: $b_2 = 1$ ($\delta_2 = 1/3$) and $\vv(\partial\log r) \ge -1$,
+              so $\vv(\partial s) \ge -1$ and $w = 0$ contributes
+              $\frac{1}{2}(\frac{1}{3} - \rho_2) = \frac{1}{6} - \frac{1}{2}\rho_2$ to the fibre mean.
+        \item On the two quarters $t = \pm i t_0$: $b_2 = 1/2$ ($\delta_2 = 1/6$, contributing
+              $\frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12}$ to the fibre mean), and
+              \cite[eq.~(6.1)]{OAI-Beal} gives flag parameters $c = m - 2$, $d = m - 3$ on the
+              short flags ($\epsilon = -1$) and long flags ($\epsilon = 1$).
+       \end{itemize}
+       For $m \in \{3, 4, 5\}$, taking $w = 0$ on both flag quarters gives $d = m - 3 \ge 0$,
+       hence zero gain on those quarters and total fibre mean
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; \left(\frac{1}{6} - \frac{1}{2}\rho_2\right) + \frac{1}{12}
+        \;=\; \frac{1}{4} - \frac{1}{2}\rho_2 \;\ge\; 0
+       \]
+       (since $\rho_2 \le 1/2$). This gives extra loss $0$ at $m = 3$ (since
+       $g_A^{\mathrm{small}}(3) = 0$) and extra loss at most
+       $m r_A - (\frac{1}{4} - \frac{1}{2}\rho_2) \le 5 r_A - (\frac{1}{4} - \frac{1}{2}\rho_2) \le \lambda_{2,X}$
+       for $m \in \{4, 5\}$. Finally, for $m \ge 6$, we have $c = m - 2 \ge 4$ and
+       $d = m - 3 \ge 3$; applying the $p \ge 5$ Cover~$X$ bound~\eqref{eq:X-mge4} at order
+       $m - 2 \ge 4$ on these two flag quarters adds at least $r_A(m - 2)$ to the fibre mean,
+       yielding
+       \[
+        \overline{g_2 + \delta_2} \;\ge\; r_A(m - 2) + \frac{1}{4} - \frac{1}{2}\rho_2,
+       \]
+       an extra loss of at most $2 r_A - (\frac{1}{4} - \frac{1}{2}\rho_2) \le \lambda_{2,X}$.
+\end{itemize}
+Every case is covered by~\eqref{eq:lam2-X}.
+\end{proof}
+
+\begin{proposition}[Exact $p = 3$ Valuation Analysis on Cover~$X$]\label{prop:X-p3}
+Under the hypotheses of Proposition~\ref{prop:X-p2}, define
+\begin{equation}\label{eq:lam3-X}
+ \lambda_{3,X} \;:=\; \max\left\{\,
+   \frac{1}{2}\rho_2,\;\;
+   \frac{2}{3}\rho_2 - \frac{1}{12},\;\;
+   \frac{3}{8}\rho_2 - \frac{1}{8},\;\;
+   5 r_A - \left(\frac{1}{8} - \frac{1}{4}\rho_2\right),\;\;
+   2 r_A - \left(\frac{1}{8} - \frac{1}{4}\rho_2\right)
+ \,\right\}.
+\end{equation}
+Then at every $v \mid 3$, there exist isolated local tests satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item If $3 \nmid A' B' C'$, then $\overline{g_3 + e} \ge -\lambda_{3,X}$.
+ \item If $3 \mid B'$ or $3 \mid C'$ to order $m \ge 1$, then
+       $\overline{g_3 + e} \ge -\max(0, 1 - m/4)\rho_2 - \lambda_{3,X}$.
+ \item If $3 \mid A'$ to order $m \in \{1, 2, 3\}$, then
+       $\overline{g_3 + e} \ge g_A^{\mathrm{small}}(m) - \lambda_{3,X}$, and also
+       $\overline{g_3 + e} \ge -\frac{m}{3}\rho_2 - \lambda_{3,X}$.
+ \item If $3 \mid A'$ to order $m \ge 4$, then
+       $\overline{g_3 + e} \ge r_A m - \lambda_{3,X}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We check each case using~\eqref{eq:F4chart-recall} and~\cite[Lemma~6.3]{OAI-Beal}.
+
+\medskip
+\noindent(i) \textbf{$3 \nmid A' B' C'$.}
+As in~\cite[Section~6.3]{OAI-Beal}, $t$ is unramified over $\Q_3$, $U^3$ is an unramified unit not
+reducing to $1$, $\vv(\partial U_0) \ge -1$, and~\eqref{eq:F4chart-recall} gives
+$\vv(\partial s) \ge -1/2$. Taking $w = 0$ yields $\overline{g_3} \ge -\frac{1}{2}\rho_2 \ge -\lambda_{3,X}$.
+
+\medskip
+\noindent(ii) \textbf{$3 \mid B'$ or $3 \mid C'$ ($m \ge 1$).}
+Set $T = t$ or $1/t$ so $\vv(T) = m/4$. Since $T^4 \in \Q_3^\times$ and $3 \nmid 4$, $T$ lies in
+a finite tame extension of $\Q_3(i)$ of ramification index $e_0 \mid 4$. By~\cite[Lemma~4.1]{OAI-Beal},
+$\vv(\partial T) \ge \max(-1 + 1/4,\, m/4 - 1) = m/4 - 1$ for all $m \ge 1$. Because $1 - T$ is a
+unit and $U^3 = \pm i(1+T)/(1-T)$ reduces to $\pm i \not\equiv 1$, we have $e = 0$,
+$\vv(\partial(U^3)) \ge \min(0, m/4 - 1)$, $\vv(\partial U) \ge \min(-1, m/4 - 2)$,
+and~\eqref{eq:F4chart-recall} recovers $1/2$:
+\[
+ \vv(\partial s) \;\ge\; \min\!\left(-\frac{1}{2},\, \frac{m}{4} - \frac{3}{2}\right)
+ \;=\; -\max\!\left(\frac{1}{2},\, \frac{3}{2} - \frac{m}{4}\right).
+\]
+Taking $w = 0$ gives $\overline{g_3} \ge -\max(1/2, 3/2 - m/4)\rho_2$. Since
+$\max(1/2, 3/2 - m/4) - \max(0, 1 - m/4) = 1/2$ for \emph{every} $m \ge 1$, the extra loss is
+exactly $\frac{1}{2}\rho_2 \le \lambda_{3,X}$.
+
+\medskip
+\noindent(iii)--(iv) \textbf{$3 \mid A'$ ($m \ge 1$).}
+By simple-root lifting of $t^4 = 1 - A'/C'$, the four roots $t$ lie in the unramified field
+$\Q_3(i)$ and approach $1, -1, -i, i$ to depth $m$ (each a quarter of the fibre).
+\begin{itemize}
+ \item \emph{Half $t \equiv \pm 1$.} By~\cite[Section~6.3]{OAI-Beal}, $U_0^3 \in \Q_3(i)$ has
+       valuation $m$, so $\vv(\partial U_0) \ge m/3 - 2$, $e = 0$, and~\eqref{eq:F4chart-recall}
+       gives $\vv(\partial s) \ge -\max(1/2, 3/2 - m/3)$. At $w = 0$, this half contributes at
+       least $-\frac{7}{12}\rho_2$ ($m = 1$), $-\frac{5}{12}\rho_2$ ($m = 2$), and
+       $-\frac{1}{4}\rho_2$ ($m \ge 3$) to the fibre mean.
+ \item \emph{Order $m = 1$, quarters $t \equiv \pm i$.}
+       At $t \equiv i$ (long flag, $U^3 + 1 = q \in \Q_3(i)$ with $\vv(q) = 1$), $U$ reduces to
+       $-1 \not\equiv 1$, so $e = 0$; unramifiedness of $q$ gives $\vv(\partial q) \ge 0$, hence
+       $\vv(\partial U) \ge -1$ and~\eqref{eq:F4chart-recall} gives $\vv(\partial s) \ge -1/2$,
+       contributing $-\frac{1}{8}\rho_2$ to the fibre mean.
+       At $t \equiv -i$ (short flag, $U^3 - 1 = q \in \Q_3(i)$ with $\vv(q) = 1$), put $U = 1 + u$.
+       The Newton polygon of $u^3 + 3u^2 + 3u = q$ connects $(0, 1)$ to $(3, 0)$, giving
+       $\vv(u) = 1/3$ and $e(U) = 1/3$. Since $\vv(\partial q) \ge 0$, the polynomial rule yields
+       $\vv(\partial u) \ge -1$. In the primitive chart $s = \zeta^2 - y$ with $y = \rho/u$
+       ($\vv(y) = 1/6$), the relation $u\,\partial y + y\,\partial u - \partial\rho \in \OO_{\C_3}$
+       gives $\vv(u\,\partial y) \ge 1/6 - 1 = -5/6$, whence $\vv(\partial y) \ge -5/6 - 1/3 = -7/6$
+       and $\vv(\partial s) \ge -7/6$. This quarter contributes
+       $\frac{1}{4}(\frac{1}{3} - \frac{7}{6}\rho_2) = \frac{1}{12} - \frac{7}{24}\rho_2$.
+       Summing all three pieces gives
+       \[
+        \overline{g_3 + e} \;\ge\; \frac{1}{12} - \left(\frac{7}{12} + \frac{1}{8} + \frac{7}{24}\right)\rho_2
+        \;=\; \frac{1}{12} - \rho_2.
+       \]
+       Relative to $g_A^{\mathrm{small}}(1) = -\frac{1}{3}\rho_2$, the deficit is
+       $\frac{2}{3}\rho_2 - \frac{1}{12} \le \lambda_{3,X}$.
+ \item \emph{Orders $m \ge 2$, quarters $t \equiv \pm i$.}
+       Now $b = m \ge 2 > 3/2$, so~\cite[Lemma~6.3]{OAI-Beal} with $F = \Q_3(i, \rho)$ ($h = 2$)
+       gives
+       \begin{align*}
+        t \equiv -i \text{ ($j = 0$, short):} &\qquad c_0 = m - \frac{3}{2}, \quad
+          d_0 = \max\!\left(m - \frac{5}{2},\, -\frac{1}{2}\right), \quad e = \frac{1}{2}, \\
+        t \equiv i \text{ ($j = 1$, long):} &\qquad c_1 = m - \frac{1}{2}, \quad
+          d_1 = m - \frac{3}{2} \;\ge\; \frac{1}{2}, \quad e = 0.
+       \end{align*}
+       At $m = 2$, taking $w = 0$ gives $d_1 = 1/2 > 0$ (contribution $0$ on $t \equiv i$) and
+       $d_0 = -1/2, e = 1/2$ (contribution $\frac{1}{4}(\frac{1}{2} - \frac{1}{2}\rho_2) = \frac{1}{8} - \frac{1}{8}\rho_2$
+       on $t \equiv -i$). Adding the half $t \equiv \pm 1$ ($-\frac{5}{12}\rho_2$) gives
+       \[
+        \overline{g_3 + e} \;\ge\; \frac{1}{8} - \left(\frac{5}{12} + \frac{1}{8}\right)\rho_2
+        \;=\; \frac{1}{8} - \frac{13}{24}\rho_2.
+       \]
+       Relative to $g_A^{\mathrm{small}}(2) = -\frac{1}{6}\rho_2$, the deficit is
+       $\frac{3}{8}\rho_2 - \frac{1}{8} \le \lambda_{3,X}$ (and relative to $-\frac{2}{3}\rho_2$,
+       it is $-\frac{1}{8}\rho_2 - \frac{1}{8} < 0$).
+
+       For $m \in \{3, 4, 5\}$, both $d_0 = m - 5/2 \ge 1/2 > 0$ and $d_1 > 0$, so $w = 0$ gives
+       $\overline{g_3 + e} \ge \frac{1}{4}\cdot\frac{1}{2} - \frac{1}{4}\rho_2 = \frac{1}{8} - \frac{1}{4}\rho_2 \ge 0$
+       (as $\rho_2 \le 1/2$). This gives zero extra loss at $m = 3$ and extra loss at most
+       $5 r_A - (\frac{1}{8} - \frac{1}{4}\rho_2) \le \lambda_{3,X}$ for $m \in \{4, 5\}$.
+
+       Finally, for $m \ge 6$, we have $c_0 = m - 3/2 > m - 2 \ge 4$, $d_0 > m - 3 \ge 3$,
+       $c_1 > m - 2$, and $d_1 > m - 3$. Applying~\eqref{eq:X-mge4} at order $m - 2 \ge 4$ on
+       these two quarters adds $r_A(m - 2)$ on top of $\frac{1}{8} - \frac{1}{4}\rho_2$, leaving
+       extra loss at most $2 r_A - (\frac{1}{8} - \frac{1}{4}\rho_2) \le \lambda_{3,X}$.
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\subsection{The Sharp Cover \texorpdfstring{$X$}{X} Profile \texorpdfstring{$a_X(z) = 2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$}{aX} and Proof of Theorem~\ref{thm:main-kfull} (\texorpdfstring{$k = 4$}{k = 4})}
+
+We adopt the refined $2+1$-layer profile
+\begin{equation}\label{eq:aX-sharp}
+ a_X(z) \;=\; 2\,\ind_{[1, 7/2)}(z) + \ind_{[7/2, 4)}(z),
+ \qquad R \;=\; 2 - \frac{2}{7} - \frac{1}{4} \;=\; \frac{41}{28},
+ \qquad \rho_2 \;=\; \frac{5/7}{41/28} \;=\; \frac{20}{41},
+\end{equation}
+with exact rational flag weights $w_{0,4} = 1932/1000$, $w_{1,4} = 1468/1000$ and increment
+weights $w_{0,\mathrm{inc}} = 499/1000$, $w_{1,\mathrm{inc}} = 379/1000$. Exact rational interval
+certification (\lident{verify_dioph_comb.py}, Parts~5--6) establishes
+\begin{equation}\label{eq:aX-certs}
+ \begin{aligned}
+  \Phi(a_X) &\;\le\; -0.343046, &
+  r_A &\;\ge\; 0.107243, &
+  T_X &\;\ge\; 0.116759 \;>\; r_A, \\
+  \exc_X &\;\ge\; 0.023909 \;>\; 0, &
+  \lambda_{2,X} &\;\le\; 0.727643, &
+  \lambda_{3,X} &\;\le\; 0.533168,
+ \end{aligned}
+\end{equation}
+together with $L_C = \frac{3}{4}\rho_2 = \frac{15}{41} < 0.365854$. Table~\ref{tab:X-small-primes}
+details all five candidate expressions in~\eqref{eq:lam2-X} and~\eqref{eq:lam3-X} on $a_X$,
+showing explicitly that $\lambda_{2,X}$ is attained at the dyadic order $2^2 \parallel A'$
+($\frac{11}{6}\rho_2 - \frac{1}{6} = \frac{179}{246}$) while $\lambda_{3,X}$ is attained at the
+triadic order $3^5 \parallel A'$ ($5 r_A - (\frac{1}{8} - \frac{1}{4}\rho_2)$). Note why shifting
+$T_1$ from $4$ to $7/2$ strictly improves upon~\cite{OAI-Beal}'s pure $2$-layer profile
+$2\,\ind_{[1,4)}$: $\rho_2$ drops from $1/2$ to $20/41$, lowering $L_C$, $\lambda_{2,X}$,
+$\lambda_{3,X}$, and $\Phi(a_X)$ simultaneously while leaving $\exc_X$ virtually unchanged.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete evaluation of all local small-prime extra-loss candidates in~\eqref{eq:lam2-X}
+and~\eqref{eq:lam3-X} on Cover~$X$ with profile $a_X = 2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$
+($\rho_2 = 20/41$, $r_A = 0.10724321\dots$). Upper bounds are strictly rounded upward.}
+\label{tab:X-small-primes}
+\small
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+Prime & Local Case & Exact Formula & Certified Upper Bound \\ \midrule
+$p = 2$ & $2 \mid B'$ or $2 \mid C'$ ($m \ge 1$) & $\rho_2 = 20/41$ & $0.487805$ \\
+$p = 2$ & $2 \parallel A'$ ($m = 1$) & $\frac{7}{6}\rho_2 - \frac{1}{12} = 239/492$ & $0.485773$ \\
+$p = 2$ & \textbf{$2^2 \parallel A'$ ($m = 2$, max)} & $\mathbf{\frac{11}{6}\rho_2 - \frac{1}{6} = 179/246}$ & $\mathbf{0.727643}$ \\
+$p = 2$ & $2^4 \parallel A'$ or $2^5 \parallel A'$ & $5 r_A - (\frac{1}{4} - \frac{1}{2}\rho_2)$ & $0.530119$ \\
+$p = 2$ & $2^m \parallel A'$ ($m \ge 6$) & $2 r_A - (\frac{1}{4} - \frac{1}{2}\rho_2)$ & $0.208389$ \\ \midrule
+$p = 3$ & $3 \nmid A'B'C'$ or $3 \mid B'C'$ & $\frac{1}{2}\rho_2 = 10/41$ & $0.243903$ \\
+$p = 3$ & $3 \parallel A'$ ($m = 1$) & $\frac{2}{3}\rho_2 - \frac{1}{12} = 119/492$ & $0.241870$ \\
+$p = 3$ & $3^2 \parallel A'$ ($m = 2$) & $\frac{3}{8}\rho_2 - \frac{1}{8} = 19/328$ & $0.057927$ \\
+$p = 3$ & \textbf{$3^4 \parallel A'$ or $3^5 \parallel A'$ (max)} & $\mathbf{5 r_A - (\frac{1}{8} - \frac{1}{4}\rho_2)}$ & $\mathbf{0.533168}$ \\
+$p = 3$ & $3^m \parallel A'$ ($m \ge 6$) & $2 r_A - (\frac{1}{8} - \frac{1}{4}\rho_2)$ & $0.211438$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-kfull} ($k = 4$)]
+Let $1 \le a < b < d$ be positive integers with $y_1 = ad + 1 \in \Pfour$ and
+$y_2 = bd + 1 \in \Pfour$. Set $g_0 := \gcd(ay_2, by_1) \mid (b - a)$ and form the primitive
+integer triple
+\[
+ A' \;:=\; \frac{a y_2}{g_0}, \qquad B' \;:=\; \frac{b y_1}{g_0}, \qquad C' \;:=\; -\frac{b - a}{g_0}.
+\]
+Then $B' + C' = (b(ad+1) - (b-a))/g_0 = a(bd+1)/g_0 = A'$, with
+$B' > A' > |C'| > 0$. Thus $M = B'$, $H = \log(b y_1) - \log g_0 = \log(abd) + \log(1 + (ad)^{-1}) - \log g_0$,
+and $a_T = A'/B' = (abd + a)/(abd + b) < 1$, so Proposition~\ref{prop:arch-certs}(ii) yields
+$R_X^* < 0.365169$. Moreover, $1 \le a < b < d$ implies $ad \ge 3$ (in fact $ad \ge 15$), so
+$\log(1 + (ad)^{-1}) \le \log(4/3)$.
+
+Subtracting~\eqref{eq:master-fibre} (on Cover~$X$, $3m = 12$) from
+$r_A \log y_2 > r_A(\log b + \log d)$ gives
+\begin{equation}\label{eq:X-ext-rearr}
+ \exc_X \cdot \log d \;\le\; \frac{1}{12}\log a + \left(\frac{1}{12} - r_A\right)\log b
+   + \frac{1}{12}\log\!\left(\frac{4}{3}\right) + \frac{1}{4}\log 3 + R_X^* + \Phi(a_X)
+   + \sum_p \Lambda_p^{(4)} \log p,
+\end{equation}
+where $\Lambda_p^{(4)} := r_A v_p(y_2) - \frac{1}{12} v_p(g_0) - \overline{g_p + \delta_p}$.
+Put $L_{A,1} := \frac{1}{3}\rho_2$, $L_{B,1} := \frac{3}{4}\rho_2$, $L_C := \frac{3}{4}\rho_2$,
+\[
+ M_{\mathrm{def}}^{\mathrm{ext}} \;:=\; \max\left\{\,
+   \frac{1}{4}\rho_2,\;\;
+   \max_{1 \le m \le 3} \frac{r_A m - g_A^{\mathrm{small}}(m)}{4 - m}
+ \,\right\}, \qquad
+ K_{ba}^{\mathrm{ext}} \;:=\; \max\bigl\{L_C,\; \exc_X + M_{\mathrm{def}}^{\mathrm{ext}}\bigr\}.
+\]
+For any prime $p \ge 5$, write $\alpha = v_p(a)$, $\beta = v_p(b)$,
+$\gamma_i = v_p(y_i) \in \{0\} \cup \Z_{\ge 4}$, $\nu = v_p(g_0) = \min(\alpha+\gamma_2, \beta+\gamma_1) \le v_p(b-a)$,
+and $m_A = \alpha+\gamma_2-\nu$, $m_B = \beta+\gamma_1-\nu$, $m_C = v_p(b-a) - \nu$. We verify
+\begin{equation}\label{eq:Lambda4-good}
+ \Lambda_p^{(4)} \;\le\; L_{A,1}\, v_p(a) + L_{B,1}\, v_p(b) + K_{ba}^{\mathrm{ext}}\, v_p(b - a)
+\end{equation}
+across all cases:
+\begin{itemize}
+ \item \textbf{Case 1 ($\nu = m_A = m_B = m_C = 0$):} $\Lambda_p^{(4)} = 0$.
+ \item \textbf{Case 2 ($\nu = 0, m_C \ge 1$):} $\gamma_2 = 0$, $-\overline{g_p} \le L_C \le K_{ba}^{\mathrm{ext}} v_p(b-a)$.
+ \item \textbf{Case 3a ($\nu = 0, m_A \ge 1$):} If $\gamma_2 = 0$, $m_A = \alpha \ge 1$ and
+       $-\overline{g_p} \le \frac{1}{3}\rho_2 \le L_{A,1}\alpha$. If $\gamma_2 \ge 4$,
+       $m_A = \alpha + \gamma_2 \ge 4$, so $\overline{g_p} \ge r_A m_A \ge r_A \gamma_2 \implies \Lambda_p^{(4)} \le 0$.
+ \item \textbf{Case 3b ($\nu = 0, m_B \ge 1$):} $\gamma_2 = 0$. If $\gamma_1 = 0$, $m_B = \beta \ge 1$
+       and $-\overline{g_p} \le L_{B,1} \le L_{B,1}\beta$. If $\gamma_1 \ge 4$, $m_B \ge 4$ gives
+       $\overline{g_p} \ge 0 \implies \Lambda_p^{(4)} \le 0$.
+ \item \textbf{Case 4a ($\nu \ge 1, m_A = m_B = 0, m_C \ge 0$):} $\gamma_2 \le \nu$, so
+       $\Lambda_p^{(4)} \le \exc_X\,\nu + L_C m_C \le K_{ba}^{\mathrm{ext}}(\nu + m_C) = K_{ba}^{\mathrm{ext}} v_p(b-a)$.
+ \item \textbf{Case 4b ($\nu \ge 1, m_B \ge 1$):} $\gamma_2 \le \nu$. If $\gamma_1 = 0$, then
+       $\beta = \nu + m_B \ge 1$ and $\Lambda_p^{(4)} \le \exc_X\,\nu + L_{B,1}\beta \le K_{ba}^{\mathrm{ext}} v_p(b-a) + L_{B,1} v_p(b)$.
+       If $\gamma_1 \ge 4$, then $\nu + m_B \ge 4$: for $m_B \ge 4$, $\overline{g_p} \ge 0$ gives
+       $\Lambda_p^{(4)} \le \exc_X\,\nu$; for $1 \le m_B \le 3$, $\nu \ge 4 - m_B$ gives
+       $-\overline{g_p} \le \frac{4-m_B}{4}\rho_2 \le \frac{1}{4}\rho_2\,\nu \le M_{\mathrm{def}}^{\mathrm{ext}}\nu$,
+       whence $\Lambda_p^{(4)} \le (\exc_X + M_{\mathrm{def}}^{\mathrm{ext}})\nu \le K_{ba}^{\mathrm{ext}} v_p(b-a)$.
+ \item \textbf{Case 4c ($\nu \ge 1, m_A \ge 1$):} If $\gamma_2 = 0$, then $\alpha = \nu + m_A \ge 1$
+       and $\Lambda_p^{(4)} = -\frac{1}{12}\nu - \overline{g_p} \le L_{A,1}\alpha$. If
+       $\gamma_2 \ge 4$, then $\gamma_2 \le \nu + m_A$ and $\nu + m_A \ge 4$: for $m_A \ge 4$,
+       $\overline{g_p} \ge r_A m_A$ gives $\Lambda_p^{(4)} \le \exc_X\,\nu$; for $1 \le m_A \le 3$,
+       $\nu \ge 4 - m_A$ gives
+       $r_A m_A - \overline{g_p} \le r_A m_A - g_A^{\mathrm{small}}(m_A) \le M_{\mathrm{def}}^{\mathrm{ext}}\nu$,
+       so $\Lambda_p^{(4)} \le K_{ba}^{\mathrm{ext}} v_p(b-a)$.
+\end{itemize}
+At $p = 2$ and $p = 3$, Propositions~\ref{prop:X-p2} and~\ref{prop:X-p3} show that in every single
+case above, $\Lambda_p^{(4)}$ exceeds the right-hand side of~\eqref{eq:Lambda4-good} by at most
+$\lambda_{2,X}$ and $\lambda_{3,X}$, respectively. Summing over all primes, bounding
+$K_{ba}^{\mathrm{ext}}\log(b - a) < K_{ba}^{\mathrm{ext}}\log b$, and dividing~\eqref{eq:X-ext-rearr}
+by $\exc_X > 0$ gives
+\[
+ \log d \;\le\; C_{\mathrm{div}}(4) + c_a(4)\log a + c_b(4)\log b,
+\]
+where exact rational certification (\lident{verify_dioph_comb.py}, Part~5) yields
+$K_{ba}^{\mathrm{ext}} = L_C = \frac{15}{41} < 0.365854$,
+$C_{\mathrm{div}}(4) \le 59.007248 < 59.01$,
+$c_a(4) = (\frac{1}{12} + L_{A,1})/\exc_X \le 10.285914 < 10.286$, and
+$c_b(4) = (\frac{1}{12} - r_A + L_{B,1} + K_{ba}^{\mathrm{ext}})/\exc_X \le 29.602720 < 29.603$.
+This completes the proof of Theorem~\ref{thm:main-kfull}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-4full} (\texorpdfstring{$4$}{4}-Full Gaps, Ostmann Indecomposability, and Hilbert Cubes)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-4full}]
+\noindent\textbf{Part (1) ($4$-full gap bound).}
+Let $1 \le X < Y$ be $4$-full integers ($X, Y \in \Pfour$), and put $d := Y - X \ge 1$ and
+$g := \gcd(X, Y) \mid d$. Define the primitive positive integer triple
+\[
+ A' \;:=\; \frac{Y}{g}, \qquad B' \;:=\; \frac{X}{g}, \qquad C' \;:=\; \frac{d}{g},
+\]
+so $A' = B' + C'$, $M = A' = Y/g$, $H = \log Y - \log g$, and the normalized magnitudes are
+$(a_T, b_T, c_T) = (1, X/Y, d/Y)$ with $a_T = 1$. Proposition~\ref{prop:arch-certs}(ii) therefore
+certifies $R_X^* < 0.367864$. Subtracting~\eqref{eq:master-fibre} (on Cover~$X$, $3m = 12$) from
+$r_A \log Y = \sum_p r_A v_p(Y)\log p$ yields
+\begin{equation}\label{eq:4full-rearr}
+ \exc_X \cdot \log Y \;\le\; \frac{1}{4}\log 3 + R_X^* + \Phi(a_X)
+   + \sum_p \Lambda_p^{(X)} \log p,
+ \qquad
+ \Lambda_p^{(X)} \;:=\; r_A v_p(Y) - \frac{1}{12} v_p(g) - \overline{g_p + \delta_p}.
+\end{equation}
+The decisive arithmetic advantage of $4$-fullness operates at every prime dividing $g$:
+\begin{quote}
+ \emph{Whenever $p \mid g = \gcd(X, Y)$, both $v_p(X) \ge 4$ and $v_p(Y) \ge 4$ hold because
+ $X, Y \in \Pfour$, and therefore $\nu := v_p(g) = \min(v_p(X), v_p(Y)) \ge 4$ unconditionally!}
+\end{quote}
+Accordingly, define
+\begin{equation}\label{eq:Kg-Kd}
+ K_g \;:=\; \max\left\{\,
+   \exc_X + \frac{3}{16}\rho_2,\;\;
+   \max_{1 \le m \le 3} \left(\exc_X + \frac{r_A m - g_A^{\mathrm{small}}(m)}{4}\right)
+ \,\right\}, \qquad
+ K_d \;:=\; \max\bigl\{L_C,\; K_g\bigr\}.
+\end{equation}
+For every prime $p \ge 5$, writing $\nu = v_p(g) \le v_p(d)$, $m_A = v_p(Y) - \nu$,
+$m_B = v_p(X) - \nu$, and $m_C = v_p(d) - \nu$, we verify $\Lambda_p^{(X)} \le K_d\, v_p(d)$ across
+all five exhaustive cases:
+\begin{itemize}
+ \item \textbf{Case 1 ($\nu = m_A = m_B = m_C = 0$):} $\Lambda_p^{(X)} = 0$.
+ \item \textbf{Case 2 ($\nu = 0, m_C \ge 1$):} $v_p(Y) = 0$ and $-\overline{g_p} \le L_C \le K_d\, v_p(d)$.
+ \item \textbf{Case 3 ($\nu = 0, m_B \ge 1$):} $v_p(Y) = 0$ and $m_B = v_p(X) \ge 4$ (since
+       $X \in \Pfour$), so~\eqref{eq:X-BC-good} gives $\overline{g_p} \ge 0$ and
+       $\Lambda_p^{(X)} \le 0$.
+ \item \textbf{Case 4 ($\nu = 0, m_A \ge 1$):} $m_A = v_p(Y) \ge 4$ (since $Y \in \Pfour$),
+       so~\eqref{eq:X-mge4} gives $\overline{g_p} \ge r_A m_A$ and $\Lambda_p^{(X)} \le 0$.
+ \item \textbf{Case 5 ($\nu \ge 4$, so $p \mid g \mid d$):}
+       \begin{itemize}
+        \item \emph{Subcase 5a ($m_A = m_B = 0, m_C \ge 0$):} $v_p(Y) = \nu$ and
+              $-\overline{g_p} \le L_C m_C$, so
+              $\Lambda_p^{(X)} \le \exc_X\,\nu + L_C m_C \le K_d(\nu + m_C) = K_d\, v_p(d)$.
+        \item \emph{Subcase 5b ($m_B \ge 1$):} $v_p(Y) = \nu$. Since $\nu \ge 4$,
+              $-\overline{g_p} \le \frac{3}{4}\rho_2 \le \frac{3}{16}\rho_2\,\nu$, giving
+              $\Lambda_p^{(X)} \le (\exc_X + \frac{3}{16}\rho_2)\nu \le K_g\,\nu \le K_d\, v_p(d)$.
+        \item \emph{Subcase 5c ($m_A \ge 1$):} $v_p(Y) = \nu + m_A$. If $m_A \ge 4$, then
+              $\overline{g_p} \ge r_A m_A \implies \Lambda_p^{(X)} \le \exc_X\,\nu \le K_d\, v_p(d)$.
+              If $1 \le m_A \le 3$, then $\nu \ge 4$ gives
+              \[
+               \Lambda_p^{(X)} \;\le\; \exc_X\,\nu + \bigl(r_A m_A - g_A^{\mathrm{small}}(m_A)\bigr)
+               \;\le\; \left(\exc_X + \frac{r_A m_A - g_A^{\mathrm{small}}(m_A)}{4}\right)\nu
+               \;\le\; K_g\,\nu \;\le\; K_d\, v_p(d).
+              \]
+       \end{itemize}
+\end{itemize}
+At $p = 2$ and $p = 3$, Propositions~\ref{prop:X-p2} and~\ref{prop:X-p3} show that
+$\Lambda_2^{(X)} \le K_d\, v_2(d) + \lambda_{2,X}$ and
+$\Lambda_3^{(X)} \le K_d\, v_3(d) + \lambda_{3,X}$. Summing over all primes in~\eqref{eq:4full-rearr}
+and dividing by $\exc_X > 0$ yields
+\begin{equation}\label{eq:4full-raw}
+ \log Y \;\le\; C_4 + \beta_4 \log d, \qquad
+ C_4 \;:=\; \frac{C_{\mathrm{tot}}^{(4)}}{\exc_X}, \qquad
+ \beta_4 \;:=\; \frac{K_d}{\exc_X}, \qquad
+ \delta_4 \;:=\; \frac{1}{\beta_4}, \qquad
+ c_4 \;:=\; e^{-C_4 / \beta_4} \;=\; e^{-C_{\mathrm{tot}}^{(4)} / K_d},
+\end{equation}
+where $C_{\mathrm{tot}}^{(4)} := \frac{1}{4}\log 3 + R_X^* + \Phi(a_X) + \lambda_{2,X}\log 2 + \lambda_{3,X}\log 3$.
+
+With our sharp profile $a_X(z) = 2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$ from~\eqref{eq:aX-sharp}--\eqref{eq:aX-certs},
+exact rational interval arithmetic (\lident{verify_dioph_comb.py}, Part~6) certifies:
+\begin{align*}
+ K_g &\;\le\; 0.115374 \;<\; \frac{15}{41} \;=\; L_C \;=\; K_d \;<\; 0.365854, &
+ C_{\mathrm{tot}}^{(4)} &\;\le\; 1.389578, \\
+ C_4 &\;\le\; 58.117299 \;<\; 58.1173 \;<\; 62, &
+ \beta_4 &\;\le\; 15.301360 \;<\; 15.3014 \;<\; 15.31, \\
+ \delta_4 &\;\ge\; 0.0653536 \;>\; 0.065353 \;>\; 0.0653, &
+ c_4 &\;\ge\; 0.0224115 \;>\; 0.022411 \;>\; 0.018,
+\end{align*}
+together with $e^{C_4} \le 1.7379 \times 10^{25} < 1.74 \times 10^{25} = C_4^*$. Exponentiating
+$\log Y \le C_4 + \beta_4 \log(Y - X)$ and rearranging gives both~\eqref{eq:4full-gap}
+and~\eqref{eq:4full-gap-clean}.
+
+\medskip
+\noindent\textbf{Part (2) (Ostmann-type additive indecomposability).}
+Suppose $A, B \subseteq \Z_{\ge 0}$ satisfy $A + B \subseteq \Pfour$ and $a_1 < a_2$ lie in $A$.
+For every $b \in B$, both $X := a_1 + b$ and $Y := a_2 + b$ lie in $\Pfour$ with $1 \le X < Y$
+(since $0 \notin \Pfour$, $a_1 + b \ge 1$) and $Y - X = a_2 - a_1$. By~\eqref{eq:4full-gap-clean},
+\[
+ a_2 + b \;=\; Y \;\le\; C_4^* \cdot (Y - X)^{15.31} \;=\; C_4^* \cdot (a_2 - a_1)^{15.31},
+\]
+so $b \le C_4^*(a_2 - a_1)^{15.31} - a_2$ for every $b \in B$. Hence $B$ is finite and satisfies
+\eqref{eq:ostmann-bound}.
+
+\medskip
+\noindent\textbf{Part (3) (Dietmann--Elsholtz Hilbert cubes).}
+Let $H(a_0; a_1, \dots, a_m) \subseteq \Pfour$ be a finite Hilbert cube with $a_0 \ge 1$ and
+$1 \le a_1 \le \dots \le a_m$, and set $Y := a_0 + \sum_{i=1}^m a_i \in \Pfour$ and
+$X := Y - a_1 = a_0 + \sum_{i=2}^m a_i \in \Pfour$. Then $1 \le X < Y$ and $Y - X = a_1$.
+Applying~\eqref{eq:4full-gap} and~\eqref{eq:4full-gap-clean} immediately gives
+\[
+ a_1 \;\ge\; 0.022411 \cdot Y^{0.065353}, \qquad Y \;\le\; C_4^* \cdot a_1^{15.31}.
+\]
+Furthermore, since $a_0 \ge 1$ and $a_i \ge a_1$ for each $1 \le i \le m$, we have
+$Y = a_0 + \sum_{i=1}^m a_i \ge 1 + m a_1 > m a_1 \ge m c_4 Y^{\delta_4}$, whence
+\[
+ m \;<\; \frac{1}{c_4}\, Y^{1 - \delta_4} \;<\; 44.62 \cdot Y^{0.934647}
+\]
+(using the certified upper bounds $1/c_4 \le 44.6199 < 44.62$ and
+$1 - \delta_4 \le 0.934647$). Finally, if an infinite Hilbert cube
+$H(a_0; a_1, a_2, \dots) \subseteq \Pfour$ existed with positive steps $a_i \ge 1$, then fixing
+$a_1$ and letting $m \to \infty$ would force the finite partial sums $Y_m = a_0 + \sum_{i=1}^m a_i$
+to diverge while satisfying $Y_m \le C_4^* a_1^{15.31}$ (applying~\eqref{eq:4full-gap-clean} to
+the pair $Y_m - a_1, Y_m \in \Pfour$), a contradiction.
+\end{proof}
+
+\begin{remark}[Cross-Check on~\cite{OAI-Beal}'s Profile and Empirical $4$-Full Gap Sanity Check]\label{rem:4full-empirical}
+As an independent cross-check, evaluating the exact same proof on~\cite{OAI-Beal}'s unmodified
+pure $2$-layer Cover~$X$ profile $2\,\ind_{[1,4)}$ ($R = 3/2, \rho_2 = 1/2$, weights
+$w_{0,4} = 187/100$, $w_{1,4} = 142/100$, $w_{0,\mathrm{inc}} = 48/100$, $w_{1,\mathrm{inc}} = 37/100$)
+certifies $\log Y \le 59.7982 + 15.6504\log(Y - X)$ and $Y - X \ge 0.021908\, Y^{0.063896}$
+(\lident{verify_dioph_comb.py}, Part~6).
+
+To visualize how far real $4$-full integers lie above our unconditional lower bound, Part~6 of
+\lident{verify_dioph_comb.py} enumerates all $235$ elements of $\Pfour \cap [1, 10^7]$ and checks
+all $234$ consecutive gaps. Table~\ref{tab:4full-empirical} records the ten tightest consecutive
+gaps under the normalized ratio $(Y - X)/Y^{\delta_4}$ ($\delta_4 \approx 0.065354$): the global
+minimum up to $10^7$ is $9.0481$ at $(243, 256) = (3^5, 2^8)$ ($d = 13$), exceeding our certified
+constant $c_4 \ge 0.022411$ by a factor of over $400$. Note also that while $Y \le C_4^* a_1^{15.31}$
+already implies no infinite Hilbert cube exists, for cubes whose $2^m$ subset sums are distinct,
+the elementary count $|\Pfour \cap [1, Y]| \ll Y^{1/4}$ gives $m = O(\log Y)$; our bound
+$m < 44.62\, Y^{0.934647}$ requires \emph{no} distinctness assumption on subset sums and flows
+directly from the polynomial step barrier $a_1 \ge 0.022411\, Y^{0.065353}$.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Ten tightest consecutive gaps $d = Y - X$ among all $235$ integers in
+$\Pfour \cap [1, 10^7]$ ($234$ gaps), ordered by $(Y - X)/Y^{\delta_4}$
+($\delta_4 = 0.06535367\dots$; certified lower bound $c_4 \ge 0.022411$).}
+\label{tab:4full-empirical}
+\small
+\begin{tabular}{@{}r l r l r c c@{}}
+\toprule
+$X$ & Factorization & $Y$ & Factorization & $d = Y - X$ & $d / Y^{\delta_4}$ & $\log Y / \log d$ \\ \midrule
+$243$ & $3^5$ & $256$ & $2^8$ & $13$ & $9.0481$ & $2.1619$ \\
+$1$ & $1$ & $16$ & $2^4$ & $15$ & $12.5140$ & $1.0238$ \\
+$64$ & $2^6$ & $81$ & $3^4$ & $17$ & $12.7562$ & $1.5510$ \\
+$16$ & $2^4$ & $32$ & $2^5$ & $16$ & $12.7571$ & $1.2500$ \\
+$32$ & $2^5$ & $64$ & $2^6$ & $32$ & $24.3843$ & $1.2000$ \\
+$81$ & $3^4$ & $128$ & $2^7$ & $47$ & $34.2282$ & $1.2602$ \\
+$15{,}552$ & $2^6 \cdot 3^5$ & $15{,}625$ & $5^6$ & $73$ & $38.8366$ & $2.2507$ \\
+$279{,}841$ & $23^4$ & $279{,}936$ & $2^7 \cdot 3^7$ & $95$ & $41.8541$ & $2.7542$ \\
+$1{,}874{,}048$ & $2^7 \cdot 11^4$ & $1{,}874{,}161$ & $37^4$ & $113$ & $43.9671$ & $3.0553$ \\
+$625$ & $5^4$ & $729$ & $3^6$ & $104$ & $67.5995$ & $1.4193$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{The Sharp Geometric Walls (\texorpdfstring{$k \le 11$}{k <= 11} Quadruples and \texorpdfstring{$k = 3$}{k = 3} Gaps) and Open Directions}\label{sec:walls}
+% ==============================================================================
+
+Our proofs expose two clean, quantitative geometric barriers that delineate the exact frontier of
+the single-cover hexagon covers $D$ and $X$ and point directly to the next theoretical steps.
+
+\subsection{The \texorpdfstring{$k \le 11$}{k <= 11} Quadruple Wall on Cover \texorpdfstring{$D$}{D}}
+
+In the proof of Theorem~\ref{thm:main-quad}, non-existence of $k$-th power Diophantine quadruples
+with zero search requires simultaneous strict domination of all three terms of the gap lower bound
+$\log d > (k-1)\log a + (k-2)\log b + k\log k$ by the Cover~$D$ upper bound
+$\log d \le C_{\mathrm{div}}(k) + c_a(k)\log a + c_b(k)\log b$. The binding constraint is the
+coefficient of $\log b$: we need $c_b(k) < k - 2$. Examining Table~\ref{tab:kfull-bounds}:
+\begin{itemize}
+ \item At $k = 12$, $c_b(12) \le 9.778 < 10 = 12 - 2$, giving a positive margin $0.2226$ and an
+       instant zero-search contradiction.
+ \item At $k = 11$, $c_b(11) \le 10.112 > 9 = 11 - 2$, so the $\log b$ inequality fails by $1.112$.
+\end{itemize}
+Why does $c_b(k)$ resist dropping below $9$ on Cover~$D$? Recall from~\eqref{eq:cacb-D} that
+\[
+ c_b(k) \;=\; \frac{\frac{1}{6} - r_B(k) + L_1 + L_A}{r_B(k) + r_C(k) - \frac{1}{6}}
+ \;=\; \frac{\frac{1}{6} - r_B(k) + \frac{7}{6}\rho_2}{r_B(k) + r_C(k) - \frac{1}{6}}.
+\]
+Even in the $k \to \infty$ limit (replacing $r_B(k), r_C(k)$ by their asymptotic increment ceilings
+$T_0/2 \approx 0.1639$, $T_1/2 \approx 0.0707$), the numerator is dominated by the ramification
+penalties $L_1 + L_A = (\frac{1}{2} + \frac{2}{3})\rho_2 = \frac{7}{6}\rho_2 \approx 0.563$,
+while the denominator $T_0/2 + T_1/2 - 1/6 \approx 0.0680$ is bounded by the spectral excess of
+Cover~$D$. Thus $c_b(\infty) \approx 8.33$ on $a_D$, showing that the threshold $k = 12$ is
+essentially optimal for single-cover isolated tests on Cover~$D$.
+
+Closing the remaining gap $3 \le k \le 11$ for the Bugeaud--Dujella quadruple conjecture is an
+attractive open problem with three concrete avenues:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \emph{Hybrid ATG + Baker/hypergeometric reduction for $6 \le k \le 11$:} Our Theorem~\ref{thm:main-kfull}
+       already supplies sharp polynomial upper bounds $d \le e^{13.23} a^{11.003} b^{18.427}$ for
+       $k = 6$ (improving monotonically down to $d \le e^{7.43} a^{6.046} b^{10.112}$ at $k = 11$).
+       Because $b$ is forced to be large whenever $ac+1, bc+1$ are $k$-th powers, combining our
+       polynomial $d$-bounds with a sharper gap lower bound in $c$ (using $ab + 1 = x_1^k$ and
+       $cd + 1 = y_3^k$, which Lemma~\ref{lem:gap} never touched!) or with a mild linear-forms
+       bound should lower the threshold well below $k = 12$.
+ \item \emph{Paired-frequency tests on Cover~$D$:} Applying the two-frequency joint bound
+       of~\cite[Lemma~4.2]{OAI-Beal} increases $T_0/2 + T_1/2$ and slightly reduces $c_b(11)$ toward
+       $9$, potentially capturing $k = 11$ (and perhaps $k = 10$) purely within Cover~$D$.
+ \item \emph{Higher-degree / smaller-$L_A$ Belyi covers:} A single Belyi cover with unramified
+       or lower-ramification profile over $A' = 0$ would reduce $L_A = \frac{2}{3}\rho_2$ and push
+       $c_b(k)$ dramatically lower.
+\end{enumerate}
+
+\subsection{The \texorpdfstring{$k = 3$}{k = 3} Gap Wall on Cover \texorpdfstring{$X$}{X}}
+
+One might naturally ask whether Cover~$X$ yields an analogous polynomial gap theorem for $3$-full
+integers $\mathcal{P}_3$. Interestingly, Cover~$X$ \emph{does} beat the degree barrier $1/12$ at
+$k = 3$: on~\cite{OAI-Beal}'s profile $2\,\ind_{[1,4)}$, the order-$3$ rate is
+$r_A(3) \approx 0.100096 > 0.083333 = 1/12$, with positive excess $\exc_X(3) \approx 0.01676$.
+However, the $(4^3)$ ramification over $B' = 0$ creates a sharp obstruction at $k = 3$: for
+$X, Y \in \mathcal{P}_3$ with $B' = X/g$, every prime $p \ge 5$ satisfying $p^3 \parallel X$ and
+$p \nmid Y$ has order $m_B = 3 < 4$ in $B'$, incurring a \emph{strictly positive} local loss
+\[
+ \left(1 - \frac{3}{4}\right)\rho_2 \log p \;=\; \frac{1}{4}\rho_2 \log p
+\]
+by~\eqref{eq:X-BC-good}. Summing over all primes $p^3 \parallel X$ contributes up to
+$\frac{1}{4}\rho_2 \cdot \frac{1}{3}\log X = \frac{1}{12}\rho_2 \log X \approx 0.0417\log X$,
+which exceeds $\exc_X(3) \approx 0.0168$ by more than a factor of two!
+
+This explains transparently why $k = 4$ is the exact threshold of Cover~$X$ for two-term $k$-full
+gaps: only for $k \ge 4$ does $m_B \ge 4$ annihilate the local loss $(1 - m_B/4)_+\rho_2$ at every
+prime dividing $X$ alone. Establishing unconditional, tower-free polynomial gaps for $3$-full
+integers $\mathcal{P}_3$ (and hence Ostmann indecomposability and Hilbert-cube obstructions for
+$\mathcal{P}_3$) therefore requires a single Belyi cover whose ramification indices over $B' = 0$
+all divide $3$ (so that $m_B \ge 3$ suffers zero local loss), which we leave as an exciting
+direction for future work.
+
+On the other hand, because $\Pk \subseteq \Pfour$ for every $k \ge 4$, Theorem~\ref{thm:main-4full}
+applies verbatim to $\Pk$ for all $k \ge 4$. Moreover, for $k \ge 5$ and any pair $X < Y \in \Pk$
+with small gap $Y - X \le X$, the primitive triple $(A', B', C') = ((Y-X)/g,\, X/g,\, -Y/g)$
+satisfies $|A'| \le \min(|B'|, |C'|)$, allowing Cover~$D$ to be deployed directly on $k$-full gaps
+with even larger spectral excess $\exc(k)$ and correspondingly sharper polynomial gap exponents
+as $k$ grows.
+
+% ==============================================================================
+\section{Exact Rational Certification, Companion Formalization, and Disclosure}\label{sec:cert-disclosure}
+% ==============================================================================
+
+\subsection{Exact Rational Interval-Arithmetic Verifier}
+
+Every numerical inequality, transcendental enclosure, profile constant, isolated spectral rate,
+small-prime extra loss, polynomial extension bound, gap exponent, and empirical check in this
+paper is certified by a standalone, dependency-free Python script, \lident{verify_dioph_comb.py},
+using \emph{100\% exact \lident{fractions.Fraction} interval arithmetic} with zero floating-point
+assertions:
+\begin{itemize}
+ \item \textbf{Part~1 (Transcendental and Archimedean enclosures):} Exact rational interval
+       brackets for $\log 2$, $\log 3$, $\log 5$, $\log 6$, $\log 7$, $\log 12$, $\pi$, $\gamma$,
+       $\Gamma_0$, $S_0$, and $S_1$, cross-checks against~\cite{OAI-Beal}'s $\Phi_D(2, 5)$ and
+       $\Phi_X(4, 4)$, and cubic root certificates for $R_D(a_T \le 1/6)$, $R_D(a_T \le 1/2)$,
+       $R_X^*(a_T = 1)$, and $R_X^*(a_T < 1)$ (Proposition~\ref{prop:arch-certs}).
+ \item \textbf{Part~2 (Algebraic gap principle):} Exact rational verification of the Bernoulli
+       step on known cubic and biquadratic triples and symbolic confirmation of the quintuple
+       exponents $(k^2, k^2 - k, k^2 - 3k + 1)$ (Lemma~\ref{lem:gap}).
+ \item \textbf{Parts~3--4 (Theorems~\ref{thm:main-quad} and~\ref{thm:main-quint}):} Exact
+       certification of the Cover~$D$ profile $a_D = 2\,\ind_{[1,3)} + \ind_{[3,7/2)}$,
+       all $12$ isolated gains $g_B^{\mathrm{lo}}(m), g_C^{\mathrm{lo}}(m)$, increment checks
+       $T_0/2 \ge r_B$ and $T_1/2 \ge r_C$, worst-case $\lambda_3^{\mathrm{extra}} = 7/29$, and
+       the strict contradiction inequalities at $k = 12$ (quadruples) and $k = 6$ (quintuples).
+ \item \textbf{Part~5 (Theorem~\ref{thm:main-kfull}):} Exact certification of Cover~$X$ ($k = 4$),
+       Cover~$D$ ($k = 5$ on $a_{D,5}$), and Cover~$D$ ($6 \le k \le 12$ on $a_D$), verifying every
+       entry of Table~\ref{tab:kfull-bounds}.
+ \item \textbf{Part~6 (Theorem~\ref{thm:main-4full}):} Exact certification of Cover~$X$ on
+       $a_X = 2\,\ind_{[1,7/2)} + \ind_{[7/2,4)}$ (and cross-check on $2\,\ind_{[1,4)}$),
+       rational exponential bounds for $c_4$ and $e^{C_4}$, and exhaustive empirical verification
+       across all $235$ integers in $\Pfour \cap [1, 10^7]$.
+\end{itemize}
+All assertions across Parts~1--6 pass end-to-end in under $0.9$\,s on standard desktop hardware.
+
+\subsection{Companion Zero-Mathlib Lean 4.34.1 Formalization}
+
+A complete zero-Mathlib \textbf{Lean~4.34.1} formalization library (\lident{DiophantineCombATG},
+matching the identical toolchain used by~\cite{OAI-Beal} and~\cite{Acker2026}) is provided in the
+repository, spanning \textbf{$7{,}014$ lines} across $7$ files ($5$ core modules, root re-export,
+and \lident{AuditAxiomsDiophComb.lean}). A clean \lident{lake build} completes in $29$\,s with
+\textbf{0 errors, 0 warnings, 0 \lident{sorry}, 0 \lident{native_decide}, 0
+\lident{Lean.ofReduceBool}}, and \textbf{0 real-analysis axioms} (real/logarithm/power operations
+are carried by an axiom-free \lident{RealLogField} typeclass). Running
+\lident{lake env lean AuditAxiomsDiophComb.lean} audits $49$ core and headline theorems and
+confirms that all transcendental certificates, the zero-calculus algebraic gap principle, all
+pure-kernel $10^{12}$-scaled \lident{FIV} interval proofs, and the complete prime-by-prime
+$\Lambda_p$ and small-prime accounting depend exclusively on Lean core axioms (\lident{propext},
+\lident{Classical.choice}, \lident{Quot.sound}), while Theorems~\ref{thm:main-quad}--\ref{thm:main-4full}
+depend solely on the two published ATG master inequalities \lident{oai_cover_D_master_bound}
+(Cover~$D$, used by Theorems~\ref{thm:main-quad}, \ref{thm:main-quint}, and~\ref{thm:main-kfull}
+for $k \ge 5$) and \lident{oai_cover_X_master_bound} (Cover~$X$, used by
+Theorem~\ref{thm:main-kfull} at $k = 4$ and Theorem~\ref{thm:main-4full}):
+\begin{itemize}[leftmargin=1.6em]
+ \item \lident{Basic.lean} ($1{,}756$ lines: exact $10^{12}$-scaled \lident{FIV}, certified
+       $\log 2, \log 3, \log 5, \log 7, \pi, \gamma, \Gamma_0$, computable \lident{padicVal},
+       \lident{IsKFull}, \lident{HilbertCube}, axiom-free \lident{RealLogField});
+ \item \lident{AlgebraicGap.lean} ($470$ lines: pure \lident{Nat} telescoping, Bernoulli, and
+       zero-axiom proofs of Lemma~\ref{lem:gap} for both quadruples and quintuples);
+ \item \lident{IntervalCerts.lean} ($731$ lines: pure-kernel \lident{decide} certificates for all
+       Cover~$D$ and Cover~$X$ profiles, Table~\ref{tab:kfull-bounds}, and the
+       \cite{OAI-Beal} Cover~$X$ cross-check);
+ \item \lident{LocalAccounting.lean} ($1{,}846$ lines: complete prime-by-prime $\Lambda_p$
+       accounting and worst-case $p = 2, 3$ bounds on Covers~$D$ and~$X$);
+ \item \lident{MainTheorems.lean} ($2{,}118$ lines), \lident{DiophantineCombATG.lean} ($15$ lines),
+       and \lident{AuditAxiomsDiophComb.lean} ($78$ lines).
+\end{itemize}
+
+\subsection{Acknowledgements, AI-Assistance, Dependency, and Reproducibility Disclosure}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item \textbf{AI-assisted research workflow.} The search for optimal $2+1$-layer order profiles
+       and rational weight witnesses, the derivation and audit of the exact $p = 2, 3$ local
+       valuation certificates and rational interval arithmetic scripts, the preparation of this
+       manuscript, and the companion Lean~4 formalization were carried out by the sole author in
+       collaboration with AI research assistants (Gemini / Antigravity). Every inequality and
+       numerical constant has been independently verified by standalone exact-arithmetic Python
+       code (\lident{verify_dioph_comb.py}) with zero floating-point trust.
+ \item \textbf{Explicit dependency on OpenAI's ATG framework.}
+       Theorems~\ref{thm:main-quad}, \ref{thm:main-quint}, \ref{thm:main-kfull},
+       and~\ref{thm:main-4full} (together with Theorem~\ref{thm:master-D}) are unconditional
+       \emph{given} OpenAI's published Arithmetic Tensor Geometry
+       framework~\cite{OAI-ATG,OAI-Height,OAI-Beal}---specifically, the two-layer absolute
+       spectral height inequality~\cite[Theorem~2.1, Lemma~2.4, Theorem~3.3]{OAI-Height} and the
+       Cover~$D$/$X$ nonrationality, mean-height, first-order coefficient, unit-increment, and
+       dyadic/triadic chart lemmas~\cite[Lemmas~3.1, 3.2, 4.1, 5.1, 6.3, 7.2 and eqs.~(3.1), (4.6), (6.1), (6.2)]{OAI-Beal}.
+       By contrast, the elementary algebraic gap principle (Lemma~\ref{lem:gap}), all
+       transcendental and Archimedean rational certificates (Proposition~\ref{prop:arch-certs}),
+       the Ostmann and Hilbert-cube deductions from~\eqref{eq:4full-gap}, and all prime-by-prime
+       combinatorial reductions stand completely unconditionally and independently of ATG.
+ \item \textbf{Open-source artifact and reproducibility.} The LaTeX source, exact rational
+       verifier (\lident{verify_dioph_comb.py}), and companion Lean~4 formalization are archived
+       openly at \url{https://github.com/cbankr22/Math}.
+\end{enumerate}
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Acker2026}
+C.~Acker, \emph{Unconditional Fermat's Last Theorem over $\Q(i)$, $\Q(\sqrt{-2})$, and
+$\Q(\sqrt{-7})$, Gaussian Beal's Conjecture, and Uniform Height Bounds over Imaginary Quadratic
+Fields via Arithmetic Tensor Geometry}, Preprint, \texttt{hexagon:2612.05237}, December~2026.
+
+\bibitem{Baker1968}
+A.~Baker, \emph{Contributions to the theory of Diophantine equations. I. On the representation of
+integers by binary forms}, Philos.\ Trans.\ Roy.\ Soc.\ London Ser.\ A \textbf{263} (1968),
+173--191.
+
+\bibitem{BakerDavenport1969}
+A.~Baker and H.~Davenport, \emph{The equations $3x^2 - 2 = y^2$ and $8x^2 - 7 = z^2$},
+Quart.\ J.\ Math.\ Oxford Ser.\ (2) \textbf{20} (1969), 129--137.
+
+\bibitem{BakerWustholz1993}
+A.~Baker and G.~W\"ustholz, \emph{Logarithmic forms and group varieties},
+J.\ Reine Angew.\ Math.\ \textbf{442} (1993), 19--62.
+
+\bibitem{Bennett2001}
+M.~A.~Bennett, \emph{Rational approximation to algebraic numbers of small height: the Diophantine
+equation $|ax^n - by^n| = 1$}, J.\ Reine Angew.\ Math.\ \textbf{535} (2001), 1--49.
+
+\bibitem{BombieriGubler2006}
+E.~Bombieri and W.~Gubler, \emph{Heights in Diophantine Geometry},
+New Mathematical Monographs \textbf{4}, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{BugeaudDujella2003}
+Y.~Bugeaud and A.~Dujella, \emph{On a problem of Diophantus for higher powers},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{135} (2003), no.~1, 1--10.
+
+\bibitem{BugeaudGyarmati2004}
+Y.~Bugeaud and K.~Gyarmati, \emph{On generalizations of a problem of Diophantus},
+Illinois J.\ Math.\ \textbf{48} (2004), no.~4, 1105--1115.
+
+\bibitem{DietmannElsholtz2012}
+R.~Dietmann and C.~Elsholtz, \emph{Hilbert cubes in progression-free sets and in the set of
+squares}, Israel J.\ Math.\ \textbf{192} (2012), 59--66.
+
+\bibitem{DietmannElsholtz2015}
+R.~Dietmann and C.~Elsholtz, \emph{Hilbert cubes in arithmetic sets},
+Rev.\ Mat.\ Iberoam.\ \textbf{31} (2015), no.~4, 1477--1498.
+
+\bibitem{Dujella2004}
+A.~Dujella, \emph{There are only finitely many Diophantine quintuples},
+J.\ Reine Angew.\ Math.\ \textbf{566} (2004), 183--214.
+
+\bibitem{Dujella2024}
+A.~Dujella, \emph{Diophantine $m$-tuples and Elliptic Curves},
+Developments in Mathematics \textbf{79}, Springer, Cham, 2024.
+
+\bibitem{Elsholtz2006}
+C.~Elsholtz, \emph{Additive decomposability of multiplicatively defined sets},
+Funct.\ Approx.\ Comment.\ Math.\ \textbf{35} (2006), 61--77.
+
+\bibitem{ElsholtzHarper2015}
+C.~Elsholtz and A.~J.~Harper, \emph{Additive decompositions of sets with restricted prime factors},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{367} (2015), no.~10, 7403--7427.
+
+\bibitem{Erdos1976}
+P.~Erd\H{o}s, \emph{Problems and results on consecutive integers},
+Publ.\ Math.\ Debrecen \textbf{23} (1976), 271--282.
+
+\bibitem{Golomb1970}
+S.~W.~Golomb, \emph{Powerful numbers},
+Amer.\ Math.\ Monthly \textbf{77} (1970), no.~8, 848--852.
+
+\bibitem{Gyarmati2001}
+K.~Gyarmati, \emph{On a problem of Diophantus},
+Acta Arith.\ \textbf{97} (2001), no.~1, 53--65.
+
+\bibitem{GyarmatiSarkozyStewart2002}
+K.~Gyarmati, A.~S\'ark\"ozy, and C.~L.~Stewart, \emph{On shifted products which are powers},
+Mathematika \textbf{49} (2002), 227--230.
+
+\bibitem{HeTogbeZiegler2019}
+B.~He, A.~Togb\'e, and V.~Ziegler, \emph{There is no Diophantine quintuple},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~9, 6665--6709.
+
+\bibitem{Matveev2000}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in logarithms
+of algebraic numbers. II}, Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
+
+\bibitem{OAI-ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-ABC}
+OpenAI, \emph{The $abc$ conjecture}, Preprint, December~11, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, Preprint,
+December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OAI-Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three}, Preprint, December~14, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OAI-EMW}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, Preprint,
+December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{Ostmann1956}
+H.-H.~Ostmann, \emph{Additive Zahlentheorie}, Erster Teil: Allgemeine Untersuchungen; Zweiter
+Teil: Spezielle Zahlenmengen, Ergebnisse der Mathematik und ihrer Grenzgebiete (N.F.), Hefte~7
+und~11, Springer-Verlag, Berlin--G\"ottingen--Heidelberg, 1956.
+
+\bibitem{Sarkozy2012}
+A.~S\'ark\"ozy, \emph{On additive decompositions of the set of quadratic residues modulo $p$},
+Acta Arith.\ \textbf{155} (2012), no.~1, 41--51.
+
+\bibitem{StewartYu2001}
+C.~L.~Stewart and K.~Yu, \emph{On the $abc$ conjecture, II},
+Duke Math.\ J.\ \textbf{108} (2001), no.~1, 169--181.
+
+\end{thebibliography}
+
+\end{document}

@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "cbankr22/Math"
-  description: "Self-contained Lean 4.34.1 formalizations accompanying LLM-assisted mathematical research preprints."
+  description: "Self-contained Lean 4.34.1 formalizations accompanying LLM-assisted mathematical research preprints expanding Arithmetic Tensor Geometry across five fields."
   authors: ["Colin Acker"]
   license: "Apache-2.0"
 
@@ -25,15 +25,31 @@ sources:
     authors: ["Colin Acker"]
     id: ../preprints/Cover-X4-and-Universal-FLT-Signature-Wall-ATG-December-21-2026/paper.pdf
     type: article
+  - title: "Unconditional Tower-Free Sub-Liouville Non-Commutative Diophantine Separation, Bourgain-Gamburd Flattening Lifts, and Target-Gate Synthesis Lower Bounds for Arithmetic Quantum Gate Groups (PU(2), PU(3), U(2^m), U(3^m)) via the Modular Belyi Cover f_{X_0(8)} in Arithmetic Tensor Geometry"
+    authors: ["Colin Acker"]
+    id: ../preprints/Quantum-Gate-Separation-and-Flattening-ATG-December-21-2026/paper.pdf
+    type: article
+  - title: "Unconditional Uniform Strong Dynamical Zsigmondy Theorems, Finite-Index Arboreal Galois Representations for z^d + c, and Tower-Free Polynomial S-Integral Orbit Bounds via Arithmetic Tensor Geometry"
+    authors: ["Colin Acker"]
+    id: ../preprints/Arithmetic-Dynamics-Arboreal-Galois-and-S-Integral-Orbits-ATG-December-21-2026/paper.pdf
+    type: article
+  - title: "Unconditional Non-Existence of k-th Power Diophantine Quadruples for All k >= 12 (Zero Computer Search), Quintuples for All k >= 6, Tower-Free Polynomial k-Full Diophantine Bounds, and Additive Indecomposability of 4-Full Integers via Arithmetic Tensor Geometry"
+    authors: ["Colin Acker"]
+    id: ../preprints/Kth-Power-Diophantine-Tuples-and-4Full-Additive-Combinatorics-ATG-December-21-2026/paper.pdf
+    type: article
+  - title: "Unconditional Tower-Free Logarithmic Lower Bounds for Non-Wall-Sun-Sun Primes, Universal Real-Quadratic Non-Lucas-Wieferich Primes, and Graves-Murty Primes in Arithmetic Progressions via Arithmetic Tensor Geometry"
+    authors: ["Colin Acker"]
+    id: ../preprints/Non-Wall-Sun-Sun-Lucas-Wieferich-and-Graves-Murty-Primes-ATG-December-21-2026/paper.pdf
+    type: article
 
 formalizations:
   - id: https://github.com/leanprover/lean4
     relationship: builds-on
 
 status:
-  scope: "Complete zero-Mathlib Lean 4.34.1 formalizations (38,681 lines across 35 files, 0 errors, 0 warnings, 0 sorry, 0 native_decide) across four result families (18 distinct theorems), each with an isolated, audited ATG spectral-height axiom boundary and extensive zero-axiom algebraic, analytic, and finite-elimination proofs."
+  scope: "Complete zero-Mathlib Lean 4.34.1 formalizations (79,762 lines across 65 files, 0 errors, 0 warnings, 0 sorry, 0 native_decide) across eight result families spanning five fields (34 distinct theorems), each with an isolated, audited ATG spectral-height axiom boundary and extensive zero-axiom algebraic, analytic, and finite-elimination proofs."
   main_results:
-    # Family 001: Imaginary Quadratic ATG (GaussianFLT — 13,115 lines)
+    # Family 001: Imaginary Quadratic ATG (GaussianFLT — 13,189 lines)
     - declaration: GaussianFLT.flt_gaussian_all_ge3
       file: GaussianFLT/Main.lean
     - declaration: GaussianFLT.flt_sqrt_neg2_all_ge4
@@ -100,6 +116,88 @@ status:
       file: UniversalFLT/Main.lean
     - declaration: UniversalFLT.theorem_6_flt_zeta5_all_n_ge_5
       file: UniversalFLT/Main.lean
+
+    # Family 005: Quantum Gates, Quantum Chaos & f_{X_0(8)} (QuantumGateATG — 12,653 lines)
+    - declaration: QuantumGateATG.unitarity_annihilates_signature_wall
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.lps_sharp_asymptotic_separation
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.clifford_V_p5_all_n
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.lps_uniform_in_p_ge10
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.bourgain_gamburd_flattening_lift_lps
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.single_qubit_clifford_T_separation
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.bourgain_gamburd_flattening_lift_clifford_T
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.m_qubit_clifford_T_cnot_separation
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.hurwitz_A4_p3
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.icosahedral_I2_q2
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.evra_parzanchevski_PU3_separation
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.cubic_m_qutrit_clifford_T_csum_separation
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.target_gate_depth_lower_bound_lps
+      file: QuantumGateATG/MainTheorems.lean
+    - declaration: QuantumGateATG.target_gate_Tcount_lower_bound_clifford_T
+      file: QuantumGateATG/MainTheorems.lean
+
+    # Family 006: Arithmetic Dynamics, Arboreal Galois & Silverman Orbits (ArithDynamicsATG — 12,814 lines)
+    - declaration: ArithDynamicsATG.strong_dynamical_zsigmondy_mandelbrot
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.strong_dynamical_zsigmondy_higher_ATG
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.strong_dynamical_zsigmondy_higher_witnessed
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.strong_dynamical_zsigmondy_galois
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.stability_all_iterates
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.arboreal_galois_uniform_index
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.arboreal_galois_index_ge23
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.prime_divisor_density_dichotomy_full
+      file: ArithDynamicsATG/ArborealAndDensity.lean
+    - declaration: ArithDynamicsATG.silverman_S_integral_quadratic_bound
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.silverman_S_integral_higher_bound
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.universal_szpiro_ratio_le_628
+      file: ArithDynamicsATG/MainTheorems.lean
+    - declaration: ArithDynamicsATG.mordell_powerful_eds_fX08_regime2
+      file: ArithDynamicsATG/MainTheorems.lean
+
+    # Family 007: Diophantine Tuples & 4-Full Additive Combinatorics (DiophantineCombATG — 7,014 lines)
+    - declaration: DiophantineCombATG.no_kth_power_dioph_quadruple
+      file: DiophantineCombATG/MainTheorems.lean
+    - declaration: DiophantineCombATG.no_kth_power_dioph_quintuple
+      file: DiophantineCombATG/MainTheorems.lean
+    - declaration: DiophantineCombATG.kfull_dioph_extension_bound
+      file: DiophantineCombATG/MainTheorems.lean
+    - declaration: DiophantineCombATG.four_full_gap_power_bound
+      file: DiophantineCombATG/MainTheorems.lean
+    - declaration: DiophantineCombATG.four_full_ostmann_indecomposable
+      file: DiophantineCombATG/MainTheorems.lean
+    - declaration: DiophantineCombATG.four_full_no_infinite_hilbert_cube
+      file: DiophantineCombATG/MainTheorems.lean
+
+    # Family 008: Wall-Sun-Sun, Lucas-Wieferich & Graves-Murty Primes (WallSunSunATG — 8,600 lines)
+    - declaration: WallSunSunATG.non_wall_sun_sun_lower_bound
+      file: WallSunSunATG/MainTheorems.lean
+    - declaration: WallSunSunATG.non_lucas_wieferich_universal_num
+      file: WallSunSunATG/MainTheorems.lean
+    - declaration: WallSunSunATG.graves_murty_base_a_ap
+      file: WallSunSunATG/MainTheorems.lean
+    - declaration: WallSunSunATG.graves_murty_lucas_ap
+      file: WallSunSunATG/MainTheorems.lean
+    - declaration: WallSunSunATG.graves_murty_fibonacci_5pow
+      file: WallSunSunATG/MainTheorems.lean
 
 automation:
   methods:
